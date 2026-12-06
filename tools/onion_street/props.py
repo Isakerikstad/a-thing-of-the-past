@@ -322,6 +322,9 @@ PROPS = {
 	"pergola_post": pergola_post,
 }
 
+from city_props import CITY_PROPS
+PROPS.update(CITY_PROPS)
+
 
 def ground_shadow(c: Canvas, name: str, x: int, y: int, w: int) -> None:
 	"""Shadow on the ground, falling down-right (light from the upper left)."""

@@ -633,7 +633,22 @@
     "graffiti_07": "Scratched on the wall: \"Asellina waters the wine.\" Other writing underneath: \"Good.\"",
     "graffiti_08": "Scratched on the wall: \"To the person who stole my sandals at the baths: I know your feet.\"",
     "graffiti_09": "Scratched on the wall: \"Ursus makes the girls sigh.\" Underneath: \"Ursus wrote this.\"",
-    "graffiti_10": "Scratched on the wall: \"The bath water is a soup. Fannius, stop peeing in it.\""
+    "graffiti_10": "Scratched on the wall: \"The bath water is a soup. Fannius, stop peeing in it.\"",
+    "argiletum_pillar_1": "Pinned to the pillar: \"Martial, all twelve books. Rude bits marked in red.\"",
+    "argiletum_pillar_2": "Pinned to the pillar: \"Copyist wanted. Must spell. Must not read what he copies.\"",
+    "argiletum_school": "Chalked on the board: \"Homer by the Saturnalia, or your money back.\" Smaller: \"No money back.\"",
+    "argiletum_forum_gate": "A notice on the gate: \"Forum closed for cleaning. People from the Subura know why.\"",
+    "tavern_prices": "Painted by the shelves: \"Wine, one as. Better wine, two. Falernian, four.\" It's all one jar.",
+    "tavern_wall": "Scratched on the wall: \"Landlady, you sell us water and drink the wine yourself.\"",
+    "lamp_crates": "Two hundred gladiator lamps in crates. Every little gladiator has two left feet.",
+    "lamp_fish": "A fish on Crispus's best plate, next to four sestertii. A label says \"Savings\".",
+    "lamp_ledger": "A wax tablet: \"Rent 60. Have 4. Fish 1.\" The fish has been crossed out and written back in."
+  },
+  "places": {
+    "onion_street": "Onion Street",
+    "argiletum": "The Argiletum",
+    "tavern": "Asellina's Tavern",
+    "lamp_shop": "Crispus's Lamps"
   },
   "ui": {
     "purse": "%d asses"

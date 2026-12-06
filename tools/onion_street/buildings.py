@@ -531,7 +531,8 @@ def shop_hermeros(c: Canvas, x: int, w: int, rng) -> None:
 	charm(c, cx - 3, GF_TOP - 16)
 
 
-def shop_shut(c: Canvas, x: int, w: int, rng, bottom: int = NORTH_BOTTOM) -> None:
+def shop_shut(c: Canvas, x: int, w: int, rng, bottom: int = 0) -> None:
+	bottom = bottom or NORTH_BOTTOM
 	top = bottom - 40
 	ow = min(w - 20, 100)
 	ox = x + (w - ow) // 2
@@ -547,7 +548,8 @@ def shop_shut(c: Canvas, x: int, w: int, rng, bottom: int = NORTH_BOTTOM) -> Non
 	graffiti(c, ox + ow - 30, top + 22, 6, rng, P2)
 
 
-def shop_stairs(c: Canvas, x: int, w: int, rng, bottom: int = NORTH_BOTTOM) -> None:
+def shop_stairs(c: Canvas, x: int, w: int, rng, bottom: int = 0) -> None:
+	bottom = bottom or NORTH_BOTTOM
 	dx = x + w // 2 - 10
 	top = bottom - 40
 	c.rect(dx - 3, top - 3, 26, bottom - top + 3, P2)
@@ -594,8 +596,16 @@ def shop_generic(c: Canvas, x: int, w: int, kind: str, rng, bottom: int) -> None
 
 # ---------------------------------------------------------------- buildings
 
+def set_street_foot(y: int) -> None:
+	"""Where the next north_building stands (foot of its facade, in px).
+	Other maps call this; Onion Street uses NORTH_BOTTOM from layout.py."""
+	global NORTH_BOTTOM, GF_TOP
+	NORTH_BOTTOM = y
+	GF_TOP = y - 48
+
+
 def north_building(c: Canvas, tx: int, tw: int, kind: str, scheme: str,
-		roof_h: int, rng) -> None:
+		roof_h: int, rng, roof_top: int = -1) -> None:
 	x, w = tx * TS, tw * TS
 	sch = SCHEMES[scheme]
 	wall_top = roof_h
@@ -641,7 +651,8 @@ def north_building(c: Canvas, tx: int, tw: int, kind: str, scheme: str,
 	if rng.random() < 0.5 and kind not in ("portico",):
 		px = rng.randrange(x + 8, x + w - 40)
 		painted_notice(c, px, GF_TOP - 20, 30, 12, rng)
-	roof_band(c, x - 1, w + 2, max(0, wall_top - 26), wall_top, rng)
+	roof_y0 = roof_top if roof_top >= 0 else max(0, wall_top - 26)
+	roof_band(c, x - 1, w + 2, roof_y0, wall_top, rng)
 	eave_shadow(c, x, w, wall_top)
 	edges(c, x, w, wall_top, NORTH_BOTTOM)
 
@@ -761,6 +772,10 @@ def bottom_roofs(c: Canvas, rng) -> None:
 		if rng.random() < 0.4:
 			light_well(c, x + rng.randrange(10, max(11, w - 50)), ridge + 14, 36, 22)
 		x += w
+	# the passage south to the Argiletum
+	c.rect(ARCH_X0, BOTTOM_Y0, ARCH_X1 - ARCH_X0, MAP_H - BOTTOM_Y0, CLEAR)
+	c.vline(ARCH_X0 - 1, BOTTOM_Y0, MAP_H - BOTTOM_Y0, OUT)
+	c.vline(ARCH_X1, BOTTOM_Y0, MAP_H - BOTTOM_Y0, OUT)
 
 
 def paint_walls(c: Canvas, rng: random.Random) -> None:

@@ -1,4 +1,3 @@
-# res://autoload/events.gd
 extends Node
 ## Signals only. Used to talk across branches of the scene tree.
 
@@ -11,3 +10,5 @@ signal talk_started(person: Node2D)
 signal line_started(speaker: String, mood: String)
 ## Something jolted the screen. Strength in pixels.
 signal shake_requested(strength: float)
+## The player walked into a door or a district edge (map id, spot name).
+signal map_exit_entered(map_id: String, spot_name: String)

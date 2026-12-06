@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="Shader" path="res://shaders/pixelate_transition.gdshader" id="2_shader"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="3_dialogue"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/place_card.tscn" id="5_place_card"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pixelate"]
 shader = ExtResource("2_shader")
@@ -19,6 +20,8 @@ script = ExtResource("1_main")
 layer = 10
 
 [node name="Hud" parent="HudLayer" instance=ExtResource("4_hud")]
+
+[node name="PlaceCard" parent="HudLayer" instance=ExtResource("5_place_card")]
 
 [node name="CutawayLayer" type="CanvasLayer" parent="."]
 layer = 20
@@ -40,6 +43,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="FadeRect" type="ColorRect" parent="TransitionLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
 [node name="TitleLayer" type="CanvasLayer" parent="."]
 layer = 50
