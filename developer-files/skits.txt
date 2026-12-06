@@ -1,0 +1,617 @@
+SKITS - funny bits for the dialogue
+
+Raw material. Nothing here is in the game yet. A later task wires these
+into data/dialogue/ with the right speaker ids and moods.
+Rules from game-design-bible.txt part 2 apply. Rude is fine; explicit is
+not. Everyone in a saucy skit is clearly an adult. Never jokes about
+enslaved people as victims. The player is any gender: never "sir"/"madam".
+
+FORMAT
+  ## ID  Title  (flavour)
+  Who:   speaker ids, NEW = character not in the game yet
+  Where: where or when it plays
+  speaker: line            (mood only when not neutral)
+
+CAST
+  Existing: crispus, hermeros, asellina, scaurus, stranger, player
+  NEW fannius  Asellina's regular. Drunk poet, writes rude verses.
+  NEW lollia   Widow on the 4th floor above the stall. Flirts from the
+               window. Empties her pot into the street.
+  NEW ursus    Retired gladiator, huge, vain about his sweat.
+  NEW fuller   Laundry man with a pot outside his shop. Collects urine.
+  extra        Any passer-by.
+
+
+=====================================================================
+PART A - SHORT SKITS (one visit, 2-8 lines)
+=====================================================================
+
+--- CLEVER ---
+
+## S01  Summer Hours  (clever)
+Who: scaurus, player
+Where: shrine, any time
+player: What time is it?
+scaurus: Fifth hour. Summer hours, so a long one.
+player: Hours change length?
+scaurus: Twelve hours of daylight. In winter they're short. Very efficient.
+player: And at night?
+scaurus: At night nobody's counting. That's the point of night.
+
+## S02  Volume Twelve  (clever)
+Who: crispus, player
+Where: stall, any time
+crispus: Word is the Emperor writes notes to himself about staying calm.
+player: Is it working?
+crispus: He's fighting Germans in a swamp. He's on book twelve.
+
+## S03  Clean Money  (clever)
+Who: hermeros, player
+Where: Hermeros's door
+hermeros: Do you know what I love about money?
+player: All of it?
+hermeros: It doesn't remember where it came from. Neither do I.
+
+## S04  The Soup  (clever)
+Who: asellina, player
+Where: tavern
+player: What's the soup?
+asellina: Ides soup.
+player: The Ides were two weeks ago.
+asellina: So it's had time to think about what it's done.
+
+## S05  Father's Name  (clever)
+Who: scaurus, player
+Where: shrine, first talk
+scaurus: Name?
+player: I haven't got a Roman one.
+scaurus: Father's name, then.
+player: He's about two thousand years away.
+scaurus: I'll put "abroad".
+
+## S06  Vomitorium  (clever)
+Who: scaurus, player
+Where: shrine, after the Games are announced
+player: Is it true there's a room for vomiting at the amphitheatre?
+scaurus: The vomitoria. They're the exits. The crowd spews out.
+player: So nobody's sick in them.
+scaurus: Not on purpose. I've written to them about it.
+CHECK: the word "vomitorium" may be later than AD 175.
+
+## S07  Pecunia Non Olet  (clever)
+Who: fuller, scaurus, player
+Where: fuller's pot, after the player has met the fuller (S09)
+player: The laundry man pays tax on that pot?
+scaurus: Emperor Vespasian. His son said it was disgusting.
+scaurus: Vespasian held a coin under his nose and asked if it smelled.
+fuller: It doesn't. I've checked. The coins are the only thing round here.
+
+## S08  Scroll Etiquette  (clever)
+Who: asellina, player
+Where: tavern, Bible item only
+asellina: You read that thing in here, you read it out loud.
+player: Why?
+asellina: Reading quietly is how plots start. My last husband read quietly.
+player: What happened to him?
+asellina: He's in Gaul with a baker.
+
+--- VULGAR AND DISGUSTING ---
+
+## S09  A Contribution  (vulgar)
+Who: fuller, player
+Where: street, fuller's pot
+fuller: Spare a drop for the laundry?
+player: Spare a drop of what?
+fuller: You know what. Pot's there. Your tunic thanks you.
+player: I'm wearing a hoodie.
+fuller: Then it's got a lot to thank you for.
+
+## S10  Imported Teeth  (vulgar)
+Who: hermeros, player
+Where: Hermeros's door, any time
+hermeros: Lovely teeth, haven't I?
+player: Very white.
+hermeros: Spanish urine. Rinse morning and night. You can taste the distance.
+
+## S11  The Sponge  (disgusting)
+Who: extra, player
+Where: public latrine
+player: Is there any paper?
+extra: Any what?
+player: For wiping.
+extra: Sponge on the stick. Rinse it in the channel after.
+player: Whose sponge is it?
+extra: Today? Ours.
+
+## S12  Fish Sauce  (disgusting)
+Who: asellina, player
+Where: tavern
+asellina: Fish sauce on that?
+player: How is it made?
+asellina: Fish guts in a vat in the sun. For three months.
+player: That's rotting.
+asellina: That's ageing. Like me. Don't comment.
+
+## S13  The Doctor  (disgusting)
+Who: extra (doctor), player
+Where: street, near the shrine
+extra: Headache? Fox's tongue, tied round the forehead.
+player: Does it work?
+extra: Not for the fox.
+
+--- NAKEDNESS AND FARTS ---
+
+## S14  The Edict  (farts, clever)
+Who: scaurus, player
+Where: shrine, any time after a meal at the tavern
+scaurus: For your information, there is no law against breaking wind at dinner.
+player: Thanks.
+scaurus: The Emperor Claudius very nearly passed one.
+player: Passed one.
+scaurus: A law. A man had nearly died holding it in. Nobody laughs in my office.
+
+## S15  Bathhouse Door  (nakedness)
+Who: extra (bath attendant), player
+Where: baths entrance
+extra: Clothes on the shelf. Everything.
+player: Everything?
+extra: You can keep your dignity on if you like. Most people leave that too.
+
+## S16  Togas  (nakedness, clever)
+Who: asellina, player
+Where: tavern
+asellina: Know why senators love the baths?
+player: Hot water?
+asellina: Naked, you can't tell them from a baker. They go there to be loved.
+asellina: Then they get out and put the toga back on, quick.
+
+## S17  The Most Banned Thing  (nakedness, saucy)
+Who: lollia, player
+Where: below Lollia's window
+lollia: Going to the baths, stranger? Women's hours are mornings.
+player: Not mixed, then?
+lollia: Hadrian banned mixed bathing. Then this Emperor banned it again.
+lollia: Nothing gets banned twice unless it's very popular.
+CHECK: Marcus Aurelius banning it again comes from the Historia Augusta.
+
+## S18  Someone at the Shrine  (farts)
+Who: scaurus, player
+Where: shrine (starts runner R7)
+scaurus: Somebody has broken wind in front of the household gods.
+player: It wasn't me.
+scaurus: That's what a guilty person would say.
+player: What would an innocent person say?
+scaurus: Nothing. They'd be holding their breath.
+
+--- DRUNKENNESS ---
+
+## S19  Neat  (drunk)
+Who: asellina, player
+Where: tavern, order wine
+asellina: Water in it?
+player: No.
+asellina: Neat wine. That's how barbarians drink. Pay first, love.
+
+## S20  Greek-Style  (drunk)
+Who: fannius, player
+Where: tavern
+fannius: I'm not drunk. I'm drinking Greek-style.
+player: What's Greek-style?
+fannius: Philosophy first. Then I fall over. Today I skipped the philosophy.
+
+## S21  One Cup Per Letter  (drunk, clever)
+Who: fannius, player
+Where: tavern
+fannius: A cup for every letter of your beloved's name. It's tradition.
+player: Who's yours?
+fannius: Clytemnestra.
+player: That's a long name.
+fannius: I chose very carefully.
+
+## S22  Owl Eggs  (drunk)
+Who: fannius, player
+Where: tavern, morning
+fannius: Cure for a hangover. Two raw owl's eggs.
+player: Does it work?
+fannius: Nobody's ever managed the second one.
+
+## S23  The Fountain  (drunk)
+Who: scaurus, player
+Where: fountain, after the player drinks neat wine 3 times
+scaurus: You slept in the fountain.
+player: Did I?
+scaurus: Half the street drinks from that.
+player: Sorry.
+scaurus: Don't be. You've improved it.
+
+## S24  Asellina's Rule  (drunk)
+Who: asellina, fannius
+Where: tavern, bark
+fannius: One more. I can still feel my face.
+asellina: That's my hand, Fannius. It's moving you to the door.
+
+--- SAUCY ---
+
+## S25  The Winged Charm  (saucy)
+Who: crispus, player
+Where: stall, looking at the charm over the door
+player: Why is there a bronze willy with wings over your door?
+crispus: For luck. It keeps the evil eye off.
+player: It's got bells on.
+crispus: So you hear the luck coming.
+
+## S26  The Other Lamps  (saucy)
+Who: crispus, player
+Where: stall, second visit
+crispus: I've got other lamps, if you're interested. For the bedroom.
+player: Are those two people?
+crispus: Three. Turn it round. He's holding the lamp.
+player: Why?
+crispus: Somebody has to see what they're doing.
+
+## S27  Fresh This Morning  (saucy, disgusting)
+Who: ursus, player
+Where: street, near the fountain (starts runner R6)
+ursus: Gladiator scrapings. Oil and sweat. Rub it on your face.
+player: Why would I?
+ursus: Makes you irresistible. Senators' wives buy it by the pot.
+player: Whose sweat is it?
+ursus: Mine. Scraped this morning. Still warm.
+
+## S28  By the Hour  (saucy)
+Who: asellina, player
+Where: tavern, asking for a bed
+player: Have you got a room?
+asellina: Upstairs. By the hour.
+player: I just want to sleep.
+asellina: Then it'll be a very long hour.
+
+## S29  Ovid's Advice  (saucy, clever)
+Who: lollia, player
+Where: below Lollia's window
+lollia: Ovid says go to the races to meet someone.
+lollia: Sit close. Brush the dust off their lap.
+player: What if there's no dust?
+lollia: Ovid says brush it anyway. Ovid's very wise.
+
+## S30  The Leak  (saucy)
+Who: lollia, player
+Where: below Lollia's window, first time passing
+lollia: You. Trousers. Are you any good with your hands?
+player: Depends what for.
+lollia: Something's dripping upstairs and I'm not dressed to look at it.
+
+## S31  Humours  (saucy, clever)
+Who: fannius, player
+Where: tavern
+fannius: My doctor says I've got too much blood. I'm hot and wet.
+player: What's the cure?
+fannius: Cold baths and no women.
+player: Are you taking it?
+fannius: I've found a second doctor.
+
+--- GRAFFITI (walls the player can read, one line each) ---
+G01  Wall, I'm amazed you haven't fallen down under all this rubbish.
+G02  Gaius was here.
+G03  Gaius, so was your wife.
+G04  Crispus's lamps last a lifetime. (Underneath: Crispus's?)
+G05  Vote Hermeros for something. Anything. Paid for by Hermeros.
+G06  Whoever loves, good luck. Whoever stops me loving, two broken legs.
+G07  Asellina waters the wine. (Underneath, other writing: Good.)
+G08  To the person who stole my sandals at the baths: I know your feet.
+G09  Ursus makes the girls sigh. (Underneath: Ursus wrote this.)
+G10  The bath water is a soup. Fannius, stop peeing in it.
+G01 and G06 are real Pompeii graffiti, lightly changed.
+
+
+=====================================================================
+PART B - RECURRING RUNNERS (come back through the game)
+=====================================================================
+Each runner has episodes. Play them in order; one per visit or quest
+step. The last one is the payoff.
+
+---------------------------------------------------------------------
+R1  THE FISH  (disgusting)
+Who: crispus, player
+Crispus said he has four sestertii and a fish. The fish gets worse.
+---------------------------------------------------------------------
+E1  Quest GO, first talk after cut_03
+player: Why are you holding a fish?
+crispus: It's my savings. Four sestertii and a fish.
+player: Fish don't keep.
+crispus: Neither do sestertii. Not round here.
+
+E2  Next visit
+crispus: Fish is turning. I'm going to have to spend it.
+player: On what?
+crispus: Anyone who'll take a fish.
+
+E3  Next visit
+player: What's that smell?
+crispus: The fish has had an idea. I'm trying not to listen.
+
+E4  Quest RETURN
+crispus: I've put the fish in the shrine. As an offering.
+player: Is that allowed?
+crispus: Scaurus is writing it up. It's slowed him down a lot.
+
+E5  Payoff, after cut_05
+scaurus: Someone left a fish at the shrine.
+player: Crispus.
+scaurus: I know. The gods have sent it back. It was on my doorstep.
+
+---------------------------------------------------------------------
+R2  LAMP OF THE WEEK  (clever)
+Who: crispus, player
+Every visit Crispus has a new scheme to sell the 200 two-left-feet lamps.
+---------------------------------------------------------------------
+E1
+crispus: New idea. I'm selling them as a pair. Two left feet each.
+player: Who wants four left feet?
+crispus: Someone with four left feet. They're out there.
+
+E2
+crispus: I've renamed him. He's not a bad gladiator now. He's a dancer.
+player: He's holding a sword.
+crispus: It's a dramatic dance.
+
+E3
+crispus: Stoic model. It doesn't light.
+player: That's every one of them.
+crispus: It accepts the dark. The Emperor would buy that.
+
+E4
+crispus: I've had a sign done. "Lamps for the left-footed."
+player: Has anyone come?
+crispus: A man came. He wanted a right-footed one. Nobody's ever happy.
+
+E5  Payoff, after cut_05
+crispus: Good news. The arena's buying all two hundred.
+player: Why?
+crispus: Souvenirs of you. Your stance is very like his.
+
+---------------------------------------------------------------------
+R3  FROM A GREAT HEIGHT  (disgusting, clever)
+Who: lollia, scaurus, hermeros, player
+Lollia empties her chamber pot out of the window. Roman law really did
+give damages for things thrown from windows (actio de effusis vel
+deiectis), and Scaurus knows it by heart.
+---------------------------------------------------------------------
+E1  First time the player walks under Lollia's window
+lollia: Mind your head, stranger.
+player: Why?
+lollia: That was the warning. You were meant to move during it.
+
+E2  Shrine, next visit
+scaurus: You've got something in your hair.
+player: A woman threw it out of the window.
+scaurus: Then she owes you double damages. It's in the praetor's edict.
+scaurus: You'll need a witness. Did anyone see?
+player: Everyone smelled it.
+scaurus: Smelling isn't seeing. I'll make a note.
+
+E3  Below the window
+lollia: I hear you're taking me to court.
+player: Scaurus is.
+lollia: Come up and we'll settle. I've got wine. And a clean pot.
+player: How clean?
+lollia: Cleaner than you.
+
+E4  Shrine
+scaurus: Did you settle with the widow?
+player: We talked.
+scaurus: For three hours?
+player: It was a complicated case.
+scaurus: I'll put "settled privately". I've had to put that a lot about her.
+
+E5  Payoff, any time after E4, Hermeros walks under the window
+lollia: Mind your head.
+hermeros: Do you know who I am?
+lollia: Yes, love. That's why I didn't wait for you to move.
+scaurus: Double damages. I saw it. At last, a witness.
+
+---------------------------------------------------------------------
+R4  FANNIUS'S EPIGRAM  (vulgar, drunk)
+Who: fannius, asellina, player
+Fannius is writing a rude two-line poem about Hermeros. He can never
+finish it. Each visit he's drunker.
+---------------------------------------------------------------------
+E1
+fannius: I'm writing an epigram about the rent man. Two lines.
+fannius: "Hermeros, you're rich in rings and land..."
+player: And?
+fannius: That's the hard part. The rhyme for "land" is filthy.
+
+E2
+fannius: "Hermeros, your hands are full of gold, your bed..."
+player: Your bed what?
+fannius: That's as far as I got. Then I got thirsty.
+
+E3
+fannius: New version. It's mostly about his feet now.
+player: Why his feet?
+fannius: I've had three cups. Everything's about feet after three.
+
+E4
+asellina: Fannius finished his poem last night.
+player: How was it?
+asellina: He read it to the whole tavern. Then to the fountain.
+asellina: Then to Hermeros. Then he slept in the gutter. Lovely poem.
+
+E5  Payoff, plays in cut_05 or at the Games
+fannius: I've been hired to write the posters for the Games.
+player: What do they say?
+fannius: Your name, and two lines. They rhyme with "land". You'll love it.
+
+---------------------------------------------------------------------
+R5  HERMEROS'S ANCESTORS  (clever)
+Who: hermeros, scaurus, player
+Rich old Romans showed wax masks of their ancestors. Hermeros was born
+enslaved, so legally he has none. He is buying some.
+(Fits best with the Bible quest. The joke is on his vanity.)
+---------------------------------------------------------------------
+E1
+hermeros: I'm having my ancestors made.
+player: Made?
+hermeros: Wax. Very lifelike. Great-grandfather was a consul.
+player: Was he?
+hermeros: He will be. The man's doing his nose this week.
+
+E2
+hermeros: Look. Grandfather. Wise, isn't he?
+player: He looks like you.
+hermeros: Family resemblance. It cost extra.
+
+E3
+scaurus: Hermeros wants his ancestors put on the register.
+player: Can he?
+scaurus: Only if they're dead. He's asked the wax man to make them look ill.
+
+E4  Payoff
+hermeros: My ancestors have melted.
+player: How?
+hermeros: I put them in the sun so the neighbours could see.
+hermeros: Now Great-grandfather is just a consul-shaped puddle.
+
+---------------------------------------------------------------------
+R6  URSUS AND THE GAMES  (saucy, vain)
+Who: ursus, asellina, player
+Ursus was a famous gladiator. Women still sigh. He sells his sweat. Once
+the player is signed up for the Games he becomes their "trainer".
+---------------------------------------------------------------------
+E1  (see S27, Fresh This Morning)
+
+E2
+ursus: A very important lady once bought a whole pot of me.
+player: Who?
+ursus: I'm not allowed to say. Her husband writes books about staying calm.
+
+E3  After cut_05
+ursus: I hear you're fighting in the Games. I'll train you.
+player: How much?
+ursus: Free. I want your sweat. Fresh blood sells.
+
+E4
+ursus: First lesson. Flex.
+player: I am flexing.
+ursus: Oh. We'll start with the face, then. You can always win the crowd.
+
+E5
+asellina: Ursus has been training you, has he?
+player: He says I've got star quality.
+asellina: He said that to my mule. She's on a lamp now.
+
+---------------------------------------------------------------------
+R7  WHO FARTED AT THE SHRINE  (farts)
+Who: scaurus, crispus, asellina, fannius, player
+Starts with S18. Scaurus opens a full inquiry. Each visit he has a new
+suspect. The culprit is Scaurus.
+---------------------------------------------------------------------
+E1
+scaurus: I've taken statements. Everyone denies it.
+player: Maybe it was a dog.
+scaurus: Dogs don't leave a smell of fish sauce.
+
+E2
+crispus: Scaurus asked if I'd eaten beans.
+player: Had you?
+crispus: Everyone's eaten beans. It's Rome. It's all beans and blame.
+
+E3
+fannius: Scaurus made me breathe on him for evidence.
+player: Did it help?
+fannius: He fell over. He's ruled me out.
+
+E4
+asellina: He's interviewing my stew now.
+
+E5  Payoff
+scaurus: I've solved it.
+player: Who was it?
+scaurus: Me. Swollen ankles, beans, standing all day. The evidence was clear.
+player: What happens now?
+scaurus: I've fined myself. I'm appealing.
+
+---------------------------------------------------------------------
+R8  THE STRANGER'S FORMS  (clever)
+Who: stranger, player
+The Stranger is never explained. If he shows up again (station on
+replay, or end of a later chapter), each time he has more paperwork.
+---------------------------------------------------------------------
+E1
+stranger: Before you go back. Just a short feedback form.
+player: About Rome?
+stranger: About me. I'm up for review.
+
+E2
+stranger: Did you bring anything back?
+player: Lamp oil. And a rash.
+stranger: The rash I'll need in writing.
+
+E3
+stranger: Someone's complained about you.
+player: Who?
+stranger: A Scaurus. Very thorough. It's in triplicate. We don't have triplicate.
+
+
+=====================================================================
+PART C - LONGER SKITS (one scene, 10+ lines)
+=====================================================================
+
+## L01  The Baths  (nakedness, farts, saucy)
+Who: extra (bath attendant), ursus, scaurus, player
+Where: small baths, after the player has a few asses
+extra: Clothes on the shelf, oil's two asses, strigil's extra.
+player: What's a strigil?
+extra: Scraper. You oil up, you sweat, you scrape it off.
+ursus: Or I scrape you. Professional. Half price for the Games.
+player: No thanks.
+ursus: Your loss. People queue for this arm.
+scaurus: Stranger. Don't sit there.
+player: Why?
+scaurus: That's my step. I've sat on it for twenty years. It knows me.
+player: It's wet.
+scaurus: That's the hot pool. Mostly.
+ursus: Somebody's made a bubble in the cold pool.
+scaurus: Not me. I've got a fine pending.
+player: I'm getting out.
+extra: Your trousers have gone.
+player: Gone where?
+extra: Someone took them. Barbarian trousers fetch a lot at the moment.
+
+## L02  The Drinking Contest  (drunk)
+Who: fannius, asellina, crispus, player
+Where: tavern, evening
+fannius: Stranger. Drinking contest. Neat wine. Loser pays.
+player: I've got no money.
+fannius: Then you'd better not lose.
+asellina: Neat for the barbarian. Watered for the poet.
+fannius: Why is mine watered?
+asellina: Because I've met you.
+crispus: I'll put four sestertii on the stranger.
+player: You haven't got four sestertii.
+crispus: Then I'll put the fish on.
+fannius: Cup three. I feel wonderful. Who are you?
+player: We've been drinking together for an hour.
+fannius: Then you're my best friend. Lend me something.
+asellina: Cup six. Fannius has gone under the table.
+player: So I win?
+asellina: He's not finished. He drinks better down there.
+fannius: Cup seven. I see three of you. The middle one's paying.
+crispus: The fish says it wants to go home.
+
+## L03  The Rent Man Visits Lollia  (saucy, clever)
+Who: hermeros, lollia, player
+Where: below Lollia's window, any time after R3 E3
+hermeros: Widow Lollia. Rent's due.
+lollia: Come up and collect it.
+hermeros: I collect at the door.
+lollia: My door's upstairs. So's the wine.
+hermeros: I don't drink while working.
+lollia: Then stop working.
+hermeros: Stranger, you're a witness. She's attempting to delay the rent.
+player: She's offering wine.
+hermeros: That's how it starts. Last month I came out with no rings.
+lollia: You came out with a smile, love.
+hermeros: Rent's waived till the Kalends. Not a word to anyone.
+lollia: He's sweet when he's poor.
