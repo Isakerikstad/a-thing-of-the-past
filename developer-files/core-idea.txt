@@ -1,0 +1,485 @@
+A THING OF THE PAST - CORE IDEA
+What the game is, what the vertical slice contains, and its full script.
+====================================================================
+
+1. PITCH
+--------------------------------------------------------------------
+A strange man at a train station asks what one thing you would take to
+Ancient Rome. You answer. He was not asking hypothetically.
+
+A Thing of the Past is a comic historical RPG for PC. You explore Rome
+in AD 80 as a chunky pixel-art overworld. When it matters, the pixels
+resolve into painted, realistic scenes. The object you brought changes
+how Rome treats you, what your quests are and how your story ends.
+
+Assassin's Creed takes Rome seriously. Monty Python takes nobody in it
+seriously. This game does both at once.
+
+
+2. THE THREE PROMISES
+--------------------------------------------------------------------
+Any feature that serves none of these is cut.
+1. MY ITEM MATTERED. Two players with different items tell different
+   stories about the same street.
+2. THE WORLD SNAPS INTO FOCUS. Pixel to painting is the signature
+   effect. It must feel like a reward every time.
+3. I LAUGHED, AND IT WAS TRUE. The best jokes are accurate history.
+
+The player is an adult (23) from the present day. At the title screen
+they pick one of two overworld sprites (man or woman). It is cosmetic.
+Dialogue never uses a gender or name for the player; Romans say
+"stranger" or "barbarian".
+
+
+3. SCOPE
+--------------------------------------------------------------------
+IN THE SLICE
+- 2 maps: Station (30x14 tiles), Roman Street (60x20 tiles)
+- 5 talking NPCs, plus 4 to 6 wandering extras with one-line barks
+- 4 preset items, 1 quest with 4 versions, 5 cutaways
+- Title screen, objective label, dialogue box, item select
+- A save of which items have been finished
+- 8 to 12 minutes per run
+
+NOT IN THE SLICE (refuse politely, point to this list)
+  Combat, shops, stats, levels, playable Colosseum, romance scenes,
+  live LLM, typed items, voice acting, branching dialogue choices,
+  gamepad support, language difficulty modes, day/night, minimap, fast
+  travel, Mac or mobile export, translation.
+
+AFTER THE SLICE, in this order
+  1. Typed custom items through the LLM hook (ai-guide.txt 8.5)
+  2. The Amphitheatre chapter: pixel arena with cutaway story beats
+  3. Language difficulty: on Hard, Romans speak Latin until you learn it
+  4. More districts; romance (rules in the bible, section 2.6)
+
+
+4. THE VERTICAL SLICE, BEAT BY BEAT
+--------------------------------------------------------------------
+Beat 1  TITLE          Pick a sprite. Finished items appear as icons.
+
+Beat 2  STATION        Pixel overworld, evening. An empty platform, a
+        (1 min)        vending machine, a bench, a man in a robe on it.
+                       Interact with him -> cut_01.
+
+Beat 3  THE QUESTION   cut_01. Backbone lines, then the item select,
+        (2 min)        then reactions.stranger_reply, then his exit.
+
+Beat 4  TIME TRAVEL    cut_02, about 8 seconds, no dialogue. The
+                       departure board flips from this year back to
+                       AD 80, flickering teal. Last line: "ROMA. DELAYED."
+                       A train roars past, then black. Later this
+                       beat hides the LLM wait.
+
+Beat 5  THE MERCHANT   Roman Street. You stand behind a lamp stall. Two
+        (2 min)        seconds of control, then Crispus shouts and
+                       cut_03 begins: backbone lines, then
+                       reactions.merchant_first_sight. Quest -> GO.
+
+Beat 6  THE ERRAND     Pixel overworld. Walk to the target NPC past
+        (3 min)        extras who comment on your item. Interact ->
+                       cut_04 plays quest_override.target_scene.
+                       Quest -> RETURN.
+
+Beat 7  THE RETURN     Walk back. Crispus speaks in the overworld
+        (1 min)        dialogue box: merchant_return. Quest -> COMPLETE.
+
+Beat 8  THE ENDING     cut_05. The street wall at dusk, the new
+        (1 min)        amphitheatre behind it. Backbone lines, the
+                       painted billing, ending.lines. Hard cut to the
+                       title card on the last line. Save, then Beat 1.
+
+THE SHARED PROBLEM (same in every run)
+Crispus has spent everything on 200 souvenir lamps of the gladiator
+Verus, for the opening of the amphitheatre. The potter gave Verus two
+left feet. Nobody is buying. Rent is due today: 60 sestertii. Crispus
+has 4, and a fish. He needs 56 more, or mercy.
+
+STREET LAYOUT, west to east
+  Asellina's tavern | Crispus's lamp stall (you arrive here) |
+  fountain | crossroads shrine, Scaurus beside it | Hermeros's doorway
+
+
+5. HOW EACH ITEM CHANGES THE SLICE
+--------------------------------------------------------------------
+SMARTPHONE     Crispus: "Why am I small? Let me out."
+  Quest        Small Flat Witness. Show Scaurus the market clerk a
+               photo of a baker cheating. He prefers photos of Scaurus.
+  Result       56 sestertii reward. Billed with "tiny prisoners".
+
+POCKET KNIFE   Crispus: "My cousin's got one. His has a spoon."
+  (Romans really did have folding multi-tools. He is not impressed.)
+  Quest        The Curly Bit. Win Asellina's bet by uncorking a jar
+               nobody can open.
+  Result       56 sestertii. The wine is fish sauce.
+
+BIBLE          Crispus: "What's that? A brick?"
+  (In AD 80 books are scrolls. He cares about one thing: the begats.)
+  Quest        Who Begat Whom. Hermeros the rent man is rich and, being
+               freed from slavery, has no legal ancestors. Read him some.
+  Result       Rent waived. He is now called Arphaxad.
+
+IBUPROFEN      Crispus: "What did your children DO?"
+  (The childproof cap defeats the Roman Empire.)
+  Quest        Push Down and Turn. Cure Hermeros's hangover without
+               being accused of poisoning him.
+  Result       One more month to pay. Billed as a doctor.
+
+
+6. CANONICAL ITEM DATA
+--------------------------------------------------------------------
+Copy each block verbatim to the named file. The <<<JSON and JSON>>>
+marker lines are not part of the file. Schema: ai-guide.txt 8.2.
+
+<<<JSON data/items/smartphone.json
+{
+  "schema_version": 1,
+  "source": "preset",
+  "item": {
+    "id": "smartphone",
+    "display_name": "Smartphone",
+    "description": "11% battery. No signal. Still the best camera in the Empire.",
+    "icon_id": "smartphone",
+    "tags": ["glows", "fragile", "weird"]
+  },
+  "reactions": {
+    "stranger_reply": [
+      { "speaker": "stranger", "mood": "neutral", "text": "There's no signal there." },
+      { "speaker": "player", "mood": "neutral", "text": "There's no signal here." }
+    ],
+    "merchant_first_sight": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Black mirror. Cheap one. I look dead in it." },
+      { "speaker": "player", "mood": "neutral", "text": "It's not a mirror. Hold still." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "That's ME. Why am I small? Let me out." },
+      { "speaker": "player", "mood": "neutral", "text": "You're out here. That's just a picture of you." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Could it do that baker? Now, while his thumb's on the scale?" },
+      { "speaker": "player", "mood": "neutral", "text": "Done." },
+      { "speaker": "crispus", "mood": "amused", "text": "The market clerk pays fifty-six sestertii for proof of cheating. Nobody's ever had proof." }
+    ],
+    "merchant_waiting": [
+      { "speaker": "crispus", "mood": "neutral", "text": "The clerk's by the shrine. Flatter him. Not the ankles." }
+    ]
+  },
+  "quest_override": {
+    "quest_id": "rent_day",
+    "title": "Small Flat Witness",
+    "target_npc_id": "scaurus",
+    "item_action": "show",
+    "objective_go": "Show Scaurus the photo. He is by the shrine.",
+    "objective_return": "Take the reward back to Crispus.",
+    "target_scene": [
+      { "speaker": "player", "mood": "neutral", "text": "I have proof. The baker's thumb is on the scale." },
+      { "speaker": "scaurus", "mood": "alarmed", "text": "I see a tiny baker. Who authorised a tiny baker?" },
+      { "speaker": "player", "mood": "neutral", "text": "It's a picture of him cheating." },
+      { "speaker": "scaurus", "mood": "neutral", "text": "Then I'll need the painter. In person. Sober." },
+      { "speaker": "player", "mood": "neutral", "text": "I could do one of you." },
+      { "speaker": "scaurus", "mood": "neutral", "text": "From the left. Keep the ankles out of it." },
+      { "speaker": "scaurus", "mood": "amused", "text": "Look at that. Guilty. Here's your fifty-six sestertii. Do another." }
+    ],
+    "merchant_return": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Did he look at the evidence?" },
+      { "speaker": "player", "mood": "neutral", "text": "He looked at himself. For quite a while." },
+      { "speaker": "crispus", "mood": "amused", "text": "Best hearing this street's ever had. Sixty sestertii, and I keep the fish." }
+    ]
+  },
+  "ending": {
+    "billing": "THE BARBARIAN WITH THE TINY PRISONERS",
+    "lines": [
+      { "speaker": "player", "mood": "neutral", "text": "It's at four per cent." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Four what?" },
+      { "speaker": "player", "mood": "neutral", "text": "Never mind. When am I on?" },
+      { "speaker": "crispus", "mood": "amused", "text": "After the ostriches." }
+    ]
+  }
+}
+JSON>>>
+
+<<<JSON data/items/pocket_knife.json
+{
+  "schema_version": 1,
+  "source": "preset",
+  "item": {
+    "id": "pocket_knife",
+    "display_name": "Pocket Knife",
+    "description": "Blade, scissors, corkscrew. A hook nobody has ever identified.",
+    "icon_id": "pocket_knife",
+    "tags": ["sharp", "tool", "metal"]
+  },
+  "reactions": {
+    "stranger_reply": [
+      { "speaker": "stranger", "mood": "amused", "text": "Bold. Everyone there already has a knife." },
+      { "speaker": "player", "mood": "neutral", "text": "Mine has a corkscrew." }
+    ],
+    "merchant_first_sight": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Oh. Folding knife." },
+      { "speaker": "player", "mood": "neutral", "text": "You know what this is?" },
+      { "speaker": "crispus", "mood": "neutral", "text": "My cousin's got one. His has a spoon." },
+      { "speaker": "player", "mood": "neutral", "text": "This has a corkscrew." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "Why's it curly? What happened to it?" },
+      { "speaker": "crispus", "mood": "neutral", "text": "Asellina's got fifty-six sestertii for whoever opens her uncle's wine." },
+      { "speaker": "player", "mood": "neutral", "text": "What's wrong with it?" },
+      { "speaker": "crispus", "mood": "amused", "text": "Cork's stuck down the neck. So's the last man's finger." }
+    ],
+    "merchant_waiting": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Asellina's tavern, next door. Keep your fingers where you can count them." }
+    ]
+  },
+  "quest_override": {
+    "quest_id": "rent_day",
+    "title": "The Curly Bit",
+    "target_npc_id": "asellina",
+    "item_action": "use",
+    "objective_go": "Open the wine jar at Asellina's tavern.",
+    "objective_return": "Take the winnings back to Crispus.",
+    "target_scene": [
+      { "speaker": "asellina", "mood": "neutral", "text": "Here for the jar? Mind the finger." },
+      { "speaker": "player", "mood": "neutral", "text": "I've brought a special tool." },
+      { "speaker": "asellina", "mood": "amused", "text": "They've all brought a special tool, love." },
+      { "speaker": "player", "mood": "neutral", "text": "Twist. Twist. Pull." },
+      { "speaker": "asellina", "mood": "alarmed", "text": "It's open. Forty years, and it's open." },
+      { "speaker": "player", "mood": "neutral", "text": "Is wine meant to have eyes?" },
+      { "speaker": "asellina", "mood": "neutral", "text": "That's fish sauce. Uncle, you liar. Fifty-six sestertii, and get it out of my bar." }
+    ],
+    "merchant_return": [
+      { "speaker": "crispus", "mood": "alarmed", "text": "What is that smell?" },
+      { "speaker": "player", "mood": "neutral", "text": "Forty-year-old fish sauce." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "That's worth more than the building. Where is it?" },
+      { "speaker": "player", "mood": "neutral", "text": "On my shoes." }
+    ]
+  },
+  "ending": {
+    "billing": "THE BARBARIAN AND THE CURLY KNIFE",
+    "lines": [
+      { "speaker": "player", "mood": "neutral", "text": "Who am I fighting?" },
+      { "speaker": "crispus", "mood": "amused", "text": "Nobody. You're opening things." },
+      { "speaker": "player", "mood": "neutral", "text": "What things?" },
+      { "speaker": "crispus", "mood": "neutral", "text": "It just says crates. One of them's growling." }
+    ]
+  }
+}
+JSON>>>
+
+<<<JSON data/items/bible.json
+{
+  "schema_version": 1,
+  "source": "preset",
+  "item": {
+    "id": "bible",
+    "display_name": "Bible",
+    "description": "King James. From a hotel drawer. You meant to put it back.",
+    "icon_id": "bible",
+    "tags": ["book", "religious"]
+  },
+  "reactions": {
+    "stranger_reply": [
+      { "speaker": "stranger", "mood": "neutral", "text": "Bit early for that. They're still writing it." },
+      { "speaker": "player", "mood": "neutral", "text": "It was in my hotel room." }
+    ],
+    "merchant_first_sight": [
+      { "speaker": "crispus", "mood": "neutral", "text": "What's that? A brick?" },
+      { "speaker": "player", "mood": "neutral", "text": "It's a book." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Books are rolls. Somebody's sliced that." },
+      { "speaker": "player", "mood": "neutral", "text": "It's laws, songs, and a lot of who begat whom." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "Begat? How MANY begats?" },
+      { "speaker": "player", "mood": "neutral", "text": "Chapters." },
+      { "speaker": "crispus", "mood": "amused", "text": "Hermeros, the rent man. Rich as you like, and no ancestors. Go and read him some." }
+    ],
+    "merchant_waiting": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Hermeros is past the shrine. Start with the oldest. He likes them dusty." }
+    ]
+  },
+  "quest_override": {
+    "quest_id": "rent_day",
+    "title": "Who Begat Whom",
+    "target_npc_id": "hermeros",
+    "item_action": "show",
+    "objective_go": "Read Hermeros some ancestors. He is past the shrine.",
+    "objective_return": "Tell Crispus about the rent.",
+    "target_scene": [
+      { "speaker": "hermeros", "mood": "neutral", "text": "Crispus sent you. Is it rent, or is it a story?" },
+      { "speaker": "player", "mood": "neutral", "text": "It's your ancestors." },
+      { "speaker": "hermeros", "mood": "alarmed", "text": "Mine? I've got some?" },
+      { "speaker": "player", "mood": "neutral", "text": "Pick one. There's an Arphaxad. He begat Salah." },
+      { "speaker": "hermeros", "mood": "amused", "text": "Arphaxad. Oh, that's good. Did he own property?" },
+      { "speaker": "player", "mood": "neutral", "text": "He lived four hundred and thirty-eight years." },
+      { "speaker": "hermeros", "mood": "alarmed", "text": "On one lease?" },
+      { "speaker": "hermeros", "mood": "amused", "text": "Tell Crispus this month's free. Now do the begat again. Slower." }
+    ],
+    "merchant_return": [
+      { "speaker": "crispus", "mood": "alarmed", "text": "Has he thrown me out?" },
+      { "speaker": "player", "mood": "neutral", "text": "No rent this month. And he's called Arphaxad now." },
+      { "speaker": "crispus", "mood": "neutral", "text": "That won't fit on his door." }
+    ]
+  },
+  "ending": {
+    "billing": "THE BARBARIAN WHO BEGATS",
+    "lines": [
+      { "speaker": "player", "mood": "neutral", "text": "I'm not doing that in public." },
+      { "speaker": "crispus", "mood": "neutral", "text": "It's a reading. The whole brick. Hermeros is sponsoring it." },
+      { "speaker": "player", "mood": "neutral", "text": "That'll take days. People will leave." },
+      { "speaker": "crispus", "mood": "amused", "text": "That's what the bears are for." }
+    ]
+  }
+}
+JSON>>>
+
+<<<JSON data/items/ibuprofen.json
+{
+  "schema_version": 1,
+  "source": "preset",
+  "item": {
+    "id": "ibuprofen",
+    "display_name": "Bottle of Ibuprofen",
+    "description": "Twenty tablets. Childproof cap. Adult-resistant, too.",
+    "icon_id": "ibuprofen",
+    "tags": ["medicine", "noisy"]
+  },
+  "reactions": {
+    "stranger_reply": [
+      { "speaker": "stranger", "mood": "alarmed", "text": "You could have said anything. Gold. A horse." },
+      { "speaker": "player", "mood": "neutral", "text": "I've got a headache now." }
+    ],
+    "merchant_first_sight": [
+      { "speaker": "crispus", "mood": "neutral", "text": "It rattles. Is it teeth?" },
+      { "speaker": "player", "mood": "neutral", "text": "It's medicine. For headaches." },
+      { "speaker": "crispus", "mood": "neutral", "text": "My doctor ties bits of fox to your head. You don't ask which bits." },
+      { "speaker": "player", "mood": "neutral", "text": "You just swallow one of these." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "The lid's stuck. It's cursed." },
+      { "speaker": "player", "mood": "neutral", "text": "Push down and turn. It's to stop children." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "What did your children DO?" },
+      { "speaker": "crispus", "mood": "amused", "text": "Hermeros the rent man is dying of drink. Fix his head before he counts my money." }
+    ],
+    "merchant_waiting": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Hermeros is past the shrine. Follow the groaning." }
+    ]
+  },
+  "quest_override": {
+    "quest_id": "rent_day",
+    "title": "Push Down and Turn",
+    "target_npc_id": "hermeros",
+    "item_action": "give",
+    "objective_go": "Cure Hermeros's headache. He is past the shrine.",
+    "objective_return": "Tell Crispus about the rent.",
+    "target_scene": [
+      { "speaker": "hermeros", "mood": "alarmed", "text": "Stop walking so loudly." },
+      { "speaker": "player", "mood": "neutral", "text": "Crispus sent you medicine." },
+      { "speaker": "hermeros", "mood": "neutral", "text": "Crispus owes me sixty sestertii. So it's poison." },
+      { "speaker": "player", "mood": "neutral", "text": "I'll have one too. My head's killing me." },
+      { "speaker": "hermeros", "mood": "neutral", "text": "Fine. We each take one, and I watch you die." },
+      { "speaker": "narrator", "mood": "neutral", "text": "Half an hour later. Nobody has died." },
+      { "speaker": "hermeros", "mood": "amused", "text": "It's so quiet. Is this what it's like to be a vase?" },
+      { "speaker": "hermeros", "mood": "amused", "text": "Tell Crispus he has another month. Whisper it." }
+    ],
+    "merchant_return": [
+      { "speaker": "player", "mood": "neutral", "text": "He's giving you another month." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Why are you whispering?" },
+      { "speaker": "player", "mood": "neutral", "text": "He told me to." },
+      { "speaker": "crispus", "mood": "amused", "text": "Got anything for feet? I'm asking for two hundred lamps." }
+    ]
+  },
+  "ending": {
+    "billing": "THE BARBARIAN DOCTOR (UNBEATEN)",
+    "lines": [
+      { "speaker": "player", "mood": "neutral", "text": "I'm the arena doctor? How many people are fighting?" },
+      { "speaker": "crispus", "mood": "neutral", "text": "How many tablets have you got?" },
+      { "speaker": "player", "mood": "neutral", "text": "Eighteen." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Right." }
+    ]
+  }
+}
+JSON>>>
+
+
+7. BACKBONE LINES (SAME IN EVERY RUN)
+--------------------------------------------------------------------
+Saved in data/dialogue/backbone.json, one array per key, same line
+objects. "replay" keys are used once any item has been finished.
+
+<<<JSON data/dialogue/backbone.json
+{
+  "cut_01_open": [
+    { "speaker": "stranger", "mood": "neutral", "text": "Is this seat taken?" },
+    { "speaker": "player", "mood": "neutral", "text": "You're already sitting in it." },
+    { "speaker": "stranger", "mood": "amused", "text": "So it is. Quick one. You're being sent to Ancient Rome." },
+    { "speaker": "stranger", "mood": "neutral", "text": "One thing from home. What do you bring?" },
+    { "speaker": "player", "mood": "neutral", "text": "Is this a survey?" },
+    { "speaker": "stranger", "mood": "neutral", "text": "There is a form, yes." }
+  ],
+  "cut_01_open_replay": [
+    { "speaker": "stranger", "mood": "neutral", "text": "Back already? You've got lamp oil on you." },
+    { "speaker": "player", "mood": "neutral", "text": "Have we met?" },
+    { "speaker": "stranger", "mood": "amused", "text": "Let's say no. One thing from home. What do you bring?" }
+  ],
+  "cut_01_close": [
+    { "speaker": "stranger", "mood": "neutral", "text": "Lovely. Sign here. This one's yours." },
+    { "speaker": "player", "mood": "neutral", "text": "That train says Not In Service." },
+    { "speaker": "stranger", "mood": "amused", "text": "Yes." }
+  ],
+  "cut_03_open": [
+    { "speaker": "crispus", "mood": "alarmed", "text": "You're standing in my lamps." },
+    { "speaker": "player", "mood": "neutral", "text": "Where am I?" },
+    { "speaker": "crispus", "mood": "neutral", "text": "In my lamps. I've just said." },
+    { "speaker": "player", "mood": "neutral", "text": "Why has this gladiator got two left feet?" },
+    { "speaker": "crispus", "mood": "neutral", "text": "The potter says it's his stance. I bought two hundred." },
+    { "speaker": "crispus", "mood": "alarmed", "text": "Rent's due today. Sixty sestertii. I've got four, and a fish." },
+    { "speaker": "crispus", "mood": "neutral", "text": "What's that in your hand?" }
+  ],
+  "cut_05_open": [
+    { "speaker": "crispus", "mood": "amused", "text": "Good news. I've got you into the Games." },
+    { "speaker": "player", "mood": "neutral", "text": "As a spectator." },
+    { "speaker": "crispus", "mood": "neutral", "text": "I've had it painted on a wall. They're very hard to unpaint." }
+  ],
+  "npc_default": {
+    "hermeros": { "speaker": "hermeros", "mood": "neutral", "text": "Unless you're sixty sestertii, I'm busy." },
+    "asellina": { "speaker": "asellina", "mood": "neutral", "text": "Peas or beans. By law it's peas or beans. Ask the Emperor why." },
+    "scaurus": { "speaker": "scaurus", "mood": "neutral", "text": "Complaints go in the pot. The pot goes in the river." }
+  },
+  "barks_by_tag": {
+    "default": "Trousers. In this heat.",
+    "glows": "That one's got a lamp with no fire in it. Don't look.",
+    "sharp": "Cousin's got one of those. With a spoon.",
+    "book": "Somebody's murdered a scroll.",
+    "medicine": "Hear that? Purse full of teeth."
+  }
+}
+JSON>>>
+
+
+8. MILESTONES
+--------------------------------------------------------------------
+Build in this order. Use coloured rectangles as placeholder art until
+M7. Each milestone must run before the next starts.
+
+M1 WALK        Project settings, main.tscn, Roman Street made of
+               placeholder tiles, player walks and collides.
+               Done when: you can cross the map and walls stop you.
+M2 TALK        Npc scene, interact ray, dialogue box, with the
+               temporary line "Hello, I am <npc_id>".
+               Done when: all four street NPCs speak.
+M3 DATA        DataStore, validator, the 5 JSON files. NPCs switch to
+               their real default lines.
+               Done when: the game prints 4 valid items, and a broken
+               copy produces a readable error instead of a crash.
+M4 QUEST       QuestLog, objective label, target NPC logic. Temporary
+               debug keys 1-4 select the item.
+               Done when: all 4 versions reach COMPLETE in plain
+               dialogue boxes.
+M5 CUTAWAY     Pixelate transition, cutaway_base, cut_03 with
+               placeholder layers. Then cut_04 and cut_05.
+               Done when: world -> cutaway -> world works ten times
+               running with no flicker and no stuck input.
+M6 FULL LOOP   Title, station, cut_01, item select, cut_02, ending,
+               save. Remove the debug keys.
+               Done when: title to title works for all 4 items.
+M7 ART+SOUND   Replace placeholders using the bible, section 1.
+M8 PLAYTEST    Export for Windows. Three people play with no help.
+
+
+9. THE SLICE SUCCEEDS IF
+--------------------------------------------------------------------
+[ ] 3 of 3 playtesters finish without help.
+[ ] 2 of 3 start a second run unprompted.
+[ ] 2 of 3 laugh out loud before leaving the station.
+[ ] 2 of 3 mention the pixel-to-painting change unprompted.
+[ ] It holds 60 FPS on the developer's own laptop.
+If it fails, fix the slice. Do not add more game.

@@ -1,0 +1,476 @@
+A THING OF THE PAST - AI GUIDE
+How code and data are written. Read this before writing any code.
+====================================================================
+
+0. SOURCE OF TRUTH
+--------------------------------------------------------------------
+Each fact lives in exactly one file:
+
+  ai-guide.txt            code, folders, node names, JSON schema, bans
+  core-idea.txt           pitch, scope, slice story, all slice dialogue
+  game-design-bible.txt   art, writing, gameplay numbers, history
+
+If two files disagree, the file that owns the topic wins; tell the
+developer about the conflict. If no file answers a question, ask ONE
+question or pick the simplest option and label it "ASSUMPTION:".
+Files in developer-files/_archive are old drafts. Ignore them.
+game-ideas.txt is a wish list. Never build from it unasked.
+
+
+1. HOW TO WORK WITH THE DEVELOPER (A SOLO BEGINNER)
+--------------------------------------------------------------------
+MUST
+- Build one milestone step at a time (core-idea.txt section 8). Each
+  step ends with something the developer can run and see.
+- Edit project files directly when you can. If you can only chat, give
+  complete files, never "... rest unchanged".
+- Start every file with its path: # res://scenes/player/player.gd
+- Give editor steps as clicks, and the scene as an indented node tree.
+- End with "Press F5. You should see: ..." and the likeliest failure.
+- Explain any new Godot concept in two sentences or fewer.
+MUST NOT
+- Add features, plugins, addons or autoloads that were not requested.
+- Refactor working code while doing something else.
+- Invent a Godot method. If unsure it exists, say so.
+- Claim something was tested when it was not run.
+
+
+2. ENGINE AND PROJECT SETTINGS
+--------------------------------------------------------------------
+Engine installed:  Godot 4.7.2 stable, standard build (not .NET).
+API baseline:      Use only features that exist in Godot 4.3, so that
+                   code is not tied to the newest release.
+Language:          GDScript only. No C#, no C++, no addons.
+Renderer:          Compatibility (gl_compatibility). 2D only.
+Target:            60 FPS at 1080p on an integrated-graphics laptop.
+
+project.godot must contain (set in Project Settings, not by hand):
+
+  display/window/size/viewport_width              640
+  display/window/size/viewport_height             360
+  display/window/size/window_width_override       1280
+  display/window/size/window_height_override      720
+  display/window/stretch/mode                     canvas_items
+  display/window/stretch/aspect                   keep
+  display/window/stretch/scale_mode               integer
+  rendering/textures/canvas_textures/default_texture_filter   Nearest
+  rendering/2d/snap/snap_2d_transforms_to_pixel   off
+  physics/common/physics_ticks_per_second         60
+  physics/common/physics_interpolation            off
+
+WHY canvas_items and not viewport: the layout is always 640x360 units
+but is drawn at the real screen resolution. Pixel art stays blocky
+(Nearest filter) while painted cutaways stay sharp (Linear filter).
+Never change the stretch mode to "viewport": it would turn the cutaways
+into 640x360 mush.
+
+Input actions:
+  move_up / move_down / move_left / move_right   WASD and arrow keys
+  interact   E, Space, Enter      run   Shift      pause   Escape
+
+Physics layers:
+  1 world (walls)  2 player  3 interactable  4 trigger
+
+
+3. FOLDER STRUCTURE
+--------------------------------------------------------------------
+res://
+  developer-files/         these documents; the game never loads them
+  autoload/                events.gd game_state.gd data_store.gd
+                           quest_log.gd
+  scenes/
+    main/                  main.tscn main.gd  (run scene; never unloaded)
+    maps/                  station.tscn  roman_street.tscn  map.gd
+    player/                player.tscn player.gd
+    npc/                   npc.tscn npc.gd  (one scene for all NPCs)
+    ui/                    dialogue_box, item_select, objective_label,
+                           title_screen
+    cutaways/              cutaway_base.tscn cutaway_base.gd cut_01.tscn..
+  scripts/                 code that is not attached to a node:
+                           item_patch_validator.gd
+                           preset_patch_provider.gd
+                           llm_patch_provider.gd  (NOT in the slice)
+  data/
+    items/                 smartphone.json pocket_knife.json bible.json
+                           ibuprofen.json
+    dialogue/              backbone.json  (lines shared by every run)
+  shaders/                 pixelate_transition.gdshader
+  assets/
+    sprites/  tilesets/    pixel art (Nearest, no mipmaps)
+    icons/                 16x16 item icons
+    cutaways/<cut_id>/     painted layers (Linear, mipmaps ON)
+    portraits/             painted portraits (Linear, mipmaps ON)
+    fonts/  music/  sfx/
+
+Script and scene share a name and folder. Create folders when first
+needed, not all at once.
+
+
+4. NAMING
+--------------------------------------------------------------------
+  Files and folders     snake_case             roman_street.tscn
+  (developer-files is the one permitted hyphen)
+  Nodes                 PascalCase             InteractRay
+  class_name            PascalCase             ItemPatchValidator
+  Functions, variables  snake_case             start_cutaway
+  Private members       _leading_underscore    _is_locked
+  Constants             UPPER_SNAKE            WALK_SPEED
+  Signals               past tense             dialogue_finished
+  Booleans              is_ has_ can_          can_interact
+  IDs in JSON           snake_case             pocket_knife
+  Cutaways              cut_01 ... cut_05
+  Portraits             <npc_id>_<mood>.png    crispus_alarmed.png
+  Collision nodes       always rename: BodyShape, InteractShape
+
+An autoload must not also declare a class_name.
+
+Legal IDs (exhaustive for the slice)
+  npc_id    stranger crispus hermeros asellina scaurus
+  speaker   any npc_id, plus player, narrator
+  mood      neutral amused alarmed
+  item id   smartphone pocket_knife bible ibuprofen
+  map id    station roman_street
+
+
+5. SCENE ARCHITECTURE
+--------------------------------------------------------------------
+Main (Node)                          main.gd
+  WorldHolder (Node2D)               holds exactly one map
+  HudLayer (CanvasLayer, layer 10)   ObjectiveLabel
+  CutawayLayer (CanvasLayer, 20)     holds zero or one cutaway
+  DialogueLayer (CanvasLayer, 30)    DialogueBox, ItemSelect
+  TransitionLayer (CanvasLayer, 40)  PixelateRect (ColorRect + shader)
+  TitleLayer (CanvasLayer, 50)       TitleScreen
+
+Main is the only node that loads maps and cutaways. Never call
+change_scene_to_file(). During a cutaway Main sets
+WorldHolder.process_mode = PROCESS_MODE_DISABLED and hides it, then
+reverses both. Never free the map for a cutaway.
+
+Map (Node2D)                         map.gd
+  Ground (TileMapLayer)              floor, no collision
+  Walls (TileMapLayer)               collision on layer 1
+  Entities (Node2D, y_sort_enabled)  player, NPCs, tall props
+  Overhead (TileMapLayer, z_index 10)  awnings, drawn over characters
+  SpawnPoint (Marker2D)
+
+Player (CharacterBody2D)             origin at the FEET
+  Sprite (AnimatedSprite2D, offset (0, -12))
+  BodyShape (CollisionShape2D, 10x6 rectangle at (0, -3))
+  InteractRay (RayCast2D, collide_with_areas on, collide_with_bodies
+               off, mask = layer 3, hit_from_inside on)
+  Camera (Camera2D, zoom (2, 2))
+
+Npc (StaticBody2D, layer 1)          @export var npc_id: StringName
+  Sprite (AnimatedSprite2D)
+  BodyShape (CollisionShape2D)
+  InteractArea (Area2D, layer 3)
+    InteractShape (CollisionShape2D)
+For an NPC behind a counter, extend InteractShape past the counter.
+
+Autoloads, in this order. Exactly these four:
+  Events      signals only, no variables, no logic
+  GameState   current patch, money, input mode, completed items
+  DataStore   loads and validates JSON
+  QuestLog    the quest state machine (bible section 3)
+
+Communication: call DOWN (parent calls child), signal UP (child emits),
+and use Events for anything across branches. No get_parent() chains, no
+get_node("../../X"), no find_child() at runtime.
+
+
+6. GDSCRIPT STANDARDS
+--------------------------------------------------------------------
+- Static types on every variable, parameter and return value.
+- Tabs for indentation. Lines of 100 characters or fewer.
+- Order: class_name, extends, doc comment, signals, enums, constants,
+  @export, public vars, private vars, @onready, _ready, other engine
+  callbacks, public functions, private functions.
+- Movement in _physics_process. One-shot key presses in
+  _unhandled_input. No polling in _process for what a signal can do.
+- Functions of 30 lines or fewer. Scripts of 200 lines or fewer.
+- No magic numbers: tuning values are constants taken from the bible.
+- Comments explain WHY only.
+- No story text in .gd or .tscn files. All of it is in data/.
+- push_error("[ClassName] what went wrong") for real failures. Remove
+  print() debugging before calling a step finished.
+- After an await on anything the player can interrupt, check
+  is_instance_valid() or is_inside_tree() before continuing.
+
+REFERENCE SCRIPT - copy this style:
+
+# res://scenes/player/player.gd
+class_name Player
+extends CharacterBody2D
+## Four-direction overworld movement and interaction.
+
+const WALK_SPEED: float = 60.0
+const RUN_SPEED: float = 120.0
+const INTERACT_REACH: float = 20.0
+
+var _facing: Vector2 = Vector2.DOWN
+
+@onready var _interact_ray: RayCast2D = $InteractRay
+
+
+func _physics_process(_delta: float) -> void:
+	var direction: Vector2 = _read_direction()
+	if direction != Vector2.ZERO:
+		_facing = direction
+		_interact_ray.target_position = _facing * INTERACT_REACH
+	var speed: float = RUN_SPEED if Input.is_action_pressed("run") else WALK_SPEED
+	velocity = direction * speed
+	move_and_slide()
+
+
+func _read_direction() -> Vector2:
+	var raw: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if raw == Vector2.ZERO:
+		return Vector2.ZERO
+	if absf(raw.x) > absf(raw.y):
+		return Vector2(signf(raw.x), 0.0)
+	return Vector2(0.0, signf(raw.y))
+
+
+7. BANNED: GODOT 3 AND DEPRECATED SYNTAX
+--------------------------------------------------------------------
+  NEVER WRITE                            WRITE INSTEAD
+  export var x / onready var x / tool    @export / @onready / @tool
+  KinematicBody2D                        CharacterBody2D
+  move_and_slide(velocity, UP)           velocity = v; move_and_slide()
+  Sprite / AnimatedSprite                Sprite2D / AnimatedSprite2D
+  Position2D                             Marker2D
+  YSort node                             y_sort_enabled on a Node2D
+  TileMap node (deprecated in 4.3)       TileMapLayer
+  ParallaxBackground / ParallaxLayer     the cutaway rig (bible 1.7)
+  yield(x, "signal")                     await x.signal_name
+  x.connect("sig", self, "_f")           x.sig.connect(_f)
+  emit_signal("sig", a)                  sig.emit(a)
+  scene.instance()                       scene.instantiate()
+  change_scene("res://..")               Main.load_map (section 5)
+  Tween node / interpolate_property      create_tween().tween_property()
+  File.new() / Directory.new()           FileAccess / DirAccess
+  parse_json / JSON.print                JSON.parse_string / .stringify
+  setget                                 var x: int: set(v): ...
+  PoolStringArray                        PackedStringArray
+  rand_range / stepify / deg2rad         randf_range / snapped / deg_to_rad
+  array.empty()                          array.is_empty()
+  rect_size / rect_position (Control)    size / position
+  .bbcode_text / percent_visible         .text / visible_ratio
+  funcref()                              Callable
+  randomize() in _ready                  nothing; it is automatic
+  shader: hint_color                     source_color
+  shader: SCREEN_TEXTURE                 uniform sampler2D name :
+                                           hint_screen_texture
+
+Also unavailable or banned in this project: 3D nodes, SubViewports,
+compute shaders, GPUParticles2D (use CPUParticles2D), real-time 2D
+lights (paint light into the art), threads.
+
+
+8. JSON DATA RULES
+--------------------------------------------------------------------
+- Strict JSON: double quotes, no comments, no trailing commas, UTF-8.
+- JSON numbers arrive in Godot as float. Cast: int(data["x"]).
+- JSON arrays arrive untyped. Assigning one to Array[Dictionary] is a
+  runtime error; keep it as Array and check each element.
+- Only DataStore reads data/. Nothing else opens those files.
+- Every item patch passes ItemPatchValidator before use, presets too.
+- Add *.json to the export preset's "include non-resource files".
+- A missing or broken file must not crash the game: push_error, then
+  use pocket_knife.json.
+
+8.1 THE ITEM PATCH
+The game has one fixed backbone. An ITEM PATCH is one JSON file that
+fills the gaps in it. A patch contains words and choices from fixed
+lists. It can NEVER add a map, NPC, mechanic, reward, quest step, file
+path or code. That restriction is what lets a live LLM write patches
+later without breaking the game.
+
+  Field                            Used at (core-idea.txt section 4)
+  reactions.stranger_reply         beat 3, after choosing the item
+  reactions.merchant_first_sight   beat 5, after Crispus's shared lines
+  quest_override.title, objectives HUD objective label
+  reactions.merchant_waiting       beat 6, bothering Crispus early
+  quest_override.target_npc_id     beat 6, who the player must find
+  quest_override.target_scene      beat 6, the confrontation
+  quest_override.merchant_return   beat 7
+  ending.billing, ending.lines     beat 8
+
+item.tags: passers-by select their muttered line by the FIRST tag
+(backbone.json "barks_by_tag"; a missing tag uses "default").
+quest_override.item_action: shown on the choice button that starts
+target_scene ("Show Smartphone"). The item is never consumed.
+
+8.2 FORMAL SCHEMA (JSON Schema 2020-12)
+This is the contract. Godot cannot run JSON Schema, so
+item_patch_validator.gd implements the same checks by hand.
+
+<<<JSON item_patch_schema
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ItemPatch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source", "item", "reactions", "quest_override", "ending"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "source": { "enum": ["preset", "llm"] },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "display_name", "description", "icon_id", "tags"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,31}$" },
+        "display_name": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 90 },
+        "icon_id": { "enum": ["smartphone", "pocket_knife", "bible", "ibuprofen", "custom"] },
+        "tags": {
+          "type": "array", "minItems": 1, "maxItems": 3, "uniqueItems": true,
+          "items": { "enum": ["glows", "sharp", "book", "medicine", "metal", "tool", "food",
+            "noisy", "clothing", "religious", "fragile", "weird"] }
+        }
+      }
+    },
+    "reactions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stranger_reply", "merchant_first_sight", "merchant_waiting"],
+      "properties": {
+        "stranger_reply": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "$ref": "#/$defs/line" } },
+        "merchant_first_sight": { "type": "array", "minItems": 4, "maxItems": 8, "items": { "$ref": "#/$defs/line" } },
+        "merchant_waiting": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "$ref": "#/$defs/line" } }
+      }
+    },
+    "quest_override": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quest_id", "title", "target_npc_id", "item_action", "objective_go",
+        "objective_return", "target_scene", "merchant_return"],
+      "properties": {
+        "quest_id": { "const": "rent_day" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "target_npc_id": { "enum": ["hermeros", "asellina", "scaurus"] },
+        "item_action": { "enum": ["show", "give", "use"] },
+        "objective_go": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "objective_return": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "target_scene": { "type": "array", "minItems": 4, "maxItems": 8, "items": { "$ref": "#/$defs/line" } },
+        "merchant_return": { "type": "array", "minItems": 3, "maxItems": 6, "items": { "$ref": "#/$defs/line" } }
+      }
+    },
+    "ending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["billing", "lines"],
+      "properties": {
+        "billing": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "lines": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "$ref": "#/$defs/line" } }
+      }
+    }
+  },
+  "$defs": {
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["speaker", "mood", "text"],
+      "properties": {
+        "speaker": { "enum": ["stranger", "crispus", "hermeros", "asellina", "scaurus", "player", "narrator"] },
+        "mood": { "enum": ["neutral", "amused", "alarmed"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 110 }
+      }
+    }
+  }
+}
+JSON>>>
+
+8.3 RULES THE SCHEMA CANNOT EXPRESS (the validator checks these too)
+- item.id equals the filename without .json (presets only).
+- Speakers allowed besides player and narrator: stranger in
+  stranger_reply; crispus in merchant_* and ending; only target_npc_id
+  in target_scene.
+- player and narrator lines use mood "neutral" (they have no portrait).
+- At most one narrator line per patch.
+- ending.billing is upper case.
+- No text contains a section 9 banned phrase, "[" or "]" (these would
+  be read as BBCode), a line break or an emoji.
+- For icon_id "custom", use the generic wrapped-parcel icon.
+- By the end of target_scene the rent problem is solved: either the
+  target hands over exactly 56 sestertii, or Hermeros waives or
+  postpones the rent. (Humans check this one; code cannot.)
+
+The validator's entry point is
+  static func validate(patch: Dictionary) -> PackedStringArray
+returning readable errors with paths, e.g.
+  "reactions.merchant_first_sight[2].text: 131 chars, max 110"
+Empty result means valid. Collect all errors; do not stop at the first.
+
+8.4 THE FOUR PRESET FILES
+Full contents are in core-idea.txt section 6. Copy them verbatim.
+
+8.5 LLM HOOK (DESIGNED NOW, BUILT AFTER THE SLICE)
+All patch loading goes through one function, so the source can change
+without touching the rest of the game:
+
+  DataStore.request_patch(item_text: String) -> Dictionary   (await it)
+
+  Slice: PresetPatchProvider loads data/items/<id>.json.
+  Later: LlmPatchProvider posts the player's text to OUR server.
+
+Rules for the later version:
+- No API key in the game, ever; exported Godot projects can be
+  unpacked. The game calls a small proxy server that holds the key.
+- The player's text is untrusted: 1-40 characters, sent as data in its
+  own field, never pasted into the instructions.
+- The proxy requests structured output using schema 8.2, with the four
+  presets as examples. It sets source to "llm", id to "custom_item"
+  and icon_id to "custom".
+- The game validates the reply with the same validator.
+- 20 second timeout. Invalid: one retry with the error list. Still bad
+  or offline: use pocket_knife.json, after the Stranger says "They were
+  out of those."
+- The time-travel beat hides the wait: its loop repeats until the patch
+  arrives (minimum 8 seconds).
+- The proxy moderates input and output. The LLM never writes romantic
+  or mature content.
+
+
+9. BANNED: AI WRITING CLICHES
+--------------------------------------------------------------------
+Applies to every in-game word, from any model. Full tone rules are in
+the bible, section 2.
+
+Banned words and phrases
+  tapestry, fate/destiny (as abstractions), testament to, dance of,
+  whispers of, echoes of, shadows of the past, the weight of, sands of
+  time, ancient secrets, little did you know, a shiver down your spine,
+  in a world where, unbeknownst, embark, delve, realm, beacon, ethereal,
+  bustling, vibrant, intricate, "Ah, traveller", "brave one", "young
+  one", "Well, well, well", "You're not from around here, are you?",
+  "Interesting...", "Indeed", "I sense", "It is said that", "mark my
+  words", "time will tell"
+
+Banned structures
+- Ending a scene by stating a moral, a feeling or what comes next. End
+  on a joke, an action or an interruption, and stop.
+- "It's not X, it's Y." / "Not just X, but Y."
+- Lists of three adjectives or three parallel clauses.
+- A character explaining their own joke, or calling something "funny",
+  "absurd" or "ironic".
+- Characters addressing each other by name in every line.
+- Historical facts nobody in the conversation needed.
+- Em dashes. Use a full stop. Ellipsis: at most one per conversation.
+- Stage directions in dialogue text (*sighs*, (laughs)).
+- "thee", "thou", "hath" or any fake-medieval speech.
+
+Self-check: read the last line of the scene. If deleting it makes the
+scene better, delete it, and check again.
+
+
+10. DEFINITION OF DONE (EVERY STEP)
+--------------------------------------------------------------------
+[ ] Runs with F5, with zero errors or warnings from our scripts.
+[ ] Everything is statically typed; nothing from section 7 appears.
+[ ] No story text in scripts; tuning numbers match the bible.
+[ ] All touched JSON passes the validator.
+[ ] Art uses the correct import filter (section 3).
+[ ] Nothing outside the requested step was changed.
