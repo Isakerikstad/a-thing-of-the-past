@@ -1,15 +1,33 @@
 # res://scenes/main/main.gd
 extends Node
-## Never unloaded. Loads the map and the player into WorldHolder.
+## Never unloaded. Runs the opening (title, station, cut_01, cut_02), then
+## loads the Roman street. Maps and the player go into WorldHolder.
 
-const START_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
+const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
+const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
+const TITLE_SCENE: PackedScene = preload("res://scenes/ui/title_screen.tscn")
+const CUTAWAYS: Dictionary = {
+	"cut_01": preload("res://scenes/cutaways/cut_01_stranger.tscn"),
+	"cut_02": preload("res://scenes/cutaways/cut_02_departure.tscn"),
+}
+const TRANSITION_SECONDS: float = 0.8
+const MAX_BLOCK_PX: float = 48.0
 
 @onready var _world_holder: Node2D = $WorldHolder
+@onready var _cutaway_layer: CanvasLayer = $CutawayLayer
+@onready var _title_layer: CanvasLayer = $TitleLayer
+@onready var _pixelate: ColorRect = $TransitionLayer/PixelateRect
 
 
 func _ready() -> void:
-	_load_map(START_MAP)
+	var title: Control = TITLE_SCENE.instantiate()
+	_title_layer.add_child(title)
+	await title.start_pressed
+	var to_station: Callable = func() -> void:
+		title.queue_free()
+		_load_map(STATION_MAP)
+	await _transition(to_station, GameState.Mode.EXPLORE)
 
 
 func _load_map(map_scene: PackedScene) -> void:
@@ -17,6 +35,8 @@ func _load_map(map_scene: PackedScene) -> void:
 		old.queue_free()
 	var map: Node2D = map_scene.instantiate()
 	_world_holder.add_child(map)
+	if map.has_signal("cutaway_requested"):
+		map.cutaway_requested.connect(_on_cutaway_requested)
 	var player: CharacterBody2D = PLAYER_SCENE.instantiate()
 	player.position = map.get_spawn_position()
 	map.get_entities().add_child(player)
@@ -29,3 +49,60 @@ func _clamp_camera(camera: Camera2D, rect: Rect2i) -> void:
 	camera.limit_right = rect.end.x
 	camera.limit_bottom = rect.end.y
 	camera.reset_smoothing()
+
+
+func _on_cutaway_requested(cutaway_id: String) -> void:
+	if cutaway_id == "cut_01":
+		_play_opening()
+
+
+## cut_01 (pick an item), cut_02 (time travel), then Rome.
+func _play_opening() -> void:
+	var cut_01: Control = await _open_cutaway("cut_01", null)
+	GameState.item_id = await cut_01.finished
+	var cut_02: Control = await _open_cutaway("cut_02", cut_01)
+	await cut_02.finished
+	var to_rome: Callable = func() -> void:
+		cut_02.queue_free()
+		_load_map(STREET_MAP)
+		_set_world_active(true)
+	await _transition(to_rome, GameState.Mode.EXPLORE)
+
+
+## Transitions into a cutaway (closing the previous one), starts it, returns it.
+func _open_cutaway(cutaway_id: String, previous: Node) -> Control:
+	var cutaway: Control = CUTAWAYS[cutaway_id].instantiate()
+	var swap: Callable = func() -> void:
+		if previous:
+			previous.queue_free()
+		_set_world_active(false)
+		_cutaway_layer.add_child(cutaway)
+	await _transition(swap, GameState.Mode.CUTAWAY)
+	cutaway.start()
+	return cutaway
+
+
+func _set_world_active(active: bool) -> void:
+	_world_holder.visible = active
+	_world_holder.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+
+
+## Blocks grow and darken, swap() runs, blocks shrink back. 0.8 s.
+func _transition(swap: Callable, mode_after: GameState.Mode) -> void:
+	GameState.mode = GameState.Mode.TRANSITION
+	_pixelate.show()
+	var tween: Tween = create_tween()
+	tween.tween_method(_set_pixelate, 0.0, 1.0, TRANSITION_SECONDS / 2.0)
+	await tween.finished
+	swap.call()
+	tween = create_tween()
+	tween.tween_method(_set_pixelate, 1.0, 0.0, TRANSITION_SECONDS / 2.0)
+	await tween.finished
+	_pixelate.hide()
+	GameState.mode = mode_after
+
+
+func _set_pixelate(amount: float) -> void:
+	var material: ShaderMaterial = _pixelate.material as ShaderMaterial
+	material.set_shader_parameter("block_px", lerpf(1.0, MAX_BLOCK_PX, amount))
+	material.set_shader_parameter("darkness", amount)
