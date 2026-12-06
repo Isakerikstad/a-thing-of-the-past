@@ -1,0 +1,201 @@
+# res://autoload/data_store.gd
+extends Node
+## The only reader of data/. Loads and checks the JSON, serves dialogue
+## lines, barks and item patches. A broken file never crashes the game.
+
+const BACKBONE_PATH: String = "res://data/dialogue/backbone.json"
+const ITEMS_DIR: String = "res://data/items/"
+const FALLBACK_ITEM_ID: String = "pocket_knife"
+const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
+
+var _backbone: Dictionary = {}
+var _patches: Dictionary = {}
+var _talk_counts: Dictionary = {}
+var _heard: Dictionary = {}
+
+
+func _ready() -> void:
+	_backbone = read_json(BACKBONE_PATH)
+	for problem: String in check_backbone():
+		push_error("backbone.json: " + problem)
+
+
+## Reads one JSON object. Returns {} (and reports it) if it is broken.
+func read_json(path: String) -> Dictionary:
+	var text: String = FileAccess.get_file_as_string(path)
+	var parsed: Variant = JSON.parse_string(text) if not text.is_empty() else null
+	if parsed is Dictionary:
+		return parsed
+	push_error("DataStore: could not read " + path)
+	return {}
+
+
+## Every line in backbone.json has a known speaker, a mood and clean text.
+func check_backbone() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	if _backbone.is_empty():
+		problems.append("missing or broken")
+	for key: String in _backbone.keys():
+		_check_lines_in(_backbone[key], key, problems)
+	return problems
+
+
+func _check_lines_in(value: Variant, where: String, problems: PackedStringArray) -> void:
+	if value is Array:
+		for part: Variant in value:
+			_check_lines_in(part, where, problems)
+	elif value is Dictionary and value.has("speaker"):
+		var speaker: String = str(value.get("speaker", ""))
+		if not _section("speakers").has(speaker):
+			problems.append("%s: unknown speaker %s" % [where, speaker])
+		if not str(value.get("mood", "")) in MOODS:
+			problems.append("%s: bad mood on a %s line" % [where, speaker])
+		var text: String = str(value.get("text", ""))
+		if text.is_empty() or "[" in text or "]" in text:
+			problems.append("%s: bad text on a %s line" % [where, speaker])
+	elif value is Dictionary:
+		for key: Variant in value.keys():
+			_check_lines_in(value[key], "%s.%s" % [where, str(key)], problems)
+
+
+## The checked patch for an item. A broken patch falls back to the pocket knife.
+func get_item_patch(item_id: String) -> Dictionary:
+	if _patches.has(item_id):
+		return _patches[item_id]
+	var patch: Dictionary = read_json(ITEMS_DIR + item_id + ".json")
+	var problems: PackedStringArray = ItemPatchValidator.validate(patch)
+	var item: Dictionary = patch.get("item", {}) if patch.get("item") is Dictionary else {}
+	if str(item.get("id", "")) != item_id:
+		problems.append("item.id must match the file name")
+	if not problems.is_empty():
+		push_error("Broken item %s, using %s: %s" % [item_id, FALLBACK_ITEM_ID, ", ".join(problems)])
+		if item_id == FALLBACK_ITEM_ID:
+			return {}
+		return get_item_patch(FALLBACK_ITEM_ID)
+	_patches[item_id] = patch
+	return patch
+
+
+## Typed items come later (LLM). For now the text must be a preset id.
+func request_patch(item_text: String) -> Dictionary:
+	return get_item_patch(item_text.strip_edges().to_lower().replace(" ", "_"))
+
+
+## The patch of the item the player brought.
+func current_patch() -> Dictionary:
+	var item_id: String = GameState.item_id if not GameState.item_id.is_empty() else FALLBACK_ITEM_ID
+	return get_item_patch(item_id)
+
+
+## Lines from the current patch, e.g. ("quest_override", "target_scene").
+func patch_lines(section: String, key: String) -> Array:
+	var part: Variant = current_patch().get(section, {})
+	var lines: Variant = part.get(key, []) if part is Dictionary else []
+	return lines if lines is Array else []
+
+
+## A fixed scene from backbone.json, e.g. "cut_03_open".
+func get_scene_lines(key: String) -> Array:
+	var lines: Variant = _backbone.get(key, [])
+	return lines if lines is Array else []
+
+
+## Lines for one talk with an NPC or a readable wall. First talk plays
+## npc_default. Later talks play the first open chat not heard yet, then
+## cycle through the open chats.
+func get_npc_talk(npc_id: String) -> Array:
+	if _section("readables").has(npc_id):
+		return [_narrator(str(_section("readables")[npc_id]))]
+	var count: int = int(_talk_counts.get(npc_id, 0))
+	_talk_counts[npc_id] = count + 1
+	if count == 0 and _section("npc_default").has(npc_id):
+		return get_default_line(npc_id)
+	var open: Array = _open_chat_indexes(npc_id)
+	if open.is_empty():
+		return get_default_line(npc_id)
+	var heard: Array = _heard.get(npc_id, [])
+	var pick: int = int(open[count % open.size()])
+	for index: Variant in open:
+		if not index in heard:
+			pick = int(index)
+			break
+	if not pick in heard:
+		heard.append(pick)
+	_heard[npc_id] = heard
+	return _play_chat(_section("npc_chat")[npc_id][pick])
+
+
+## Forget who said what. Called when a new run starts.
+func reset_talks() -> void:
+	_talk_counts.clear()
+	_heard.clear()
+
+
+func get_default_line(npc_id: String) -> Array:
+	return [_section("npc_default").get(npc_id, _narrator("..."))]
+
+
+## Short interface text from backbone.json "ui", e.g. "purse".
+func get_ui_text(key: String) -> String:
+	return str(_section("ui").get(key, ""))
+
+
+func get_speaker_name(speaker: String) -> String:
+	return str(_section("speakers").get(speaker, speaker.capitalize()))
+
+
+## A passer-by's mutter: about your item half the time, else street talk.
+func get_bark() -> String:
+	var street: Array = _backbone.get("street_barks", [])
+	if not street.is_empty() and randf() < 0.5:
+		return str(street.pick_random())
+	var barks: Dictionary = _section("barks_by_tag")
+	return str(barks.get(_item_first_tag(), barks.get("default", "")))
+
+
+## A chat is a list of lines, or {"lines": [...]} with optional gates:
+## "needs" (a flag), "sets" (a flag), "item" (an item id), "after_quest".
+func _open_chat_indexes(npc_id: String) -> Array:
+	var chats: Variant = _section("npc_chat").get(npc_id, [])
+	var open: Array = []
+	if not chats is Array:
+		return open
+	for index: int in (chats as Array).size():
+		var chat: Variant = chats[index]
+		if chat is Array or (chat is Dictionary and _chat_is_open(chat)):
+			open.append(index)
+	return open
+
+
+func _chat_is_open(chat: Dictionary) -> bool:
+	if chat.get("after_quest", false) and not QuestLog.is_complete():
+		return false
+	var needs: String = str(chat.get("needs", ""))
+	if not needs.is_empty() and not GameState.flags.has(needs):
+		return false
+	var item: String = str(chat.get("item", ""))
+	return item.is_empty() or item == GameState.item_id
+
+
+func _play_chat(chat: Variant) -> Array:
+	if chat is Array:
+		return chat
+	var sets: String = str(chat.get("sets", ""))
+	if not sets.is_empty():
+		GameState.flags[sets] = true
+	var lines: Variant = chat.get("lines", [])
+	return lines if lines is Array else []
+
+
+func _item_first_tag() -> String:
+	var tags: Variant = current_patch().get("item", {}).get("tags", [])
+	return "default" if not tags is Array or tags.is_empty() else str(tags[0])
+
+
+func _section(key: String) -> Dictionary:
+	var value: Variant = _backbone.get(key, {})
+	return value if value is Dictionary else {}
+
+
+func _narrator(text: String) -> Dictionary:
+	return {"speaker": "narrator", "mood": "neutral", "text": text}

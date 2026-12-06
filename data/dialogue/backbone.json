@@ -34,13 +34,597 @@
   "npc_default": {
     "hermeros": { "speaker": "hermeros", "mood": "neutral", "text": "Unless you're sixty sestertii, I'm busy." },
     "asellina": { "speaker": "asellina", "mood": "neutral", "text": "The Emperor says suffering is all in the mind. He's not had the stew." },
-    "scaurus": { "speaker": "scaurus", "mood": "neutral", "text": "Complaints go in the pot. The pot goes in the river." }
+    "scaurus": { "speaker": "scaurus", "mood": "neutral", "text": "Complaints go in the pot. The pot goes in the river." },
+    "fannius": { "speaker": "fannius", "mood": "neutral", "text": "I'm a poet. Buy me a cup and I'll rhyme your name with something awful." },
+    "lollia": { "speaker": "lollia", "mood": "amused", "text": "Up here, trousers. No, higher. That's it. Hello." },
+    "ursus": { "speaker": "ursus", "mood": "neutral", "text": "Don't stare at the arms. Everyone stares at the arms. Go on, then." },
+    "fuller": { "speaker": "fuller", "mood": "neutral", "text": "Laundry. Wash, bleach, press. Don't ask with what." },
+    "doctor": { "speaker": "doctor", "mood": "neutral", "text": "Doctor. Used to be a barber. Same knives." }
   },
+  "npc_chat": {
+    "crispus": [
+      [
+        { "speaker": "crispus", "mood": "neutral", "text": "Lamp? Gladiator on it. Very popular with people who like feet." },
+        { "speaker": "player", "mood": "neutral", "text": "He's got two left feet." },
+        { "speaker": "crispus", "mood": "amused", "text": "So he can't run away. That's the joke. People love it." }
+      ],
+      [
+        { "speaker": "crispus", "mood": "alarmed", "text": "Don't lean on the stall. You're on the fish." },
+        { "speaker": "player", "mood": "neutral", "text": "What fish?" },
+        { "speaker": "crispus", "mood": "neutral", "text": "My savings." }
+      ],
+      [
+        { "speaker": "crispus", "mood": "neutral", "text": "Whose are you, stranger?" },
+        { "speaker": "player", "mood": "neutral", "text": "Nobody's." },
+        { "speaker": "crispus", "mood": "alarmed", "text": "Keep your voice down. They'll tax it." }
+      ],
+      [
+        { "speaker": "player", "mood": "neutral", "text": "Why are you holding a fish?" },
+        { "speaker": "crispus", "mood": "neutral", "text": "It's my savings. Four sestertii and a fish." },
+        { "speaker": "player", "mood": "neutral", "text": "Fish don't keep." },
+        { "speaker": "crispus", "mood": "amused", "text": "Neither do sestertii. Not round here." }
+      ],
+      [
+        { "speaker": "crispus", "mood": "neutral", "text": "New idea. I'm selling them as a pair. Two left feet each." },
+        { "speaker": "player", "mood": "neutral", "text": "Who wants four left feet?" },
+        { "speaker": "crispus", "mood": "neutral", "text": "Someone with four left feet. They're out there." }
+      ],
+      [
+        { "speaker": "player", "mood": "neutral", "text": "Why is there a bronze willy with wings over your door?" },
+        { "speaker": "crispus", "mood": "neutral", "text": "For luck. It keeps the evil eye off." },
+        { "speaker": "player", "mood": "neutral", "text": "It's got bells on." },
+        { "speaker": "crispus", "mood": "amused", "text": "So you hear the luck coming." }
+      ],
+      [
+        { "speaker": "crispus", "mood": "alarmed", "text": "Fish is turning. I'm going to have to spend it." },
+        { "speaker": "player", "mood": "neutral", "text": "On what?" },
+        { "speaker": "crispus", "mood": "neutral", "text": "Anyone who'll take a fish." }
+      ],
+      [
+        { "speaker": "crispus", "mood": "neutral", "text": "I've renamed him. He's not a bad gladiator now. He's a dancer." },
+        { "speaker": "player", "mood": "neutral", "text": "He's holding a sword." },
+        { "speaker": "crispus", "mood": "amused", "text": "It's a dramatic dance." }
+      ],
+      [
+        { "speaker": "crispus", "mood": "neutral", "text": "I've got other lamps, if you're interested. For the bedroom." },
+        { "speaker": "player", "mood": "neutral", "text": "Are those two people?" },
+        { "speaker": "crispus", "mood": "neutral", "text": "Three. Turn it round. He's holding the lamp." },
+        { "speaker": "player", "mood": "neutral", "text": "Why?" },
+        { "speaker": "crispus", "mood": "neutral", "text": "Somebody has to see what they're doing." }
+      ],
+      [
+        { "speaker": "player", "mood": "neutral", "text": "What's that smell?" },
+        { "speaker": "crispus", "mood": "alarmed", "text": "The fish has had an idea. I'm trying not to listen." }
+      ],
+      [
+        { "speaker": "crispus", "mood": "neutral", "text": "Stoic model. It doesn't light." },
+        { "speaker": "player", "mood": "neutral", "text": "That's every one of them." },
+        { "speaker": "crispus", "mood": "amused", "text": "It accepts the dark. The Emperor would buy that." }
+      ],
+      [
+        { "speaker": "crispus", "mood": "neutral", "text": "Word is the Emperor writes notes to himself about staying calm." },
+        { "speaker": "player", "mood": "neutral", "text": "Is it working?" },
+        { "speaker": "crispus", "mood": "neutral", "text": "He's fighting Germans in a swamp. He's on book twelve." }
+      ],
+      {
+        "lines": [
+          { "speaker": "crispus", "mood": "neutral", "text": "Scaurus asked if I'd eaten beans." },
+          { "speaker": "player", "mood": "neutral", "text": "Had you?" },
+          { "speaker": "crispus", "mood": "neutral", "text": "Everyone's eaten beans. It's Rome. It's all beans and blame." }
+        ],
+        "needs": "r7_2",
+        "sets": "r7_3"
+      },
+      [
+        { "speaker": "crispus", "mood": "neutral", "text": "I've had a sign done. \"Lamps for the left-footed.\"" },
+        { "speaker": "player", "mood": "neutral", "text": "Has anyone come?" },
+        { "speaker": "crispus", "mood": "neutral", "text": "A man came. He wanted a right-footed one. Nobody's ever happy." }
+      ],
+      {
+        "lines": [
+          { "speaker": "crispus", "mood": "neutral", "text": "I've put the fish in the shrine. As an offering." },
+          { "speaker": "player", "mood": "neutral", "text": "Is that allowed?" },
+          { "speaker": "crispus", "mood": "neutral", "text": "Scaurus is writing it up. It's slowed him down a lot." }
+        ],
+        "sets": "r1_4"
+      },
+      {
+        "lines": [
+          { "speaker": "crispus", "mood": "amused", "text": "Good news. The arena's buying all two hundred." },
+          { "speaker": "player", "mood": "neutral", "text": "Why?" },
+          { "speaker": "crispus", "mood": "neutral", "text": "Souvenirs of you. Your stance is very like his." }
+        ],
+        "after_quest": true
+      }
+    ],
+    "asellina": [
+      [
+        { "speaker": "asellina", "mood": "neutral", "text": "Wine's one as. The good wine's one as too, but I look at you nicely." },
+        { "speaker": "player", "mood": "neutral", "text": "Can I have the good wine?" },
+        { "speaker": "asellina", "mood": "amused", "text": "I'm looking at you nicely now, love. That's it." }
+      ],
+      [
+        { "speaker": "player", "mood": "neutral", "text": "Can I sit here?" },
+        { "speaker": "asellina", "mood": "neutral", "text": "Not that stool. That's Gaius's." },
+        { "speaker": "player", "mood": "neutral", "text": "There's nobody on it." },
+        { "speaker": "asellina", "mood": "neutral", "text": "He nipped out in March. He's still got a tab." }
+      ],
+      [
+        { "speaker": "asellina", "mood": "neutral", "text": "Trousers. Brave." },
+        { "speaker": "player", "mood": "neutral", "text": "Is that a problem?" },
+        { "speaker": "asellina", "mood": "amused", "text": "Not for me. I'm not the one at war with them." }
+      ],
+      [
+        { "speaker": "player", "mood": "neutral", "text": "What's the soup?" },
+        { "speaker": "asellina", "mood": "neutral", "text": "Ides soup." },
+        { "speaker": "player", "mood": "neutral", "text": "The Ides were two weeks ago." },
+        { "speaker": "asellina", "mood": "neutral", "text": "So it's had time to think about what it's done." }
+      ],
+      {
+        "lines": [
+          { "speaker": "asellina", "mood": "neutral", "text": "You read that thing in here, you read it out loud." },
+          { "speaker": "player", "mood": "neutral", "text": "Why?" },
+          { "speaker": "asellina", "mood": "neutral", "text": "Reading quietly is how plots start. My last husband read quietly." },
+          { "speaker": "player", "mood": "neutral", "text": "What happened to him?" },
+          { "speaker": "asellina", "mood": "neutral", "text": "He's in Gaul with a baker." }
+        ],
+        "item": "bible"
+      },
+      [
+        { "speaker": "asellina", "mood": "neutral", "text": "Fish sauce on that?" },
+        { "speaker": "player", "mood": "neutral", "text": "How is it made?" },
+        { "speaker": "asellina", "mood": "neutral", "text": "Fish guts in a vat in the sun. For three months." },
+        { "speaker": "player", "mood": "neutral", "text": "That's rotting." },
+        { "speaker": "asellina", "mood": "amused", "text": "That's ageing. Like me. Don't comment." }
+      ],
+      [
+        { "speaker": "asellina", "mood": "neutral", "text": "Know why senators love the baths?" },
+        { "speaker": "player", "mood": "neutral", "text": "Hot water?" },
+        { "speaker": "asellina", "mood": "neutral", "text": "Naked, you can't tell them from a baker. They go there to be loved." },
+        { "speaker": "asellina", "mood": "amused", "text": "Then they get out and put the toga back on, quick." }
+      ],
+      [
+        { "speaker": "asellina", "mood": "neutral", "text": "Water in it?" },
+        { "speaker": "player", "mood": "neutral", "text": "No." },
+        { "speaker": "asellina", "mood": "amused", "text": "Neat wine. That's how barbarians drink. Pay first, love." }
+      ],
+      [
+        { "speaker": "fannius", "mood": "neutral", "text": "One more. I can still feel my face." },
+        { "speaker": "asellina", "mood": "neutral", "text": "That's my hand, Fannius. It's moving you to the door." }
+      ],
+      [
+        { "speaker": "player", "mood": "neutral", "text": "Have you got a room?" },
+        { "speaker": "asellina", "mood": "neutral", "text": "Upstairs. By the hour." },
+        { "speaker": "player", "mood": "neutral", "text": "I just want to sleep." },
+        { "speaker": "asellina", "mood": "amused", "text": "Then it'll be a very long hour." }
+      ],
+      {
+        "lines": [
+          { "speaker": "player", "mood": "neutral", "text": "Any news?" },
+          { "speaker": "asellina", "mood": "neutral", "text": "Scaurus is interviewing my stew now." }
+        ],
+        "needs": "r7_4",
+        "sets": "r7_5"
+      },
+      {
+        "lines": [
+          { "speaker": "asellina", "mood": "neutral", "text": "Fannius finished his poem last night." },
+          { "speaker": "player", "mood": "neutral", "text": "How was it?" },
+          { "speaker": "asellina", "mood": "neutral", "text": "He read it to the whole tavern. Then to the fountain." },
+          { "speaker": "asellina", "mood": "amused", "text": "Then to Hermeros. Then he slept in the gutter. Lovely poem." }
+        ],
+        "needs": "r4_3",
+        "sets": "r4_4"
+      },
+      {
+        "lines": [
+          { "speaker": "asellina", "mood": "neutral", "text": "Ursus has been training you, has he?" },
+          { "speaker": "player", "mood": "neutral", "text": "He says I've got star quality." },
+          { "speaker": "asellina", "mood": "amused", "text": "He said that to my mule. She's on a lamp now." }
+        ],
+        "needs": "r6_4"
+      }
+    ],
+    "scaurus": [
+      [
+        { "speaker": "scaurus", "mood": "neutral", "text": "Name?" },
+        { "speaker": "player", "mood": "neutral", "text": "I haven't got a Roman one." },
+        { "speaker": "scaurus", "mood": "neutral", "text": "Father's name, then." },
+        { "speaker": "player", "mood": "neutral", "text": "He's about two thousand years away." },
+        { "speaker": "scaurus", "mood": "neutral", "text": "I'll put \"abroad\"." }
+      ],
+      [
+        { "speaker": "scaurus", "mood": "neutral", "text": "You're standing in the complaints queue." },
+        { "speaker": "player", "mood": "neutral", "text": "There's nobody else in it." },
+        { "speaker": "scaurus", "mood": "neutral", "text": "Then you're doing very well." }
+      ],
+      [
+        { "speaker": "scaurus", "mood": "neutral", "text": "Is your tunic split down the middle?" },
+        { "speaker": "player", "mood": "neutral", "text": "They're trousers." },
+        { "speaker": "scaurus", "mood": "alarmed", "text": "I'll need that in writing. Then I'll need it burned." }
+      ],
+      [
+        { "speaker": "scaurus", "mood": "neutral", "text": "Weights and measures. Have you got any weights?" },
+        { "speaker": "player", "mood": "neutral", "text": "No." },
+        { "speaker": "scaurus", "mood": "neutral", "text": "Measures?" },
+        { "speaker": "player", "mood": "neutral", "text": "No." },
+        { "speaker": "scaurus", "mood": "amused", "text": "Lovely. Easiest inspection all week." }
+      ],
+      [
+        { "speaker": "player", "mood": "neutral", "text": "What time is it?" },
+        { "speaker": "scaurus", "mood": "neutral", "text": "Fifth hour. Summer hours, so a long one." },
+        { "speaker": "player", "mood": "neutral", "text": "Hours change length?" },
+        { "speaker": "scaurus", "mood": "neutral", "text": "Twelve hours of daylight. In winter they're short. Very efficient." },
+        { "speaker": "player", "mood": "neutral", "text": "And at night?" },
+        { "speaker": "scaurus", "mood": "neutral", "text": "At night nobody's counting. That's the point of night." }
+      ],
+      {
+        "lines": [
+          { "speaker": "scaurus", "mood": "alarmed", "text": "Somebody has broken wind in front of the household gods." },
+          { "speaker": "player", "mood": "neutral", "text": "It wasn't me." },
+          { "speaker": "scaurus", "mood": "neutral", "text": "That's what a guilty person would say." },
+          { "speaker": "player", "mood": "neutral", "text": "What would an innocent person say?" },
+          { "speaker": "scaurus", "mood": "neutral", "text": "Nothing. They'd be holding their breath." }
+        ],
+        "sets": "r7_1"
+      },
+      {
+        "lines": [
+          { "speaker": "scaurus", "mood": "neutral", "text": "I've taken statements. Everyone denies it." },
+          { "speaker": "player", "mood": "neutral", "text": "Maybe it was a dog." },
+          { "speaker": "scaurus", "mood": "neutral", "text": "Dogs don't leave a smell of fish sauce." }
+        ],
+        "needs": "r7_1",
+        "sets": "r7_2"
+      },
+      {
+        "lines": [
+          { "speaker": "scaurus", "mood": "neutral", "text": "You've got something in your hair." },
+          { "speaker": "player", "mood": "neutral", "text": "A woman threw it out of the window." },
+          { "speaker": "scaurus", "mood": "neutral", "text": "Then she owes you double damages. It's in the praetor's edict." },
+          { "speaker": "scaurus", "mood": "neutral", "text": "You'll need a witness. Did anyone see?" },
+          { "speaker": "player", "mood": "neutral", "text": "Everyone smelled it." },
+          { "speaker": "scaurus", "mood": "neutral", "text": "Smelling isn't seeing. I'll make a note." }
+        ],
+        "needs": "r3_1",
+        "sets": "r3_2"
+      },
+      [
+        { "speaker": "scaurus", "mood": "neutral", "text": "For your information, there is no law against breaking wind at dinner." },
+        { "speaker": "player", "mood": "neutral", "text": "Thanks." },
+        { "speaker": "scaurus", "mood": "neutral", "text": "The Emperor Claudius very nearly passed one." },
+        { "speaker": "player", "mood": "neutral", "text": "Passed one." },
+        { "speaker": "scaurus", "mood": "neutral", "text": "A law. A man had nearly died holding it in. Nobody laughs in my office." }
+      ],
+      {
+        "lines": [
+          { "speaker": "scaurus", "mood": "neutral", "text": "Hermeros wants his ancestors put on the register." },
+          { "speaker": "player", "mood": "neutral", "text": "Can he?" },
+          { "speaker": "scaurus", "mood": "neutral", "text": "Only if they're dead. He's asked the wax man to make them look ill." }
+        ],
+        "needs": "r5_2",
+        "sets": "r5_3"
+      },
+      {
+        "lines": [
+          { "speaker": "scaurus", "mood": "neutral", "text": "Did you settle with the widow?" },
+          { "speaker": "player", "mood": "neutral", "text": "We talked." },
+          { "speaker": "scaurus", "mood": "neutral", "text": "For three hours?" },
+          { "speaker": "player", "mood": "neutral", "text": "It was a complicated case." },
+          { "speaker": "scaurus", "mood": "neutral", "text": "I'll put \"settled privately\". I've had to put that a lot about her." }
+        ],
+        "needs": "r3_3",
+        "sets": "r3_4"
+      },
+      {
+        "lines": [
+          { "speaker": "scaurus", "mood": "amused", "text": "I've solved it." },
+          { "speaker": "player", "mood": "neutral", "text": "Who was it?" },
+          { "speaker": "scaurus", "mood": "neutral", "text": "Me. Swollen ankles, beans, standing all day. The evidence was clear." },
+          { "speaker": "player", "mood": "neutral", "text": "What happens now?" },
+          { "speaker": "scaurus", "mood": "neutral", "text": "I've fined myself. I'm appealing." }
+        ],
+        "needs": "r7_5"
+      },
+      {
+        "lines": [
+          { "speaker": "scaurus", "mood": "neutral", "text": "Someone left a fish at the shrine." },
+          { "speaker": "player", "mood": "neutral", "text": "Crispus." },
+          { "speaker": "scaurus", "mood": "neutral", "text": "I know. The gods have sent it back. It was on my doorstep." }
+        ],
+        "needs": "r1_4",
+        "after_quest": true
+      }
+    ],
+    "hermeros": [
+      [
+        { "speaker": "hermeros", "mood": "neutral", "text": "I own four floors of this building." },
+        { "speaker": "player", "mood": "neutral", "text": "Which four?" },
+        { "speaker": "hermeros", "mood": "neutral", "text": "The ones that haven't fallen down." }
+      ],
+      [
+        { "speaker": "hermeros", "mood": "neutral", "text": "Admire the ring. Go on. It's gold." },
+        { "speaker": "player", "mood": "neutral", "text": "It's lovely." },
+        { "speaker": "hermeros", "mood": "amused", "text": "I know. I wear it on the hand I count with." }
+      ],
+      [
+        { "speaker": "hermeros", "mood": "neutral", "text": "Mind the step." },
+        { "speaker": "player", "mood": "neutral", "text": "There isn't a step." },
+        { "speaker": "hermeros", "mood": "neutral", "text": "Not yet. I'm charging for it from the first of the month." }
+      ],
+      [
+        { "speaker": "hermeros", "mood": "neutral", "text": "Do you know what I love about money?" },
+        { "speaker": "player", "mood": "neutral", "text": "All of it?" },
+        { "speaker": "hermeros", "mood": "amused", "text": "It doesn't remember where it came from. Neither do I." }
+      ],
+      [
+        { "speaker": "hermeros", "mood": "neutral", "text": "I'm having my ancestors made." },
+        { "speaker": "player", "mood": "neutral", "text": "Made?" },
+        { "speaker": "hermeros", "mood": "neutral", "text": "Wax. Very lifelike. Great-grandfather was a consul." },
+        { "speaker": "player", "mood": "neutral", "text": "Was he?" },
+        { "speaker": "hermeros", "mood": "neutral", "text": "He will be. The man's doing his nose this week." }
+      ],
+      [
+        { "speaker": "hermeros", "mood": "neutral", "text": "Lovely teeth, haven't I?" },
+        { "speaker": "player", "mood": "neutral", "text": "Very white." },
+        { "speaker": "hermeros", "mood": "neutral", "text": "Spanish urine. Rinse morning and night. You can taste the distance." }
+      ],
+      {
+        "lines": [
+          { "speaker": "hermeros", "mood": "neutral", "text": "Look. Grandfather. Wise, isn't he?" },
+          { "speaker": "player", "mood": "neutral", "text": "He looks like you." },
+          { "speaker": "hermeros", "mood": "amused", "text": "Family resemblance. It cost extra." }
+        ],
+        "sets": "r5_2"
+      },
+      {
+        "lines": [
+          { "speaker": "hermeros", "mood": "alarmed", "text": "My ancestors have melted." },
+          { "speaker": "player", "mood": "neutral", "text": "How?" },
+          { "speaker": "hermeros", "mood": "neutral", "text": "I put them in the sun so the neighbours could see." },
+          { "speaker": "hermeros", "mood": "neutral", "text": "Now Great-grandfather is just a consul-shaped puddle." }
+        ],
+        "needs": "r5_3"
+      }
+    ],
+    "fannius": [
+      [
+        { "speaker": "fannius", "mood": "neutral", "text": "I'm not drunk. I'm drinking Greek-style." },
+        { "speaker": "player", "mood": "neutral", "text": "What's Greek-style?" },
+        { "speaker": "fannius", "mood": "neutral", "text": "Philosophy first. Then I fall over. Today I skipped the philosophy." }
+      ],
+      [
+        { "speaker": "fannius", "mood": "neutral", "text": "I'm writing an epigram about the rent man. Two lines." },
+        { "speaker": "fannius", "mood": "neutral", "text": "\"Hermeros, you're rich in rings and land...\"" },
+        { "speaker": "player", "mood": "neutral", "text": "And?" },
+        { "speaker": "fannius", "mood": "neutral", "text": "That's the hard part. The rhyme for \"land\" is filthy." }
+      ],
+      [
+        { "speaker": "fannius", "mood": "neutral", "text": "A cup for every letter of your beloved's name. It's tradition." },
+        { "speaker": "player", "mood": "neutral", "text": "Who's yours?" },
+        { "speaker": "fannius", "mood": "neutral", "text": "Clytemnestra." },
+        { "speaker": "player", "mood": "neutral", "text": "That's a long name." },
+        { "speaker": "fannius", "mood": "amused", "text": "I chose very carefully." }
+      ],
+      [
+        { "speaker": "fannius", "mood": "neutral", "text": "\"Hermeros, your hands are full of gold, your bed...\"" },
+        { "speaker": "player", "mood": "neutral", "text": "Your bed what?" },
+        { "speaker": "fannius", "mood": "neutral", "text": "That's as far as I got. Then I got thirsty." }
+      ],
+      [
+        { "speaker": "fannius", "mood": "neutral", "text": "Cure for a hangover. Two raw owl's eggs." },
+        { "speaker": "player", "mood": "neutral", "text": "Does it work?" },
+        { "speaker": "fannius", "mood": "neutral", "text": "Nobody's ever managed the second one." }
+      ],
+      {
+        "lines": [
+          { "speaker": "fannius", "mood": "neutral", "text": "New version. It's mostly about his feet now." },
+          { "speaker": "player", "mood": "neutral", "text": "Why his feet?" },
+          { "speaker": "fannius", "mood": "neutral", "text": "I've had three cups. Everything's about feet after three." }
+        ],
+        "sets": "r4_3"
+      },
+      [
+        { "speaker": "fannius", "mood": "neutral", "text": "My doctor says I've got too much blood. I'm hot and wet." },
+        { "speaker": "player", "mood": "neutral", "text": "What's the cure?" },
+        { "speaker": "fannius", "mood": "neutral", "text": "Cold baths and no women." },
+        { "speaker": "player", "mood": "neutral", "text": "Are you taking it?" },
+        { "speaker": "fannius", "mood": "amused", "text": "I've found a second doctor." }
+      ],
+      {
+        "lines": [
+          { "speaker": "fannius", "mood": "neutral", "text": "Scaurus made me breathe on him for evidence." },
+          { "speaker": "player", "mood": "neutral", "text": "Did it help?" },
+          { "speaker": "fannius", "mood": "neutral", "text": "He fell over. He's ruled me out." }
+        ],
+        "needs": "r7_3",
+        "sets": "r7_4"
+      },
+      [
+        { "speaker": "fannius", "mood": "neutral", "text": "Stranger. Drinking contest. Neat wine. Loser pays." },
+        { "speaker": "player", "mood": "neutral", "text": "I've got no money." },
+        { "speaker": "fannius", "mood": "neutral", "text": "Then you'd better not lose." },
+        { "speaker": "asellina", "mood": "neutral", "text": "Neat for the barbarian. Watered for the poet." },
+        { "speaker": "fannius", "mood": "alarmed", "text": "Why is mine watered?" },
+        { "speaker": "asellina", "mood": "neutral", "text": "Because I've met you." },
+        { "speaker": "fannius", "mood": "neutral", "text": "Cup three. I feel wonderful. Who are you?" },
+        { "speaker": "player", "mood": "neutral", "text": "We've been drinking together for an hour." },
+        { "speaker": "fannius", "mood": "amused", "text": "Then you're my best friend. Lend me something." },
+        { "speaker": "asellina", "mood": "neutral", "text": "Cup six. He's gone under the table. He drinks better down there." }
+      ],
+      {
+        "lines": [
+          { "speaker": "fannius", "mood": "neutral", "text": "I've been hired to write the posters for the Games." },
+          { "speaker": "player", "mood": "neutral", "text": "What do they say?" },
+          { "speaker": "fannius", "mood": "amused", "text": "Your name, and two lines. They rhyme with \"land\". You'll love it." }
+        ],
+        "after_quest": true,
+        "needs": "r4_4"
+      }
+    ],
+    "lollia": [
+      {
+        "lines": [
+          { "speaker": "lollia", "mood": "neutral", "text": "Mind your head, stranger." },
+          { "speaker": "player", "mood": "neutral", "text": "Why?" },
+          { "speaker": "lollia", "mood": "amused", "text": "That was the warning. You were meant to move during it." }
+        ],
+        "sets": "r3_1"
+      },
+      [
+        { "speaker": "lollia", "mood": "neutral", "text": "You. Trousers. Are you any good with your hands?" },
+        { "speaker": "player", "mood": "neutral", "text": "Depends what for." },
+        { "speaker": "lollia", "mood": "neutral", "text": "Something's dripping upstairs and I'm not dressed to look at it." }
+      ],
+      [
+        { "speaker": "lollia", "mood": "neutral", "text": "Going to the baths, stranger? Women's hours are mornings." },
+        { "speaker": "player", "mood": "neutral", "text": "Not mixed, then?" },
+        { "speaker": "lollia", "mood": "neutral", "text": "Hadrian banned mixed bathing. Then this Emperor banned it again." },
+        { "speaker": "lollia", "mood": "amused", "text": "Nothing gets banned twice unless it's very popular." }
+      ],
+      {
+        "lines": [
+          { "speaker": "lollia", "mood": "neutral", "text": "I hear you're taking me to court." },
+          { "speaker": "player", "mood": "neutral", "text": "Scaurus is." },
+          { "speaker": "lollia", "mood": "neutral", "text": "Come up and we'll settle. I've got wine. And a clean pot." },
+          { "speaker": "player", "mood": "neutral", "text": "How clean?" },
+          { "speaker": "lollia", "mood": "amused", "text": "Cleaner than you." }
+        ],
+        "needs": "r3_2",
+        "sets": "r3_3"
+      },
+      [
+        { "speaker": "lollia", "mood": "neutral", "text": "Ovid says go to the races to meet someone." },
+        { "speaker": "lollia", "mood": "neutral", "text": "Sit close. Brush the dust off their lap." },
+        { "speaker": "player", "mood": "neutral", "text": "What if there's no dust?" },
+        { "speaker": "lollia", "mood": "amused", "text": "Ovid says brush it anyway. Ovid's very wise." }
+      ],
+      {
+        "lines": [
+          { "speaker": "hermeros", "mood": "neutral", "text": "Widow Lollia. Rent's due." },
+          { "speaker": "lollia", "mood": "neutral", "text": "Come up and collect it." },
+          { "speaker": "hermeros", "mood": "neutral", "text": "I collect at the door." },
+          { "speaker": "lollia", "mood": "neutral", "text": "My door's upstairs. So's the wine." },
+          { "speaker": "hermeros", "mood": "neutral", "text": "I don't drink while working." },
+          { "speaker": "lollia", "mood": "amused", "text": "Then stop working." },
+          { "speaker": "hermeros", "mood": "neutral", "text": "Stranger, you're a witness. She's attempting to delay the rent." },
+          { "speaker": "player", "mood": "neutral", "text": "She's offering wine." },
+          { "speaker": "hermeros", "mood": "alarmed", "text": "That's how it starts. Last month I came out with no rings." },
+          { "speaker": "lollia", "mood": "amused", "text": "You came out with a smile, love." }
+        ],
+        "needs": "r3_3"
+      },
+      {
+        "lines": [
+          { "speaker": "lollia", "mood": "neutral", "text": "Mind your head." },
+          { "speaker": "hermeros", "mood": "alarmed", "text": "Do you know who I am?" },
+          { "speaker": "lollia", "mood": "amused", "text": "Yes, love. That's why I didn't wait for you to move." },
+          { "speaker": "scaurus", "mood": "amused", "text": "Double damages. I saw it. At last, a witness." }
+        ],
+        "needs": "r3_4"
+      }
+    ],
+    "ursus": [
+      [
+        { "speaker": "ursus", "mood": "neutral", "text": "Gladiator scrapings. Oil and sweat. Rub it on your face." },
+        { "speaker": "player", "mood": "neutral", "text": "Why would I?" },
+        { "speaker": "ursus", "mood": "neutral", "text": "Makes you irresistible. Senators' wives buy it by the pot." },
+        { "speaker": "player", "mood": "neutral", "text": "Whose sweat is it?" },
+        { "speaker": "ursus", "mood": "amused", "text": "Mine. Scraped this morning. Still warm." }
+      ],
+      [
+        { "speaker": "ursus", "mood": "neutral", "text": "A very important lady once bought a whole pot of me." },
+        { "speaker": "player", "mood": "neutral", "text": "Who?" },
+        { "speaker": "ursus", "mood": "neutral", "text": "I'm not allowed to say. Her husband writes books about staying calm." }
+      ],
+      {
+        "lines": [
+          { "speaker": "ursus", "mood": "neutral", "text": "I hear you're fighting in the Games. I'll train you." },
+          { "speaker": "player", "mood": "neutral", "text": "How much?" },
+          { "speaker": "ursus", "mood": "amused", "text": "Free. I want your sweat. Fresh blood sells." }
+        ],
+        "after_quest": true
+      },
+      {
+        "lines": [
+          { "speaker": "ursus", "mood": "neutral", "text": "First lesson. Flex." },
+          { "speaker": "player", "mood": "neutral", "text": "I am flexing." },
+          { "speaker": "ursus", "mood": "neutral", "text": "Oh. We'll start with the face, then. You can always win the crowd." }
+        ],
+        "after_quest": true,
+        "sets": "r6_4"
+      }
+    ],
+    "fuller": [
+      [
+        { "speaker": "fuller", "mood": "neutral", "text": "Spare a drop for the laundry?" },
+        { "speaker": "player", "mood": "neutral", "text": "Spare a drop of what?" },
+        { "speaker": "fuller", "mood": "neutral", "text": "You know what. Pot's there. Your tunic thanks you." },
+        { "speaker": "player", "mood": "neutral", "text": "I'm wearing a hoodie." },
+        { "speaker": "fuller", "mood": "amused", "text": "Then it's got a lot to thank you for." }
+      ],
+      [
+        { "speaker": "player", "mood": "neutral", "text": "Do you pay tax on that pot?" },
+        { "speaker": "fuller", "mood": "neutral", "text": "Emperor Vespasian's idea. His son said it was disgusting." },
+        { "speaker": "fuller", "mood": "neutral", "text": "Vespasian held a coin under his nose and asked if it smelled." },
+        { "speaker": "fuller", "mood": "neutral", "text": "It doesn't. I've checked. The coins are the only thing round here." }
+      ]
+    ],
+    "doctor": [
+      [
+        { "speaker": "doctor", "mood": "neutral", "text": "Headache? Fox's tongue, tied round the forehead." },
+        { "speaker": "player", "mood": "neutral", "text": "Does it work?" },
+        { "speaker": "doctor", "mood": "neutral", "text": "Not for the fox." }
+      ]
+    ]
+  },
+  "speakers": {
+    "player": "You",
+    "narrator": "",
+    "stranger": "The Stranger",
+    "crispus": "Crispus",
+    "asellina": "Asellina",
+    "scaurus": "Scaurus",
+    "hermeros": "Hermeros",
+    "fannius": "Fannius",
+    "lollia": "Lollia",
+    "ursus": "Ursus",
+    "fuller": "The Fuller",
+    "doctor": "Doctor"
+  },
+  "street_barks": [
+    "Somebody's lost a barbarian.",
+    "Two asses for a loaf. Two! For bread!",
+    "Don't drink from that end of the fountain.",
+    "My mother warned me about trousers.",
+    "Is he still looking at me? He is.",
+    "Lovely day for a riot.",
+    "Mind the bucket. Oh. Too late.",
+    "If the Emperor's a philosopher, who's doing the sums?",
+    "Is that a fish, or is it Crispus?",
+    "Lollia's emptying her pot. Run.",
+    "Fannius rhymed my name with a disease.",
+    "Ursus sold my wife his sweat. She says it works."
+  ],
   "barks_by_tag": {
     "default": "Trousers. In this heat.",
     "glows": "That one's got a lamp with no fire in it. Don't look.",
     "sharp": "Cousin's got one of those. With a spoon.",
     "book": "Somebody's murdered a scroll.",
     "medicine": "Hear that? Purse full of teeth."
+  },
+  "readables": {
+    "graffiti_01": "Scratched on the wall: \"Wall, I'm amazed you haven't fallen down under all this rubbish.\"",
+    "graffiti_02": "Scratched on the wall: \"Gaius was here.\" Underneath: \"Gaius, so was your wife.\"",
+    "graffiti_04": "Painted on the wall: \"Crispus's lamps last a lifetime.\" Underneath, smaller: \"Crispus's?\"",
+    "graffiti_05": "Painted on the wall: \"Vote Hermeros for something. Anything. Paid for by Hermeros.\"",
+    "graffiti_06": "Scratched on the wall: \"Whoever loves, good luck. Whoever stops me loving, two broken legs.\"",
+    "graffiti_07": "Scratched on the wall: \"Asellina waters the wine.\" Other writing underneath: \"Good.\"",
+    "graffiti_08": "Scratched on the wall: \"To the person who stole my sandals at the baths: I know your feet.\"",
+    "graffiti_09": "Scratched on the wall: \"Ursus makes the girls sigh.\" Underneath: \"Ursus wrote this.\"",
+    "graffiti_10": "Scratched on the wall: \"The bath water is a soup. Fannius, stop peeing in it.\""
+  },
+  "ui": {
+    "purse": "%d asses"
   }
 }

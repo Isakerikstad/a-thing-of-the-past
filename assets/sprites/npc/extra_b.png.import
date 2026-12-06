@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cocqxh8tou0b6"
-path="res://.godot/imported/street_placeholder.png-c7ff1686fdc1a82a2340d33949b34521.ctex"
+uid="uid://c0lu7c1ot5dmo"
+path="res://.godot/imported/extra_b.png-8a78e5c6273a5f5c7a775d1c5f4aee3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/street_placeholder.png"
-dest_files=["res://.godot/imported/street_placeholder.png-c7ff1686fdc1a82a2340d33949b34521.ctex"]
+source_file="res://assets/sprites/npc/extra_b.png"
+dest_files=["res://.godot/imported/extra_b.png-8a78e5c6273a5f5c7a775d1c5f4aee3f.ctex"]
 
 [params]
 

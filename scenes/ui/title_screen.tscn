@@ -1,0 +1,68 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/title_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/cut_02/platform.jpg" id="2_bg"]
+[ext_resource type="FontFile" path="res://assets/fonts/cinzel.ttf" id="3_cinzel"]
+[ext_resource type="FontFile" path="res://assets/fonts/eb_garamond.ttf" id="4_garamond"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("3_cinzel")
+font_size = 40
+font_color = Color(0.9216, 0.7843, 0.451, 1)
+shadow_size = 4
+shadow_color = Color(0.1176, 0.0784, 0.098, 0.8)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub"]
+font = ExtResource("4_garamond")
+font_size = 20
+font_color = Color(0.9569, 0.9137, 0.8157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_press"]
+font = ExtResource("4_garamond")
+font_size = 16
+font_color = Color(0.3098, 0.8196, 0.7725, 1)
+
+[node name="TitleScreen" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+modulate = Color(0.45, 0.42, 0.45, 1)
+layout_mode = 0
+offset_left = -64.0
+offset_top = -36.0
+offset_right = 704.0
+offset_bottom = 396.0
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_top = 96.0
+offset_right = 640.0
+offset_bottom = 150.0
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 0
+offset_top = 152.0
+offset_right = 640.0
+offset_bottom = 180.0
+label_settings = SubResource("LabelSettings_sub")
+horizontal_alignment = 1
+
+[node name="PressStart" type="Label" parent="."]
+layout_mode = 0
+offset_top = 260.0
+offset_right = 640.0
+offset_bottom = 284.0
+label_settings = SubResource("LabelSettings_press")
+horizontal_alignment = 1

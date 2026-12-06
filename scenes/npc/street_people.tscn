@@ -1,0 +1,125 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scenes/npc/street_people.gd" id="1_people"]
+[ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="2_npc"]
+[ext_resource type="PackedScene" path="res://scenes/npc/walker.tscn" id="3_walker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/crispus.png" id="4_crispus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/asellina.png" id="5_asellina"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/scaurus.png" id="6_scaurus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/hermeros.png" id="7_hermeros"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_b.png" id="8_extra_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_c.png" id="9_extra_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_d.png" id="10_extra_d"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/fannius.png" id="11_fannius"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/lollia.png" id="12_lollia"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/ursus.png" id="13_ursus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/fuller.png" id="14_fuller"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/doctor.png" id="15_doctor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/graffiti.png" id="16_graffiti"]
+
+[node name="StreetPeople" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_people")
+
+[node name="Asellina" parent="." instance=ExtResource("2_npc")]
+position = Vector2(120, 116)
+npc_id = "asellina"
+texture = ExtResource("5_asellina")
+
+[node name="Crispus" parent="." instance=ExtResource("2_npc")]
+position = Vector2(256, 116)
+npc_id = "crispus"
+texture = ExtResource("4_crispus")
+
+[node name="Scaurus" parent="." instance=ExtResource("2_npc")]
+position = Vector2(600, 116)
+npc_id = "scaurus"
+texture = ExtResource("6_scaurus")
+
+[node name="Hermeros" parent="." instance=ExtResource("2_npc")]
+position = Vector2(680, 116)
+npc_id = "hermeros"
+texture = ExtResource("7_hermeros")
+
+[node name="Walker1" parent="." instance=ExtResource("3_walker")]
+position = Vector2(200, 210)
+texture = ExtResource("8_extra_b")
+
+[node name="Walker2" parent="." instance=ExtResource("3_walker")]
+position = Vector2(560, 250)
+texture = ExtResource("9_extra_c")
+
+[node name="Walker3" parent="." instance=ExtResource("3_walker")]
+position = Vector2(800, 170)
+texture = ExtResource("10_extra_d")
+
+[node name="Fannius" parent="." instance=ExtResource("2_npc")]
+position = Vector2(96, 236)
+npc_id = "fannius"
+texture = ExtResource("11_fannius")
+
+[node name="Lollia" parent="." instance=ExtResource("2_npc")]
+position = Vector2(296, 236)
+npc_id = "lollia"
+texture = ExtResource("12_lollia")
+
+[node name="Ursus" parent="." instance=ExtResource("2_npc")]
+position = Vector2(820, 434)
+npc_id = "ursus"
+texture = ExtResource("13_ursus")
+
+[node name="Fuller" parent="." instance=ExtResource("2_npc")]
+position = Vector2(1072, 236)
+npc_id = "fuller"
+texture = ExtResource("14_fuller")
+
+[node name="Doctor" parent="." instance=ExtResource("2_npc")]
+position = Vector2(900, 464)
+npc_id = "doctor"
+texture = ExtResource("15_doctor")
+
+[node name="Graffiti01" parent="." instance=ExtResource("2_npc")]
+position = Vector2(40, 212)
+npc_id = "graffiti_01"
+texture = ExtResource("16_graffiti")
+
+[node name="Graffiti02" parent="." instance=ExtResource("2_npc")]
+position = Vector2(608, 212)
+npc_id = "graffiti_02"
+texture = ExtResource("16_graffiti")
+
+[node name="Graffiti04" parent="." instance=ExtResource("2_npc")]
+position = Vector2(448, 212)
+npc_id = "graffiti_04"
+texture = ExtResource("16_graffiti")
+
+[node name="Graffiti05" parent="." instance=ExtResource("2_npc")]
+position = Vector2(1248, 212)
+npc_id = "graffiti_05"
+texture = ExtResource("16_graffiti")
+
+[node name="Graffiti06" parent="." instance=ExtResource("2_npc")]
+position = Vector2(544, 212)
+npc_id = "graffiti_06"
+texture = ExtResource("16_graffiti")
+
+[node name="Graffiti07" parent="." instance=ExtResource("2_npc")]
+position = Vector2(232, 212)
+npc_id = "graffiti_07"
+texture = ExtResource("16_graffiti")
+
+[node name="Graffiti08" parent="." instance=ExtResource("2_npc")]
+position = Vector2(1504, 212)
+npc_id = "graffiti_08"
+texture = ExtResource("16_graffiti")
+
+[node name="Graffiti09" parent="." instance=ExtResource("2_npc")]
+position = Vector2(736, 212)
+npc_id = "graffiti_09"
+texture = ExtResource("16_graffiti")
+
+[node name="Graffiti10" parent="." instance=ExtResource("2_npc")]
+position = Vector2(1152, 212)
+npc_id = "graffiti_10"
+texture = ExtResource("16_graffiti")

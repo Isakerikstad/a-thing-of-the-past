@@ -1,0 +1,142 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scenes/cutaways/cut_01_stranger.gd" id="1_script"]
+[ext_resource type="Script" path="res://scenes/cutaways/cutaway_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://scenes/cutaways/cutaway_layer.gd" id="3_layer"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/cut_01/hall.jpg" id="4_hall"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/cut_01/train.png" id="5_train"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/portraits/stranger_neutral.png" id="6_stranger"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/cut_01/bench.png" id="7_bench"]
+[ext_resource type="PackedScene" path="res://scenes/cutaways/cutaway_text_box.tscn" id="8_box"]
+[ext_resource type="FontFile" path="res://assets/fonts/cinzel.ttf" id="9_cinzel"]
+[ext_resource type="FontFile" path="res://assets/fonts/eb_garamond.ttf" id="10_garamond"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sign"]
+font_size = 30
+font_color = Color(0.949, 0.6627, 0.2314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choice"]
+bg_color = Color(0.1176, 0.0784, 0.098, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6039, 0.4157, 0.1412, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_heading"]
+font = ExtResource("9_cinzel")
+font_size = 16
+font_color = Color(0.9216, 0.7843, 0.451, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_desc"]
+font = ExtResource("10_garamond")
+font_size = 16
+font_color = Color(0.8627, 0.7804, 0.6275, 1)
+line_spacing = -3.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font = ExtResource("10_garamond")
+font_size = 16
+font_color = Color(0.5333, 0.5373, 0.5725, 1)
+
+[node name="Cut01Stranger" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Stage" type="Node2D" parent="."]
+script = ExtResource("2_stage")
+
+[node name="Hall" type="Sprite2D" parent="Stage"]
+position = Vector2(320, 180)
+scale = Vector2(0.3334, 0.3334)
+texture = ExtResource("4_hall")
+script = ExtResource("3_layer")
+parallax = 0.1
+
+[node name="Train" type="Sprite2D" parent="Stage"]
+position = Vector2(320, 180)
+scale = Vector2(0.3334, 0.3334)
+texture = ExtResource("5_train")
+script = ExtResource("3_layer")
+parallax = 0.6
+
+[node name="Sign" type="Label" parent="Stage/Train"]
+offset_left = -172.0
+offset_top = 36.0
+offset_right = 188.0
+offset_bottom = 78.0
+label_settings = SubResource("LabelSettings_sign")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stranger" type="Sprite2D" parent="Stage"]
+position = Vector2(470, 214)
+scale = Vector2(0.3334, 0.3334)
+texture = ExtResource("6_stranger")
+script = ExtResource("3_layer")
+
+[node name="Bench" type="Sprite2D" parent="Stage"]
+position = Vector2(320, 180)
+scale = Vector2(0.3334, 0.3334)
+texture = ExtResource("7_bench")
+script = ExtResource("3_layer")
+parallax = 1.5
+
+[node name="ChoicePanel" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 40.0
+offset_right = 290.0
+offset_bottom = 250.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_choice")
+
+[node name="Heading" type="Label" parent="ChoicePanel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 258.0
+offset_bottom = 28.0
+label_settings = SubResource("LabelSettings_heading")
+
+[node name="Options" type="VBoxContainer" parent="ChoicePanel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 32.0
+offset_right = 258.0
+offset_bottom = 120.0
+theme_override_constants/separation = 0
+
+[node name="Description" type="Label" parent="ChoicePanel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 124.0
+offset_right = 258.0
+offset_bottom = 184.0
+label_settings = SubResource("LabelSettings_desc")
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="ChoicePanel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 184.0
+offset_right = 258.0
+offset_bottom = 206.0
+label_settings = SubResource("LabelSettings_hint")
+
+[node name="TextBox" parent="." instance=ExtResource("8_box")]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 264.0
+offset_right = 620.0
+offset_bottom = 348.0

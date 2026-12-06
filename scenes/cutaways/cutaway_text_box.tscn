@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/cutaways/cutaway_text_box.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/fonts/cinzel.ttf" id="2_cinzel"]
+[ext_resource type="FontFile" path="res://assets/fonts/eb_garamond.ttf" id="3_garamond"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
+bg_color = Color(0.1176, 0.0784, 0.098, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6039, 0.4157, 0.1412, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_name"]
+font = ExtResource("2_cinzel")
+font_size = 16
+font_color = Color(0.9216, 0.7843, 0.451, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_text"]
+font = ExtResource("3_garamond")
+font_size = 18
+font_color = Color(0.9569, 0.9137, 0.8157, 1)
+line_spacing = -2.0
+
+[node name="CutawayTextBox" type="Panel"]
+offset_left = 20.0
+offset_top = 264.0
+offset_right = 620.0
+offset_bottom = 348.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_box")
+script = ExtResource("1_script")
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 3.0
+offset_right = 588.0
+offset_bottom = 25.0
+label_settings = SubResource("LabelSettings_name")
+
+[node name="TextLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 25.0
+offset_right = 588.0
+offset_bottom = 80.0
+label_settings = SubResource("LabelSettings_text")
+autowrap_mode = 3

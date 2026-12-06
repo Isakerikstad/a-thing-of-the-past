@@ -115,10 +115,14 @@ FRIENDS, ROMANCE AND SEX (after the first version)
 
 === 3. GAMEPLAY ===
 
-MOVE: walk 60 px/s, run 120. Four directions, vertical wins. Instant stop.
+MOVE: walk 90 px/s, run 160. Four directions, vertical wins. Instant stop.
 INTERACT: ray 20 px ahead. Teal "E" over the NPC. Press to talk.
-EXTRAS: walk 30 px/s; mutter one line for 3 s when you pass within 32 px
-  (backbone.json barks_by_tag, using the item's first tag).
+EXTRAS: walk 30 px/s back and forth; mutter one line for 3 s when you pass
+  within 32 px, then wait 10 s. Half the time a backbone.json street_bark,
+  else barks_by_tag using the item's first tag.
+TALK: first talk plays npc_default, then each open npc_chat not heard yet,
+  then cycles. A chat may be {"lines", "needs", "sets", "item",
+  "after_quest"}: flags chain runner episodes across NPCs.
 TEXT BOX: 600x84 at (20, 264). 45 letters/s. Press to finish the line,
   press again for the next.
 INVENTORY: one item, never used up. Purse counted in asses (int). Gain

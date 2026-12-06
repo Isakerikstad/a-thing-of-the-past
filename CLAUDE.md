@@ -3,7 +3,7 @@
 Funny historical RPG set in Rome, AD 175. Godot 4.7.2, GDScript, 2D only.
 Pixel-art world that turns into painted cutaways.
 
-**Current milestone: M1 (not started).** Update this line when one is done.
+**Current milestone: M4 Quest done (text boxes; M3 Data done too). Next: M5.** Update this line when one is done.
 
 ## Talking to the developer
 - Solo beginner. Simple, short, plain answers.
@@ -19,6 +19,7 @@ Pixel-art world that turns into painted cutaways.
 | Dialogue | `game-design-bible.txt` part 2 |
 | Gameplay numbers, quest | `game-design-bible.txt` part 3 |
 | Roman facts | `game-design-bible.txt` part 4 |
+| Funny skits for dialogue | `skits.txt` |
 
 Never build from `game-ideas.txt` unasked. Keep these docs short: replace text, don't pile it on.
 
