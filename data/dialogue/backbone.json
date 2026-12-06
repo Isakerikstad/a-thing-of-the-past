@@ -36,6 +36,93 @@
     "asellina": { "speaker": "asellina", "mood": "neutral", "text": "The Emperor says suffering is all in the mind. He's not had the stew." },
     "scaurus": { "speaker": "scaurus", "mood": "neutral", "text": "Complaints go in the pot. The pot goes in the river." }
   },
+  "npc_chat": {
+    "crispus": [
+    [
+      { "speaker": "crispus", "mood": "neutral", "text": "Lamp? Gladiator on it. Very popular with people who like feet." },
+      { "speaker": "player", "mood": "neutral", "text": "He's got two left feet." },
+      { "speaker": "crispus", "mood": "amused", "text": "So he can't run away. That's the joke. People love it." }
+    ],
+    [
+      { "speaker": "crispus", "mood": "alarmed", "text": "Don't lean on the stall. You're on the fish." },
+      { "speaker": "player", "mood": "neutral", "text": "What fish?" },
+      { "speaker": "crispus", "mood": "neutral", "text": "My savings." }
+    ],
+    [
+      { "speaker": "crispus", "mood": "neutral", "text": "Whose are you, stranger?" },
+      { "speaker": "player", "mood": "neutral", "text": "Nobody's." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "Keep your voice down. They'll tax it." }
+    ]
+    ],
+    "asellina": [
+    [
+      { "speaker": "asellina", "mood": "neutral", "text": "Wine's one as. The good wine's one as too, but I look at you nicely." },
+      { "speaker": "player", "mood": "neutral", "text": "Can I have the good wine?" },
+      { "speaker": "asellina", "mood": "amused", "text": "I'm looking at you nicely now, love. That's it." }
+    ],
+    [
+      { "speaker": "player", "mood": "neutral", "text": "Can I sit here?" },
+      { "speaker": "asellina", "mood": "neutral", "text": "Not that stool. That's Gaius's." },
+      { "speaker": "player", "mood": "neutral", "text": "There's nobody on it." },
+      { "speaker": "asellina", "mood": "neutral", "text": "He nipped out in March. He's still got a tab." }
+    ],
+    [
+      { "speaker": "asellina", "mood": "neutral", "text": "Trousers. Brave." },
+      { "speaker": "player", "mood": "neutral", "text": "Is that a problem?" },
+      { "speaker": "asellina", "mood": "amused", "text": "Not for me. I'm not the one at war with them." }
+    ]
+    ],
+    "scaurus": [
+    [
+      { "speaker": "scaurus", "mood": "neutral", "text": "You're standing in the complaints queue." },
+      { "speaker": "player", "mood": "neutral", "text": "There's nobody else in it." },
+      { "speaker": "scaurus", "mood": "neutral", "text": "Then you're doing very well." }
+    ],
+    [
+      { "speaker": "scaurus", "mood": "neutral", "text": "Is your tunic split down the middle?" },
+      { "speaker": "player", "mood": "neutral", "text": "They're trousers." },
+      { "speaker": "scaurus", "mood": "alarmed", "text": "I'll need that in writing. Then I'll need it burned." }
+    ],
+    [
+      { "speaker": "scaurus", "mood": "neutral", "text": "Weights and measures. Have you got any weights?" },
+      { "speaker": "player", "mood": "neutral", "text": "No." },
+      { "speaker": "scaurus", "mood": "neutral", "text": "Measures?" },
+      { "speaker": "player", "mood": "neutral", "text": "No." },
+      { "speaker": "scaurus", "mood": "amused", "text": "Lovely. Easiest inspection all week." }
+    ]
+    ],
+    "hermeros": [
+    [
+      { "speaker": "hermeros", "mood": "neutral", "text": "I own four floors of this building." },
+      { "speaker": "player", "mood": "neutral", "text": "Which four?" },
+      { "speaker": "hermeros", "mood": "neutral", "text": "The ones that haven't fallen down." }
+    ],
+    [
+      { "speaker": "hermeros", "mood": "neutral", "text": "Admire the ring. Go on. It's gold." },
+      { "speaker": "player", "mood": "neutral", "text": "It's lovely." },
+      { "speaker": "hermeros", "mood": "amused", "text": "I know. I wear it on the hand I count with." }
+    ],
+    [
+      { "speaker": "hermeros", "mood": "neutral", "text": "Mind the step." },
+      { "speaker": "player", "mood": "neutral", "text": "There isn't a step." },
+      { "speaker": "hermeros", "mood": "neutral", "text": "Not yet. I'm charging for it from the first of the month." }
+    ]
+    ]
+  },
+  "speakers": {
+    "player": "You", "narrator": "", "stranger": "The Stranger",
+    "crispus": "Crispus", "asellina": "Asellina", "scaurus": "Scaurus", "hermeros": "Hermeros"
+  },
+  "street_barks": [
+    "Somebody's lost a barbarian.",
+    "Two asses for a loaf. Two! For bread!",
+    "Don't drink from that end of the fountain.",
+    "My mother warned me about trousers.",
+    "Is he still looking at me? He is.",
+    "Lovely day for a riot.",
+    "Mind the bucket. Oh. Too late.",
+    "If the Emperor's a philosopher, who's doing the sums?"
+  ],
   "barks_by_tag": {
     "default": "Trousers. In this heat.",
     "glows": "That one's got a lamp with no fire in it. Don't look.",
