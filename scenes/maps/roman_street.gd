@@ -7,6 +7,7 @@ extends Node2D
 
 const TILE_SIZE: int = 16
 const STREET_PEOPLE_PATH: String = "res://scenes/npc/street_people.tscn"
+const STREET_LIFE_PATH: String = "res://scenes/maps/street_life.tscn"
 
 @onready var _ground: TileMapLayer = $Ground
 @onready var _walls: TileMapLayer = $Walls
@@ -19,6 +20,11 @@ func _ready() -> void:
 	if ResourceLoader.exists(STREET_PEOPLE_PATH):
 		var people_scene: PackedScene = load(STREET_PEOPLE_PATH)
 		_entities.add_child(people_scene.instantiate())
+	if ResourceLoader.exists(STREET_LIFE_PATH):
+		var life_scene: PackedScene = load(STREET_LIFE_PATH)
+		var life: Node2D = life_scene.instantiate()
+		_entities.add_child(life)
+		life.set_area(get_pixel_rect())
 
 
 func get_spawn_position() -> Vector2:

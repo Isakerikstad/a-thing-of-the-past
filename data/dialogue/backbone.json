@@ -613,6 +613,17 @@
     "book": "Somebody's murdered a scroll.",
     "medicine": "Hear that? Purse full of teeth."
   },
+  "overheard": {
+    "crispus": ["Lamps! Gladiator on every one! Some have two!", "Four sestertii and a fish. The fish is going off.", "They're not left feet. They're spare right feet."],
+    "asellina": ["Whose sandal is this? It's in the stew now.", "Mind the step. It's new. Well, it's newer.", "Wine! Some of it's from grapes!"],
+    "scaurus": ["Next. No, you were next before. Now you're after.", "That's a complaint. I need it written, out loud.", "Rule four. Nobody has ever read rule four."],
+    "hermeros": ["Rent. What a lovely word. Rent.", "Eleven rings. Twelve would be vulgar.", "Late is a kind of owing, you know."],
+    "fannius": ["There once was a man from Ostia. No. Nothing.", "Lollia. Rhymes with nothing. Like her rent.", "A poem a day. A cup a poem. Busy day."],
+    "lollia": ["Pot coming down! That was the warning.", "Fannius, I can hear you rhyming.", "Nice day for washing. Nice day for spitting."],
+    "ursus": ["Gladiator sweat! Scraped this morning! Two asses!", "Real arena sweat. Smells of sand. And me.", "Don't touch the arms. Two asses to touch the arms."],
+    "fuller": ["Fill the pot! Every drop helps the washing!", "Who keeps putting wine in the pot?", "White tunics by the Kalends. Don't ask how."],
+    "doctor": ["Teeth pulled! Most of them put back!", "Fox fat for the knees. Fox not included.", "Two cures left. Both for the head. Not yours."]
+  },
   "readables": {
     "graffiti_01": "Scratched on the wall: \"Wall, I'm amazed you haven't fallen down under all this rubbish.\"",
     "graffiti_02": "Scratched on the wall: \"Gaius was here.\" Underneath: \"Gaius, so was your wife.\"",

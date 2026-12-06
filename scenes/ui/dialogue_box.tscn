@@ -41,3 +41,9 @@ size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.956863, 0.913725, 0.815686, 1)
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
+
+[node name="Arrow" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(586, 74)
+color = Color(0.921569, 0.784314, 0.45098, 1)
+polygon = PackedVector2Array(-4, -3, 4, -3, 0, 2)

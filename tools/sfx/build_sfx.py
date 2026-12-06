@@ -1,0 +1,201 @@
+"""Make the game's placeholder sounds from maths (no recordings needed).
+
+Run from the project root:  python3 tools/sfx/build_sfx.py
+Writes assets/sfx/*.wav (mono, 22050 Hz, 16 bit). Seeded, so a rerun gives
+the same files. Needs Python 3 and numpy. Replace with real sounds in M7.
+"""
+import os
+import wave
+
+import numpy as np
+
+RATE = 22050
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT, "assets", "sfx")
+rng = np.random.default_rng(175)
+
+
+def t(seconds):
+	return np.arange(int(seconds * RATE)) / RATE
+
+
+def lowpass(x, cutoff):
+	a = np.exp(-2.0 * np.pi * cutoff / RATE)
+	y = np.zeros_like(x)
+	acc = 0.0
+	for i, v in enumerate(x):
+		acc = (1 - a) * v + a * acc
+		y[i] = acc
+	return y
+
+
+def bandpass(x, low, high):
+	return lowpass(x, high) - lowpass(x, low)
+
+
+def env(n, attack, decay):
+	"""Fast attack, exponential decay, in seconds."""
+	tt = np.arange(n) / RATE
+	a = np.clip(tt / max(attack, 1e-4), 0, 1)
+	return a * np.exp(-tt / decay)
+
+
+def pluck(freq, seconds, damp=0.996):
+	"""Karplus-Strong string: sounds like a lyre."""
+	period = int(RATE / freq)
+	buf = rng.uniform(-1, 1, period)
+	out = np.zeros(int(seconds * RATE))
+	for i in range(len(out)):
+		j = i % period
+		nxt = buf[(i + 1) % period]
+		out[i] = buf[j]
+		buf[j] = damp * 0.5 * (buf[j] + nxt)
+	return out
+
+
+def loop_fade(x, seconds=0.5):
+	"""Make a loop seamless by cross-fading its tail into its head."""
+	n = int(seconds * RATE)
+	head, tail = x[:n].copy(), x[-n:]
+	ramp = np.linspace(0, 1, n)
+	x = x[:-n].copy()
+	x[:n] = head * ramp + tail * (1 - ramp)
+	return x
+
+
+def save(name, x, peak=0.8):
+	x = x / (np.max(np.abs(x)) + 1e-9) * peak
+	data = (np.clip(x, -1, 1) * 32767).astype("<i2").tobytes()
+	os.makedirs(OUT, exist_ok=True)
+	with wave.open(os.path.join(OUT, name + ".wav"), "wb") as w:
+		w.setnchannels(1)
+		w.setsampwidth(2)
+		w.setframerate(RATE)
+		w.writeframes(data)
+	print("wrote", name)
+
+
+def talk_blip():
+	tt = t(0.055)
+	tone = np.sign(np.sin(2 * np.pi * 330 * tt)) * 0.5 + np.sin(2 * np.pi * 660 * tt) * 0.5
+	return lowpass(tone, 2400) * env(len(tt), 0.003, 0.025)
+
+
+def step(seed):
+	local = np.random.default_rng(seed)
+	tt = t(0.09)
+	noise = bandpass(local.uniform(-1, 1, len(tt)), 300, 2200 + seed * 300)
+	thump = np.sin(2 * np.pi * (110 + seed * 12) * tt) * 0.6
+	return (noise + thump) * env(len(tt), 0.002, 0.018)
+
+
+def box_open():
+	tt = t(0.16)
+	sweep = np.sin(2 * np.pi * (180 - 400 * tt) * tt)
+	noise = lowpass(rng.uniform(-1, 1, len(tt)), 900) * 0.6
+	return (sweep + noise) * env(len(tt), 0.01, 0.05)
+
+
+def tick():
+	tt = t(0.03)
+	return np.sin(2 * np.pi * 1500 * tt) * env(len(tt), 0.001, 0.006)
+
+
+def pop():
+	tt = t(0.12)
+	freq = 500 + 900 * tt / 0.12
+	return np.sin(2 * np.pi * np.cumsum(freq) / RATE) * env(len(tt), 0.004, 0.04)
+
+
+def coin():
+	out = np.zeros(int(0.55 * RATE))
+	for k, start in enumerate([0.0, 0.07, 0.15]):
+		tt = t(0.4)
+		f = 2300 + k * 260
+		ring = np.sin(2 * np.pi * f * tt) + 0.6 * np.sin(2 * np.pi * f * 2.76 * tt)
+		s = int(start * RATE)
+		out[s:s + len(tt)] += ring * env(len(tt), 0.001, 0.08)
+	return out
+
+
+def chime():
+	"""Two lyre notes going up: something changed in the quest."""
+	out = np.zeros(int(1.4 * RATE))
+	for start, freq in [(0.0, 392.0), (0.16, 587.3)]:
+		note = pluck(freq, 1.2)
+		s = int(start * RATE)
+		out[s:s + len(note)] += note
+	return lowpass(out, 3500)
+
+
+def flap():
+	tt = t(0.6)
+	beats = (np.sin(2 * np.pi * 17 * tt) > 0.2).astype(float)
+	noise = bandpass(rng.uniform(-1, 1, len(tt)), 400, 3000)
+	fade = np.exp(-tt / 0.3)
+	return noise * lowpass(beats, 120) * fade
+
+
+def coo():
+	tt = t(0.7)
+	vib = 330 + 25 * np.sin(2 * np.pi * 6 * tt) - 60 * tt
+	tone = np.sin(2 * np.pi * np.cumsum(vib) / RATE)
+	shape = np.sin(np.pi * np.clip(tt / 0.7, 0, 1)) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 3 * tt))
+	return lowpass(tone * shape, 900)
+
+
+def fountain_loop():
+	tt = t(4.5)
+	water = bandpass(rng.uniform(-1, 1, len(tt)), 500, 4500) * 0.5
+	for _ in range(90):
+		s = rng.integers(0, len(tt) - 2000)
+		f = rng.uniform(600, 1600)
+		d = t(0.04)
+		chirp = np.sin(2 * np.pi * np.cumsum(f + 3000 * d) / RATE) * env(len(d), 0.002, 0.012)
+		water[s:s + len(d)] += chirp * rng.uniform(0.1, 0.35)
+	return loop_fade(water)
+
+
+def street_loop():
+	"""Distant crowd: murmur, a hammer far off, the odd swallow."""
+	seconds = 16.0
+	tt = t(seconds)
+	murmur = np.zeros(len(tt))
+	for voice in range(7):
+		syll = rng.uniform(3, 6)
+		gate = (np.sin(2 * np.pi * syll * tt + rng.uniform(0, 6)) + np.sin(2 * np.pi * 0.3 * tt * (voice + 1))) > 0.6
+		voiced = bandpass(rng.uniform(-1, 1, len(tt)), 180 + voice * 40, 900)
+		murmur += voiced * lowpass(gate.astype(float), 18)
+	murmur *= 0.5
+	for start in np.arange(1.2, seconds - 1, 2.9):
+		for k in range(3):
+			s = int((start + k * 0.42) * RATE)
+			d = t(0.12)
+			knock = np.sin(2 * np.pi * 240 * d) * env(len(d), 0.001, 0.02)
+			murmur[s:s + len(d)] += knock * 0.18
+	for start in [3.3, 9.8, 13.1]:
+		s = int(start * RATE)
+		d = t(0.18)
+		f = 4200 + 900 * np.sin(2 * np.pi * 14 * d)
+		tweet = np.sin(2 * np.pi * np.cumsum(f) / RATE) * env(len(d), 0.01, 0.05)
+		murmur[s:s + len(d)] += tweet * 0.12
+	return loop_fade(lowpass(murmur, 2500), 1.0)
+
+
+def main():
+	save("talk_blip", talk_blip(), 0.6)
+	for i in range(3):
+		save("step_%d" % (i + 1), step(i), 0.5)
+	save("box_open", box_open(), 0.5)
+	save("tick", tick(), 0.3)
+	save("pop", pop(), 0.5)
+	save("coin", coin(), 0.6)
+	save("chime", chime(), 0.6)
+	save("flap", flap(), 0.6)
+	save("coo", coo(), 0.4)
+	save("fountain_loop", fountain_loop(), 0.5)
+	save("street_loop", street_loop(), 0.5)
+
+
+if __name__ == "__main__":
+	main()

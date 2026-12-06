@@ -1,25 +1,18 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scenes/npc/walker.gd" id="1_walker"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_a.png" id="2_tex"]
+[ext_resource type="Script" path="res://scenes/npc/body_motion.gd" id="3_motion"]
+[ext_resource type="PackedScene" path="res://scenes/ui/speech_bubble.tscn" id="4_bubble"]
 
 [node name="Walker" type="Node2D"]
 script = ExtResource("1_walker")
+
+[node name="Motion" type="Node2D" parent="."]
+script = ExtResource("3_motion")
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
 offset = Vector2(0, -12)
 
-[node name="Bark" type="Label" parent="."]
-z_index = 10
-offset_left = -70.0
-offset_top = -52.0
-offset_right = 70.0
-offset_bottom = -26.0
-theme_override_colors/font_color = Color(0.956863, 0.913725, 0.815686, 1)
-theme_override_colors/font_outline_color = Color(0.117647, 0.0784314, 0.0980392, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
-vertical_alignment = 2
-autowrap_mode = 3
+[node name="Bubble" parent="." instance=ExtResource("4_bubble")]
