@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/maps/roman_street.gd" id="1_i4j8n"]
 [ext_resource type="TileSet" path="res://assets/tilesets/street_placeholder.tres" id="2_l5udf"]
+[ext_resource type="PackedScene" path="res://scenes/npc/street_people.tscn" id="3_people"]
 
 [node name="RomanStreet" type="Node2D" unique_id=449932281]
 script = ExtResource("1_i4j8n")
@@ -16,6 +17,8 @@ tile_set = ExtResource("2_l5udf")
 
 [node name="Entities" type="Node2D" parent="." unique_id=195782876]
 y_sort_enabled = true
+
+[node name="StreetPeople" parent="Entities" instance=ExtResource("3_people")]
 
 [node name="Overhead" type="TileMapLayer" parent="." unique_id=334909239]
 tile_set = ExtResource("2_l5udf")
