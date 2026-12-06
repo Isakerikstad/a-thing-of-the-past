@@ -7,6 +7,8 @@ Writes:
   scenes/maps/roman_street.tscn               (Onion Street)
   scenes/maps/argiletum.tscn                  (the booksellers' street, argiletum.py)
   scenes/maps/tavern.tscn, lamp_shop.tscn     (rooms, interiors.py)
+  scenes/maps/forum.tscn                      (the Forum, forum.py)
+  assets/sprites/npc/<forum people>.png       (forum_people.py)
   tools/onion_street/preview*.png             (pictures of the whole maps)
 Needs Python 3 and Pillow. Everything is seeded, so a rerun gives the same map.
 """
@@ -25,6 +27,8 @@ import overhead
 import mapkit
 import argiletum
 import interiors
+import forum
+import forum_people
 
 SCRIPT_UID = "uid://dn4winmvo7dvn"
 
@@ -70,6 +74,8 @@ def main() -> None:
 	build_onion_street()
 	argiletum.build()
 	interiors.build()
+	forum_people.build()
+	forum.build()
 	print("done")
 
 
