@@ -20,15 +20,16 @@ The player is 23, from today, a man or woman (looks only). Romans say
   3 cut_01     he asks the question; pick an item
   4 cut_02     movie: departure board flips back to AD 175,
                "ROMA. DELAYED.", a train roars past
-  5 cut_03     Roman street (60x20 tiles). You land in Crispus's lamp
+  5 cut_03     Roman street (100x48 tiles). You land in Crispus's lamp
 			   stall. He sees your item and gives the quest.
   6 Errand     walk to the target NPC; passers-by comment; cut_04
   7 Return     tell Crispus, in a normal text box
   8 cut_05     movie: wall at dusk. Crispus has signed you up for the
 			   Games. Your name is painted up. Cut to title.
 
-Street, west to east: Asellina's tavern, Crispus's stall, fountain,
-shrine with Scaurus, Hermeros's door.
+Street, west to east: Asellina's tavern, Crispus's stall, a square with
+the fountain and Scaurus's shrine, Hermeros's door. A back lane runs
+behind. The map is painted by tools/onion_street/build.py.
 
 The problem, every time: Crispus bought 200 gladiator lamps with two left
 feet. Rent is due: 60 sestertii. He has 4, and a fish.

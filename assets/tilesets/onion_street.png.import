@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cocqxh8tou0b6"
-path="res://.godot/imported/street_placeholder.png-c7ff1686fdc1a82a2340d33949b34521.ctex"
+uid="uid://c5bw7rhot5tem"
+path="res://.godot/imported/onion_street.png-f2566047db17103ecc2d8b7913a761c0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/street_placeholder.png"
-dest_files=["res://.godot/imported/street_placeholder.png-c7ff1686fdc1a82a2340d33949b34521.ctex"]
+source_file="res://assets/tilesets/onion_street.png"
+dest_files=["res://.godot/imported/onion_street.png-f2566047db17103ecc2d8b7913a761c0.ctex"]
 
 [params]
 
