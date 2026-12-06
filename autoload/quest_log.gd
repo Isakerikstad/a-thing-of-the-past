@@ -1,6 +1,7 @@
 # res://autoload/quest_log.gd
 extends Node
 ## The rent_day quest. Moves forward only. reset() at the title.
+## Once it is complete, the home quests (scripts/home_quest.gd) take over.
 
 signal changed(state: State)
 
@@ -12,16 +13,20 @@ const REWARD_ASSES: int = 224
 var state: State = State.NOT_STARTED
 var purse_asses: int = 0
 var _pending: String = ""
+var _home: HomeQuest = HomeQuest.new()
 
 
 func _ready() -> void:
 	Events.dialogue_finished.connect(_on_dialogue_finished)
+	Events.map_entered.connect(_on_map_entered)
+	_home.changed.connect(func() -> void: changed.emit(state))
 
 
 func reset() -> void:
 	state = State.NOT_STARTED
 	purse_asses = 0
 	_pending = ""
+	_home.reset()
 	GameState.flags.clear()
 	DataStore.reset_talks()
 	changed.emit(state)
@@ -36,6 +41,10 @@ func advance() -> void:
 
 ## What an NPC says now. Quest talks win; otherwise their own chat.
 func lines_for(npc_id: String) -> Array:
+	if state == State.COMPLETE:
+		var home_lines: Array = _home.lines_for(npc_id)
+		if not home_lines.is_empty():
+			return home_lines
 	if npc_id == "crispus":
 		return _crispus_lines()
 	if npc_id == target_npc_id() and state == State.GO:
@@ -74,6 +83,7 @@ func _ending_lines() -> Array:
 
 
 func _on_dialogue_finished() -> void:
+	_home.on_dialogue_finished()
 	var step: String = _pending
 	_pending = ""
 	match step:
@@ -105,7 +115,26 @@ func objective() -> String:
 			return "%s\n%s" % [quest.get("title", ""), quest.get("objective_go", "")]
 		State.RETURN:
 			return "%s\n%s" % [quest.get("title", ""), quest.get("objective_return", "")]
+		State.COMPLETE:
+			return _home.objective()
 	return ""
+
+
+## Walking into your garret (and other places) can be a home quest step.
+func _on_map_entered(map_id: String) -> void:
+	if state != State.COMPLETE:
+		return
+	var lines: Array = _home.lines_on_enter(map_id)
+	if not lines.is_empty():
+		Events.dialogue_requested.emit(lines)
+
+
+## Testing: the rent quest is done (with its pay), and the home quests
+## start at the first step of "house" or "villa".
+func skip_to_home_quest(quest: String) -> void:
+	state = State.COMPLETE
+	purse_asses = REWARD_ASSES
+	_home.skip_to(quest)
 
 
 ## Adds the finished item to user://save.json.

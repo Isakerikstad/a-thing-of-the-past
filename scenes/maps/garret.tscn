@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/maps/city_map.gd" id="1_script"]
+[ext_resource type="TileSet" path="res://assets/tilesets/garret.tres" id="2_tiles"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/chamber_pot.png" id="3_chamber_pot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/crates.png" id="4_crates"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/straw_bed.png" id="5_straw_bed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/water_jug.png" id="6_water_jug"]
+[ext_resource type="PackedScene" path="res://scenes/maps/map_exit.tscn" id="7_exit"]
+[ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="8_npc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/graffiti.png" id="9_tex_graffiti"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/readable_spot.png" id="10_tex_readable_spot"]
+
+[sub_resource type="RectangleShape2D" id="Shape_32x6"]
+size = Vector2(32, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_8x4"]
+size = Vector2(8, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_18x6"]
+size = Vector2(18, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_bound_h"]
+size = Vector2(288, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_bound_v"]
+size = Vector2(32, 224)
+
+[node name="Garret" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAAUAAAAcAAIAAAACAAUAAAAdAAIAAAADAAUAAAAeAAIAAAAEAAUAAAAfAAIAAAAFAAUAAAAAAAMAAAAGAAUAAAABAAMAAAAHAAUAAAACAAMAAAAIAAUAAAADAAMAAAAJAAUAAAAEAAMAAAAKAAUAAAAFAAMAAAALAAUAAAAGAAMAAAAMAAUAAAAHAAMAAAABAAYAAAAIAAMAAAACAAYAAAAJAAMAAAADAAYAAAAKAAMAAAAEAAYAAAALAAMAAAAFAAYAAAAMAAMAAAAGAAYAAAANAAMAAAAHAAYAAAAOAAMAAAAIAAYAAAAPAAMAAAAJAAYAAAAQAAMAAAAKAAYAAAARAAMAAAALAAYAAAASAAMAAAAMAAYAAAATAAMAAAABAAcAAAAUAAMAAAACAAcAAAAVAAMAAAADAAcAAAAWAAMAAAAEAAcAAAAXAAMAAAAFAAcAAAAYAAMAAAAGAAcAAAAZAAMAAAAHAAcAAAAaAAMAAAAIAAcAAAAbAAMAAAAJAAcAAAAcAAMAAAAKAAcAAAAdAAMAAAALAAcAAAAeAAMAAAAMAAcAAAAfAAMAAAABAAgAAAAAAAQAAAACAAgAAAABAAQAAAADAAgAAAACAAQAAAAEAAgAAAADAAQAAAAFAAgAAAAEAAQAAAAGAAgAAAAFAAQAAAAHAAgAAAAGAAQAAAAIAAgAAAAHAAQAAAAJAAgAAAAIAAQAAAAKAAgAAAAJAAQAAAALAAgAAAAKAAQAAAAMAAgAAAALAAQAAAAGAAkAAAAMAAQAAAAHAAkAAAAMAAQAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="Walls" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAAAAAADAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAGAAAAAAAHAAAAAAAHAAAAAAAIAAAAAAAIAAAAAAAJAAAAAAAJAAAAAAAKAAAAAAAKAAAAAAALAAAAAAALAAAAAAAMAAAAAAAMAAAAAAANAAAAAAANAAAAAAAAAAEAAAAOAAAAAAABAAEAAAAPAAAAAAACAAEAAAAQAAAAAAADAAEAAAARAAAAAAAEAAEAAAASAAAAAAAFAAEAAAATAAAAAAAGAAEAAAAUAAAAAAAHAAEAAAAVAAAAAAAIAAEAAAAWAAAAAAAJAAEAAAAXAAAAAAAKAAEAAAAYAAAAAAALAAEAAAAZAAAAAAAMAAEAAAAaAAAAAAANAAEAAAAbAAAAAAAAAAIAAAAcAAAAAAABAAIAAAAdAAAAAAACAAIAAAAeAAAAAAADAAIAAAAfAAAAAAAEAAIAAAAAAAEAAAAFAAIAAAABAAEAAAAGAAIAAAACAAEAAAAHAAIAAAADAAEAAAAIAAIAAAAEAAEAAAAJAAIAAAAFAAEAAAAKAAIAAAAGAAEAAAALAAIAAAAHAAEAAAAMAAIAAAAIAAEAAAANAAIAAAAJAAEAAAAAAAMAAAAKAAEAAAABAAMAAAALAAEAAAACAAMAAAAMAAEAAAADAAMAAAANAAEAAAAEAAMAAAAOAAEAAAAFAAMAAAAPAAEAAAAGAAMAAAAQAAEAAAAHAAMAAAARAAEAAAAIAAMAAAASAAEAAAAJAAMAAAATAAEAAAAKAAMAAAAUAAEAAAALAAMAAAAVAAEAAAAMAAMAAAAWAAEAAAANAAMAAAAXAAEAAAAAAAQAAAAYAAEAAAABAAQAAAAZAAEAAAACAAQAAAAaAAEAAAADAAQAAAAbAAEAAAAEAAQAAAAcAAEAAAAFAAQAAAAdAAEAAAAGAAQAAAAeAAEAAAAHAAQAAAAfAAEAAAAIAAQAAAAAAAIAAAAJAAQAAAABAAIAAAAKAAQAAAACAAIAAAALAAQAAAADAAIAAAAMAAQAAAAEAAIAAAANAAQAAAAFAAIAAAAAAAUAAAAGAAIAAAANAAUAAAAHAAIAAAAAAAYAAAAIAAIAAAANAAYAAAAJAAIAAAAAAAcAAAAKAAIAAAANAAcAAAALAAIAAAAAAAgAAAAMAAIAAAAGAAgAAAANAAIAAAAHAAgAAAAOAAIAAAANAAgAAAAPAAIAAAAAAAkAAAAQAAIAAAABAAkAAAARAAIAAAACAAkAAAASAAIAAAADAAkAAAATAAIAAAAEAAkAAAAUAAIAAAAFAAkAAAAVAAIAAAAIAAkAAAAWAAIAAAAJAAkAAAAXAAIAAAAKAAkAAAAYAAIAAAALAAkAAAAZAAIAAAAMAAkAAAAaAAIAAAANAAkAAAAbAAIAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="StrawBed" type="StaticBody2D" parent="Entities"]
+position = Vector2(54, 112)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/StrawBed"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_32x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/StrawBed"]
+texture = ExtResource("5_straw_bed")
+centered = false
+offset = Vector2(-18, -16)
+
+[node name="ChamberPot" type="StaticBody2D" parent="Entities"]
+position = Vector2(36, 138)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/ChamberPot"]
+position = Vector2(0, -1.0)
+shape = SubResource("Shape_8x4")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/ChamberPot"]
+texture = ExtResource("3_chamber_pot")
+centered = false
+offset = Vector2(-6, -11)
+
+[node name="WaterJug" type="StaticBody2D" parent="Entities"]
+position = Vector2(192, 96)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/WaterJug"]
+position = Vector2(0, -1.0)
+shape = SubResource("Shape_8x4")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/WaterJug"]
+texture = ExtResource("6_water_jug")
+centered = false
+offset = Vector2(-6, -17)
+
+[node name="Crates" type="StaticBody2D" parent="Entities"]
+position = Vector2(192, 136)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/Crates"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_18x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/Crates"]
+texture = ExtResource("4_crates")
+centered = false
+offset = Vector2(-10, -22)
+
+[node name="Window" parent="Entities" instance=ExtResource("8_npc")]
+position = Vector2(155, 86)
+npc_id = "garret_window"
+texture = ExtResource("10_tex_readable_spot")
+
+[node name="Bed" parent="Entities" instance=ExtResource("8_npc")]
+position = Vector2(54, 118)
+npc_id = "garret_bed"
+texture = ExtResource("10_tex_readable_spot")
+
+[node name="OldTenant" parent="Entities" instance=ExtResource("8_npc")]
+position = Vector2(106, 86)
+npc_id = "garret_wall"
+texture = ExtResource("9_tex_graffiti")
+
+[node name="Overhead" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(112, 126)
+
+[node name="Spots" type="Node2D" parent="."]
+
+[node name="FromStreet" type="Marker2D" parent="Spots"]
+position = Vector2(112, 126)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="ToStreet" parent="Exits" instance=ExtResource("7_exit")]
+position = Vector2(112.0, 154.0)
+size = Vector2(32, 12)
+direction = Vector2(0, 1)
+target_map = "onion_street"
+target_spot = "FromGarret"
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="North" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(112.0, -16)
+shape = SubResource("Shape_bound_h")
+
+[node name="South" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(112.0, 176)
+shape = SubResource("Shape_bound_h")
+
+[node name="West" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-16, 80.0)
+shape = SubResource("Shape_bound_v")
+
+[node name="East" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(240, 80.0)
+shape = SubResource("Shape_bound_v")

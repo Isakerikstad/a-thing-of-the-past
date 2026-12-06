@@ -39,7 +39,8 @@
     "lollia": { "speaker": "lollia", "mood": "amused", "text": "Up here, trousers. No, higher. That's it. Hello." },
     "ursus": { "speaker": "ursus", "mood": "neutral", "text": "Don't stare at the arms. Everyone stares at the arms. Go on, then." },
     "fuller": { "speaker": "fuller", "mood": "neutral", "text": "Laundry. Wash, bleach, press. Don't ask with what." },
-    "doctor": { "speaker": "doctor", "mood": "neutral", "text": "Doctor. Used to be a barber. Same knives." }
+    "doctor": { "speaker": "doctor", "mood": "neutral", "text": "Doctor. Used to be a barber. Same knives." },
+    "tertius": { "speaker": "tertius", "mood": "neutral", "text": "Nomentan wine. Cheap, honest, and nobody has ever written a poem about it." }
   },
   "npc_chat": {
     "crispus": [
@@ -576,6 +577,26 @@
         { "speaker": "player", "mood": "neutral", "text": "Does it work?" },
         { "speaker": "doctor", "mood": "neutral", "text": "Not for the fox." }
       ]
+    ],
+    "tertius": [
+      [
+        { "speaker": "tertius", "mood": "neutral", "text": "Columella says a good vineyard pays for itself in two years." },
+        { "speaker": "player", "mood": "neutral", "text": "Who's Columella?" },
+        { "speaker": "tertius", "mood": "neutral", "text": "A man who's never met our vines." }
+      ],
+      [
+        { "speaker": "tertius", "mood": "neutral", "text": "Hermeros came out here once. Ate one grape." },
+        { "speaker": "player", "mood": "neutral", "text": "And?" },
+        { "speaker": "tertius", "mood": "amused", "text": "Called it rustic and went home in a litter." }
+      ],
+      {
+        "needs": "villa_owned",
+        "lines": [
+          { "speaker": "tertius", "mood": "neutral", "text": "I've been thinking. You and me. Partners." },
+          { "speaker": "player", "mood": "neutral", "text": "You work for me now." },
+          { "speaker": "tertius", "mood": "amused", "text": "Partners who work for each other. Mostly you for me." }
+        ]
+      }
     ]
   },
   "speakers": {
@@ -590,7 +611,8 @@
     "lollia": "Lollia",
     "ursus": "Ursus",
     "fuller": "The Fuller",
-    "doctor": "Doctor"
+    "doctor": "Doctor",
+    "tertius": "Tertius"
   },
   "street_barks": [
     "Somebody's lost a barbarian.",
@@ -622,7 +644,8 @@
     "lollia": ["Pot coming down! That was the warning.", "Fannius, I can hear you rhyming.", "Nice day for washing. Nice day for spitting."],
     "ursus": ["Gladiator sweat! Scraped this morning! Two asses!", "Real arena sweat. Smells of sand. And me.", "Don't touch the arms. Two asses to touch the arms."],
     "fuller": ["Fill the pot! Every drop helps the washing!", "Who keeps putting wine in the pot?", "White tunics by the Kalends. Don't ask how."],
-    "doctor": ["Teeth pulled! Most of them put back!", "Fox fat for the knees. Fox not included.", "Two cures left. Both for the head. Not yours."]
+    "doctor": ["Teeth pulled! Most of them put back!", "Fox fat for the knees. Fox not included.", "Two cures left. Both for the head. Not yours."],
+    "tertius": ["Not that jar. That jar's mine.", "Quiet, vines. I'm thinking.", "One more cup, then the pruning."]
   },
   "readables": {
     "graffiti_01": "Scratched on the wall: \"Wall, I'm amazed you haven't fallen down under all this rubbish.\"",
@@ -642,13 +665,28 @@
     "tavern_wall": "Scratched on the wall: \"Landlady, you sell us water and drink the wine yourself.\"",
     "lamp_crates": "Two hundred gladiator lamps in crates. Every little gladiator has two left feet.",
     "lamp_fish": "A fish on Crispus's best plate, next to four sestertii. A label says \"Savings\".",
-    "lamp_ledger": "A wax tablet: \"Rent 60. Have 4. Fish 1.\" The fish has been crossed out and written back in."
+    "lamp_ledger": "A wax tablet: \"Rent 60. Have 4. Fish 1.\" The fish has been crossed out and written back in.",
+    "garret_window": "Through the window: roof tiles, then more roof tiles, then the top of somebody's washing.",
+    "garret_bed": "A straw mattress. The dent in it is the exact shape of the last tenant, who left in a hurry and without his shoes.",
+    "garret_wall": "Scratched by the bed: \"Rent paid to the Kalends of April. Hermeros, you thief.\" Under it, in another hand: \"Received. Hermeros.\"",
+    "road_tomb_1": "Carved on the tomb: \"Stop and read this, passer-by. Done? Thank you. That's all I wanted.\"",
+    "road_tomb_2": "Carved on the tomb: \"Here lies Lucius. Too many doctors killed him.\"",
+    "road_tomb_3": "Carved on the tomb: \"I was not. I was. I am not. I don't care.\"",
+    "road_milestone": "A milestone: \"II\". Two miles from the gate. Scratched underneath: \"Feels like more.\"",
+    "road_villa_sign": "Painted by the gate: \"Nomentan wine for sale. Bring your own jug and low hopes.\"",
+    "villa_dolium": "A great wine jar, buried to its neck. The lid is sticky.",
+    "villa_press": "The wine press: a beam as long as a boat and a stone to pull it down. In June it mostly holds up Tertius's washing.",
+    "villa_lararium": "The farm's house shrine. The painted snake is for luck. Someone has left it a cup of wine, half drunk.",
+    "villa_notice": "Painted on the wall: \"Picking starts on the Ides of September. Bring a knife and a hat.\""
   },
   "places": {
     "onion_street": "Onion Street",
     "argiletum": "The Argiletum",
     "tavern": "Asellina's Tavern",
-    "lamp_shop": "Crispus's Lamps"
+    "lamp_shop": "Crispus's Lamps",
+    "garret": "Your Garret",
+    "via_nomentana": "The Via Nomentana",
+    "villa": "Hermeros's Vineyard"
   },
   "ui": {
     "purse": "%d asses"
