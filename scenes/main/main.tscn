@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="Shader" path="res://shaders/pixelate_transition.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pixelate"]
+shader = ExtResource("2_shader")
+shader_parameter/block_px = 1.0
+shader_parameter/darkness = 0.0
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="WorldHolder" type="Node2D" parent="."]
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="CutawayLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="DialogueLayer" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="TransitionLayer" type="CanvasLayer" parent="."]
+layer = 40
+
+[node name="PixelateRect" type="ColorRect" parent="TransitionLayer"]
+visible = false
+material = SubResource("ShaderMaterial_pixelate")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleLayer" type="CanvasLayer" parent="."]
+layer = 50
