@@ -1,7 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player_placeholder.png" id="2_tex"]
+[ext_resource type="Script" path="res://scenes/npc/body_motion.gd" id="3_motion"]
+[ext_resource type="Script" path="res://scenes/player/camera_juice.gd" id="4_camera"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(10, 6)
@@ -11,6 +13,12 @@ collision_layer = 2
 collision_mask = 1
 motion_mode = 1
 script = ExtResource("1_script")
+
+[node name="Motion" type="Node2D" parent="."]
+script = ExtResource("3_motion")
+step_sounds = true
+run_dust = true
+speaker_id = "player"
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
@@ -30,3 +38,6 @@ collide_with_bodies = false
 
 [node name="Camera" type="Camera2D" parent="."]
 zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+script = ExtResource("4_camera")
