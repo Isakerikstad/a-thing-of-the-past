@@ -1,0 +1,36 @@
+{
+  "title": {
+    "name": "A Thing of the Past",
+    "subtitle": "Rome, AD 175. Give or take.",
+    "press_start": "Press E to start"
+  },
+  "speaker_names": {
+    "stranger": "The Stranger",
+    "player": "You",
+    "crispus": "Crispus",
+    "narrator": ""
+  },
+  "item_ids": ["smartphone", "pocket_knife", "bible", "ibuprofen"],
+  "item_choice": {
+    "heading": "Bring one thing",
+    "hint": "1-4 or arrows, then E"
+  },
+  "train_sign": "NOT IN SERVICE",
+  "skip_hint": "Hold Esc to skip",
+  "board": {
+    "heading": "DEPARTURES",
+    "date_start": "06 DEC 2026",
+    "rows_start": [
+      ["21:47", "READING", "ON TIME"],
+      ["21:52", "SLOUGH", "CANCELLED"],
+      ["22:05", "SWINDON", "DELAYED"]
+    ],
+    "date_flips": ["1999", "1945", "1805", "1666", "1215", "1066", "793", "410", "312", "AD 175"],
+    "rows_end": [
+      ["XXI:XLVII", "ROMA", "DELAYED"],
+      ["XXI:LII", "ROMA", "DELAYED"],
+      ["XXII:V", "ROMA", "DELAYED"]
+    ],
+    "headline": "ROMA. DELAYED."
+  }
+}

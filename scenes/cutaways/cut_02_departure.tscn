@@ -1,0 +1,138 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/cutaways/cut_02_departure.gd" id="1_script"]
+[ext_resource type="Script" path="res://scenes/cutaways/cutaway_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://scenes/cutaways/cutaway_layer.gd" id="3_layer"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/cut_02/platform.jpg" id="4_platform"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/cut_02/train_rushing.png" id="5_train"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/cut_02/player_back.png" id="6_player"]
+[ext_resource type="FontFile" path="res://assets/fonts/eb_garamond.ttf" id="7_garamond"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_board"]
+bg_color = Color(0.0706, 0.051, 0.0627, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2745, 0.3333, 0.3765, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_board"]
+font_size = 14
+font_color = Color(0.949, 0.6627, 0.2314, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_heading"]
+font_size = 14
+font_color = Color(0.6824, 0.7176, 0.7412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_headline"]
+font_size = 22
+font_color = Color(0.949, 0.6627, 0.2314, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_skip"]
+font = ExtResource("7_garamond")
+font_size = 16
+font_color = Color(0.9569, 0.9137, 0.8157, 0.8)
+outline_size = 3
+outline_color = Color(0.1176, 0.0784, 0.098, 1)
+
+[node name="Cut02Departure" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Stage" type="Node2D" parent="."]
+script = ExtResource("2_stage")
+
+[node name="Platform" type="Sprite2D" parent="Stage"]
+position = Vector2(320, 180)
+scale = Vector2(0.3334, 0.3334)
+texture = ExtResource("4_platform")
+script = ExtResource("3_layer")
+parallax = 0.3
+
+[node name="Train" type="Sprite2D" parent="Stage"]
+position = Vector2(1100, 212)
+scale = Vector2(0.3334, 0.3334)
+texture = ExtResource("5_train")
+
+[node name="Player" type="Sprite2D" parent="Stage"]
+position = Vector2(300, 300)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_player")
+script = ExtResource("3_layer")
+
+[node name="Board" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 14.0
+offset_right = 490.0
+offset_bottom = 142.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_board")
+
+[node name="Heading" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 170.0
+offset_bottom = 26.0
+label_settings = SubResource("LabelSettings_heading")
+
+[node name="Date" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 6.0
+offset_right = 328.0
+offset_bottom = 26.0
+label_settings = SubResource("LabelSettings_board")
+horizontal_alignment = 2
+
+[node name="Rows" type="GridContainer" parent="Board"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 30.0
+offset_right = 328.0
+offset_bottom = 92.0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 0
+columns = 3
+
+[node name="Headline" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 92.0
+offset_right = 328.0
+offset_bottom = 122.0
+label_settings = SubResource("LabelSettings_headline")
+horizontal_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.95, 0.85, 0)
+
+[node name="SkipHint" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 440.0
+offset_top = 330.0
+offset_right = 630.0
+offset_bottom = 352.0
+label_settings = SubResource("LabelSettings_skip")
+horizontal_alignment = 2
+
