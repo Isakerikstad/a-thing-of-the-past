@@ -145,6 +145,17 @@ func get_place_name(map_id: String) -> String:
 	return str(_section("places").get(map_id, ""))
 
 
+## True for walls you can read (graffiti), which are not people.
+func is_readable(npc_id: String) -> bool:
+	return _section("readables").has(npc_id)
+
+
+## Something this person says to nobody in particular, or "".
+func get_overheard(npc_id: String) -> String:
+	var lines: Variant = _section("overheard").get(npc_id, [])
+	return str(lines.pick_random()) if lines is Array and not lines.is_empty() else ""
+
+
 func get_speaker_name(speaker: String) -> String:
 	return str(_section("speakers").get(speaker, speaker.capitalize()))
 

@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scenes/npc/npc.gd" id="1_npc"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npc/crispus.png" id="2_tex"]
+[ext_resource type="Script" path="res://scenes/npc/body_motion.gd" id="3_motion"]
+[ext_resource type="PackedScene" path="res://scenes/ui/speech_bubble.tscn" id="4_bubble"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(10, 6)
@@ -13,6 +15,9 @@ size = Vector2(18, 22)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("1_npc")
+
+[node name="Motion" type="Node2D" parent="."]
+script = ExtResource("3_motion")
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
@@ -42,3 +47,5 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 8
 text = "E"
 horizontal_alignment = 1
+
+[node name="Bubble" parent="." instance=ExtResource("4_bubble")]

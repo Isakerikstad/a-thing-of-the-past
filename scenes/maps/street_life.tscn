@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/maps/street_life.gd" id="1_life"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="2_vignette"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = ExtResource("2_vignette")
+
+[node name="StreetLife" type="Node2D"]
+script = ExtResource("1_life")
+
+[node name="StreetSound" type="AudioStreamPlayer" parent="."]
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+z_index = 20
+amount = 60
+lifetime = 8.0
+preprocess = 8.0
+emission_shape = 3
+emission_rect_extents = Vector2(400, 200)
+direction = Vector2(1, -0.3)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+
+[node name="Swallow" type="Polygon2D" parent="."]
+z_index = 20
+color = Color(0.117647, 0.0784314, 0.0980392, 0.25)
+polygon = PackedVector2Array(-6, -3, 0, 0, 6, -4, 1, 2, -1, 2)
+
+[node name="Light" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Vignette" type="ColorRect" parent="Light"]
+material = SubResource("ShaderMaterial_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
