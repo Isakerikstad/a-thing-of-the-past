@@ -4,7 +4,7 @@ extends Node2D
 ## A small speech bubble over someone's head. Pops in, types the line,
 ## waits, then shrinks away.
 
-const LINE_LETTERS: int = 24
+const LINE_LETTERS: int = 28
 const HEAD_HEIGHT: float = 30.0
 const LETTERS_PER_SECOND: float = 40.0
 
