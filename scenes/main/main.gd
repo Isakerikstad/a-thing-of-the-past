@@ -1,7 +1,9 @@
 # res://scenes/main/main.gd
 extends Node
 ## Never unloaded. Runs the opening (title, station, cut_01, cut_02), then
-## loads the Roman street. Maps and the player go into WorldHolder.
+## loads the Roman street and starts the quest. Maps and the player go into
+## WorldHolder. Keys 1-4 (outside cutaways) jump straight to Rome with that
+## item, for testing.
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
 const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
@@ -11,6 +13,8 @@ const CUTAWAYS: Dictionary = {
 	"cut_01": preload("res://scenes/cutaways/cut_01_stranger.tscn"),
 	"cut_02": preload("res://scenes/cutaways/cut_02_departure.tscn"),
 }
+const OPENING_PATH: String = "res://data/opening.json"
+const ARRIVAL_DELAY: float = 2.0
 const TRANSITION_SECONDS: float = 0.8
 const MAX_BLOCK_PX: float = 48.0
 
@@ -18,16 +22,56 @@ const MAX_BLOCK_PX: float = 48.0
 @onready var _cutaway_layer: CanvasLayer = $CutawayLayer
 @onready var _title_layer: CanvasLayer = $TitleLayer
 @onready var _pixelate: ColorRect = $TransitionLayer/PixelateRect
+@onready var _hud: Control = $HudLayer/Hud
+
+var _title: Control = null
 
 
 func _ready() -> void:
-	var title: Control = TITLE_SCENE.instantiate()
-	_title_layer.add_child(title)
-	await title.start_pressed
+	QuestLog.reset()
+	_title = TITLE_SCENE.instantiate()
+	_title_layer.add_child(_title)
+	_title.start_pressed.connect(_on_start_pressed)
+
+
+func _on_start_pressed() -> void:
 	var to_station: Callable = func() -> void:
-		title.queue_free()
+		_title.queue_free()
 		_load_map(STATION_MAP)
 	await _transition(to_station, GameState.Mode.EXPLORE)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var key: InputEventKey = event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	if GameState.mode != GameState.Mode.EXPLORE:
+		return
+	var item_ids: Array = DataStore.read_json(OPENING_PATH).get("item_ids", [])
+	var index: int = key.keycode - KEY_1
+	if index >= 0 and index < item_ids.size():
+		get_viewport().set_input_as_handled()
+		_jump_to_rome(str(item_ids[index]))
+
+
+## Testing shortcut: skip the opening and start the quest with this item.
+func _jump_to_rome(item_id: String) -> void:
+	GameState.item_id = item_id
+	QuestLog.reset()
+	var to_rome: Callable = func() -> void:
+		if is_instance_valid(_title):
+			_title.queue_free()
+		_load_map(STREET_MAP)
+	await _transition(to_rome, GameState.Mode.EXPLORE)
+	_start_quest()
+
+
+## cut_03 plays 2 s after reaching Rome (in a text box until M5).
+func _start_quest() -> void:
+	await get_tree().create_timer(ARRIVAL_DELAY).timeout
+	while GameState.mode != GameState.Mode.EXPLORE:
+		await get_tree().process_frame
+	Events.dialogue_requested.emit(QuestLog.arrival_lines())
 
 
 func _load_map(map_scene: PackedScene) -> void:
@@ -41,6 +85,7 @@ func _load_map(map_scene: PackedScene) -> void:
 	player.position = map.get_spawn_position()
 	map.get_entities().add_child(player)
 	_clamp_camera(player.get_node("Camera"), map.get_pixel_rect())
+	_hud.set_active(map_scene == STREET_MAP)
 
 
 func _clamp_camera(camera: Camera2D, rect: Rect2i) -> void:
@@ -67,6 +112,7 @@ func _play_opening() -> void:
 		_load_map(STREET_MAP)
 		_set_world_active(true)
 	await _transition(to_rome, GameState.Mode.EXPLORE)
+	_start_quest()
 
 
 ## Transitions into a cutaway (closing the previous one), starts it, returns it.

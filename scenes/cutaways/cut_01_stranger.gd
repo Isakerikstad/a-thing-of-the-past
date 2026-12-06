@@ -33,7 +33,7 @@ var _choosing: bool = false
 
 
 func _ready() -> void:
-	var opening: Dictionary = JsonFile.read_dict(OPENING_PATH)
+	var opening: Dictionary = DataStore.read_json(OPENING_PATH)
 	_text_box.speaker_names = opening.get("speaker_names", {})
 	_text_box.line_started.connect(_on_line_started)
 	_sign.text = str(opening.get("train_sign", ""))
@@ -41,20 +41,20 @@ func _ready() -> void:
 	$ChoicePanel/Heading.text = str(choice_text.get("heading", ""))
 	$ChoicePanel/Hint.text = str(choice_text.get("hint", ""))
 	for item_id: Variant in opening.get("item_ids", []):
-		_items.append(JsonFile.read_item(str(item_id)))
+		_items.append(DataStore.get_item_patch(str(item_id)))
 	_build_options()
 
 
 ## Main calls this once the transition has finished.
 func start() -> void:
 	_stage.drift_in(DRIFT_SECONDS, DRIFT_PAN)
-	var backbone: Dictionary = JsonFile.read_dict(BACKBONE_PATH)
+	var backbone: Dictionary = DataStore.read_json(BACKBONE_PATH)
 	await _text_box.play_lines(_lines(backbone, "cut_01_open"))
 	var patch: Dictionary = await _choose_item()
 	await _text_box.play_lines(_lines(patch.get("reactions", {}), "stranger_reply"))
 	await _text_box.play_lines(_lines(backbone, "cut_01_close"))
 	var item: Dictionary = patch.get("item", {})
-	finished.emit(str(item.get("id", JsonFile.FALLBACK_ITEM_ID)))
+	finished.emit(str(item.get("id", DataStore.FALLBACK_ITEM_ID)))
 
 
 func _lines(source: Dictionary, key: String) -> Array:

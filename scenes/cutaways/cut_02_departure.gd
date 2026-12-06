@@ -30,7 +30,7 @@ var _done: bool = false
 
 
 func _ready() -> void:
-	var opening: Dictionary = JsonFile.read_dict(OPENING_PATH)
+	var opening: Dictionary = DataStore.read_json(OPENING_PATH)
 	_board = opening.get("board", {})
 	_skip_hint.text = str(opening.get("skip_hint", ""))
 	$Board/Heading.text = str(_board.get("heading", ""))

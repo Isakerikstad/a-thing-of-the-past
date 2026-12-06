@@ -3,7 +3,7 @@
 Funny historical RPG set in Rome, AD 175. Godot 4.7.2, GDScript, 2D only.
 Pixel-art world that turns into painted cutaways.
 
-**Current milestone: M2 Talk done. Next: M3.** Update this line when one is done.
+**Current milestone: M4 Quest done (text boxes; M3 Data done too). Next: M5.** Update this line when one is done.
 
 ## Talking to the developer
 - Solo beginner. Simple, short, plain answers.

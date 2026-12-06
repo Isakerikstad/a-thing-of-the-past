@@ -755,6 +755,21 @@ position = Vector2(1336, 238)
 [node name="StrangerSpot" type="Marker2D" parent="Spots"]
 position = Vector2(800, 234)
 
+[node name="FanniusSpot" type="Marker2D" parent="Spots"]
+position = Vector2(96, 236)
+
+[node name="LolliaSpot" type="Marker2D" parent="Spots"]
+position = Vector2(296, 236)
+
+[node name="UrsusSpot" type="Marker2D" parent="Spots"]
+position = Vector2(820, 434)
+
+[node name="FullerSpot" type="Marker2D" parent="Spots"]
+position = Vector2(1072, 236)
+
+[node name="DoctorSpot" type="Marker2D" parent="Spots"]
+position = Vector2(900, 464)
+
 [node name="ExtraPath1" type="Marker2D" parent="Spots"]
 position = Vector2(160, 288)
 

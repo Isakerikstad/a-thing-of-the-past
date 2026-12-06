@@ -21,4 +21,4 @@ func set_prompt_visible(on: bool) -> void:
 
 
 func interact() -> void:
-	Events.dialogue_requested.emit(DataStore.get_npc_talk(npc_id))
+	Events.dialogue_requested.emit(QuestLog.lines_for(npc_id))

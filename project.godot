@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Events="*res://autoload/events.gd"
 GameState="*res://autoload/game_state.gd"
 DataStore="*res://autoload/data_store.gd"
+QuestLog="*res://autoload/quest_log.gd"
 
 [display]
 

@@ -14,7 +14,7 @@ var _started: bool = false
 
 
 func _ready() -> void:
-	var title: Dictionary = JsonFile.read_dict(OPENING_PATH).get("title", {})
+	var title: Dictionary = DataStore.read_json(OPENING_PATH).get("title", {})
 	$Title.text = str(title.get("name", ""))
 	$Subtitle.text = str(title.get("subtitle", ""))
 	_press_start.text = str(title.get("press_start", ""))
