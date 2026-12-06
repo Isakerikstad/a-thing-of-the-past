@@ -1,482 +1,188 @@
-A THING OF THE PAST - GAME DESIGN BIBLE
-How the game looks, sounds, plays and stays historically honest.
-====================================================================
+GAME DESIGN BIBLE
 
-1. VISUAL IDENTITY
-====================================================================
+=== 1. VISUALS ===
 
-1.1 THE IDEA
-Two looks, never mixed on one screen:
-  PIXEL WORLD      walking around. Warm, chunky, like a lost Game Boy
-                   Advance game.
-  PAINTED CUTAWAY  when it matters. Realistic, painterly, lit like a
-                   film.
-The player's eye fills in the pixel world; the cutaway then shows what
-was "really" there. That contrast is the joke and the spectacle.
+SCREEN
+640x360, scaled by whole numbers. Tiles 16x16. Camera zoom 2, locked to
+the player, clamped to the map. Pokemon-style top-down view.
 
-1.2 RESOLUTION
-  Base layout        640x360 units
-  Scaling            whole-number only. 720p = x2, 1080p = x3,
-                     1440p = x4, 4K = x6. Black bars elsewhere.
-  Overworld camera   zoom 2, so 320x180 world pixels are visible
-                     (20 x 11.25 tiles). Deliberately close: streets
-                     feel cramped, and you cannot see where you're going.
-  Tile size          16x16
-640x360 was chosen over 480x270 because it nearly fills 768p laptop
-screens and exactly fills 1440p ones; 480x270 does neither.
+PIXEL PALETTE (32 colours, no others)
+  Darks       #1E1419 (outline) #3A2430 #5A3A2E
+  Terracotta  #8C3F2B #B9573A #D98656
+  Red         #6E1F24 #A32E2B
+  Ochre       #9A6A24 #CF9A3B #EBC873
+  Plaster     #B89F7E #DCC7A0 #F4E9D0
+  Basalt      #35363E #575A63 #868892
+  Olive       #3B4428 #6B7338 #A3A557
+  Blue        #1F3F56 #3C7391 #8FBCC4
+  Skin        #7A4A32 #A86F48 #D9A173
+  Station     #232B36 #4A5560 #6F7F8C #AEB7BD #F2A93B
+  Teal        #4FD1C5 only for future things and the "E" prompt
+Station uses Darks, Skin, Station and Teal only.
 
-1.3 PALETTE: 32 COLOURS, PIXEL ART USES NO OTHERS
-Darks        #1E1419 ink (outlines)    #3A2430 plum shadow
-             #5A3A2E umber
-Terracotta   #8C3F2B dark   #B9573A mid   #D98656 light
-Pompeii red  #6E1F24 dark   #A32E2B mid
-Ochre        #9A6A24 dark   #CF9A3B mid   #EBC873 light
-Plaster      #B89F7E dark   #DCC7A0 mid   #F4E9D0 marble (lightest)
-Basalt       #35363E dark   #575A63 mid   #868892 light
-Olive        #3B4428 dark   #6B7338 mid   #A3A557 light
-Aegean       #1F3F56 dark   #3C7391 mid   #8FBCC4 sky
-Skin         #7A4A32 dark   #A86F48 mid   #D9A173 light
-Station      #232B36 night  #4A5560 concrete  #6F7F8C steel
-             #AEB7BD fog    #F2A93B sodium lamp
-Anachronism  #4FD1C5 teal
+SPRITES
+16x24, feet at the bottom, big head (2.5 heads tall), dark outline, light
+from upper left. Sheet 64x72: 4 frames; rows down, up, side. 8 FPS walk.
+  Crispus   bald, round, curly beard
+  Hermeros  tall, many rings, bright red tunic
+  Asellina  big hair, apron
+  Scaurus   toga, swollen ankles
+  Stranger  robe, beard, high-vis vest
+  Player    jeans and hoodie
 
-Rules
-- TEAL IS SACRED. In Rome it appears only on things from the future:
-  the player's item icon, time travel, the interact prompt. No Roman
-  object is ever teal.
-- Never pure black or pure white.
-- Shadows shift toward plum, highlights toward ochre. No grey shading.
-- At most 6 colours per character sprite, 4 per tile.
-- The station uses Darks, Skin, Station and Teal only. Arriving in Rome
-  should feel like someone turned the heating on.
-- Cutaways are not palette-locked, but each is graded toward one shadow
-  colour and one light colour from this list (see 1.8).
+FONTS: m5x7 (world), EB Garamond (cutaways), Cinzel (titles). Size 16+.
 
-1.4 SPRITES
-  Frame        16 wide x 24 tall, feet touching the bottom edge
-  Proportion   2.5 heads tall; head about 10 px
-  Outline      1 px #1E1419 around the silhouette; none inside
-  Light        from the upper left, always
-  Sheet        64x72: 4 frames across; rows = down, up, side
-               (left is side, flipped). Frame 1 is the idle pose.
-  Speed        walk 8 FPS, run 12 FPS
-  Icons        16x16
-One readable silhouette feature each: Crispus bald and round, Hermeros
-tall with too many rings, Asellina big hair and an apron, Scaurus toga
-and swollen ankles, Stranger robe, beard and high-vis vest. The player
-wears jeans and a hoodie, and is the only person in trousers.
+CUTAWAYS: TWO KINDS
+Both are painted, realistic, and made of flat layers that slide and zoom.
 
-1.5 CAMERA AND LIGHT (OVERWORLD)
-- Pokemon-style top-down: building fronts visible, ground seen from
-  above, no perspective.
-- Camera locked to the player, no smoothing, clamped to the map edges.
-  The only shake allowed is 2 px for 0.2 s, for comedy.
-- Light is painted into tiles. Rome is midday, station is evening. No
-  Light2D nodes.
+  TALK (first person, interactive)
+	You look at the NPC. Press to advance; pick items and actions. You
+	are never seen. Cheap, so most cutaways are this.
+	cut_01, cut_03, cut_04
+  MOVIE (third person, just watch)
+	You are seen in the scene. Plays by itself; lines show for
+	1.5 s + 0.05 s per letter. Hold Escape 1 s to skip. For big moments
+	only. Show the player from behind or far away, so one picture fits
+	both man and woman. A real video (.ogv) may be used later.
+	cut_02, cut_05
 
-1.6 FONTS (EXACTLY THREE)
-  Overworld text     m5x7, size 16
-  Cutaway dialogue   EB Garamond Medium, size 16
-  Titles, billing    Cinzel Bold
-Check each licence when downloading and keep it in assets/fonts.
-Minimum dialogue size 16. Cream #F4E9D0 on ink #1E1419.
+  Layers, back to front (parallax): Sky 0.1, Far 0.3, Mid 0.6,
+	Actor 1.0, Front 1.5
+  Backgrounds 2304x1296, portraits 960x1080, both shown at 1/3 scale.
+  Import with Mipmaps on. Filter: Linear With Mipmaps.
+  Pan max 24 x 12. Zoom 1.0-1.2. Slow drift in; "alarmed" lines punch in
+  to 1.18 fast.
+  Portraits: neutral, amused, alarmed for each of the 5 NPCs.
 
-1.7 THE 2.5D CUTAWAY: TECHNICAL SPEC
-The camera never moves. A "rig" of flat layers moves in front of it.
+TRANSITION (0.8 s): screen breaks into big blocks and darkens, swap
+scenes, blocks shrink back. shaders/pixelate_transition.gdshader,
+block_px 1 -> 48 -> 1.
 
-CutBase (Node2D, placed under Main's CutawayLayer)
-  Rig (Node2D, position (320, 180); zoom = its scale)
-    Sky    (Sprite2D)  parallax 0.1   opaque
-    Far    (Sprite2D)  parallax 0.3   transparent PNG
-    Mid    (Sprite2D)  parallax 0.6   transparent PNG
-    Actor  (Sprite2D)  parallax 1.0   the NPC portrait
-    Front  (Sprite2D)  parallax 1.5   blurred foreground object
-  Vignette (TextureRect, full screen, soft black, 35% opacity)
+AI-MADE ART
+Prompt: "Realistic oil painting, film lighting, visible brush strokes,
+natural imperfect skin, muted earth colours." Approve one portrait per
+NPC, then edit that one for other moods. Never copy a real person.
+Reject plastic skin and fake lettering. Add all text in Godot.
 
-  Background layers   2304x1296 px, sprite scale 1/3 (768x432 units,
-                      so 64 x 36 units of hidden margin per side)
-  Portraits           960x1080 px transparent, scale 1/3 (320x360
-                      units), head and chest; bottom edge 20 units
-                      below the screen so it never shows
-  Portrait position   right of centre, x = 440 on screen
-  Import              Lossless, Mipmaps ON
-  Node filter         texture_filter = Linear With Mipmaps, set on
-                      CutBase (children inherit it)
-  Budget              5 layers at most, 100 MB video memory per cutaway
+=== 2. WRITING ===
 
-  Layer offset = pan * parallax. Pan limits: x +/-24, y +/-12.
-  Zoom limits: 1.0 to 1.2. Sine in-out easing.
+THE RULE: the world is real, the people are petty, and nobody knows it's
+a comedy. A Roman watching the impossible worries about rent.
 
-  Shots are automatic, chosen from the line being spoken:
-    first line        WIDE     zoom 1.00, pan (0, 0)
-    neutral, amused   DRIFT    zoom to 1.06 over 6 s, pan x to -12
-    alarmed           PUNCH    zoom to 1.18 in 0.15 s, hold 0.6 s,
-                               back to 1.06 in 0.4 s
-  Idle: Actor scale.y breathes by +0.6% over 3 s.
-  Allowed extras: one CPUParticles2D (dust, embers; max 40), one simple
-  canvas shader (heat haze or flicker).
+- Lines under 110 letters. Aim for 60. Plain modern British English.
+- Someone always wants something now.
+- Romans are never stupid. They reason well from what they know.
+- The player is dry and tired. A third of the time the player is the fool.
+- One absurd idea per scene. End on the laugh.
+- Jokes hit the powerful and pompous, never victims or faith.
+- No magic in Rome, memes or pop culture. The Stranger is never explained.
+- Everyone understands each other; nobody mentions it.
+Banned phrases: ai-guide.txt part 6.
 
-THE PLAYER IS NEVER SEEN IN A CUTAWAY. Every cutaway is first-person.
-This halves the art and fits both sprites.
+A ROMAN MEETS A MODERN THING
+1 They think it's something they know. 2 It half works. 3 They see how it
+fixes their own problem. 4 You get dragged in.
+Never "witchcraft!", "a gift from the gods!" or fainting. They shrug.
 
-1.8 THE CUTAWAYS
-  id      scene                        shadow     light
-  cut_01  station bench, Stranger      #232B36    #F2A93B
-  cut_02  departure board (no actor)   #232B36    #4FD1C5
-  cut_03  lamp stall, Crispus          #3A2430    #EBC873
-  cut_04  target's spot: 3 background  #3A2430    #D98656
-          sets (tavern, shrine, door)
-  cut_05  painted wall at dusk with    #1F3F56    #D98656
-          the amphitheatre, Crispus
-Art total: 7 background sets, 15 portraits (5 NPCs x 3 moods).
+VOICES
+  Crispus   lamp seller, always in crisis. "It's not chipped. It's started."
+  Hermeros  rent man, ex-slave, vain. "I counted it twice. The second
+            time for pleasure."
+  Asellina  tavern keeper, seen it all. "Sit anywhere that's dry, love."
+  Scaurus   market clerk, loves rules. "I only do written verbal complaints."
+  Stranger  polite, busy. "I'd explain, but I'd have to fill it in."
 
-1.9 MAKING THE PAINTED ART (INCLUDING WITH AI)
-- Style sentence, pasted into every portrait prompt: "Realistic
-  oil-painting portrait, 35mm film lighting, visible brush texture,
-  natural skin with pores and asymmetry, muted earth colours, plain
-  background." For backgrounds, replace "portrait" with "scene" and
-  drop the skin and plain-background parts.
-- Make ONE approved neutral portrait per NPC first. Create the other
-  moods by editing that image, never from a fresh prompt.
-- Reject: perfect teeth, matching model faces, plastic skin, wrong
-  hands, unreadable fake lettering, glowing eyes, orange-and-teal.
-- Never base a face on a real person. NPCs look 30 or older, weathered
-  and specific.
-- Lettering (billing, signs) is text added in Godot, never part of the
-  generated picture.
-- Finish every image by hand: colour grade, then the same film grain.
-- Keep a list of AI-made assets. Stores such as Steam ask about it.
+GOOD
+  Player    How long is the queue?
+  Scaurus   Ask him. He started it.
+  Player    He's a skeleton.
+  Scaurus   He's next.
+BAD
+  Scaurus   Ah, traveller! What sorcery is this?
+  Player    It's called a smartphone, buddy.
+  Scaurus   Perhaps fate has brought you here.
 
-1.10 THE TRANSITION
-World to cutaway, 0.8 s in total:
-  0.0-0.4 s   the screen breaks into bigger blocks (1 -> 48 px) and
-              darkens to 60%. Sound: stone scrape.
-  0.4 s       swap world and cutaway while it is unreadable
-  0.4-0.8 s   blocks shrink (48 -> 1) into the painting
-Cutaway to world is the same, at 0.5 s. Hide PixelateRect when idle.
+FRIENDS, ROMANCE AND SEX (after the first version)
+- Companions have trust 0-5, raised by choices and shared quests.
+- The player picks friendship or romance. Both get equally good stories.
+- Romance builds over several quests, and either side can say no.
+- Sex scenes are for adult players: hand-written MOVIE cutaways with
+  nudity, shot like an adult TV drama. Warm, human, sometimes funny.
+- Everyone is clearly 21 or older and clearly wants it. Never with
+  enslaved people, force or pressure.
+- Age check at first start. "Adult scenes" setting, off by default; off
+  means fade to black, with no story lost. Sold as 18+.
 
-<<<SHADER res://shaders/pixelate_transition.gdshader
-shader_type canvas_item;
+=== 3. GAMEPLAY ===
 
-uniform sampler2D screen_tex : hint_screen_texture, repeat_disable, filter_nearest;
-uniform float block_px : hint_range(1.0, 64.0) = 1.0;
-uniform float darkness : hint_range(0.0, 1.0) = 0.0;
+MOVE: walk 60 px/s, run 120. Four directions, vertical wins. Instant stop.
+INTERACT: ray 20 px ahead. Teal "E" over the NPC. Press to talk.
+EXTRAS: walk 30 px/s; mutter one line for 3 s when you pass within 32 px
+  (backbone.json barks_by_tag, using the item's first tag).
+TEXT BOX: 600x84 at (20, 264). 45 letters/s. Press to finish the line,
+  press again for the next.
+INVENTORY: one item, never used up. Purse counted in asses (int). Gain
+  224 when target_scene ends, unless the target is Hermeros.
 
-void fragment() {
-	vec2 screen_size = 1.0 / SCREEN_PIXEL_SIZE;
-	vec2 uv = (floor(SCREEN_UV * screen_size / block_px) + 0.5) * block_px / screen_size;
-	COLOR = vec4(texture(screen_tex, uv).rgb * (1.0 - darkness), 1.0);
-}
-SHADER>>>
+INPUT MODES (GameState.mode): EXPLORE, DIALOGUE, CUTAWAY, TRANSITION.
+Main sets the last two. The text box sets DIALOGUE, only from EXPLORE.
+Each restores the previous mode.
 
-1.11 SOUND (SMALL AND FIXED FOR THE SLICE)
-Music: 1 station drone, 1 street loop, 1 ending sting. Street loop uses
-lyre, reed pipe (tibia) and hand drum; no trumpets, no choir.
-Effects, 8 only: footstep, text blip, confirm, cancel, transition,
-quest update, coins, train.
+QUEST (QuestLog.advance(), forward only; reset() at title)
+  State        Crispus           Target     Moves on when
+  NOT_STARTED  cut_03            -          cut_03 ends
+  GO           merchant_waiting  cut_04     target_scene ends
+  RETURN       merchant_return   default    merchant_return ends
+  COMPLETE     -                 -          plays cut_05
+Other NPCs say npc_default. The HUD shows objective_go / objective_return.
 
+CUTAWAYS START WHEN
+  cut_01 talk to Stranger. cut_02 after cut_01. cut_03 2 s after reaching
+  Rome. cut_04 talk to target, press "<Show/Give/Use> <item>". cut_05
+  quest complete.
+Order of lines: cut_01 = cut_01_open (or _replay), item choice,
+stranger_reply, cut_01_close. cut_03 = cut_03_open, merchant_first_sight.
+cut_05 = cut_05_open, billing, ending lines.
 
-2. WRITING IDENTITY
-====================================================================
+SAVE: user://save.json after cut_05:
+  {"save_version": 1, "completed_items": ["bible"]}
 
-2.1 THE TONE IN ONE RULE
-The world is real. The people in it are petty. Nobody knows it's a
-comedy. A Roman watching the impossible worries about rent.
+=== 4. HISTORY ===
+Objects, clothes, prices and places are accurate. People are comic. If
+unsure of a fact, write "CHECK:".
 
-Assassin's Creed provides: real places, real objects, real stakes.
-Monty Python provides: bureaucracy, literalism, confident ignorance,
-arguments that continue long past the point of usefulness.
+WHEN: Rome, end of June, AD 175. Emperor Marcus Aurelius, the Stoic
+philosopher, is away at war on the Danube. His son Commodus is 13. Plague
+has come and gone for ten years. A general in the east, Avidius Cassius,
+has just rebelled. Marcus took gladiators into the army, so the arena
+will hire anyone. That is how you get in. (Our Games are invented.)
 
-2.2 TONE RULES
-1. Lines are 110 characters or fewer, aim for 60. Two sentences, rarely
-   three.
-2. Every conversation has someone who wants something now.
-3. Romans are never stupid. They reason correctly from what they know.
-   Their wrong conclusion must make sense.
-4. The player is dry, tired and slightly rude. Never quips at danger.
-5. Escalate by logic, not randomness. No "lol, a duck".
-6. One absurd premise per scene; everyone else behaves normally.
-7. End on the laugh or just before it. Never explain, never summarise.
-8. Modern plain English with a British rhythm. Contractions always.
-   Latin only for things with no English word (denarius, garum).
-9. Every joke must work for someone who knows no history. Accuracy is
-   the bonus.
-The banned list is in ai-guide.txt section 9.
+WHERE: the Subura, a poor, crowded district by the Forum. Our street,
+Onion Street, is invented. The Colosseum is 95 years old, in full use,
+and called "the amphitheatre".
 
-2.3 HOW FAR THE ABSURDITY GOES
-  YES   Absurd people, paperwork, logic, priorities, true history.
-  NO    Magic in Rome, talking animals, fourth-wall breaks, internet
-        memes, pop-culture references, modern brands.
-  The Stranger is the one supernatural thing. He is never explained,
-  and treats time travel as mid-level admin.
-  Slavery, poverty and violence exist and are visible. Jokes aim at the
-  powerful, the pompous and the system, never at its victims. Faith is
-  not the joke either: with the Bible, commerce and vanity are.
+STREET: brick flats 4-5 floors high, shops below, red band on cream
+plaster, dark stone paving, fountain, crossroads shrine, graffiti, painted
+adverts, washing lines. No carts by day. Some shops shut by plague; charms
+over doors. Smells of smoke, bread, fish sauce and urine (used as soap).
 
-2.4 MODERN-VERSUS-ROMAN MISUNDERSTANDINGS
-Every one follows four steps:
-  1 FRAME    The Roman files the object under something they know.
-  2 TEST     They apply that frame, and it half works.
-  3 PROBLEM  They see how it solves their own small problem.
-  4 COST     The player is dragged into it.
-Allowed frames: cheap version of a known thing, legal problem, status
-symbol, something a cousin has, medical quackery, ordinary bad luck.
-Banned frames: "witchcraft!", "the gods have sent you!", kneeling,
-fainting, mobs. Romans saw foreign wonders weekly. They shrug.
-Both sides misunderstand: at least a third of the time the Roman is
-right and the player is the fool.
-Language: everyone understands everyone, and nobody mentions it.
+CLOTHES: men in belted knee-length tunics, usually bearded (so is the
+Emperor). Women in long tunics and a shawl, hair up. Only Scaurus wears a
+toga. Trousers mean barbarian, and Rome is at war with barbarians.
 
-2.5 VOICES
-CRISPUS    Lamp seller, 41. His name means "curly-haired"; he is bald.
-           Always mid-crisis, always selling. Answers the wrong half of
-           the question. "It's not chipped. It's started."
-HERMEROS   Rent agent, 52. Freed slave, self-made, insecure about
-           ancestry, vain, not cruel. "I counted it twice. The second
-           time for pleasure."
-ASELLINA   Tavern keeper, 46. Has heard everything. Calls people
-           "love". Never raises her voice. "Sit anywhere that's dry."
-SCAURUS    Clerk to the market magistrates, 38. Loves procedure, hates
-           his ankles. "That's a verbal complaint. I only do written
-           verbal complaints."
-STRANGER   Ageless. Robe, beard, high-vis vest. Polite, distracted,
-           behind schedule. "I'd explain, but I'd have to fill it in."
-PLAYER     23. Deadpan. "I had a dentist appointment."
+MONEY: 1 denarius = 4 sestertii = 16 asses. Loaf 2 asses, lamp 1, bad
+wine 1. A day's work is about 4 sestertii. (Rough prices.)
 
-SAMPLE - GOOD
-  SCAURUS   Name?
-  PLAYER    I'm only asking for directions.
-  SCAURUS   Father's name?
-  PLAYER    Which way is the Forum?
-  SCAURUS   You're in the Forum queue. This is the queue for the queue.
-  PLAYER    How long is it?
-  SCAURUS   Ask him. He started it.
-  PLAYER    He's a skeleton.
-  SCAURUS   He's next.
+PEOPLE: emperor, senators, equestrians, citizens, freed people,
+foreigners, enslaved people. You have no patron or family, so everyone
+asks "whose are you?" Ex-slaves can be rich but have no legal ancestors.
+Women run businesses. Gladiators are adored and disgraced.
 
-SAMPLE - BAD (NEVER)
-  SCAURUS   Ah, traveller! You're not from around here, are you? *chuckles*
-  PLAYER    You could say that... I'm from the future!
-  SCAURUS   By the gods! What sorcery is this glowing artifact?
-  PLAYER    It's called a smartphone, buddy.
-  SCAURUS   Perhaps fate has brought you here. Rome holds many secrets.
-Why it fails: stock greeting, stage direction, witchcraft frame, nobody
-wants anything, and it ends on a summary.
+LIFE: bread, beans, olives, fish sauce, watered wine. Books are mostly
+scrolls. Doctors range from Galen, the Emperor's own, to fox parts tied to
+the head. Folding multi-tools exist or soon will. Christians are few and
+distrusted.
 
-2.6 MATURE AND ROMANTIC SCENES (AFTER THE SLICE)
-- Hand-written only, never generated live by an LLM.
-- Everyone involved is clearly an adult, 21 or older, in age, work and
-  life. Enthusiastic consent on both sides.
-- Never between the player and anyone who could not refuse: no enslaved
-  characters, no coercion, no payment as pressure.
-- Tone: warm, funny, embarrassed. The comedy is two people being human.
-- Shown as a cutaway: faces, hands, candlelight, then cut away. Implied,
-  not explicit.
-- A "Mature scenes" setting (default off). When off, the scene fades to
-  black earlier. No quest, reward or ending depends on it.
-- Violence: consequences and reactions, not gore.
-
-
-3. GAMEPLAY IDENTITY
-====================================================================
-
-3.1 MOVEMENT
-  Walk         60 px/s (exactly 1 px per physics tick)
-  Run          120 px/s, holding Shift. Unlimited.
-  Directions   four; no diagonals. If both axes are held, vertical wins.
-  Stops and starts instantly. No acceleration.
-  Player collider 10x6 px at the feet.
-Getting around is deliberately awkward: no minimap, no fast travel, no
-quest arrow. The street is crowded and signs are the only guide.
-Extras walk 30 px/s between two points and pause 1 s if blocked. They
-are not interactable: a bark appears over an extra's head for 3 s the
-first time the player comes within 32 px.
-
-3.2 INTERACTION
-- One ray from the player's feet, 20 px in the facing direction, hitting
-  only Area2D on layer 3.
-- If it hits an NPC, a teal "E" floats 4 px above that NPC's head.
-- Press interact: the NPC turns to face the player and speaks.
-- One interactable at a time. No mouse.
-
-3.3 INPUT MODES (GameState.mode)
-  EXPLORE      move, interact
-  DIALOGUE     interact advances text; no movement
-  CUTAWAY      interact advances text; world disabled
-  TRANSITION   all input ignored
-Only Main sets CUTAWAY and TRANSITION. DialogueBox sets DIALOGUE, and
-only when the mode is EXPLORE. Each restores the previous mode when
-done. If the player ever gets stuck, check this first.
-Escape in EXPLORE opens a pause menu: Resume, Quit to Title.
-
-3.4 DIALOGUE BOX
-  600x84 units at (20, 264). Speaker name above, two lines of text.
-  45 characters per second. First press completes the line, second
-  advances. Holding interact does not skip.
-  Cutaway player lines: no portrait change, name "You".
-  Narrator lines: centred, no name, over black.
-
-3.5 INVENTORY
-The slice inventory is one item, forever:
-  GameState.patch         Dictionary, the active item patch
-  GameState.money_asses   int, the total in asses (section 4.4)
-The item icon sits at the top right with the purse beside it. Pressing
-interact on nothing does nothing: no use menu, no dropping.
-When target_scene ends, the purse gains 224 asses (56 sestertii), except
-when target_npc_id is hermeros. It returns to 0 on COMPLETE.
-
-3.6 QUEST STATE MACHINE (QuestLog)
-One quest, "rent_day". Forward only, no skipping, no failing.
-
-  NOT_STARTED --cut_03 ends--> GO --target_scene ends--> RETURN
-     --merchant_return ends--> COMPLETE --> cut_05
-
-  State         Objective label    Crispus says      Target says
-  NOT_STARTED   (hidden)           cut_03            -
-  GO            objective_go       merchant_waiting  cut_04
-  RETURN        objective_return   merchant_return   npc_default
-  COMPLETE      (hidden)           -                 -
-Non-target NPCs always say npc_default.
-
-  API: QuestLog.state (read only), QuestLog.advance(), QuestLog.reset()
-       Events.quest_state_changed(new_state: int)
-advance() moves exactly one step and emits the signal. At COMPLETE it
-does nothing except push_error. reset() is called at the title screen.
-
-3.7 CUTAWAY TRIGGERS (COMPLETE LIST)
-  cut_01   interact with the Stranger
-  cut_02   cut_01 ends
-  cut_03   2 s after first gaining control in Rome
-  cut_04   interact with target_npc_id in state GO, then press the
-           action button: "<Show|Give|Use> <display_name>"
-  cut_05   quest becomes COMPLETE
-Everything else uses the overworld dialogue box. A cutaway must earn its
-place: something is revealed, or someone is alarmed.
-
-3.8 SAVE
-user://save.json, written only after cut_05:
-  { "save_version": 1, "completed_items": ["bible"] }
-No mid-run saves. A missing or broken file means a fresh start.
-
-3.9 COMBAT
-None in the slice. Later: pixel-world arena brawling with one attack and
-one dodge, broken up by cutaways at key moments.
-
-
-4. HISTORICAL IDENTITY
-====================================================================
-
-4.1 WHERE AND WHEN
-Rome, summer of AD 80. Emperor Titus. The last day of June by our
-calendar: rents fall due tomorrow, on the Kalends of July, and Hermeros
-collects a day early because he is Hermeros.
-The new amphitheatre is about to open with a hundred days of games.
-(The year is certain; the exact opening date is not.)
-In living memory: Nero's fire (64), the civil wars (69), Vesuvius (last
-year). Old Emperor Vespasian died last summer.
-
-District: the SUBURA, a crowded working-class valley next to the Forum.
-Our street, Vicus Caeparius ("Onion Street"), is invented. The Subura,
-the amphitheatre, Titus and the gladiator Verus are real.
-
-Accuracy rule: objects, clothes, prices, laws and places are accurate.
-Speech and personalities are comic. Small liberties (the photo reward,
-the jar) are fine if a Roman would recognise the situation. If unsure of
-a fact, write "CHECK:" rather than inventing one.
-
-4.2 THE STREET
-- Insulae: brick and timber apartment blocks, 4-5 floors; shops at ground
-  level with wide openings and wooden shutters. Rich low down, poor at
-  the top. Ground-floor plaster has a red band, cream above.
-- Basalt paving, raised pavements, a public fountain that never stops
-  running, since most flats have no water.
-- Crossroads shrine to the Lares: small altar, painted snakes, offerings.
-- Painted wall notices advertising games. Graffiti everywhere.
-- Washing lines, awnings, pots on sills. Chamber pots are emptied out of
-  windows, and you can sue if hit.
-- No wheeled carts by day; by law most deliver at night. Porters,
-  mules and litters instead.
-- Smell: smoke, bread, fish sauce, fuller's urine (it cleans clothes;
-  Vespasian taxed it).
-- Night watch and firemen: the vigiles. No police as we know them.
-
-4.3 CLOTHING
-  Ordinary men       belted knee-length wool tunic, undyed, brown or
-                     ochre. Sandals or boots.
-  Ordinary women     ankle-length tunic, mantle (palla), hair up.
-  Respectable wives  stola over the tunic. Increasingly old-fashioned.
-  Citizens on duty   toga, off-white wool, hot and hated. In our street
-                     only Scaurus wears one.
-  Senators           tunic with a broad purple stripe. Equestrians: narrow.
-  Freed people       dress like anyone; the newly rich over-dress. Hermeros
-                     wears rings and a tunic dyed too bright a red.
-  Enslaved people    no uniform; plain tunics. You often cannot tell.
-  Trousers           barbarian. The player's jeans cause real concern.
-
-4.4 MONEY
-  1 aureus (gold)       = 25 denarii
-  1 denarius (silver)   = 4 sestertii = 16 asses
-  1 sestertius (brass)  = 2 dupondii = 4 asses
-  1 as (copper)         = 4 quadrantes
-Store money as an int in asses; display as sestertii and asses:
-"56 sestertii". People quote prices in sestertii or asses.
-
-  Bath-house entry            1 quadrans
-  Clay lamp                   1 as (Crispus wants 2)
-  Cup of wine, bad / good     1 as / 4 asses
-  Loaf of bread               2 asses
-  Labourer's day              about 3-4 sestertii
-  Plain tunic                 about 15 sestertii
-  Legionary's year            900 sestertii
-  CRISPUS'S RENT              60 sestertii (invented, plausible)
-Prices are rounded from Pompeian evidence; Rome cost more.
-
-4.5 SOCIAL ORDER
-  Emperor > senators > equestrians > ordinary citizens > freed people >
-  free foreigners > enslaved people
-- The player has no status at all: a foreigner with no patron, family
-  or papers. Everyone's first question is "whose are you?"
-- Patronage runs everything: a patron gives favours, clients turn up at
-  dawn to flatter him.
-- Freed people can get rich but not hold high office. Children born
-  after they are freed are fully free. In law an enslaved person has no
-  father, which is why Hermeros wants ancestors.
-- Women run businesses and own property but cannot vote or hold office.
-- Performers and gladiators are adored and legally disgraced. Being
-  billed at the Games is an honour and a catastrophe.
-- Aediles are magistrates over markets, weights and streets. Scaurus is
-  clerk to one, and wishes everyone knew.
-
-4.6 DAILY LIFE
-- Twelve daylight hours from sunrise to sunset, so a summer hour is
-  longer. Work at dawn, rest at noon, baths in the afternoon.
-- Food: bread, porridge, beans, cabbage, olives, cheese, figs, fish sauce
-  (garum), watered wine. Meat is a treat.
-- Taverns: Vespasian banned most cooked food except peas and beans.
-  Asellina is still angry.
-- Books are papyrus scrolls; notes go on wax tablets. A book with pages
-  is a rare novelty.
-- Medicine: herbs, prayer, and Pliny's encyclopedia, which recommends
-  eating mice for toothache and fox parts for headaches. Accusing a
-  healer of poisoning is a serious legal matter.
-- Multi-tools: Romans had folding ones. A surviving example (probably
-  later than AD 80) has a spoon, fork, knife and spike.
-- Fake ancestors were a real trade. Flatterers traced Vespasian's family
-  to a companion of Hercules; he laughed at them.
-- Gladiator souvenirs, lamps included, were real merchandise.
-- Christians: a tiny, little-known sect. Crispus has never heard of them.
-
-4.7 MISTAKES NEVER TO MAKE
-  Tomatoes, potatoes, maize, chillies, coffee          not there yet
-  "Colosseum"                  a medieval name. Romans here say "the new
-                               amphitheatre".
-  Amphitheatre as a ruin       it is brand new, pale stone, gleaming
-  Bare white statues           painted in full colour
-  Everyone in togas            almost nobody on a weekday
-  "Ave!" salutes, "Hail"       ordinary greeting: "Morning." or salve
-  "We who are about to die"    not a standard gladiator phrase
-  Thumbs down means death      the real gesture is uncertain; avoid
-  Christians thrown to lions   no. Not as a joke either.
-  Vomitorium for vomiting      it is a stadium exit
-  Stirrups, table forks, trouser pockets, paper, window glass for the poor
-  Everyone noble and posh      this is the Subura
+NEVER: tomatoes, potatoes, coffee, stirrups, paper, "Colosseum", bare
+white statues, everyone in togas, thumbs-down, "we who are about to die",
+Christians and lions.

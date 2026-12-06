@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "source": "preset",
+  "item": {
+    "id": "bible",
+    "display_name": "Bible",
+    "description": "King James. From a hotel drawer. You meant to put it back.",
+    "icon_id": "bible",
+    "tags": ["book", "religious"]
+  },
+  "reactions": {
+    "stranger_reply": [
+      { "speaker": "stranger", "mood": "neutral", "text": "Bit early for that. They're still arguing about what's in it." },
+      { "speaker": "player", "mood": "neutral", "text": "It was in my hotel room." }
+    ],
+    "merchant_first_sight": [
+      { "speaker": "crispus", "mood": "neutral", "text": "What's that? A brick?" },
+      { "speaker": "player", "mood": "neutral", "text": "It's a book." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Books are rolls. Somebody's sliced that." },
+      { "speaker": "player", "mood": "neutral", "text": "It's laws, songs, and a lot of who begat whom." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "Begat? How MANY begats?" },
+      { "speaker": "player", "mood": "neutral", "text": "Chapters." },
+      { "speaker": "crispus", "mood": "amused", "text": "Hermeros, the rent man. Rich as you like, and no ancestors. Go and read him some." }
+    ],
+    "merchant_waiting": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Hermeros is past the shrine. Start with the oldest. He likes them dusty." }
+    ]
+  },
+  "quest_override": {
+    "quest_id": "rent_day",
+    "title": "Who Begat Whom",
+    "target_npc_id": "hermeros",
+    "item_action": "show",
+    "objective_go": "Read Hermeros some ancestors. He is past the shrine.",
+    "objective_return": "Tell Crispus about the rent.",
+    "target_scene": [
+      { "speaker": "hermeros", "mood": "neutral", "text": "Crispus sent you. Is it rent, or is it a story?" },
+      { "speaker": "player", "mood": "neutral", "text": "It's your ancestors." },
+      { "speaker": "hermeros", "mood": "alarmed", "text": "Mine? I've got some?" },
+      { "speaker": "player", "mood": "neutral", "text": "Pick one. There's an Arphaxad. He begat Salah." },
+      { "speaker": "hermeros", "mood": "amused", "text": "Arphaxad. Oh, that's good. Did he own property?" },
+      { "speaker": "player", "mood": "neutral", "text": "He lived four hundred and thirty-eight years." },
+      { "speaker": "hermeros", "mood": "alarmed", "text": "On one lease?" },
+      { "speaker": "hermeros", "mood": "amused", "text": "Tell Crispus this month's free. Now do the begat again. Slower." }
+    ],
+    "merchant_return": [
+      { "speaker": "crispus", "mood": "alarmed", "text": "Has he thrown me out?" },
+      { "speaker": "player", "mood": "neutral", "text": "No rent this month. And he's called Arphaxad now." },
+      { "speaker": "crispus", "mood": "neutral", "text": "That won't fit on his door." }
+    ]
+  },
+  "ending": {
+    "billing": "THE BARBARIAN WHO BEGATS",
+    "lines": [
+      { "speaker": "player", "mood": "neutral", "text": "I'm not doing that in public." },
+      { "speaker": "crispus", "mood": "neutral", "text": "It's a reading. The whole brick. Hermeros is sponsoring it." },
+      { "speaker": "player", "mood": "neutral", "text": "That'll take days. People will leave." },
+      { "speaker": "crispus", "mood": "amused", "text": "That's what the bears are for." }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "cut_01_open": [
+    { "speaker": "stranger", "mood": "neutral", "text": "Is this seat taken?" },
+    { "speaker": "player", "mood": "neutral", "text": "You're already sitting in it." },
+    { "speaker": "stranger", "mood": "amused", "text": "So it is. Quick one. You're being sent to Ancient Rome." },
+    { "speaker": "stranger", "mood": "neutral", "text": "One thing from home. What do you bring?" },
+    { "speaker": "player", "mood": "neutral", "text": "Is this a survey?" },
+    { "speaker": "stranger", "mood": "neutral", "text": "There is a form, yes." }
+  ],
+  "cut_01_open_replay": [
+    { "speaker": "stranger", "mood": "neutral", "text": "Back already? You've got lamp oil on you." },
+    { "speaker": "player", "mood": "neutral", "text": "Have we met?" },
+    { "speaker": "stranger", "mood": "amused", "text": "Let's say no. One thing from home. What do you bring?" }
+  ],
+  "cut_01_close": [
+    { "speaker": "stranger", "mood": "neutral", "text": "Lovely. Sign here. This one's yours." },
+    { "speaker": "player", "mood": "neutral", "text": "That train says Not In Service." },
+    { "speaker": "stranger", "mood": "amused", "text": "Yes." }
+  ],
+  "cut_03_open": [
+    { "speaker": "crispus", "mood": "alarmed", "text": "You're standing in my lamps." },
+    { "speaker": "player", "mood": "neutral", "text": "Where am I?" },
+    { "speaker": "crispus", "mood": "neutral", "text": "In my lamps. I've just said." },
+    { "speaker": "player", "mood": "neutral", "text": "Why has this gladiator got two left feet?" },
+    { "speaker": "crispus", "mood": "neutral", "text": "The potter says it's his stance. I bought two hundred." },
+    { "speaker": "crispus", "mood": "alarmed", "text": "Rent's due today. Sixty sestertii. I've got four, and a fish." },
+    { "speaker": "crispus", "mood": "neutral", "text": "What's that in your hand?" }
+  ],
+  "cut_05_open": [
+    { "speaker": "crispus", "mood": "amused", "text": "Good news. I've got you into the Games." },
+    { "speaker": "player", "mood": "neutral", "text": "As a spectator." },
+    { "speaker": "crispus", "mood": "neutral", "text": "I've had it painted on a wall. They're very hard to unpaint." }
+  ],
+  "npc_default": {
+    "hermeros": { "speaker": "hermeros", "mood": "neutral", "text": "Unless you're sixty sestertii, I'm busy." },
+    "asellina": { "speaker": "asellina", "mood": "neutral", "text": "The Emperor says suffering is all in the mind. He's not had the stew." },
+    "scaurus": { "speaker": "scaurus", "mood": "neutral", "text": "Complaints go in the pot. The pot goes in the river." }
+  },
+  "barks_by_tag": {
+    "default": "Trousers. In this heat.",
+    "glows": "That one's got a lamp with no fire in it. Don't look.",
+    "sharp": "Cousin's got one of those. With a spoon.",
+    "book": "Somebody's murdered a scroll.",
+    "medicine": "Hear that? Purse full of teeth."
+  }
+}

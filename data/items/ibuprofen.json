@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "source": "preset",
+  "item": {
+    "id": "ibuprofen",
+    "display_name": "Bottle of Ibuprofen",
+    "description": "Twenty tablets. Childproof cap. Adult-resistant, too.",
+    "icon_id": "ibuprofen",
+    "tags": ["medicine", "noisy"]
+  },
+  "reactions": {
+    "stranger_reply": [
+      { "speaker": "stranger", "mood": "alarmed", "text": "You could have said anything. Gold. A horse." },
+      { "speaker": "player", "mood": "neutral", "text": "I've got a headache now." }
+    ],
+    "merchant_first_sight": [
+      { "speaker": "crispus", "mood": "neutral", "text": "It rattles. Is it teeth?" },
+      { "speaker": "player", "mood": "neutral", "text": "It's medicine. For headaches." },
+      { "speaker": "crispus", "mood": "neutral", "text": "My doctor ties bits of fox to your head. You don't ask which bits." },
+      { "speaker": "player", "mood": "neutral", "text": "You just swallow one of these." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "The lid's stuck. It's cursed." },
+      { "speaker": "player", "mood": "neutral", "text": "Push down and turn. It's to stop children." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "What did your children DO?" },
+      { "speaker": "crispus", "mood": "amused", "text": "Hermeros the rent man is dying of drink. Fix his head before he counts my money." }
+    ],
+    "merchant_waiting": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Hermeros is past the shrine. Follow the groaning." }
+    ]
+  },
+  "quest_override": {
+    "quest_id": "rent_day",
+    "title": "Push Down and Turn",
+    "target_npc_id": "hermeros",
+    "item_action": "give",
+    "objective_go": "Cure Hermeros's headache. He is past the shrine.",
+    "objective_return": "Tell Crispus about the rent.",
+    "target_scene": [
+      { "speaker": "hermeros", "mood": "alarmed", "text": "Stop walking so loudly." },
+      { "speaker": "player", "mood": "neutral", "text": "Crispus sent you medicine." },
+      { "speaker": "hermeros", "mood": "neutral", "text": "Crispus owes me sixty sestertii. So it's poison." },
+      { "speaker": "player", "mood": "neutral", "text": "I'll have one too. My head's killing me." },
+      { "speaker": "hermeros", "mood": "neutral", "text": "Fine. We each take one, and I watch you die." },
+      { "speaker": "narrator", "mood": "neutral", "text": "Half an hour later. Nobody has died." },
+      { "speaker": "hermeros", "mood": "amused", "text": "It's so quiet. Is this what it's like to be a vase?" },
+      { "speaker": "hermeros", "mood": "amused", "text": "Tell Crispus he has another month. Whisper it." }
+    ],
+    "merchant_return": [
+      { "speaker": "player", "mood": "neutral", "text": "He's giving you another month." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Why are you whispering?" },
+      { "speaker": "player", "mood": "neutral", "text": "He told me to." },
+      { "speaker": "crispus", "mood": "amused", "text": "Got anything for feet? I'm asking for two hundred lamps." }
+    ]
+  },
+  "ending": {
+    "billing": "THE BARBARIAN DOCTOR (UNBEATEN)",
+    "lines": [
+      { "speaker": "player", "mood": "neutral", "text": "I'm the arena doctor? How many people are fighting?" },
+      { "speaker": "crispus", "mood": "neutral", "text": "How many tablets have you got?" },
+      { "speaker": "player", "mood": "neutral", "text": "Eighteen." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Right." }
+    ]
+  }
+}

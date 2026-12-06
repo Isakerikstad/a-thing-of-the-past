@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "source": "preset",
+  "item": {
+    "id": "smartphone",
+    "display_name": "Smartphone",
+    "description": "11% battery. No signal. Still the best camera in the Empire.",
+    "icon_id": "smartphone",
+    "tags": ["glows", "fragile", "weird"]
+  },
+  "reactions": {
+    "stranger_reply": [
+      { "speaker": "stranger", "mood": "neutral", "text": "There's no signal there." },
+      { "speaker": "player", "mood": "neutral", "text": "There's no signal here." }
+    ],
+    "merchant_first_sight": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Black mirror. Cheap one. I look dead in it." },
+      { "speaker": "player", "mood": "neutral", "text": "It's not a mirror. Hold still." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "That's ME. Why am I small? Let me out." },
+      { "speaker": "player", "mood": "neutral", "text": "You're out here. That's just a picture of you." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Could it do that baker? Now, while his thumb's on the scale?" },
+      { "speaker": "player", "mood": "neutral", "text": "Done." },
+      { "speaker": "crispus", "mood": "amused", "text": "The market clerk pays fifty-six sestertii for proof of cheating. Nobody's ever had proof." }
+    ],
+    "merchant_waiting": [
+      { "speaker": "crispus", "mood": "neutral", "text": "The clerk's by the shrine. Flatter him. Not the ankles." }
+    ]
+  },
+  "quest_override": {
+    "quest_id": "rent_day",
+    "title": "Small Flat Witness",
+    "target_npc_id": "scaurus",
+    "item_action": "show",
+    "objective_go": "Show Scaurus the photo. He is by the shrine.",
+    "objective_return": "Take the reward back to Crispus.",
+    "target_scene": [
+      { "speaker": "player", "mood": "neutral", "text": "I have proof. The baker's thumb is on the scale." },
+      { "speaker": "scaurus", "mood": "alarmed", "text": "I see a tiny baker. Who authorised a tiny baker?" },
+      { "speaker": "player", "mood": "neutral", "text": "It's a picture of him cheating." },
+      { "speaker": "scaurus", "mood": "neutral", "text": "Then I'll need the painter. In person. Sober." },
+      { "speaker": "player", "mood": "neutral", "text": "I could do one of you." },
+      { "speaker": "scaurus", "mood": "neutral", "text": "From the left. Keep the ankles out of it." },
+      { "speaker": "scaurus", "mood": "amused", "text": "Look at that. Guilty. Here's your fifty-six sestertii. Do another." }
+    ],
+    "merchant_return": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Did he look at the evidence?" },
+      { "speaker": "player", "mood": "neutral", "text": "He looked at himself. For quite a while." },
+      { "speaker": "crispus", "mood": "amused", "text": "Best hearing this street's ever had. Sixty sestertii, and I keep the fish." }
+    ]
+  },
+  "ending": {
+    "billing": "THE BARBARIAN WITH THE TINY PRISONERS",
+    "lines": [
+      { "speaker": "player", "mood": "neutral", "text": "It's at four per cent." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Four what?" },
+      { "speaker": "player", "mood": "neutral", "text": "Never mind. When am I on?" },
+      { "speaker": "crispus", "mood": "amused", "text": "After the ostriches." }
+    ]
+  }
+}

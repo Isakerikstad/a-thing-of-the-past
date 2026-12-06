@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "source": "preset",
+  "item": {
+    "id": "pocket_knife",
+    "display_name": "Pocket Knife",
+    "description": "Blade, scissors, corkscrew. A hook nobody has ever identified.",
+    "icon_id": "pocket_knife",
+    "tags": ["sharp", "tool", "metal"]
+  },
+  "reactions": {
+    "stranger_reply": [
+      { "speaker": "stranger", "mood": "amused", "text": "Bold. Everyone there already has a knife." },
+      { "speaker": "player", "mood": "neutral", "text": "Mine has a corkscrew." }
+    ],
+    "merchant_first_sight": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Oh. Folding knife." },
+      { "speaker": "player", "mood": "neutral", "text": "You know what this is?" },
+      { "speaker": "crispus", "mood": "neutral", "text": "My cousin's got one. His has a spoon." },
+      { "speaker": "player", "mood": "neutral", "text": "This has a corkscrew." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "Why's it curly? What happened to it?" },
+      { "speaker": "crispus", "mood": "neutral", "text": "Asellina's got fifty-six sestertii for whoever opens her uncle's wine." },
+      { "speaker": "player", "mood": "neutral", "text": "What's wrong with it?" },
+      { "speaker": "crispus", "mood": "amused", "text": "Cork's stuck down the neck. So's the last man's finger." }
+    ],
+    "merchant_waiting": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Asellina's tavern, next door. Keep your fingers where you can count them." }
+    ]
+  },
+  "quest_override": {
+    "quest_id": "rent_day",
+    "title": "The Curly Bit",
+    "target_npc_id": "asellina",
+    "item_action": "use",
+    "objective_go": "Open the wine jar at Asellina's tavern.",
+    "objective_return": "Take the winnings back to Crispus.",
+    "target_scene": [
+      { "speaker": "asellina", "mood": "neutral", "text": "Here for the jar? Mind the finger." },
+      { "speaker": "player", "mood": "neutral", "text": "I've brought a special tool." },
+      { "speaker": "asellina", "mood": "amused", "text": "They've all brought a special tool, love." },
+      { "speaker": "player", "mood": "neutral", "text": "Twist. Twist. Pull." },
+      { "speaker": "asellina", "mood": "alarmed", "text": "It's open. Forty years, and it's open." },
+      { "speaker": "player", "mood": "neutral", "text": "Is wine meant to have eyes?" },
+      { "speaker": "asellina", "mood": "neutral", "text": "That's fish sauce. Uncle, you liar. Fifty-six sestertii, and get it out of my bar." }
+    ],
+    "merchant_return": [
+      { "speaker": "crispus", "mood": "alarmed", "text": "What is that smell?" },
+      { "speaker": "player", "mood": "neutral", "text": "Forty-year-old fish sauce." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "That's worth more than the building. Where is it?" },
+      { "speaker": "player", "mood": "neutral", "text": "On my shoes." }
+    ]
+  },
+  "ending": {
+    "billing": "THE BARBARIAN AND THE CURLY KNIFE",
+    "lines": [
+      { "speaker": "player", "mood": "neutral", "text": "Who am I fighting?" },
+      { "speaker": "crispus", "mood": "amused", "text": "Nobody. You're opening things." },
+      { "speaker": "player", "mood": "neutral", "text": "What things?" },
+      { "speaker": "crispus", "mood": "neutral", "text": "It just says crates. One of them's growling." }
+    ]
+  }
+}
