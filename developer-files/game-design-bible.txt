@@ -158,6 +158,21 @@ Order of lines: cut_01 = cut_01_open (or _replay), item choice,
 stranger_reply, cut_01_close. cut_03 = cut_03_open, merchant_first_sight.
 cut_05 = cut_05_open, billing, ending lines.
 
+RELATIONSHIPS (data/dialogue/relationships.json)
+Everyone has trust 0-5 (GameState.trust), starting at 2. Pips by the name
+in the text box; "X likes you more" floats up when it changes.
+  Choice     {"choices": [...]} in any lines, max 3 answers of 40 letters.
+             Each: text, lines, and optional trust (+/- the person you
+             talk to), others {"npc": n}, sets, needs, asses, cost.
+  Favour     one small quest per person: offer (a choice sets
+             favour_<id>_go), waiting, helper_lines, return (first open).
+             Offered on the 2nd talk. Saying no: asked again later.
+  Rent quest +1 for the target, +1 for Crispus.
+  Trust 0    they only say their "cold" line (favours still work).
+  Chats      "trust": n opens a chat from n up, played first; "asses"
+             is a gift, once.
+  Ending     cut_05 adds a line for each friend (4+) and enemy (0).
+
 SAVE: user://save.json after cut_05:
   {"save_version": 1, "completed_items": ["bible"]}
 

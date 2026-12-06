@@ -29,10 +29,24 @@ theme_override_constants/margin_bottom = 6
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="NameLabel" type="Label" parent="Margin/Rows"]
+[node name="NameRow" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="Margin/Rows/NameRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.921569, 0.784314, 0.45098, 1)
 theme_override_font_sizes/font_size = 16
+
+[node name="TrustPips" type="HBoxContainer" parent="Margin/Rows/NameRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="TrustLevel" type="Label" parent="Margin/Rows/NameRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.658824, 0.623529, 0.54902, 1)
+theme_override_font_sizes/font_size = 12
 
 [node name="TextLabel" type="Label" parent="Margin/Rows"]
 custom_minimum_size = Vector2(580, 0)
@@ -41,6 +55,11 @@ size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.956863, 0.913725, 0.815686, 1)
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
+
+[node name="Choices" type="VBoxContainer" parent="Margin/Rows"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="Arrow" type="Polygon2D" parent="."]
 visible = false

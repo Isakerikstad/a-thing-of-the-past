@@ -135,6 +135,37 @@
           { "speaker": "crispus", "mood": "neutral", "text": "Souvenirs of you. Your stance is very like his." }
         ],
         "after_quest": true
+      },
+      {
+        "lines": [
+          { "speaker": "crispus", "mood": "neutral", "text": "Be honest. Would you buy a lamp with two left feet?" },
+          {
+            "choices": [
+              {
+                "text": "Two? I'd buy three.",
+                "trust": 1,
+                "lines": [
+                  { "speaker": "crispus", "mood": "amused", "text": "Three! I'll do a three-pack! You're a genius!" }
+                ]
+              },
+              {
+                "text": "No. Nobody would.",
+                "trust": -1,
+                "lines": [
+                  { "speaker": "crispus", "mood": "neutral", "text": "Nobody would yet. Thank you for nothing." }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "crispus", "mood": "neutral", "text": "You're the only one who's never laughed at my lamps." },
+          { "speaker": "player", "mood": "neutral", "text": "I've laughed at them every day." },
+          { "speaker": "crispus", "mood": "neutral", "text": "Not in front of me. That's what friendship is." }
+        ]
       }
     ],
     "asellina": [
@@ -223,6 +254,23 @@
           { "speaker": "asellina", "mood": "amused", "text": "He said that to my mule. She's on a lamp now." }
         ],
         "needs": "r6_4"
+      },
+      {
+        "trust": 3,
+        "lines": [
+          { "speaker": "asellina", "mood": "neutral", "text": "Your usual?" },
+          { "speaker": "player", "mood": "neutral", "text": "I haven't got a usual." },
+          { "speaker": "asellina", "mood": "amused", "text": "You have now. It's the wine I give people I don't water." }
+        ]
+      },
+      {
+        "trust": 5,
+        "lines": [
+          { "speaker": "asellina", "mood": "neutral", "text": "Here. Twenty asses. Gaius left them in the stool." },
+          { "speaker": "player", "mood": "neutral", "text": "In the stool?" },
+          { "speaker": "asellina", "mood": "neutral", "text": "Don't ask where in the stool. Take it before Fannius smells it." }
+        ],
+        "asses": 20
       }
     ],
     "scaurus": [
@@ -334,6 +382,14 @@
         ],
         "needs": "r1_4",
         "after_quest": true
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "scaurus", "mood": "neutral", "text": "I've moved you up the queue." },
+          { "speaker": "player", "mood": "neutral", "text": "What queue?" },
+          { "speaker": "scaurus", "mood": "neutral", "text": "All of them. I keep one master queue. You're behind the skeleton now." }
+        ]
       }
     ],
     "hermeros": [
@@ -385,6 +441,37 @@
           { "speaker": "hermeros", "mood": "neutral", "text": "Now Great-grandfather is just a consul-shaped puddle." }
         ],
         "needs": "r5_3"
+      },
+      {
+        "lines": [
+          { "speaker": "hermeros", "mood": "neutral", "text": "Look at this ring. Go on. Say something about it." },
+          {
+            "choices": [
+              {
+                "text": "It's very tasteful.",
+                "trust": 1,
+                "lines": [
+                  { "speaker": "hermeros", "mood": "amused", "text": "It is. I paid extra for the taste." }
+                ]
+              },
+              {
+                "text": "It's a bit much.",
+                "trust": -1,
+                "lines": [
+                  { "speaker": "hermeros", "mood": "neutral", "text": "A bit much is the correct amount. You'll learn, when you're rich." }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "hermeros", "mood": "neutral", "text": "Between us, I was a slave once." },
+          { "speaker": "player", "mood": "neutral", "text": "Everyone knows." },
+          { "speaker": "hermeros", "mood": "neutral", "text": "Yes, but now you know it from me. That's worth something. Not money." }
+        ]
       }
     ],
     "fannius": [
@@ -460,6 +547,14 @@
         ],
         "after_quest": true,
         "needs": "r4_4"
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "fannius", "mood": "neutral", "text": "I've dedicated a poem to you." },
+          { "speaker": "player", "mood": "neutral", "text": "Is it rude?" },
+          { "speaker": "fannius", "mood": "amused", "text": "Only the bits that rhyme." }
+        ]
       }
     ],
     "lollia": [
@@ -522,6 +617,14 @@
           { "speaker": "scaurus", "mood": "amused", "text": "Double damages. I saw it. At last, a witness." }
         ],
         "needs": "r3_4"
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "lollia", "mood": "amused", "text": "Mind your head. No, stay. That one was flowers." },
+          { "speaker": "player", "mood": "neutral", "text": "Why flowers?" },
+          { "speaker": "lollia", "mood": "neutral", "text": "Because I like you. Don't get used to it. Tomorrow's Tuesday." }
+        ]
       }
     ],
     "ursus": [
@@ -553,6 +656,23 @@
         ],
         "after_quest": true,
         "sets": "r6_4"
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "ursus", "mood": "neutral", "text": "Hold this pot. Just hold it." },
+          { "speaker": "player", "mood": "neutral", "text": "Why?" },
+          { "speaker": "ursus", "mood": "neutral", "text": "Customers trust a pot more when someone else is holding it. You're my partner now." }
+        ]
+      },
+      {
+        "trust": 5,
+        "lines": [
+          { "speaker": "ursus", "mood": "neutral", "text": "Twenty asses. Bet them on yourself at the Games." },
+          { "speaker": "player", "mood": "neutral", "text": "Will I win?" },
+          { "speaker": "ursus", "mood": "amused", "text": "No. But the odds are lovely." }
+        ],
+        "asses": 20
       }
     ],
     "fuller": [
@@ -568,14 +688,58 @@
         { "speaker": "fuller", "mood": "neutral", "text": "Emperor Vespasian's idea. His son said it was disgusting." },
         { "speaker": "fuller", "mood": "neutral", "text": "Vespasian held a coin under his nose and asked if it smelled." },
         { "speaker": "fuller", "mood": "neutral", "text": "It doesn't. I've checked. The coins are the only thing round here." }
-      ]
+      ],
+      {
+        "lines": [
+          { "speaker": "fuller", "mood": "neutral", "text": "Got anything for the pot? Every drop helps the laundry." },
+          {
+            "choices": [
+              {
+                "text": "Happy to contribute.",
+                "trust": 1,
+                "lines": [
+                  { "speaker": "fuller", "mood": "neutral", "text": "A citizen. A real citizen. I'll wash your trousers free." }
+                ]
+              },
+              {
+                "text": "Absolutely not.",
+                "lines": [
+                  { "speaker": "fuller", "mood": "neutral", "text": "Your loss. My whites are famous." }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ],
     "doctor": [
       [
         { "speaker": "doctor", "mood": "neutral", "text": "Headache? Fox's tongue, tied round the forehead." },
         { "speaker": "player", "mood": "neutral", "text": "Does it work?" },
         { "speaker": "doctor", "mood": "neutral", "text": "Not for the fox." }
-      ]
+      ],
+      {
+        "lines": [
+          { "speaker": "doctor", "mood": "neutral", "text": "You look pale. Let me take some blood. It's half price today." },
+          {
+            "choices": [
+              {
+                "text": "Just a little.",
+                "trust": 1,
+                "lines": [
+                  { "speaker": "doctor", "mood": "amused", "text": "Lovely. You'll feel lighter. Mostly because of the blood." }
+                ]
+              },
+              {
+                "text": "I'm fine, thanks.",
+                "lines": [
+                  { "speaker": "doctor", "mood": "neutral", "text": "Everyone's fine until I look at them." }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "speakers": {
@@ -650,7 +814,5 @@
     "tavern": "Asellina's Tavern",
     "lamp_shop": "Crispus's Lamps"
   },
-  "ui": {
-    "purse": "%d asses"
-  }
+  "ui": { "purse": "%d asses" }
 }

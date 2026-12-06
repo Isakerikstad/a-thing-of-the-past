@@ -12,3 +12,8 @@ signal line_started(speaker: String, mood: String)
 signal shake_requested(strength: float)
 ## The player walked into a door or a district edge (map id, spot name).
 signal map_exit_entered(map_id: String, spot_name: String)
+## The player picked an answer in the text box. The choice dictionary
+## holds its text, "trust", "sets", "asses" and follow-up "lines".
+signal choice_made(choice: Dictionary)
+## Someone's trust in the player went up or down (new value 0-5).
+signal trust_changed(npc_id: String, trust: int, amount: int)

@@ -1,23 +1,32 @@
 # res://autoload/data_store.gd
 extends Node
 ## The only reader of data/. Loads and checks the JSON, serves dialogue
-## lines, barks and item patches. A broken file never crashes the game.
+## lines, barks, item patches and relationships (trust, favours). A broken
+## file never crashes the game.
 
 const BACKBONE_PATH: String = "res://data/dialogue/backbone.json"
+const RELATIONSHIPS_PATH: String = "res://data/dialogue/relationships.json"
+const MAX_CHOICES: int = 3
+const MAX_CHOICE_LETTERS: int = 40
 const ITEMS_DIR: String = "res://data/items/"
 const FALLBACK_ITEM_ID: String = "pocket_knife"
 const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
 
 var _backbone: Dictionary = {}
+var _relations: Dictionary = {}
 var _patches: Dictionary = {}
 var _talk_counts: Dictionary = {}
 var _heard: Dictionary = {}
+var _new_chat_asses: int = 0
 
 
 func _ready() -> void:
 	_backbone = read_json(BACKBONE_PATH)
 	for problem: String in check_backbone():
 		push_error("backbone.json: " + problem)
+	_relations = read_json(RELATIONSHIPS_PATH)
+	for problem: String in check_relationships():
+		push_error("relationships.json: " + problem)
 
 
 ## Reads one JSON object. Returns {} (and reports it) if it is broken.
@@ -40,8 +49,27 @@ func check_backbone() -> PackedStringArray:
 	return problems
 
 
+## Same line checks as backbone.json, plus every favour can be accepted.
+func check_relationships() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	if _relations.is_empty():
+		problems.append("missing or broken")
+	for key: String in _relations.keys():
+		_check_lines_in(_relations[key], key, problems)
+	var favours: Dictionary = _relation_section("favours")
+	for giver: String in favours.keys():
+		var favour: Dictionary = favours[giver] if favours[giver] is Dictionary else {}
+		if not _section("speakers").has(str(favour.get("helper", ""))):
+			problems.append("favour %s: unknown helper" % giver)
+		if not ("\"favour_%s_go\"" % giver) in JSON.stringify(favour.get("offer", [])):
+			problems.append("favour %s: no choice sets favour_%s_go" % [giver, giver])
+	return problems
+
+
 func _check_lines_in(value: Variant, where: String, problems: PackedStringArray) -> void:
-	if value is Array:
+	if value is Dictionary and value.has("choices"):
+		_check_choices(value["choices"], where, problems)
+	elif value is Array:
 		for part: Variant in value:
 			_check_lines_in(part, where, problems)
 	elif value is Dictionary and value.has("speaker"):
@@ -56,6 +84,19 @@ func _check_lines_in(value: Variant, where: String, problems: PackedStringArray)
 	elif value is Dictionary:
 		for key: Variant in value.keys():
 			_check_lines_in(value[key], "%s.%s" % [where, str(key)], problems)
+
+
+## 1 to 3 answers, each short, clean and followed by lines.
+func _check_choices(choices: Variant, where: String, problems: PackedStringArray) -> void:
+	if not choices is Array or choices.is_empty() or choices.size() > MAX_CHOICES:
+		problems.append("%s: choices must be a list of 1-%d" % [where, MAX_CHOICES])
+		return
+	for choice: Variant in choices:
+		var text: String = str(choice.get("text", "")) if choice is Dictionary else ""
+		if text.is_empty() or text.length() > MAX_CHOICE_LETTERS or "[" in text or "]" in text:
+			problems.append("%s: bad choice text \"%s\"" % [where, text])
+		elif choice.has("lines"):
+			_check_lines_in(choice["lines"], where, problems)
 
 
 ## The checked patch for an item. A broken patch falls back to the pocket knife.
@@ -114,15 +155,41 @@ func get_npc_talk(npc_id: String) -> Array:
 	if open.is_empty():
 		return get_default_line(npc_id)
 	var heard: Array = _heard.get(npc_id, [])
-	var pick: int = int(open[count % open.size()])
-	for index: Variant in open:
-		if not index in heard:
-			pick = int(index)
-			break
+	var pick: int = _first_unheard(npc_id, open, heard)
+	if pick < 0:
+		pick = int(open[count % open.size()])
+	var chat: Variant = _section("npc_chat")[npc_id][pick]
 	if not pick in heard:
 		heard.append(pick)
+		_new_chat_asses = int(chat.get("asses", 0)) if chat is Dictionary else 0
 	_heard[npc_id] = heard
-	return _play_chat(_section("npc_chat")[npc_id][pick])
+	return _play_chat(chat)
+
+
+## A chat not heard yet, or -1. Chats unlocked by trust go first.
+func _first_unheard(npc_id: String, open: Array, heard: Array) -> int:
+	var first: int = -1
+	for index: Variant in open:
+		if index in heard:
+			continue
+		var chat: Variant = _section("npc_chat")[npc_id][int(index)]
+		if chat is Dictionary and chat.has("trust"):
+			return int(index)
+		if first < 0:
+			first = int(index)
+	return first
+
+
+## Asses handed over by the chat just served, the first time only. Then 0.
+func take_chat_asses() -> int:
+	var asses: int = _new_chat_asses
+	_new_chat_asses = 0
+	return asses
+
+
+## True once this person has said their first line to you.
+func has_talked(npc_id: String) -> bool:
+	return int(_talk_counts.get(npc_id, 0)) > 0
 
 
 ## Forget who said what. Called when a new run starts.
@@ -170,7 +237,8 @@ func get_bark() -> String:
 
 
 ## A chat is a list of lines, or {"lines": [...]} with optional gates:
-## "needs" (a flag), "sets" (a flag), "item" (an item id), "after_quest".
+## "needs" (a flag), "item" (an item id), "after_quest", "trust" (0-5),
+## plus "sets" (a flag) and "asses" (a gift, first time only).
 func _open_chat_indexes(npc_id: String) -> Array:
 	var chats: Variant = _section("npc_chat").get(npc_id, [])
 	var open: Array = []
@@ -178,13 +246,16 @@ func _open_chat_indexes(npc_id: String) -> Array:
 		return open
 	for index: int in (chats as Array).size():
 		var chat: Variant = chats[index]
-		if chat is Array or (chat is Dictionary and _chat_is_open(chat)):
+		if chat is Array or (chat is Dictionary and _chat_is_open(chat, npc_id)):
 			open.append(index)
 	return open
 
 
-func _chat_is_open(chat: Dictionary) -> bool:
+## Gates: "after_quest", "needs" (a flag), "item", "trust" (at least this).
+func _chat_is_open(chat: Dictionary, npc_id: String) -> bool:
 	if chat.get("after_quest", false) and not QuestLog.is_complete():
+		return false
+	if GameState.get_trust(npc_id) < int(chat.get("trust", 0)):
 		return false
 	var needs: String = str(chat.get("needs", ""))
 	if not needs.is_empty() and not GameState.flags.has(needs):
@@ -201,6 +272,69 @@ func _play_chat(chat: Variant) -> Array:
 		GameState.flags[sets] = true
 	var lines: Variant = chat.get("lines", [])
 	return lines if lines is Array else []
+
+
+## The first open chat of a list (favour returns), or [] if none is open.
+func first_open_chat(chats: Variant, npc_id: String) -> Array:
+	if not chats is Array:
+		return []
+	for chat: Variant in chats:
+		if chat is Array or (chat is Dictionary and _chat_is_open(chat, npc_id)):
+			return _play_chat(chat)
+	return []
+
+
+## The answers the player may pick now: "needs" a flag, "cost" in asses.
+func open_choices(choices: Array) -> Array:
+	var open: Array = []
+	for choice: Variant in choices:
+		if not choice is Dictionary:
+			continue
+		var needs: String = str(choice.get("needs", ""))
+		if not needs.is_empty() and not GameState.flags.has(needs):
+			continue
+		if int(choice.get("cost", 0)) > QuestLog.purse_asses:
+			continue
+		open.append(choice)
+	return open
+
+
+## A favour from relationships.json by the person who asks, or {}.
+func get_favour(giver: String) -> Dictionary:
+	var favour: Variant = _relation_section("favours").get(giver, {})
+	return favour if favour is Dictionary else {}
+
+
+func get_favour_givers() -> Array:
+	return _relation_section("favours").keys()
+
+
+## What someone says when they can't stand you (trust 0).
+func get_cold_lines(npc_id: String) -> Array:
+	var lines: Variant = _relation_section("cold").get(npc_id, [])
+	return lines if lines is Array else []
+
+
+## "Friend", "Wary"... for a trust of 0-5.
+func get_trust_level_name(trust: int) -> String:
+	var levels: Variant = _relations.get("levels", [])
+	return str(levels[trust]) if levels is Array and trust >= 0 and trust < levels.size() else ""
+
+
+## Short text from relationships.json "ui", e.g. "up".
+func get_relation_text(key: String) -> String:
+	return str(_relation_section("ui").get(key, ""))
+
+
+## A friend's (or an enemy's) line for the ending, or {} if none.
+func get_ending_line(npc_id: String, friend: bool) -> Dictionary:
+	var line: Variant = _relation_section("ending_friend" if friend else "ending_grudge").get(npc_id, {})
+	return line if line is Dictionary else {}
+
+
+func _relation_section(key: String) -> Dictionary:
+	var value: Variant = _relations.get(key, {})
+	return value if value is Dictionary else {}
 
 
 func _item_first_tag() -> String:

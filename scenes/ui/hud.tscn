@@ -56,3 +56,19 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.921569, 0.784314, 0.45098, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 2
+
+[node name="TrustToast" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 240.0
+offset_right = 120.0
+offset_bottom = 258.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0.117647, 0.0784314, 0.0980392, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
