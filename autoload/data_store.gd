@@ -140,6 +140,11 @@ func get_ui_text(key: String) -> String:
 	return str(_section("ui").get(key, ""))
 
 
+## The name of a map, for the card shown when you arrive. "" if none.
+func get_place_name(map_id: String) -> String:
+	return str(_section("places").get(map_id, ""))
+
+
 func get_speaker_name(speaker: String) -> String:
 	return str(_section("speakers").get(speaker, speaker.capitalize()))
 

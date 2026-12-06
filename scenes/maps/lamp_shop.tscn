@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/maps/city_map.gd" id="1_script"]
+[ext_resource type="TileSet" path="res://assets/tilesets/lamp_shop.tres" id="2_tiles"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/crate_pile.png" id="3_crate_pile"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/crates.png" id="4_crates"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/fish_plate.png" id="5_fish_plate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/sacks.png" id="6_sacks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/shop_counter.png" id="7_shop_counter"]
+[ext_resource type="PackedScene" path="res://scenes/maps/map_exit.tscn" id="8_exit"]
+[ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="9_npc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/readable_spot.png" id="10_tex_readable_spot"]
+
+[sub_resource type="RectangleShape2D" id="Shape_66x8"]
+size = Vector2(66, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_46x12"]
+size = Vector2(46, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_18x6"]
+size = Vector2(18, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x4"]
+size = Vector2(12, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_20x6"]
+size = Vector2(20, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_bound_h"]
+size = Vector2(384, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_bound_v"]
+size = Vector2(32, 256)
+
+[node name="LampShop" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAAUAAAACAAQAAAACAAUAAAADAAQAAAADAAUAAAAEAAQAAAAEAAUAAAAFAAQAAAAFAAUAAAAGAAQAAAAGAAUAAAAHAAQAAAAHAAUAAAAIAAQAAAAIAAUAAAAJAAQAAAAJAAUAAAAKAAQAAAAKAAUAAAALAAQAAAALAAUAAAAMAAQAAAAMAAUAAAANAAQAAAANAAUAAAAOAAQAAAAOAAUAAAAPAAQAAAAPAAUAAAAQAAQAAAAQAAUAAAARAAQAAAARAAUAAAASAAQAAAASAAUAAAATAAQAAAABAAYAAAAUAAQAAAACAAYAAAAVAAQAAAADAAYAAAAWAAQAAAAEAAYAAAAXAAQAAAAFAAYAAAAYAAQAAAAGAAYAAAAZAAQAAAAHAAYAAAAaAAQAAAAIAAYAAAAbAAQAAAAJAAYAAAAcAAQAAAAKAAYAAAAdAAQAAAALAAYAAAAeAAQAAAAMAAYAAAAfAAQAAAANAAYAAAAAAAUAAAAOAAYAAAABAAUAAAAPAAYAAAACAAUAAAAQAAYAAAADAAUAAAARAAYAAAAEAAUAAAASAAYAAAAFAAUAAAABAAcAAAAGAAUAAAACAAcAAAAHAAUAAAADAAcAAAAIAAUAAAAEAAcAAAAJAAUAAAAFAAcAAAAKAAUAAAAGAAcAAAALAAUAAAAHAAcAAAAMAAUAAAAIAAcAAAANAAUAAAAJAAcAAAAOAAUAAAAKAAcAAAAPAAUAAAALAAcAAAAQAAUAAAAMAAcAAAARAAUAAAANAAcAAAASAAUAAAAOAAcAAAATAAUAAAAPAAcAAAAUAAUAAAAQAAcAAAAVAAUAAAARAAcAAAAWAAUAAAASAAcAAAAXAAUAAAABAAgAAAAYAAUAAAACAAgAAAAZAAUAAAADAAgAAAAaAAUAAAAEAAgAAAAbAAUAAAAFAAgAAAAcAAUAAAAGAAgAAAAdAAUAAAAHAAgAAAAeAAUAAAAIAAgAAAAfAAUAAAAJAAgAAAAAAAYAAAAKAAgAAAABAAYAAAALAAgAAAACAAYAAAAMAAgAAAADAAYAAAANAAgAAAAEAAYAAAAOAAgAAAAFAAYAAAAPAAgAAAAGAAYAAAAQAAgAAAAHAAYAAAARAAgAAAAIAAYAAAASAAgAAAAJAAYAAAABAAkAAAAKAAYAAAACAAkAAAALAAYAAAADAAkAAAAMAAYAAAAEAAkAAAANAAYAAAAFAAkAAAAOAAYAAAAGAAkAAAAPAAYAAAAHAAkAAAAQAAYAAAAIAAkAAAARAAYAAAAJAAkAAAASAAYAAAAKAAkAAAATAAYAAAALAAkAAAAUAAYAAAAMAAkAAAAVAAYAAAANAAkAAAAWAAYAAAAOAAkAAAAXAAYAAAAPAAkAAAAYAAYAAAAQAAkAAAAZAAYAAAARAAkAAAAaAAYAAAASAAkAAAAbAAYAAAABAAoAAAAcAAYAAAACAAoAAAAdAAYAAAADAAoAAAAeAAYAAAAEAAoAAAAfAAYAAAAFAAoAAAAAAAcAAAAGAAoAAAABAAcAAAAHAAoAAAACAAcAAAAIAAoAAAADAAcAAAAJAAoAAAAEAAcAAAAKAAoAAAAFAAcAAAALAAoAAAAGAAcAAAAMAAoAAAAHAAcAAAANAAoAAAAIAAcAAAAOAAoAAAAJAAcAAAAPAAoAAAAKAAcAAAAQAAoAAAALAAcAAAARAAoAAAAMAAcAAAASAAoAAAANAAcAAAAJAAsAAAAOAAcAAAAKAAsAAAAOAAcAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="Walls" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAAAAAADAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAGAAAAAAAHAAAAAAAHAAAAAAAIAAAAAAAIAAAAAAAJAAAAAAAJAAAAAAAKAAAAAAAKAAAAAAALAAAAAAALAAAAAAAMAAAAAAAMAAAAAAANAAAAAAANAAAAAAAOAAAAAAAOAAAAAAAPAAAAAAAPAAAAAAAQAAAAAAAQAAAAAAARAAAAAAARAAAAAAASAAAAAAASAAAAAAATAAAAAAATAAAAAAAAAAEAAAAUAAAAAAABAAEAAAAVAAAAAAACAAEAAAAWAAAAAAADAAEAAAAXAAAAAAAEAAEAAAAYAAAAAAAFAAEAAAAZAAAAAAAGAAEAAAAaAAAAAAAHAAEAAAAbAAAAAAAIAAEAAAAcAAAAAAAJAAEAAAAdAAAAAAAKAAEAAAAeAAAAAAALAAEAAAAfAAAAAAAMAAEAAAAAAAEAAAANAAEAAAABAAEAAAAOAAEAAAACAAEAAAAPAAEAAAADAAEAAAAQAAEAAAAEAAEAAAARAAEAAAAFAAEAAAASAAEAAAAGAAEAAAATAAEAAAAHAAEAAAAAAAIAAAAIAAEAAAABAAIAAAAJAAEAAAACAAIAAAAKAAEAAAADAAIAAAALAAEAAAAEAAIAAAAMAAEAAAAFAAIAAAANAAEAAAAGAAIAAAAOAAEAAAAHAAIAAAAPAAEAAAAIAAIAAAAQAAEAAAAJAAIAAAARAAEAAAAKAAIAAAASAAEAAAALAAIAAAATAAEAAAAMAAIAAAAUAAEAAAANAAIAAAAVAAEAAAAOAAIAAAAWAAEAAAAPAAIAAAAXAAEAAAAQAAIAAAAYAAEAAAARAAIAAAAZAAEAAAASAAIAAAAaAAEAAAATAAIAAAAbAAEAAAAAAAMAAAAcAAEAAAABAAMAAAAdAAEAAAACAAMAAAAeAAEAAAADAAMAAAAfAAEAAAAEAAMAAAAAAAIAAAAFAAMAAAABAAIAAAAGAAMAAAACAAIAAAAHAAMAAAADAAIAAAAIAAMAAAAEAAIAAAAJAAMAAAAFAAIAAAAKAAMAAAAGAAIAAAALAAMAAAAHAAIAAAAMAAMAAAAIAAIAAAANAAMAAAAJAAIAAAAOAAMAAAAKAAIAAAAPAAMAAAALAAIAAAAQAAMAAAAMAAIAAAARAAMAAAANAAIAAAASAAMAAAAOAAIAAAATAAMAAAAPAAIAAAAAAAQAAAAQAAIAAAABAAQAAAARAAIAAAACAAQAAAASAAIAAAADAAQAAAATAAIAAAAEAAQAAAAUAAIAAAAFAAQAAAAVAAIAAAAGAAQAAAAWAAIAAAAHAAQAAAAXAAIAAAAIAAQAAAAYAAIAAAAJAAQAAAAZAAIAAAAKAAQAAAAaAAIAAAALAAQAAAAbAAIAAAAMAAQAAAAcAAIAAAANAAQAAAAdAAIAAAAOAAQAAAAeAAIAAAAPAAQAAAAfAAIAAAAQAAQAAAAAAAMAAAARAAQAAAABAAMAAAASAAQAAAACAAMAAAATAAQAAAADAAMAAAAAAAUAAAAEAAMAAAATAAUAAAAFAAMAAAAAAAYAAAAGAAMAAAATAAYAAAAHAAMAAAAAAAcAAAAIAAMAAAATAAcAAAAJAAMAAAAAAAgAAAAKAAMAAAATAAgAAAALAAMAAAAAAAkAAAAMAAMAAAATAAkAAAANAAMAAAAAAAoAAAAOAAMAAAATAAoAAAAPAAMAAAAAAAsAAAAQAAMAAAABAAsAAAARAAMAAAACAAsAAAASAAMAAAADAAsAAAATAAMAAAAEAAsAAAAUAAMAAAAFAAsAAAAVAAMAAAAGAAsAAAAWAAMAAAAHAAsAAAAXAAMAAAAIAAsAAAAYAAMAAAALAAsAAAAZAAMAAAAMAAsAAAAaAAMAAAANAAsAAAAbAAMAAAAOAAsAAAAcAAMAAAAPAAsAAAAdAAMAAAAQAAsAAAAeAAMAAAARAAsAAAAfAAMAAAASAAsAAAAAAAQAAAATAAsAAAABAAQAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="ShopCounter" type="StaticBody2D" parent="Entities"]
+position = Vector2(160, 116)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/ShopCounter"]
+position = Vector2(0, -3.0)
+shape = SubResource("Shape_66x8")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/ShopCounter"]
+texture = ExtResource("7_shop_counter")
+centered = false
+offset = Vector2(-35, -25)
+
+[node name="CratePile" type="StaticBody2D" parent="Entities"]
+position = Vector2(56, 128)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/CratePile"]
+position = Vector2(0, -5.0)
+shape = SubResource("Shape_46x12")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/CratePile"]
+texture = ExtResource("3_crate_pile")
+centered = false
+offset = Vector2(-24, -40)
+
+[node name="CratePile2" type="StaticBody2D" parent="Entities"]
+position = Vector2(264, 116)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/CratePile2"]
+position = Vector2(0, -5.0)
+shape = SubResource("Shape_46x12")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/CratePile2"]
+texture = ExtResource("3_crate_pile")
+centered = false
+offset = Vector2(-24, -40)
+
+[node name="Crates" type="StaticBody2D" parent="Entities"]
+position = Vector2(32, 168)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/Crates"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_18x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/Crates"]
+texture = ExtResource("4_crates")
+centered = false
+offset = Vector2(-10, -22)
+
+[node name="Crates2" type="StaticBody2D" parent="Entities"]
+position = Vector2(288, 160)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/Crates2"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_18x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/Crates2"]
+texture = ExtResource("4_crates")
+centered = false
+offset = Vector2(-10, -22)
+
+[node name="FishPlate" type="StaticBody2D" parent="Entities"]
+position = Vector2(224, 152)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/FishPlate"]
+position = Vector2(0, -1.0)
+shape = SubResource("Shape_12x4")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/FishPlate"]
+texture = ExtResource("5_fish_plate")
+centered = false
+offset = Vector2(-9, -15)
+
+[node name="Sacks" type="StaticBody2D" parent="Entities"]
+position = Vector2(96, 172)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/Sacks"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_20x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/Sacks"]
+texture = ExtResource("6_sacks")
+centered = false
+offset = Vector2(-11, -12)
+
+[node name="Crates" parent="Entities" instance=ExtResource("9_npc")]
+position = Vector2(56, 136)
+npc_id = "lamp_crates"
+texture = ExtResource("10_tex_readable_spot")
+
+[node name="Fish" parent="Entities" instance=ExtResource("9_npc")]
+position = Vector2(224, 158)
+npc_id = "lamp_fish"
+texture = ExtResource("10_tex_readable_spot")
+
+[node name="Ledger" parent="Entities" instance=ExtResource("9_npc")]
+position = Vector2(212, 124)
+npc_id = "lamp_ledger"
+texture = ExtResource("10_tex_readable_spot")
+
+[node name="Overhead" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(160, 158)
+
+[node name="Spots" type="Node2D" parent="."]
+
+[node name="FromStreet" type="Marker2D" parent="Spots"]
+position = Vector2(160, 158)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="ToStreet" parent="Exits" instance=ExtResource("8_exit")]
+position = Vector2(160.0, 186.0)
+size = Vector2(32, 12)
+direction = Vector2(0, 1)
+target_map = "onion_street"
+target_spot = "FromLampShop"
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="North" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(160.0, -16)
+shape = SubResource("Shape_bound_h")
+
+[node name="South" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(160.0, 208)
+shape = SubResource("Shape_bound_h")
+
+[node name="West" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-16, 96.0)
+shape = SubResource("Shape_bound_v")
+
+[node name="East" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(336, 96.0)
+shape = SubResource("Shape_bound_v")

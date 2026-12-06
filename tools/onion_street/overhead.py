@@ -3,7 +3,7 @@ import random
 
 from pixels import *
 from layout import *
-from buildings import CLOTHES
+from buildings import CLOTHES, roof_band
 
 
 def pergola(c: Canvas, x: int, y: int, w: int, h: int, rng) -> None:
@@ -53,5 +53,9 @@ def lane_line(c: Canvas, x1: int, x2: int, rng) -> None:
 
 def paint_overhead(c: Canvas, rng: random.Random) -> None:
 	pergola(c, *PERGOLA, rng)
+	# the houses bridge the passage south: you walk under them
+	roof_band(c, ARCH_X0 - 1, ARCH_X1 - ARCH_X0 + 2, BOTTOM_Y0 + 14, BOTTOM_Y0 + 40, rng)
+	for xx in range(ARCH_X0, ARCH_X1):
+		c.set(xx, BOTTOM_Y0 + 40, OUT)
 	for x1, x2 in LANE_LINES:
 		lane_line(c, x1, x2, rng)

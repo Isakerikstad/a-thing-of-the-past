@@ -116,6 +116,9 @@ FRIENDS, ROMANCE AND SEX (after the first version)
 === 3. GAMEPLAY ===
 
 MOVE: walk 90 px/s, run 160. Four directions, vertical wins. Instant stop.
+DOORS: walk into a door or street end while pressing towards it. Fade to
+  black 0.3 s, swap the map, fade in 0.3 s. One map loaded at a time.
+  The place name shows: 0.4 s in, 1.6 s, 0.6 s out.
 INTERACT: ray 20 px ahead. Teal "E" over the NPC. Press to talk.
 EXTRAS: walk 30 px/s back and forth; mutter one line for 3 s when you pass
   within 32 px, then wait 10 s. Half the time a backbone.json street_bark,
