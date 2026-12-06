@@ -1,0 +1,106 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/cutaways/cut_05_wall.gd" id="1_script"]
+[ext_resource type="Script" path="res://scenes/cutaways/cutaway_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://scenes/cutaways/cutaway_layer.gd" id="3_layer"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/rome/dusk_sky.jpg" id="4_sky"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/rome/dusk_roofs.png" id="5_roofs"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/rome/dusk_wall.png" id="6_wall"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/cut_02/player_back.png" id="7_player"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/rome/crispus_back.png" id="8_crispus"]
+[ext_resource type="Texture2D" path="res://assets/cutaways/rome/dusk_front.png" id="9_front"]
+[ext_resource type="PackedScene" path="res://scenes/cutaways/cutaway_text_box.tscn" id="10_box"]
+[ext_resource type="FontFile" path="res://assets/fonts/cinzel.ttf" id="11_cinzel"]
+[ext_resource type="FontFile" path="res://assets/fonts/eb_garamond.ttf" id="12_garamond"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_billing"]
+font = ExtResource("11_cinzel")
+font_size = 96
+font_color = Color(0.588, 0.157, 0.141, 1)
+line_spacing = -6.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_skip"]
+font = ExtResource("12_garamond")
+font_size = 16
+font_color = Color(0.8627, 0.7804, 0.6275, 1)
+outline_size = 3
+outline_color = Color(0.1176, 0.0784, 0.098, 1)
+
+[node name="Cut05Wall" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Stage" type="Node2D" parent="."]
+script = ExtResource("2_stage")
+
+[node name="Sky" type="Sprite2D" parent="Stage"]
+position = Vector2(320, 180)
+scale = Vector2(0.3334, 0.3334)
+texture = ExtResource("4_sky")
+script = ExtResource("3_layer")
+parallax = 0.1
+
+[node name="Roofs" type="Sprite2D" parent="Stage"]
+position = Vector2(320, 180)
+scale = Vector2(0.3334, 0.3334)
+texture = ExtResource("5_roofs")
+script = ExtResource("3_layer")
+parallax = 0.3
+
+[node name="Wall" type="Sprite2D" parent="Stage"]
+position = Vector2(320, 180)
+scale = Vector2(0.3334, 0.3334)
+texture = ExtResource("6_wall")
+script = ExtResource("3_layer")
+parallax = 0.6
+
+[node name="Billing" type="Label" parent="Stage/Wall"]
+offset_left = -700.0
+offset_top = 20.0
+offset_right = 700.0
+offset_bottom = 310.0
+label_settings = SubResource("LabelSettings_billing")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Player" type="Sprite2D" parent="Stage"]
+position = Vector2(262, 309)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("7_player")
+script = ExtResource("3_layer")
+
+[node name="Crispus" type="Sprite2D" parent="Stage"]
+position = Vector2(366, 312)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("8_crispus")
+script = ExtResource("3_layer")
+
+[node name="Front" type="Sprite2D" parent="Stage"]
+position = Vector2(320, 180)
+scale = Vector2(0.3334, 0.3334)
+texture = ExtResource("9_front")
+script = ExtResource("3_layer")
+parallax = 1.5
+
+[node name="TextBox" parent="." instance=ExtResource("10_box")]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 620.0
+offset_bottom = 96.0
+
+[node name="SkipHint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 332.0
+offset_right = 632.0
+offset_bottom = 354.0
+label_settings = SubResource("LabelSettings_skip")
+horizontal_alignment = 2

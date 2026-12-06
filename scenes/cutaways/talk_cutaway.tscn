@@ -1,0 +1,92 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/cutaways/talk_cutaway.gd" id="1_script"]
+[ext_resource type="Script" path="res://scenes/cutaways/cutaway_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://scenes/cutaways/cutaway_layer.gd" id="3_layer"]
+[ext_resource type="PackedScene" path="res://scenes/cutaways/cutaway_text_box.tscn" id="4_box"]
+[ext_resource type="FontFile" path="res://assets/fonts/cinzel.ttf" id="5_cinzel"]
+[ext_resource type="FontFile" path="res://assets/fonts/eb_garamond.ttf" id="6_garamond"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action"]
+bg_color = Color(0.1176, 0.0784, 0.098, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9216, 0.7843, 0.451, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_action"]
+font = ExtResource("5_cinzel")
+font_size = 18
+font_color = Color(0.9216, 0.7843, 0.451, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font = ExtResource("6_garamond")
+font_size = 16
+font_color = Color(0.5333, 0.5373, 0.5725, 1)
+
+[node name="TalkCutaway" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Stage" type="Node2D" parent="."]
+script = ExtResource("2_stage")
+
+[node name="Back" type="Sprite2D" parent="Stage"]
+position = Vector2(320, 180)
+scale = Vector2(0.3334, 0.3334)
+script = ExtResource("3_layer")
+parallax = 0.3
+
+[node name="Npc" type="Sprite2D" parent="Stage"]
+position = Vector2(400, 214)
+scale = Vector2(0.3334, 0.3334)
+script = ExtResource("3_layer")
+
+[node name="Front" type="Sprite2D" parent="Stage"]
+position = Vector2(320, 180)
+scale = Vector2(0.3334, 0.3334)
+script = ExtResource("3_layer")
+parallax = 1.5
+
+[node name="ActionPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 190.0
+offset_right = 250.0
+offset_bottom = 250.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_action")
+
+[node name="Action" type="Label" parent="ActionPanel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 218.0
+offset_bottom = 32.0
+label_settings = SubResource("LabelSettings_action")
+
+[node name="Hint" type="Label" parent="ActionPanel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 32.0
+offset_right = 218.0
+offset_bottom = 54.0
+label_settings = SubResource("LabelSettings_hint")
+
+[node name="TextBox" parent="." instance=ExtResource("4_box")]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 264.0
+offset_right = 620.0
+offset_bottom = 348.0

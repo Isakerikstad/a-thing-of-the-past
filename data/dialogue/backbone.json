@@ -625,6 +625,10 @@
     "graffiti_10": "Scratched on the wall: \"The bath water is a soup. Fannius, stop peeing in it.\""
   },
   "ui": {
-    "purse": "%d asses"
+    "purse": "%d asses",
+    "action_show": "Show %s",
+    "action_give": "Give %s",
+    "action_use": "Use %s",
+    "action_hint": "Press E"
   }
 }

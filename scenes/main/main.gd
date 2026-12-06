@@ -12,6 +12,9 @@ const TITLE_SCENE: PackedScene = preload("res://scenes/ui/title_screen.tscn")
 const CUTAWAYS: Dictionary = {
 	"cut_01": preload("res://scenes/cutaways/cut_01_stranger.tscn"),
 	"cut_02": preload("res://scenes/cutaways/cut_02_departure.tscn"),
+	"cut_03": preload("res://scenes/cutaways/talk_cutaway.tscn"),
+	"cut_04": preload("res://scenes/cutaways/talk_cutaway.tscn"),
+	"cut_05": preload("res://scenes/cutaways/cut_05_wall.tscn"),
 }
 const OPENING_PATH: String = "res://data/opening.json"
 const ARRIVAL_DELAY: float = 2.0
@@ -28,6 +31,7 @@ var _title: Control = null
 
 
 func _ready() -> void:
+	Events.cutaway_requested.connect(_on_cutaway_requested)
 	QuestLog.reset()
 	_title = TITLE_SCENE.instantiate()
 	_title_layer.add_child(_title)
@@ -66,12 +70,13 @@ func _jump_to_rome(item_id: String) -> void:
 	_start_quest()
 
 
-## cut_03 plays 2 s after reaching Rome (in a text box until M5).
+## cut_03 plays 2 s after reaching Rome.
 func _start_quest() -> void:
 	await get_tree().create_timer(ARRIVAL_DELAY).timeout
 	while GameState.mode != GameState.Mode.EXPLORE:
 		await get_tree().process_frame
-	Events.dialogue_requested.emit(QuestLog.arrival_lines())
+	if QuestLog.state == QuestLog.State.NOT_STARTED:
+		_play_rome_cutaway("cut_03")
 
 
 func _load_map(map_scene: PackedScene) -> void:
@@ -99,6 +104,32 @@ func _clamp_camera(camera: Camera2D, rect: Rect2i) -> void:
 func _on_cutaway_requested(cutaway_id: String) -> void:
 	if cutaway_id == "cut_01":
 		_play_opening()
+	elif GameState.mode == GameState.Mode.EXPLORE:
+		_play_rome_cutaway(cutaway_id)
+
+
+## cut_03, cut_04 or cut_05 over the street, then back to the street.
+func _play_rome_cutaway(cutaway_id: String) -> void:
+	var cutaway: Control = await _open_cutaway(cutaway_id, null, _cutaway_data(cutaway_id))
+	await cutaway.finished
+	QuestLog.finish_cutaway(cutaway_id)
+	var back: Callable = func() -> void:
+		cutaway.queue_free()
+		_set_world_active(true)
+	await _transition(back, GameState.Mode.EXPLORE)
+
+
+func _cutaway_data(cutaway_id: String) -> Dictionary:
+	match cutaway_id:
+		"cut_03":
+			return {"npc_id": "crispus", "lines": QuestLog.cut_03_lines()}
+		"cut_04":
+			return {"npc_id": QuestLog.target_npc_id(), "lines": QuestLog.cut_04_lines(),
+				"action": QuestLog.cut_04_action()}
+		"cut_05":
+			return {"lines": QuestLog.cut_05_lines(), "billing": QuestLog.cut_05_billing(),
+				"ending": QuestLog.cut_05_ending_lines()}
+	return {}
 
 
 ## cut_01 (pick an item), cut_02 (time travel), then Rome.
@@ -116,8 +147,10 @@ func _play_opening() -> void:
 
 
 ## Transitions into a cutaway (closing the previous one), starts it, returns it.
-func _open_cutaway(cutaway_id: String, previous: Node) -> Control:
+func _open_cutaway(cutaway_id: String, previous: Node, data: Dictionary = {}) -> Control:
 	var cutaway: Control = CUTAWAYS[cutaway_id].instantiate()
+	if cutaway.has_method("setup"):
+		cutaway.setup(data)
 	var swap: Callable = func() -> void:
 		if previous:
 			previous.queue_free()
@@ -131,6 +164,7 @@ func _open_cutaway(cutaway_id: String, previous: Node) -> Control:
 func _set_world_active(active: bool) -> void:
 	_world_holder.visible = active
 	_world_holder.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	$HudLayer.visible = active
 
 
 ## Blocks grow and darken, swap() runs, blocks shrink back. 0.8 s.

@@ -35,29 +35,64 @@ func advance() -> void:
 
 
 ## What an NPC says now. Quest talks win; otherwise their own chat.
+## A quest cutaway is asked for through Events and returns no lines.
 func lines_for(npc_id: String) -> Array:
 	if npc_id == "crispus":
 		return _crispus_lines()
 	if npc_id == target_npc_id() and state == State.GO:
-		_pending = "target_done"
-		return DataStore.patch_lines("quest_override", "target_scene")
+		Events.cutaway_requested.emit("cut_04")
+		return []
 	if npc_id == target_npc_id() and state == State.RETURN:
 		return DataStore.get_default_line(npc_id)
 	return DataStore.get_npc_talk(npc_id)
 
 
-## cut_03 in a text box: Crispus sees your item and gives the quest.
-func arrival_lines() -> Array:
-	if state != State.NOT_STARTED:
-		return []
-	_pending = "arrived"
+## cut_03: Crispus sees your item and gives the quest.
+func cut_03_lines() -> Array:
 	return DataStore.get_scene_lines("cut_03_open") + DataStore.patch_lines("reactions", "merchant_first_sight")
+
+
+## cut_04: the target scene, after you press "<Use> <item>".
+func cut_04_lines() -> Array:
+	return DataStore.patch_lines("quest_override", "target_scene")
+
+
+## The button in cut_04, e.g. "Use Pocket Knife".
+func cut_04_action() -> String:
+	var patch: Dictionary = DataStore.current_patch()
+	var action: String = str(patch.get("quest_override", {}).get("item_action", "use"))
+	var item_name: String = str(patch.get("item", {}).get("display_name", ""))
+	return DataStore.get_ui_text("action_" + action) % item_name
+
+
+## cut_05: cut_05_open, then the billing painted on the wall, then the ending.
+func cut_05_lines() -> Array:
+	return DataStore.get_scene_lines("cut_05_open")
+
+
+func cut_05_billing() -> String:
+	return str(DataStore.current_patch().get("ending", {}).get("billing", ""))
+
+
+func cut_05_ending_lines() -> Array:
+	return DataStore.patch_lines("ending", "lines")
+
+
+## Main calls these when a quest cutaway ends.
+func finish_cutaway(cutaway_id: String) -> void:
+	if cutaway_id == "cut_03" and state == State.NOT_STARTED:
+		advance()
+	elif cutaway_id == "cut_04" and state == State.GO:
+		if target_npc_id() != "hermeros":
+			purse_asses += REWARD_ASSES
+		advance()
 
 
 func _crispus_lines() -> Array:
 	match state:
 		State.NOT_STARTED:
-			return arrival_lines()
+			Events.cutaway_requested.emit("cut_03")
+			return []
 		State.GO:
 			return DataStore.patch_lines("reactions", "merchant_waiting") + DataStore.get_npc_talk("crispus")
 		State.RETURN:
@@ -66,27 +101,14 @@ func _crispus_lines() -> Array:
 	return DataStore.get_npc_talk("crispus")
 
 
-## cut_05 in a text box: the wall, your name, the billing.
-func _ending_lines() -> Array:
-	var ending: Dictionary = DataStore.current_patch().get("ending", {})
-	var billing: Dictionary = {"speaker": "narrator", "mood": "neutral", "text": str(ending.get("billing", ""))}
-	return DataStore.get_scene_lines("cut_05_open") + [billing] + ending.get("lines", [])
-
-
+## merchant_return ends: the quest is done, save it and play cut_05.
 func _on_dialogue_finished() -> void:
-	var step: String = _pending
+	if _pending != "returned":
+		return
 	_pending = ""
-	match step:
-		"arrived":
-			advance()
-		"target_done":
-			if target_npc_id() != "hermeros":
-				purse_asses += REWARD_ASSES
-			advance()
-		"returned":
-			advance()
-			save_completed(GameState.item_id)
-			Events.dialogue_requested.emit(_ending_lines())
+	advance()
+	save_completed(GameState.item_id)
+	Events.cutaway_requested.emit("cut_05")
 
 
 func is_complete() -> bool:

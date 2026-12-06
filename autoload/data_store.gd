@@ -140,6 +140,10 @@ func get_ui_text(key: String) -> String:
 	return str(_section("ui").get(key, ""))
 
 
+func get_speaker_names() -> Dictionary:
+	return _section("speakers")
+
+
 func get_speaker_name(speaker: String) -> String:
 	return str(_section("speakers").get(speaker, speaker.capitalize()))
 
