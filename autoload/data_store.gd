@@ -12,6 +12,9 @@ const MAX_CHOICES: int = 3
 const MAX_CHOICE_LETTERS: int = 40
 const FUN_PATH: String = "res://data/dialogue/fun.json"
 const BANTER_PATH: String = "res://data/dialogue/banter.json"
+## Extra files with their own story lines (like the army's). Each one's
+## "backbone", "fun" and "stories" parts are added the same way as banter.
+const EXTRA_PATHS: Array[String] = ["res://data/dialogue/military.json"]
 const ITEMS_DIR: String = "res://data/items/"
 const FALLBACK_ITEM_ID: String = "pocket_knife"
 const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
@@ -29,8 +32,12 @@ var _new_chat_asses: int = 0
 
 func _ready() -> void:
 	var banter: Dictionary = read_json(BANTER_PATH)
+	var extras: Array[Dictionary] = []
+	for path: String in EXTRA_PATHS:
+		extras.append(read_json(path))
 	_backbone = read_json(BACKBONE_PATH)
 	add_banter(_backbone, banter.get("backbone", {}))
+	_add_extras(extras, "backbone", _backbone)
 	for problem: String in check_backbone():
 		push_error("backbone.json: " + problem)
 	_homes = read_json(HOMES_PATH)
@@ -42,11 +49,19 @@ func _ready() -> void:
 		push_error("relationships.json: " + problem)
 	_fun = read_json(FUN_PATH)
 	add_banter(_fun, banter.get("fun", {}))
+	_add_extras(extras, "fun", _fun)
 	for problem: String in check_fun():
 		push_error("fun.json: " + problem)
 	_stories = read_json(STORIES_PATH)
+	_add_extras(extras, "stories", _stories)
 	for problem: String in check_stories():
 		push_error("stories.json: " + problem)
+
+
+## Adds one part ("backbone", "fun" or "stories") of each extra file.
+func _add_extras(extras: Array[Dictionary], part: String, into: Dictionary) -> void:
+	for extra: Dictionary in extras:
+		add_banter(into, extra.get(part, {}))
 
 
 ## Reads one JSON object. Returns {} (and reports it) if it is broken.
@@ -399,6 +414,9 @@ func get_speaker_name(speaker: String) -> String:
 func get_bark() -> String:
 	if GameState.flags.has(GameState.SMELLY_FLAG) and randf() < 0.7:
 		return pick_fun("pots", "smelly_barks")
+	var flag_bark: String = _flag_bark()
+	if not flag_bark.is_empty():
+		return flag_bark
 	var street: Array = _backbone.get("street_barks", [])
 	if not street.is_empty() and randf() < 0.5:
 		return str(street.pick_random())
@@ -407,6 +425,32 @@ func get_bark() -> String:
 	if bark is Array:
 		return str(bark.pick_random()) if not bark.is_empty() else ""
 	return str(bark)
+
+
+## backbone "flag_barks": {"flag": [...]}. While a flag is set, passers-by
+## say one of its lines half the time (soldiers' kit, for one).
+func _flag_bark() -> String:
+	var by_flag: Dictionary = _section("flag_barks")
+	for flag: Variant in by_flag.keys():
+		var lines: Variant = by_flag[flag]
+		if GameState.flags.has(str(flag)) and lines is Array and not lines.is_empty() and randf() < 0.5:
+			return str(lines.pick_random())
+	return ""
+
+
+## People stories place on maps for a while (scenes/npc/story_visitors.gd).
+func get_visitors() -> Dictionary:
+	return _section("visitors")
+
+
+## Voice for a speaker not in the text box's own tables: "pitch", "color".
+func get_voice(speaker: String) -> Dictionary:
+	var voice: Variant = _section("voices").get(speaker, {})
+	return voice if voice is Dictionary else {}
+
+
+func has_voice(speaker: String) -> bool:
+	return _section("voices").has(speaker)
 
 
 ## A chat is a list of lines, or {"lines": [...]} with optional gates:

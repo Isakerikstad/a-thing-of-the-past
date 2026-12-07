@@ -236,6 +236,19 @@ def whistle():
 	return np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.clip(tt / 0.05, 0, 1) * 0.6
 
 
+def bang():
+	"""A pistol shot: a sharp crack, a low thump, and the street echoing back."""
+	local = np.random.default_rng(35)
+	tt = t(1.2)
+	crack = local.uniform(-1, 1, len(tt)) * env(len(tt), 0.0005, 0.02)
+	thump = np.sin(2 * np.pi * (70 - 30 * tt) * tt) * env(len(tt), 0.001, 0.09)
+	tail = lowpass(local.uniform(-1, 1, len(tt)), 900) * env(len(tt), 0.01, 0.35) * 0.5
+	out = crack + thump * 0.9 + tail
+	echo = int(0.14 * RATE)
+	out[echo:] += out[:-echo] * 0.3
+	return out
+
+
 def main():
 	save("talk_blip", talk_blip(), 0.6)
 	for i in range(3):
@@ -254,6 +267,7 @@ def main():
 	save("cheer", cheer(), 0.5)
 	save("rattle", rattle(), 0.5)
 	save("whistle", whistle(), 0.4)
+	save("bang", bang(), 0.9)
 
 
 if __name__ == "__main__":

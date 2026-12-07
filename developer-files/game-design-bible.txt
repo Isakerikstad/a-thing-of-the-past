@@ -139,7 +139,7 @@ LIFE (nobody waits for the player): everyone breathes, bobs when walking
   within 56 px, and talk to themselves (backbone.json "overheard") within
   96 px, one voice at a time. Pigeons fly off within 36 px (72 running).
   Sounds are placeholders from tools/sfx/build_sfx.py until M7.
-INVENTORY: one item, never used up. Purse counted in asses (int). Gain
+INVENTORY: one item, never used up (only the pistol's bullets run out). Purse counted in asses (int). Gain
   224 when target_scene ends, unless the target is Hermeros.
 
 INPUT MODES (GameState.mode): EXPLORE, DIALOGUE, CUTAWAY, TRANSITION.
@@ -197,6 +197,24 @@ SIDE STORIES (data/dialogue/stories.json, scripts/story_quests.gd)
   The journal counts nights.
   Places: Forum east edge -> amphitheatre square (Baths of Titus door,
   gladiator school to the east); Forum lane east -> the Tiber quay.
+
+GUN AND ARMY (data/items/gun.json, data/dialogue/military.json)
+  Pistol    6 bullets (Gun.MAGAZINE), never more. A text box line starting
+            "BANG" fires one: bang, shake, "Bullets left" toast. Empty:
+            click. Journal shows bullets. Rent quest: shoot Hermeros's
+            pigeon, he hires you as bodyguard (no 224, like the Bible).
+  Army      story "army" (only with the gun): Sextus in the Forum ->
+            the camp (castra, east end of the quay) -> Crassipes's range
+            test (1 bullet) -> kit from Avarus (helmet, army sandals,
+            flag army_kit) -> run to the amphitheatre -> beaten by Mus ->
+            Glyco's super soldier diet (posca, barley, garlic) -> General
+            Durus (3 bullets on his grapes) -> Gallus -> the Syrian spy
+            in the tavern (1 bullet) -> Durus: friend, 64 asses, trust.
+  Range     one shot at a straw Gaul Mus drags about. Arrows aim, the
+            hand shakes more each second (2 px + 2.4/s), auto-fire at 10 s.
+  Extras    military.json "backbone"/"fun"/"stories" parts are added to
+            those files at start. "visitors" place story people on maps,
+            "flag_barks" change street barks, "voices" give name colours.
 
 CUTAWAYS START WHEN
   cut_01 talk to Stranger. cut_02 after cut_01. cut_03 2 s after reaching

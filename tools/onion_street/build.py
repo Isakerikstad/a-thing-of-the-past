@@ -11,6 +11,7 @@ Writes:
   assets/sprites/npc/<forum people>.png       (forum_people.py)
   scenes/maps/garret, via_nomentana, villa    (the home quests, homes.py)
   scenes/maps/amphitheatre, baths, ludus, riverbank (side stories, southeast.py)
+  scenes/maps/castra                          (the army camp, castra.py)
   tools/onion_street/preview*.png             (pictures of the whole maps)
 Needs Python 3 and Pillow. Everything is seeded, so a rerun gives the same map.
 """
@@ -33,6 +34,7 @@ import forum
 import forum_people
 import homes
 import southeast
+import castra
 
 SCRIPT_UID = "uid://dn4winmvo7dvn"
 
@@ -82,6 +84,7 @@ def main() -> None:
 	forum.build()
 	homes.build()
 	southeast.build()
+	castra.build()
 	print("done")
 
 

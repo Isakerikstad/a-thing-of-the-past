@@ -125,15 +125,23 @@ func _show_line(index: int) -> void:
 	_speaker = str(line.get("speaker", ""))
 	var mood: String = str(line.get("mood", "neutral"))
 	_name_label.text = DataStore.get_speaker_name(_speaker)
-	_name_label.add_theme_color_override("font_color", NAME_COLOR.get(_speaker, GOLD))
+	_name_label.add_theme_color_override("font_color", _name_color(_speaker))
 	_show_trust(_speaker)
 	_text_label.text = str(line.get("text", ""))
 	_shown = 0.0
 	_pause_left = 0.0
 	_text_label.visible_characters = 0
 	Events.line_started.emit(_speaker, mood)
+	Events.line_shown.emit(line)
 	if mood == "alarmed":
 		_shake()
+
+
+## The name colour from NAME_COLOR, else from the data ("voices"), else gold.
+func _name_color(speaker: String) -> Color:
+	if NAME_COLOR.has(speaker):
+		return NAME_COLOR[speaker]
+	return Color(str(DataStore.get_voice(speaker).get("color", GOLD.to_html())))
 
 
 ## Voice blips and little breaths at punctuation.
@@ -144,7 +152,7 @@ func _on_letters_shown(before: int, now: int) -> void:
 		_pause_left = STOP_PAUSE
 	elif last == ",":
 		_pause_left = COMMA_PAUSE
-	var pitch: float = float(VOICE_PITCH.get(_speaker, 1.0))
+	var pitch: float = float(VOICE_PITCH.get(_speaker, DataStore.get_voice(_speaker).get("pitch", 1.0)))
 	if pitch > 0.0 and last != " " and now / BLIP_EVERY != before / BLIP_EVERY:
 		Sfx.play_ui(self, Sfx.TALK_BLIP, -12.0, pitch * randf_range(0.94, 1.06))
 
@@ -254,7 +262,7 @@ func _set_choosing(on: bool) -> void:
 
 ## Five pips: filled up to the speaker's trust. Hidden for non-people.
 func _show_trust(speaker: String) -> void:
-	_trust_pips.visible = not speaker in NO_PIPS and NAME_COLOR.has(speaker)
+	_trust_pips.visible = not speaker in NO_PIPS and (NAME_COLOR.has(speaker) or DataStore.has_voice(speaker))
 	_trust_level.visible = _trust_pips.visible
 	if not _trust_pips.visible:
 		return

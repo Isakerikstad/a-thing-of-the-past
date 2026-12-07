@@ -349,6 +349,7 @@ RW, RH = 72, 30
 RNF = 9 * TS
 QUAY_Y = 21 * TS                  # edge of the quay; the Tiber below
 WEST_LANE = (11 * TS, 16 * TS)    # rows where the lane from the Forum comes in
+EAST_LANE_Y = RNF + 3 * TS + 8    # the way upriver to the army camp (castra.py)
 
 
 def river_collides(tx: int, ty: int) -> bool:
@@ -402,15 +403,19 @@ RIVER_PLACEMENTS = [
 	("mooring_post", 24 * TS, QUAY_Y - 2), ("mooring_post", 42 * TS, QUAY_Y - 2),
 	("boat", 28 * TS, QUAY_Y + 50), ("boat", 46 * TS, QUAY_Y + 64),
 	("pigeons", 38 * TS, 13 * TS), ("cat", 60 * TS, RNF + 12), ("dog", 20 * TS, 18 * TS),
+	("camp_sign", 69 * TS, RNF + 14),             # upriver to the army camp (castra.py)
 ]
 
 RIVERBANK = {
 	"name": "riverbank", "node": "Riverbank", "script": OPEN_SCRIPT,
 	"size": (RW, RH), "collides": river_collides, "placements": RIVER_PLACEMENTS,
-	"spots": {"FromForum": (24, (WEST_LANE[0] + WEST_LANE[1]) // 2), "WakeUp": (40 * TS, 19 * TS + 8)},
+	"spots": {"FromForum": (24, (WEST_LANE[0] + WEST_LANE[1]) // 2), "WakeUp": (40 * TS, 19 * TS + 8),
+		"FromCastra": (RW * TS - 24, EAST_LANE_Y)},
 	"spawn": (24, (WEST_LANE[0] + WEST_LANE[1]) // 2),
-	"exits": [("ToForum", (0, WEST_LANE[0], 12, WEST_LANE[1] - WEST_LANE[0]), "forum", "FromRiver", (-1, 0))],
+	"exits": [("ToForum", (0, WEST_LANE[0], 12, WEST_LANE[1] - WEST_LANE[0]), "forum", "FromRiver", (-1, 0)),
+		("ToCastra", (RW * TS - 12, RNF + TS, 12, 5 * TS), "castra", "FromRiver", (1, 0))],
 	"people": [
+		("CampSign", "npc", "river_castra_sign", "readable_spot", 69 * TS, RNF + 16),
 		("Vibia", "npc", "vibia", "vibia", 44 * TS, 19 * TS),
 		("Galla", "npc", "galla", "galla", 12 * TS, 20 * TS),
 		("Nauta", "npc", "nauta", "nauta", 26 * TS, QUAY_Y - 6),

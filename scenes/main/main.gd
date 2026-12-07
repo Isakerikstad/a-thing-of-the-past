@@ -3,7 +3,7 @@ extends Node
 ## Never unloaded. Runs the opening (title, station, cut_01, cut_02), then
 ## loads the Roman street and starts the quest. Maps and the player go into
 ## WorldHolder. Doors and district edges fade to black and swap the map
-## (one map at a time, so big Rome stays light). Keys 1-4 (outside cutaways) jump straight to Rome with that
+## (one map at a time, so big Rome stays light). Number keys 1-5 (outside cutaways) jump straight to Rome with that
 ## item, for testing. Key 9 skips to the garret quest, key 0 to the vineyard.
 ## In Rome, J or Tab opens the journal. Mini-games (knucklebones, clapping)
 ## open over the street when a choice asks for one. Pots fall in streets
@@ -31,11 +31,13 @@ const MAP_PATHS: Dictionary = {
 	"baths": "res://scenes/maps/baths.tscn",
 	"ludus": "res://scenes/maps/ludus.tscn",
 	"riverbank": "res://scenes/maps/riverbank.tscn",
+	"castra": "res://scenes/maps/castra.tscn",
 }
 ## Mini-games a dialogue choice can start ("game" in the choice).
 const MINIGAMES: Dictionary = {
 	"tali": preload("res://scenes/minigames/tali_game.tscn"),
 	"clap": preload("res://scenes/minigames/clap_game.tscn"),
+	"range": preload("res://scenes/minigames/range_game.tscn"),
 }
 const JOURNAL_SCENE: PackedScene = preload("res://scenes/minigames/journal.tscn")
 ## Maps with windows above (chamber pots) and crowds (pickpockets).
@@ -61,6 +63,8 @@ const FADE_SECONDS: float = 0.3
 var _title: Control = null
 var _pots: PotDropper = PotDropper.new()
 var _thieves: ThiefSpawner = ThiefSpawner.new()
+var _visitors: StoryVisitors = StoryVisitors.new()
+var _gun: Gun = Gun.new()
 var _in_rome: bool = false
 
 
@@ -70,6 +74,8 @@ func _ready() -> void:
 	Events.minigame_requested.connect(_on_minigame_requested)
 	add_child(_pots)
 	add_child(_thieves)
+	add_child(_visitors)
+	add_child(_gun)
 	_title = TITLE_SCENE.instantiate()
 	_title_layer.add_child(_title)
 	_title.start_pressed.connect(_on_start_pressed)
@@ -160,6 +166,7 @@ func _load_map(map_scene: PackedScene, spot_name: String = "", map_id: String = 
 	_hud.set_active(_in_rome)
 	_pots.set_map(map, _in_rome and map_id in POT_MAPS)
 	_thieves.set_map(map, _in_rome and map_id in THIEF_MAPS)
+	_visitors.set_map(map, map_id)
 
 
 ## A door or district edge: fade to black, load the new map, fade back in.

@@ -23,6 +23,7 @@ const CLAP: AudioStream = preload("res://assets/sfx/clap.wav")
 const CHEER: AudioStream = preload("res://assets/sfx/cheer.wav")
 const RATTLE: AudioStream = preload("res://assets/sfx/rattle.wav")
 const WHISTLE: AudioStream = preload("res://assets/sfx/whistle.wav")
+const BANG: AudioStream = preload("res://assets/sfx/bang.wav")
 
 ## Pixels at which a world sound fades out completely.
 const HEARING_PX: float = 320.0

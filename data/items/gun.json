@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "source": "preset",
+  "item": {
+    "id": "gun",
+    "display_name": "Pistol",
+    "description": "Six bullets. Your uncle's. He said it was for emergencies, then laughed too long.",
+    "icon_id": "custom",
+    "tags": ["noisy", "metal", "weird"]
+  },
+  "reactions": {
+    "stranger_reply": [
+      { "speaker": "stranger", "mood": "neutral", "text": "Six bullets, and nobody makes more for fifteen hundred years. Count them." },
+      { "speaker": "player", "mood": "neutral", "text": "I can count to six." }
+    ],
+    "merchant_first_sight": [
+      { "speaker": "crispus", "mood": "neutral", "text": "An iron door handle. Lovely. Where's the door?" },
+      { "speaker": "player", "mood": "neutral", "text": "It's a weapon. It goes bang and somebody falls over." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "Who falls over?" },
+      { "speaker": "player", "mood": "neutral", "text": "Whoever I point it at." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Point it at the floor. I owe money. That's punishment enough." },
+      { "speaker": "crispus", "mood": "amused", "text": "Hermeros collects his rents with a bodyguard. The bodyguard is his nephew. He's nine." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Go and bang near Hermeros. He'll hire you, and your wages are my rent. Only the nephew loses." }
+    ],
+    "merchant_waiting": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Hermeros, east end, red door. Don't bang near the fish. It's all I have." }
+    ]
+  },
+  "quest_override": {
+    "quest_id": "rent_day",
+    "title": "Bang for Hire",
+    "target_npc_id": "hermeros",
+    "item_action": "use",
+    "objective_go": "Show Hermeros what the gun does. East end, red door.",
+    "objective_return": "Tell Crispus you're employed. Sort of.",
+    "target_scene": [
+      { "speaker": "player", "mood": "neutral", "text": "Crispus says you need a bodyguard." },
+      { "speaker": "hermeros", "mood": "neutral", "text": "I have one. He's nine. He bites, if I pay him extra." },
+      { "speaker": "player", "mood": "neutral", "text": "See the pigeon on your roof?" },
+      { "speaker": "narrator", "mood": "neutral", "text": "BANG. No pigeon. Half the street is under a table and the other half wishes it was." },
+      { "speaker": "hermeros", "mood": "alarmed", "text": "That pigeon owed me three months." },
+      { "speaker": "hermeros", "mood": "neutral", "text": "You're hired. Stand behind me and look like that noise." },
+      { "speaker": "hermeros", "mood": "amused", "text": "Your wages are Crispus's rent. I'll pay it to myself. Saves walking." }
+    ],
+    "merchant_return": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Well? Did he hire you, or bury you?" },
+      { "speaker": "player", "mood": "neutral", "text": "He paid me with your rent. You're square." },
+      { "speaker": "crispus", "mood": "amused", "text": "Best day this street has had. Shame about the pigeon. It was the only one that liked me." }
+    ]
+  },
+  "ending": {
+    "billing": "THE BARBARIAN WHO SHOT A PIGEON",
+    "lines": [
+      { "speaker": "player", "mood": "neutral", "text": "Fine. But I'm saving my bullets." },
+      { "speaker": "crispus", "mood": "neutral", "text": "Your what?" },
+      { "speaker": "player", "mood": "neutral", "text": "Never mind. When am I on?" },
+      { "speaker": "crispus", "mood": "amused", "text": "After the ostriches. Don't shoot the ostriches. They're booked." }
+    ]
+  }
+}
