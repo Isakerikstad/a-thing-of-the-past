@@ -23,10 +23,10 @@ const MAP_PATHS: Dictionary = {
 	"argiletum": "res://scenes/maps/argiletum.tscn",
 	"tavern": "res://scenes/maps/tavern.tscn",
 	"lamp_shop": "res://scenes/maps/lamp_shop.tscn",
+	"forum": "res://scenes/maps/forum.tscn",
 	"garret": "res://scenes/maps/garret.tscn",
 	"via_nomentana": "res://scenes/maps/via_nomentana.tscn",
 	"villa": "res://scenes/maps/villa.tscn",
-	"forum": "res://scenes/maps/forum.tscn",
 }
 ## Mini-games a dialogue choice can start ("game" in the choice).
 const MINIGAMES: Dictionary = {

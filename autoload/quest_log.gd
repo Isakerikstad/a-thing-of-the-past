@@ -1,8 +1,8 @@
 # res://autoload/quest_log.gd
 extends Node
 ## The rent_day quest, plus favours: small quests people ask of you that
-## change how much they trust you. reset() at the title. Once rent is
-## paid, the home quests (scripts/home_quest.gd) take over too.
+## change how much they trust you. reset() at the title. Once the rent
+## quest is complete, the home quests (scripts/home_quest.gd) take over.
 ##
 ## A favour (relationships.json "favours") is tracked with flags:
 ##   favour_<giver>_go    you said yes (set by a choice in "offer")
@@ -26,26 +26,26 @@ const FRIEND_TRUST: int = 4
 var state: State = State.NOT_STARTED
 var purse_asses: int = 0
 var _pending: String = ""
+var _home: HomeQuest = HomeQuest.new()
 var _pending_favour: String = ""
 var _pending_asses: int = 0
-var _home: HomeQuest = HomeQuest.new()
 var _pending_game: String = ""
 
 
 func _ready() -> void:
 	Events.dialogue_finished.connect(_on_dialogue_finished)
-	Events.choice_made.connect(_on_choice_made)
 	Events.map_entered.connect(_on_map_entered)
 	_home.changed.connect(func() -> void: changed.emit(state))
+	Events.choice_made.connect(_on_choice_made)
 
 
 func reset() -> void:
 	state = State.NOT_STARTED
 	purse_asses = 0
 	_pending = ""
+	_home.reset()
 	_pending_favour = ""
 	_pending_asses = 0
-	_home.reset()
 	_pending_game = ""
 	GameState.flags.clear()
 	GameState.reset_journal()
@@ -212,8 +212,8 @@ func _on_choice_made(choice: Dictionary) -> void:
 
 
 func _on_dialogue_finished() -> void:
-	_finish_favour_talk()
 	_home.on_dialogue_finished()
+	_finish_favour_talk()
 	if not _pending_game.is_empty():
 		Events.minigame_requested.emit.call_deferred(_pending_game)
 		_pending_game = ""

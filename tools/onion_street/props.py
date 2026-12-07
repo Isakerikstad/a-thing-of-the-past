@@ -324,10 +324,10 @@ PROPS = {
 
 from city_props import CITY_PROPS
 PROPS.update(CITY_PROPS)
-from home_props import HOME_PROPS
-PROPS.update(HOME_PROPS)
 from forum_props import FORUM_PROPS
 PROPS.update(FORUM_PROPS)
+from home_props import HOME_PROPS
+PROPS.update(HOME_PROPS)
 
 
 def ground_shadow(c: Canvas, name: str, x: int, y: int, w: int) -> None:

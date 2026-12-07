@@ -32,8 +32,8 @@ const NAME_COLOR: Dictionary = {
 	"player": Color("#8FBCC4"), "crispus": Color("#EBC873"), "asellina": Color("#D98656"),
 	"scaurus": Color("#DCC7A0"), "hermeros": Color("#A32E2B"), "fannius": Color("#A3A557"),
 	"lollia": Color("#D9A173"), "ursus": Color("#B9573A"), "fuller": Color("#F4E9D0"),
-	"doctor": Color("#868892"), "tertius": Color("#6B7338"), "gallus": Color("#CF9A3B"),
-	"felix": Color("#8FBCC4"), "myrtale": Color("#B89F7E"), "tertulla": Color("#A32E2B"),
+	"doctor": Color("#868892"), "gallus": Color("#CF9A3B"), "felix": Color("#8FBCC4"),
+	"myrtale": Color("#B89F7E"), "tertulla": Color("#A32E2B"), "tertius": Color("#6B7338"),
 }
 
 var _lines: Array = []

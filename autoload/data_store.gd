@@ -5,18 +5,18 @@ extends Node
 ## file never crashes the game.
 
 const BACKBONE_PATH: String = "res://data/dialogue/backbone.json"
+const HOMES_PATH: String = "res://data/dialogue/homes.json"
 const RELATIONSHIPS_PATH: String = "res://data/dialogue/relationships.json"
 const MAX_CHOICES: int = 3
 const MAX_CHOICE_LETTERS: int = 40
-const HOMES_PATH: String = "res://data/dialogue/homes.json"
 const FUN_PATH: String = "res://data/dialogue/fun.json"
 const ITEMS_DIR: String = "res://data/items/"
 const FALLBACK_ITEM_ID: String = "pocket_knife"
 const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
 
 var _backbone: Dictionary = {}
-var _relations: Dictionary = {}
 var _homes: Dictionary = {}
+var _relations: Dictionary = {}
 var _fun: Dictionary = {}
 var _patches: Dictionary = {}
 var _talk_counts: Dictionary = {}
@@ -28,12 +28,12 @@ func _ready() -> void:
 	_backbone = read_json(BACKBONE_PATH)
 	for problem: String in check_backbone():
 		push_error("backbone.json: " + problem)
-	_relations = read_json(RELATIONSHIPS_PATH)
-	for problem: String in check_relationships():
-		push_error("relationships.json: " + problem)
 	_homes = read_json(HOMES_PATH)
 	for problem: String in check_homes():
 		push_error("homes.json: " + problem)
+	_relations = read_json(RELATIONSHIPS_PATH)
+	for problem: String in check_relationships():
+		push_error("relationships.json: " + problem)
 	_fun = read_json(FUN_PATH)
 	for problem: String in check_fun():
 		push_error("fun.json: " + problem)
@@ -56,6 +56,19 @@ func check_backbone() -> PackedStringArray:
 		problems.append("missing or broken")
 	for key: String in _backbone.keys():
 		_check_lines_in(_backbone[key], key, problems)
+	return problems
+
+
+## Every home quest step talks to someone or enters a place, and has lines.
+func check_homes() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	_check_lines_in(_homes, "homes", problems)
+	for step: Variant in get_home_steps():
+		var ok: bool = step is Dictionary and (step.has("talk") or step.has("enter"))
+		if not ok or not step.get("lines") is Array or step["lines"].is_empty():
+			problems.append("a step needs talk or enter, and lines")
+		elif not _homes.get("quests", {}).has(str(step.get("quest", ""))):
+			problems.append("unknown quest " + str(step.get("quest", "")))
 	return problems
 
 
