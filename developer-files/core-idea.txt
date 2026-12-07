@@ -46,6 +46,8 @@ feet. Rent is due: 60 sestertii. He has 4, and a fish.
   Pocket Knife  Uncork a jar nobody can open                  Asellina
   Bible         Read "ancestors" to a rent man who has none   Hermeros
   Ibuprofen     Cure the rent man's hangover                  Hermeros
+  Sourdough     Bake salty bread so the drunks buy more wine  Asellina
+                (then the bakery path: bible part 3, BAKERY)
 
 All dialogue is already written: data/items/ and data/dialogue/.
 

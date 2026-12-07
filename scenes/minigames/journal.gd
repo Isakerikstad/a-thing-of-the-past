@@ -64,5 +64,7 @@ func _draw_feats(at: Vector2, text: Dictionary) -> void:
 		str(text.get("thieves", "")) % [GameState.get_stat("thieves_caught"), GameState.get_stat("thieves_met")],
 		str(text.get("nights", "")) % GameState.get_stat("nights"),
 	]
+	if GameState.get_stat("buns_sold") > 0:
+		lines.append(str(text.get("buns", "%d")) % GameState.get_stat("buns_sold"))
 	for i: int in lines.size():
 		write(at + Vector2(0.0, 16.0 + i * LINE_PX), lines[i], 11, CREAM)

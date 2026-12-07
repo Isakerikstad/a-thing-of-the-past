@@ -31,11 +31,13 @@ const MAP_PATHS: Dictionary = {
 	"baths": "res://scenes/maps/baths.tscn",
 	"ludus": "res://scenes/maps/ludus.tscn",
 	"riverbank": "res://scenes/maps/riverbank.tscn",
+	"bakery": "res://scenes/maps/bakery.tscn",
 }
 ## Mini-games a dialogue choice can start ("game" in the choice).
 const MINIGAMES: Dictionary = {
 	"tali": preload("res://scenes/minigames/tali_game.tscn"),
 	"clap": preload("res://scenes/minigames/clap_game.tscn"),
+	"bake": preload("res://scenes/minigames/bake_game.tscn"),
 }
 const JOURNAL_SCENE: PackedScene = preload("res://scenes/minigames/journal.tscn")
 ## Maps with windows above (chamber pots) and crowds (pickpockets).

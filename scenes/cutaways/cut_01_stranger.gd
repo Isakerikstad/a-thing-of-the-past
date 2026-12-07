@@ -16,6 +16,9 @@ const DRIFT_SECONDS: float = 40.0
 const DRIFT_PAN: Vector2 = Vector2(-16.0, -6.0)
 const OPTION_FONT: FontFile = preload("res://assets/fonts/eb_garamond.ttf")
 const OPTION_SIZE: int = 18
+## More than this many items, and the list uses a smaller font to fit.
+const ROOMY_ITEMS: int = 5
+const OPTION_SIZE_SMALL: int = 15
 const COLOR_PICKED: Color = Color("#EBC873")
 const COLOR_OTHER: Color = Color("#868892")
 
@@ -74,12 +77,13 @@ func _on_line_started(line: Dictionary) -> void:
 
 
 func _build_options() -> void:
+	var font_size: int = OPTION_SIZE if _items.size() <= ROOMY_ITEMS else OPTION_SIZE_SMALL
 	for i: int in _items.size():
 		var item: Dictionary = _items[i].get("item", {})
 		var row: Label = Label.new()
 		row.text = "%d   %s" % [i + 1, str(item.get("display_name", "?"))]
 		row.add_theme_font_override("font", OPTION_FONT)
-		row.add_theme_font_size_override("font_size", OPTION_SIZE)
+		row.add_theme_font_size_override("font_size", font_size)
 		_options.add_child(row)
 
 

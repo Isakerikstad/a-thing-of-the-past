@@ -33,6 +33,8 @@ var beatings: int = 0
 var _started: Array[String] = []
 var _pending: String = ""
 var _wake_lines: Array = []
+## A beating earned by a choice (saying the wrong thing). Lands after the talk.
+var _choice_beating: Dictionary = {}
 var _owner: Node
 
 
@@ -46,6 +48,12 @@ func reset() -> void:
 	beatings = 0
 	_pending = ""
 	_wake_lines = []
+	_choice_beating = {}
+
+
+## A choice with "beaten": {map, spot, cost, lines}. You get it once the talk ends.
+func beat_after_talk(beaten: Dictionary) -> void:
+	_choice_beating = beaten
 
 
 func is_done(story_id: String) -> bool:
@@ -82,8 +90,15 @@ func _lines_if(kind: String, id: String) -> Array:
 
 
 ## A story's first step waits for its "needs" flag; any step may have one too.
+## A story may also need an item ("item") or the rent quest done ("after_quest").
 func _is_open(story_id: String, step: Dictionary) -> bool:
-	for gate: Variant in [DataStore.get_story(story_id).get("needs", ""), step.get("needs", "")]:
+	var story: Dictionary = DataStore.get_story(story_id)
+	var item: String = str(story.get("item", ""))
+	if not item.is_empty() and item != GameState.item_id:
+		return false
+	if story.get("after_quest", false) and not QuestLog.is_complete():
+		return false
+	for gate: Variant in [story.get("needs", ""), step.get("needs", "")]:
 		if not str(gate).is_empty() and not GameState.flags.has(str(gate)):
 			return false
 	return GameState.get_trust(str(step.get("talk", ""))) >= int(step.get("min_trust", 0))
@@ -93,6 +108,10 @@ func _is_open(story_id: String, step: Dictionary) -> bool:
 func on_dialogue_finished() -> void:
 	var story_id: String = _pending
 	_pending = ""
+	var choice_beating: Dictionary = _choice_beating
+	_choice_beating = {}
+	if not choice_beating.is_empty() and not _current(story_id).get("beaten") is Dictionary:
+		_beat_up(choice_beating)
 	if story_id.is_empty() or is_done(story_id):
 		return
 	var done: Dictionary = _current(story_id)

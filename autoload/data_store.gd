@@ -12,9 +12,16 @@ const MAX_CHOICES: int = 3
 const MAX_CHOICE_LETTERS: int = 40
 const FUN_PATH: String = "res://data/dialogue/fun.json"
 const BANTER_PATH: String = "res://data/dialogue/banter.json"
+## Add-on files: each may hold "backbone", "fun" and "stories" parts, which
+## are added to those files the same way as banter.json (new people, chats, places,
+## games, stories). Keeps a whole storyline in one file.
+const ADD_ON_PATHS: Array[String] = ["res://data/dialogue/bakery.json"]
 const ITEMS_DIR: String = "res://data/items/"
 const FALLBACK_ITEM_ID: String = "pocket_knife"
 const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
+## Once Rome talks about your buns, passers-by mutter about them too.
+const BUN_FAME_FLAG: String = "buns_talk"
+const BUN_BARK_CHANCE: float = 0.3
 
 var _backbone: Dictionary = {}
 var _homes: Dictionary = {}
@@ -31,6 +38,14 @@ func _ready() -> void:
 	var banter: Dictionary = read_json(BANTER_PATH)
 	_backbone = read_json(BACKBONE_PATH)
 	add_banter(_backbone, banter.get("backbone", {}))
+	_fun = read_json(FUN_PATH)
+	add_banter(_fun, banter.get("fun", {}))
+	_stories = read_json(STORIES_PATH)
+	for path: String in ADD_ON_PATHS:
+		var add_on: Dictionary = read_json(path)
+		add_banter(_backbone, add_on.get("backbone", {}))
+		add_banter(_fun, add_on.get("fun", {}))
+		add_banter(_stories, add_on.get("stories", {}))
 	for problem: String in check_backbone():
 		push_error("backbone.json: " + problem)
 	_homes = read_json(HOMES_PATH)
@@ -40,11 +55,8 @@ func _ready() -> void:
 	add_banter(_relations, banter.get("relationships", {}))
 	for problem: String in check_relationships():
 		push_error("relationships.json: " + problem)
-	_fun = read_json(FUN_PATH)
-	add_banter(_fun, banter.get("fun", {}))
 	for problem: String in check_fun():
 		push_error("fun.json: " + problem)
-	_stories = read_json(STORIES_PATH)
 	for problem: String in check_stories():
 		push_error("stories.json: " + problem)
 
@@ -399,6 +411,8 @@ func get_speaker_name(speaker: String) -> String:
 func get_bark() -> String:
 	if GameState.flags.has(GameState.SMELLY_FLAG) and randf() < 0.7:
 		return pick_fun("pots", "smelly_barks")
+	if GameState.flags.has(BUN_FAME_FLAG) and randf() < BUN_BARK_CHANCE:
+		return pick_fun("bake", "street_barks")
 	var street: Array = _backbone.get("street_barks", [])
 	if not street.is_empty() and randf() < 0.5:
 		return str(street.pick_random())

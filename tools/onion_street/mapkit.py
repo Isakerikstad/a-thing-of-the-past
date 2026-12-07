@@ -14,6 +14,8 @@ A map is a dict (a "spec") with:
               the player must be walking that way to go through. An optional
               sixth entry is a story flag: the door stays locked without it
   people      [(node name, "npc" or "walker", npc id, texture name, x, y)]
+              an optional seventh entry is a story flag: without it the
+              person is not there
   preview     path for a picture of the whole map
 """
 import base64
@@ -218,11 +220,13 @@ def _prop_nodes(spec: dict, ids: dict, shape_id: dict, frames_id: dict) -> list:
 
 def _people_nodes(spec: dict, ids: dict) -> list:
 	n = []
-	for node, kind, npc_id, tex, x, y in spec.get("people", []):
+	for node, kind, npc_id, tex, x, y, *flag in spec.get("people", []):
 		n += [f"[node name=\"{node}\" parent=\"Entities\" instance=ExtResource(\"{ids[kind]}\")]",
 			f"position = Vector2({x}, {y})"]
 		if kind == "npc":
 			n.append(f"npc_id = \"{npc_id}\"")
+		if flag:
+			n.append(f"needs_flag = \"{flag[0]}\"")
 		n += [f"texture = ExtResource(\"{ids['tex_' + tex]}\")", ""]
 	return n
 

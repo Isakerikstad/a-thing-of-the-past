@@ -17,6 +17,7 @@ ARCH_X0, ARCH_X1 = 50 * TS, 56 * TS  # passage south to the Argiletum
 TAVERN_DOOR_X = 5 * TS + 112         # left edge of Asellina's door
 LAMP_DOOR_X = 20 * TS + 128          # left edge of Crispus's door
 STAIRS_DOOR_X = 17 * TS + 14         # left edge of the stairs up to the garret
+BAKERY_DOOR_X = 30 * TS + 120        # left edge of Modestus's bakery door
 
 FOUNTAIN_POS = (SQ_X0 + 104, SWALK_Y1 + 54)   # feet of the fountain
 SHRINE_POS = (SQ_X1 - 64, SWALK_Y1 + 56)
@@ -121,6 +122,7 @@ SPOTS["FromTavern"] = (TAVERN_DOOR_X + 10, NORTH_BOTTOM + 18)
 SPOTS["FromLampShop"] = (LAMP_DOOR_X + 10, NORTH_BOTTOM + 18)
 SPOTS["FromArgiletum"] = ((ARCH_X0 + ARCH_X1) // 2, MAP_H - 40)
 SPOTS["FromGarret"] = (STAIRS_DOOR_X + 10, NORTH_BOTTOM + 18)
+SPOTS["FromBakery"] = (BAKERY_DOOR_X + 10, NORTH_BOTTOM + 18)
 SPOTS["FromNomentana"] = (MAP_W - 32, (ROAD_Y0 + ROAD_Y1) // 2)
 
 # Doors and edges: (node, (x, y, w, h), map id, arrival spot, walk direction)
@@ -130,6 +132,8 @@ EXITS = [
 	("ToArgiletum", (ARCH_X0, MAP_H - 16, ARCH_X1 - ARCH_X0, 16), "argiletum", "FromOnionStreet", (0, 1)),
 	# the stairs up to your garret: locked until Hermeros gives you the key
 	("ToGarret", (STAIRS_DOOR_X - 2, NORTH_BOTTOM - 4, 24, 8), "garret", "FromStreet", (0, -1), "house_key"),
+	# Modestus's bakery, the door beside the oven counter
+	("ToBakery", (BAKERY_DOOR_X - 2, NORTH_BOTTOM - 4, 24, 8), "bakery", "FromStreet", (0, -1)),
 	# the east end of the street: out of the city to the Via Nomentana
 	("ToNomentana", (MAP_W - 14, ROAD_Y0, 14, ROAD_Y1 - ROAD_Y0), "via_nomentana", "FromCity", (1, 0)),
 ]
