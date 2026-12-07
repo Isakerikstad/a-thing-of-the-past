@@ -40,7 +40,11 @@
     "ursus": { "speaker": "ursus", "mood": "neutral", "text": "Don't stare at the arms. Everyone stares at the arms. Go on, then." },
     "fuller": { "speaker": "fuller", "mood": "neutral", "text": "Laundry. Wash, bleach, press. Don't ask with what." },
     "doctor": { "speaker": "doctor", "mood": "neutral", "text": "Doctor. Used to be a barber. Same knives." },
-    "tertius": { "speaker": "tertius", "mood": "neutral", "text": "Nomentan wine. Cheap, honest, and nobody has ever written a poem about it." }
+    "tertius": { "speaker": "tertius", "mood": "neutral", "text": "Nomentan wine. Cheap, honest, and nobody has ever written a poem about it." },
+    "gallus": { "speaker": "gallus", "mood": "neutral", "text": "Gallus. I clap at court. Three denarii a speech, five if I have to weep." },
+    "felix": { "speaker": "felix", "mood": "neutral", "text": "Felix. I test coins. Yours I'd test twice." },
+    "myrtale": { "speaker": "myrtale", "mood": "neutral", "text": "Myrtale, painter. Don't lean on the consul. He's wet." },
+    "tertulla": { "speaker": "tertulla", "mood": "neutral", "text": "Tertulla. Sit down. We're playing for walnuts. Officially." }
   },
   "npc_chat": {
     "crispus": [
@@ -761,6 +765,58 @@
           { "speaker": "tertius", "mood": "amused", "text": "Partners who work for each other. Mostly you for me." }
         ]
       }
+    ],
+    "gallus": [
+      [
+        { "speaker": "gallus", "mood": "neutral", "text": "You. Clap when I clap. Half a denarius." },
+        { "speaker": "player", "mood": "neutral", "text": "For who?" },
+        { "speaker": "gallus", "mood": "neutral", "text": "A lawyer in the Basilica. He's losing." },
+        { "speaker": "player", "mood": "neutral", "text": "Will clapping help him?" },
+        { "speaker": "gallus", "mood": "amused", "text": "No. It helps me. I get paid either way." }
+      ],
+      [
+        { "speaker": "gallus", "mood": "neutral", "text": "Some days both lawyers in a case hire me." },
+        { "speaker": "player", "mood": "neutral", "text": "What do you do then?" },
+        { "speaker": "gallus", "mood": "neutral", "text": "Clap for both. Very fairly. I'm a professional." }
+      ]
+    ],
+    "felix": [
+      [
+        { "speaker": "felix", "mood": "neutral", "text": "Show me your money. I'll tell you if it's real." },
+        { "speaker": "player", "mood": "neutral", "text": "I haven't got any." },
+        { "speaker": "felix", "mood": "neutral", "text": "Then it's real nothing. One as for looking." }
+      ],
+      [
+        { "speaker": "felix", "mood": "neutral", "text": "This one's lead, with a silver coat." },
+        { "speaker": "player", "mood": "neutral", "text": "A fake?" },
+        { "speaker": "felix", "mood": "amused", "text": "A senator's. Same thing, smaller." }
+      ]
+    ],
+    "myrtale": [
+      [
+        { "speaker": "myrtale", "mood": "neutral", "text": "Hold this pot. The consul needs his cheeks doing." },
+        { "speaker": "player", "mood": "neutral", "text": "Why paint a statue?" },
+        { "speaker": "myrtale", "mood": "neutral", "text": "You'd rather he stood there white? Like a drowned man?" },
+        { "speaker": "player", "mood": "neutral", "text": "That's how they look where I'm from." },
+        { "speaker": "myrtale", "mood": "neutral", "text": "Then your town needs a painter. Higher. The pot." }
+      ],
+      [
+        { "speaker": "myrtale", "mood": "neutral", "text": "Every summer it rains and every summer I repaint the Senate." },
+        { "speaker": "player", "mood": "neutral", "text": "All of them?" },
+        { "speaker": "myrtale", "mood": "amused", "text": "Only the dead ones. The live ones do their own faces." }
+      ]
+    ],
+    "tertulla": [
+      [
+        { "speaker": "tertulla", "mood": "neutral", "text": "Dice? Highest throw takes the walnuts." },
+        { "speaker": "player", "mood": "neutral", "text": "Isn't gambling banned?" },
+        { "speaker": "tertulla", "mood": "neutral", "text": "Except at the Saturnalia. So I'm practising for December." }
+      ],
+      [
+        { "speaker": "tertulla", "mood": "neutral", "text": "Lawyers in there, dice out here. Same game." },
+        { "speaker": "player", "mood": "neutral", "text": "What's the difference?" },
+        { "speaker": "tertulla", "mood": "neutral", "text": "We're cheaper and we finish before dinner." }
+      ]
     ]
   },
   "speakers": {
@@ -776,7 +832,11 @@
     "ursus": "Ursus",
     "fuller": "The Fuller",
     "doctor": "Doctor",
-    "tertius": "Tertius"
+    "tertius": "Tertius",
+    "gallus": "Gallus",
+    "felix": "Felix",
+    "myrtale": "Myrtale",
+    "tertulla": "Tertulla"
   },
   "street_barks": [
     "Somebody's lost a barbarian.",
@@ -809,7 +869,11 @@
     "ursus": ["Gladiator sweat! Scraped this morning! Two asses!", "Real arena sweat. Smells of sand. And me.", "Don't touch the arms. Two asses to touch the arms."],
     "fuller": ["Fill the pot! Every drop helps the washing!", "Who keeps putting wine in the pot?", "White tunics by the Kalends. Don't ask how."],
     "doctor": ["Teeth pulled! Most of them put back!", "Fox fat for the knees. Fox not included.", "Two cures left. Both for the head. Not yours."],
-    "tertius": ["Not that jar. That jar's mine.", "Quiet, vines. I'm thinking.", "One more cup, then the pruning."]
+    "tertius": ["Not that jar. That jar's mine.", "Quiet, vines. I'm thinking.", "One more cup, then the pruning."],
+    "gallus": ["Bravo. No. Louder. BRAVO.", "Practising. You never know who's speaking.", "Three denarii and I'll faint for you."],
+    "felix": ["Good. Good. Lead. Good.", "Who keeps coins in their mouth? Wipe it.", "Egyptian money? I'll give you half."],
+    "myrtale": ["Pinker. No. Less pink. He was a general.", "Who drew a moustache on the hero? Children.", "Gold for the eyes. He paid for gold."],
+    "tertulla": ["Venus! No. Dogs. Again.", "Walnuts only. Officially.", "Who scratched \"Lucius cheats\"? Lucius?"]
   },
   "readables": {
     "graffiti_01": "Scratched on the wall: \"Wall, I'm amazed you haven't fallen down under all this rubbish.\"",
@@ -824,7 +888,7 @@
     "argiletum_pillar_1": "Pinned to the pillar: \"Martial, all twelve books. Rude bits marked in red.\"",
     "argiletum_pillar_2": "Pinned to the pillar: \"Copyist wanted. Must spell. Must not read what he copies.\"",
     "argiletum_school": "Chalked on the board: \"Homer by the Saturnalia, or your money back.\" Smaller: \"No money back.\"",
-    "argiletum_forum_gate": "A notice on the gate: \"Forum closed for cleaning. People from the Subura know why.\"",
+    "argiletum_forum_gate": "A notice by the gate: \"Forum open. No goats. This means you, Gaius.\"",
     "tavern_prices": "Painted by the shelves: \"Wine, one as. Better wine, two. Falernian, four.\" It's all one jar.",
     "tavern_wall": "Scratched on the wall: \"Landlady, you sell us water and drink the wine yourself.\"",
     "lamp_crates": "Two hundred gladiator lamps in crates. Every little gladiator has two left feet.",
@@ -841,7 +905,19 @@
     "villa_dolium": "A great wine jar, buried to its neck. The lid is sticky.",
     "villa_press": "The wine press: a beam as long as a boat and a stone to pull it down. In June it mostly holds up Tertius's washing.",
     "villa_lararium": "The farm's house shrine. The painted snake is for luck. Someone has left it a cup of wine, half drunk.",
-    "villa_notice": "Painted on the wall: \"Picking starts on the Ides of September. Bring a knife and a hat.\""
+    "villa_notice": "Painted on the wall: \"Picking starts on the Ides of September. Bring a knife and a hat.\"",
+    "forum_curia": "On the Senate House doors: \"No sitting. The Emperor is on the Danube. Do not write to him about drains.\"",
+    "forum_saturn": "The Temple of Saturn. The state treasury is in the basement. A guard watches you look at the basement.",
+    "forum_antoninus": "Temple of Antoninus and Faustina. She got it first. He moved in after he died.",
+    "forum_lapis_niger": "Black stones, fenced off. Under them is something so old nobody remembers what it is. Nobody admits that.",
+    "forum_milestone": "The Golden Milestone. All roads are measured from here. Someone has scratched \"my house\" and an arrow.",
+    "forum_rider": "A gilded general on a horse. His name was chiselled off and a new one cut in. The horse kept its name.",
+    "forum_curtius": "A hero rode his horse into a hole here to save Rome. People still throw coins in. The hole is doing well.",
+    "forum_game_board": "A game board scratched into the Basilica steps. Next to it, smaller: \"Lucius cheats.\"",
+    "forum_caesar_altar": "Here they burned Julius Caesar. Someone has left him a honey cake. The wasps are taking it for him.",
+    "forum_vesta": "The Temple of Vesta. Its fire has burned for eight hundred years. Someone is always on the night shift.",
+    "forum_rope": "A rope across the Sacra Via. A senator is being carried up the hill in a chair. He set off at lunch.",
+    "forum_juturna": "Juturna's spring. Castor and Pollux watered their horses here. Now it's mostly pigeons."
   },
   "places": {
     "onion_street": "Onion Street",
@@ -850,7 +926,8 @@
     "lamp_shop": "Crispus's Lamps",
     "garret": "Your Garret",
     "via_nomentana": "The Via Nomentana",
-    "villa": "Hermeros's Vineyard"
+    "villa": "Hermeros's Vineyard",
+    "forum": "The Forum"
   },
   "ui": { "purse": "%d asses" }
 }

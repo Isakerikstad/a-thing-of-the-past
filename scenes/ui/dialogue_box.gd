@@ -25,13 +25,15 @@ const VOICE_PITCH: Dictionary = {
 	"player": 1.0, "crispus": 0.8, "asellina": 1.15, "scaurus": 0.9,
 	"hermeros": 0.7, "stranger": 0.85, "fannius": 1.05, "lollia": 1.3, "tertius": 0.75,
 	"ursus": 0.6, "fuller": 0.95, "doctor": 1.1, "narrator": 0.0,
+	"gallus": 0.95, "felix": 0.75, "myrtale": 1.2, "tertulla": 1.1,
 }
 ## Name colours from the palette, so each voice looks different.
 const NAME_COLOR: Dictionary = {
 	"player": Color("#8FBCC4"), "crispus": Color("#EBC873"), "asellina": Color("#D98656"),
 	"scaurus": Color("#DCC7A0"), "hermeros": Color("#A32E2B"), "fannius": Color("#A3A557"),
 	"lollia": Color("#D9A173"), "ursus": Color("#B9573A"), "fuller": Color("#F4E9D0"),
-	"doctor": Color("#868892"), "tertius": Color("#6B7338"),
+	"doctor": Color("#868892"), "tertius": Color("#6B7338"), "gallus": Color("#CF9A3B"),
+	"felix": Color("#8FBCC4"), "myrtale": Color("#B89F7E"), "tertulla": Color("#A32E2B"),
 }
 
 var _lines: Array = []

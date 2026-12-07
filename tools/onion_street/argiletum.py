@@ -3,7 +3,7 @@ the Forum. A tall map (44x84 tiles): you walk down it, not across.
 
 Main street down the middle. Blocks of flats either side, each with its
 shopfronts facing south onto a cross alley. The last alley is a piazza
-under the Forum's great wall; its gate is shut.
+under the Forum's great wall; its gate is open and leads into the Forum.
 """
 import random
 
@@ -61,16 +61,20 @@ PLACEMENTS = [
 	("scroll_stall", 10 * TS, A3 + 50), ("bench", 34 * TS, A3 + 56),
 	("pigeons", 25 * TS, A3 + 70), ("cat", 3 * TS, A3 + 40),
 ]
-SPOTS = {"FromOnionStreet": ((ROAD_X0 + ROAD_X1) // 2, 40)}
+GATE_WALK_X0, GATE_WALK_X1 = 19 * TS, 25 * TS   # whole tiles inside the gate
+SPOTS = {"FromOnionStreet": ((ROAD_X0 + ROAD_X1) // 2, 40),
+	"FromForum": ((ROAD_X0 + ROAD_X1) // 2, WALL_Y0 - 20)}
 SPAWN = SPOTS["FromOnionStreet"]
 EXITS = [("ToOnionStreet", (ROAD_X0, 0, ROAD_X1 - ROAD_X0, 12),
-	"onion_street", "FromArgiletum", (0, -1))]
+	"onion_street", "FromArgiletum", (0, -1)),
+	("ToForum", (GATE_WALK_X0, MAP_H - 16, GATE_WALK_X1 - GATE_WALK_X0, 16),
+	"forum", "FromArgiletum", (0, 1))]
 # People: (node, "npc" or "walker", readable or npc id, texture, x, y)
 PEOPLE = [
 	("Pillar1", "npc", "argiletum_pillar_1", "readable_spot", ST_X0 + 10, 7 * TS + 10),
 	("Pillar2", "npc", "argiletum_pillar_2", "readable_spot", ST_X1 - 10, 60 * TS + 10),
 	("School", "npc", "argiletum_school", "readable_spot", 8 * TS + 8, A2 + 40),
-	("ForumGate", "npc", "argiletum_forum_gate", "readable_spot", (GATE_X0 + GATE_X1) // 2, WALL_Y0 + 6),
+	("ForumGate", "npc", "argiletum_forum_gate", "readable_spot", GATE_X0 - 26, WALL_Y0 + 6),
 	("Walker1", "walker", "", "extra_a", 22 * TS, 22 * TS),
 	("Walker2", "walker", "", "extra_c", 8 * TS, A1 + 60),
 	("Walker3", "walker", "", "extra_d", 30 * TS, A2 + 56),
@@ -80,7 +84,7 @@ PEOPLE = [
 
 def collides(tx: int, ty: int) -> bool:
 	if ty >= WALL_Y0 // TS:
-		return True
+		return not (GATE_WALK_X0 // TS <= tx < GATE_WALK_X1 // TS)
 	if ST_X0 // TS <= tx < ST_X1 // TS:
 		return False
 	return any(top // TS <= ty < foot // TS for top, foot in ROWS)
@@ -179,8 +183,16 @@ def roof_details(c: Canvas, row: int, top: int, rng) -> None:
 				bd.light_well(c, lx + rng.randrange(0, 16), top + 50, rng.randint(28, 40), 26)
 
 
+def _in_gate(x: int, y: int) -> bool:
+	"""True inside the gate's opening (under the arch)."""
+	r = (GATE_X1 - GATE_X0) // 2; cx, top = (GATE_X0 + GATE_X1) // 2, WALL_Y0 + 20
+	dy = top + r - y
+	return GATE_X0 <= x < GATE_X1 and y >= top and (dy <= 0 or (x + 0.5 - cx) ** 2 + dy * dy <= r * r)
+
+
 def paint_forum_wall(c: Canvas, rng) -> None:
-	"""The Forum's huge stone fire wall, with a gate shut for the day."""
+	"""The Forum's huge stone fire wall, with its gate open. Through it you
+	see the Forum's sunny paving."""
 	h = MAP_H - WALL_Y0
 	c.rect(0, WALL_Y0, MAP_W, h, B1)
 	for y in range(WALL_Y0, MAP_H, 10):  # big squared blocks, rough faced
@@ -193,16 +205,18 @@ def paint_forum_wall(c: Canvas, rng) -> None:
 	c.rect(0, WALL_Y0, MAP_W, 4, P1); c.hline(0, WALL_Y0, MAP_W, P2)
 	gw = GATE_X1 - GATE_X0; r = gw // 2
 	cx, top = (GATE_X0 + GATE_X1) // 2, WALL_Y0 + 20
-	for y in range(top, MAP_H):
+	for y in range(top, MAP_H):  # shade under the vault, sunlit paving beyond
 		for x in range(GATE_X0, GATE_X1):
-			dy = top + r - y
-			if dy <= 0 or (x + 0.5 - cx) ** 2 + dy * dy <= r * r:
-				c.set(x, y, OUT if y < top + r else D1)
-	for x in range(GATE_X0 + 4, GATE_X1 - 2, 6):  # bronze grille
-		c.vline(x, top + r - 10, MAP_H - top - r + 10, O0)
-	for y in range(top + r, MAP_H, 12):
-		c.hline(GATE_X0, y, gw, O0)
-	bd.painted_notice(c, cx - 14, top + r + 8, 28, 18, rng)
+			if _in_gate(x, y):
+				far = y - top
+				col = OUT if far < r * 0.6 else D1 if far < r else P0 if (x + y) % 7 else B2
+				if far >= r + 12:
+					col = P1 if (x // 12 + y // 6) % 5 else P0
+				c.set(x, y, col)
+	for lx, sgn in ((GATE_X0, 1), (GATE_X1 - 1, -1)):  # bronze doors swung open
+		for i in range(10):
+			c.vline(lx + sgn * i, top + r - 8 + i // 2, MAP_H - top - r + 8, O0 if i % 3 else O1)
+	bd.painted_notice(c, GATE_X0 - 40, top + 14, 28, 18, rng)
 	bd.charm(c, cx - 2, top - 10)
 
 
@@ -221,6 +235,15 @@ def paint_walls(c: Canvas, rng) -> None:
 def paint_overhead(c: Canvas, rng) -> None:
 	for y in (11 * TS, 38 * TS, 62 * TS):  # washing strung across the street
 		bd.laundry(c, ST_X0 - 6, ST_X1 + 6, y, rng)
+
+
+def lift_gate_arch(w: Image.Image, o: Image.Image) -> None:
+	"""The wall over the gate goes in Overhead, so you walk under the arch."""
+	for y in range(WALL_Y0, MAP_H):
+		for x in range(GATE_WALK_X0, GATE_WALK_X1):
+			if not _in_gate(x, y):
+				o.putpixel((x, y), w.getpixel((x, y)))
+				w.putpixel((x, y), CLEAR)
 
 
 SPEC = {
@@ -242,5 +265,6 @@ def build() -> None:
 	paint_ground(gc, random.Random(176))
 	paint_walls(Canvas(w), random.Random(1976))
 	paint_overhead(Canvas(o), random.Random(76))
+	lift_gate_arch(w, o)
 	mapkit.prop_shadows(gc, PLACEMENTS)
 	mapkit.build(SPEC, g, w, o)
