@@ -70,6 +70,12 @@ func objective() -> String:
 	return "%s\n%s" % [DataStore.get_home_title(str(now.get("quest", ""))), now.get("objective", "")]
 
 
+## Where the current step sends you: {"talk": id} or {"enter": map}, with
+## "text" (its HUD line). Empty when all are done.
+func target() -> Dictionary:
+	return {} if is_done() else Guide.step_target(current(), str(current().get("objective", "")))
+
+
 ## Testing: start at the first step of a quest ("house" or "villa"), as if
 ## every step before it was played.
 func skip_to(quest: String) -> void:

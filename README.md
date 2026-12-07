@@ -22,6 +22,7 @@ Hæ, Amadeus! Du reiser tilbake i tid med noe rart i lomma, og så går'e fælt 
 | E / Mellomrom / Enter | Snakk med folk, ta i ting |
 | J / Tab | Dagboka |
 | M | Kart over Roma |
+| G | Bytt mål for den gule pila |
 | Esc | Pause |
 
 ## 3. Juksetaster for å teste

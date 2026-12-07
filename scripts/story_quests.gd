@@ -212,6 +212,16 @@ func objectives() -> PackedStringArray:
 	return parts
 
 
+## Where the stories under way send you, newest last (same order as the HUD).
+func targets() -> Array:
+	var found: Array = []
+	for story_id: Variant in _started:
+		if not is_done(str(story_id)):
+			var just_done: Dictionary = _steps(str(story_id))[step_index(str(story_id)) - 1]
+			found.append(Guide.step_target(_current(str(story_id)), str(just_done.get("objective", ""))))
+	return found
+
+
 ## Testing (F1 menu): this story is ready at step "step" (0 = not begun),
 ## as if every step before it was played. Stories it needs come first, and
 ## every flag a step waits for is set. Choice flags are not.

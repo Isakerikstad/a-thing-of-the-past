@@ -4,7 +4,7 @@
   "you_are_here": "You",
   "unknown": "?",
   "doing": "Now:",
-  "help": "M or Esc to close.  Dim places: not been there yet.",
+  "help": "M or Esc to close.  Dim places: not been there yet.  G in the street: switch goal.",
   "river_name": "Tiber",
   "_comment": "Map layout for the world map (M). 'at' is the centre in screen pixels (640x360). 'inside' places are rooms: drawn small, next to the street they open from. 'roads' join places that have doors between them.",
   "places": {

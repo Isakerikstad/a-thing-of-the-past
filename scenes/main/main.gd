@@ -114,6 +114,7 @@ var _jump: DebugJump = DebugJump.new(MAP_PATHS)
 
 func _ready() -> void:
 	QuestLog.reset()
+	_hud.start_guide(MAP_PATHS)
 	Events.map_exit_entered.connect(_on_map_exit_entered)
 	Events.minigame_requested.connect(_on_minigame_requested)
 	add_child(_pots)

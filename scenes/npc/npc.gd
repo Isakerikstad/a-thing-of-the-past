@@ -35,6 +35,7 @@ var _present: bool = true
 
 
 func _ready() -> void:
+	add_to_group("npcs")
 	if texture != null:
 		_sprite.texture = texture
 	_prompt.hide()

@@ -20,6 +20,7 @@ var _told_locked: bool = false
 
 
 func _ready() -> void:
+	add_to_group("map_exits")
 	var rect: RectangleShape2D = RectangleShape2D.new()
 	rect.size = size
 	_shape.shape = rect

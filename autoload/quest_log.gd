@@ -300,6 +300,30 @@ func objective() -> String:
 	return "\n".join(parts)
 
 
+## Where the objectives send you, in HUD order (the arrow follows one):
+## {"talk": npc_id, "text"} or {"enter": map_id, "text"}.
+func guide_targets() -> Array:
+	var found: Array = []
+	var quest: Dictionary = DataStore.current_patch().get("quest_override", {})
+	match state:
+		State.GO:
+			found.append({"talk": target_npc_id(), "text": str(quest.get("objective_go", ""))})
+		State.RETURN:
+			found.append({"talk": "crispus", "text": str(quest.get("objective_return", ""))})
+		State.COMPLETE:
+			found.append(_home.target())
+	found.append_array(politics.targets())
+	found.append_array(stories.targets())
+	for giver: Variant in DataStore.get_favour_givers():
+		var favour: Dictionary = DataStore.get_favour(str(giver))
+		match favour_step(str(giver)):
+			"go":
+				found.append({"talk": str(favour.get("helper", "")), "text": str(favour.get("objective_go", ""))})
+			"back":
+				found.append({"talk": str(giver), "text": str(favour.get("objective_return", ""))})
+	return found.filter(func(each: Dictionary) -> bool: return not str(each.get("talk", each.get("enter", ""))).is_empty())
+
+
 ## Walking into your garret (and other places) can be a home quest step.
 func _on_map_entered(map_id: String) -> void:
 	JournalBook.note("places", map_id)
