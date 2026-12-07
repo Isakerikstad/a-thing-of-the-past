@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player_placeholder.png" id="2_tex"]
 [ext_resource type="Script" path="res://scenes/npc/body_motion.gd" id="3_motion"]
 [ext_resource type="Script" path="res://scenes/player/camera_juice.gd" id="4_camera"]
+[ext_resource type="Script" path="res://scenes/player/bare_feet.gd" id="5_feet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(10, 6)
@@ -23,6 +24,9 @@ speaker_id = "player"
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
 offset = Vector2(0, -12)
+
+[node name="Feet" type="Node2D" parent="."]
+script = ExtResource("5_feet")
 
 [node name="BodyShape" type="CollisionShape2D" parent="."]
 position = Vector2(0, -3)
