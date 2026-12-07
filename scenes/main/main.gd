@@ -5,6 +5,9 @@ extends Node
 ## WorldHolder. Doors and district edges fade to black and swap the map
 ## (one map at a time, so big Rome stays light). Keys 1-4 (outside cutaways) jump straight to Rome with that
 ## item, for testing. Key 9 skips to the garret quest, key 0 to the vineyard.
+## In Rome, J or Tab opens the journal. Mini-games (knucklebones, clapping)
+## open over the street when a choice asks for one. Pots fall in streets
+## with flats, and pickpockets work the crowded places.
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
 const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
@@ -29,6 +32,15 @@ const MAP_PATHS: Dictionary = {
 	"ludus": "res://scenes/maps/ludus.tscn",
 	"riverbank": "res://scenes/maps/riverbank.tscn",
 }
+## Mini-games a dialogue choice can start ("game" in the choice).
+const MINIGAMES: Dictionary = {
+	"tali": preload("res://scenes/minigames/tali_game.tscn"),
+	"clap": preload("res://scenes/minigames/clap_game.tscn"),
+}
+const JOURNAL_SCENE: PackedScene = preload("res://scenes/minigames/journal.tscn")
+## Maps with windows above (chamber pots) and crowds (pickpockets).
+const POT_MAPS: Array[String] = ["onion_street", "argiletum"]
+const THIEF_MAPS: Array[String] = ["argiletum", "forum", "amphitheatre", "riverbank"]
 ## Testing keys: skip the rent quest and start a home quest.
 const HOME_QUEST_KEYS: Dictionary = {KEY_9: "house", KEY_0: "villa"}
 const OPENING_PATH: String = "res://data/opening.json"
@@ -44,13 +56,20 @@ const FADE_SECONDS: float = 0.3
 @onready var _hud: Control = $HudLayer/Hud
 @onready var _place_card: Label = $HudLayer/PlaceCard
 @onready var _fade_rect: ColorRect = $TransitionLayer/FadeRect
+@onready var _minigame_layer: CanvasLayer = $MinigameLayer
 
 var _title: Control = null
+var _pots: PotDropper = PotDropper.new()
+var _thieves: ThiefSpawner = ThiefSpawner.new()
+var _in_rome: bool = false
 
 
 func _ready() -> void:
 	QuestLog.reset()
 	Events.map_exit_entered.connect(_on_map_exit_entered)
+	Events.minigame_requested.connect(_on_minigame_requested)
+	add_child(_pots)
+	add_child(_thieves)
 	_title = TITLE_SCENE.instantiate()
 	_title_layer.add_child(_title)
 	_title.start_pressed.connect(_on_start_pressed)
@@ -68,6 +87,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo:
 		return
 	if GameState.mode != GameState.Mode.EXPLORE:
+		return
+	if _in_rome and key.keycode in [KEY_J, KEY_TAB]:
+		get_viewport().set_input_as_handled()
+		_open_panel(JOURNAL_SCENE)
 		return
 	if HOME_QUEST_KEYS.has(key.keycode):
 		get_viewport().set_input_as_handled()
@@ -89,7 +112,7 @@ func _jump_to_rome(item_id: String) -> void:
 			_title.queue_free()
 		_load_map(STREET_MAP)
 	await _transition(to_rome, GameState.Mode.EXPLORE)
-	_place_card.show_place(DataStore.get_place_name("onion_street"))
+	_arrive_on_street()
 	_start_quest()
 
 
@@ -104,7 +127,12 @@ func _jump_to_home_quest(quest: String) -> void:
 			_title.queue_free()
 		_load_map(STREET_MAP)
 	await _transition(to_rome, GameState.Mode.EXPLORE)
+	_arrive_on_street()
+
+
+func _arrive_on_street() -> void:
 	_place_card.show_place(DataStore.get_place_name("onion_street"))
+	JournalBook.note("places", "onion_street")
 
 
 ## cut_03 plays 2 s after reaching Rome (in a text box until M5).
@@ -116,7 +144,7 @@ func _start_quest() -> void:
 
 
 ## Puts the player at spot_name if the map has it, else at its SpawnPoint.
-func _load_map(map_scene: PackedScene, spot_name: String = "") -> void:
+func _load_map(map_scene: PackedScene, spot_name: String = "", map_id: String = "onion_street") -> void:
 	for old: Node in _world_holder.get_children():
 		old.queue_free()
 	var map: Node2D = map_scene.instantiate()
@@ -128,7 +156,10 @@ func _load_map(map_scene: PackedScene, spot_name: String = "") -> void:
 	player.position = spot if spot != Vector2.ZERO else map.get_spawn_position()
 	map.get_entities().add_child(player)
 	_clamp_camera(player.get_node("Camera"), map.get_pixel_rect())
-	_hud.set_active(map_scene != STATION_MAP)
+	_in_rome = map_scene != STATION_MAP
+	_hud.set_active(_in_rome)
+	_pots.set_map(map, _in_rome and map_id in POT_MAPS)
+	_thieves.set_map(map, _in_rome and map_id in THIEF_MAPS)
 
 
 ## A door or district edge: fade to black, load the new map, fade back in.
@@ -140,7 +171,7 @@ func _on_map_exit_entered(map_id: String, spot_name: String) -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(_fade_rect, "color:a", 1.0, FADE_SECONDS)
 	await tween.finished
-	_load_map(load(str(MAP_PATHS[map_id])) as PackedScene, spot_name)
+	_load_map(load(str(MAP_PATHS[map_id])) as PackedScene, spot_name, map_id)
 	await get_tree().process_frame
 	tween = create_tween()
 	tween.tween_property(_fade_rect, "color:a", 0.0, FADE_SECONDS)
@@ -149,6 +180,26 @@ func _on_map_exit_entered(map_id: String, spot_name: String) -> void:
 	GameState.mode = GameState.Mode.EXPLORE
 	_place_card.show_place(DataStore.get_place_name(map_id))
 	Events.map_entered.emit(map_id)
+
+
+## A choice asked for a mini-game. It opens over the street.
+func _on_minigame_requested(game_id: String) -> void:
+	if MINIGAMES.has(game_id):
+		_open_panel(MINIGAMES[game_id])
+
+
+## Opens a mini-game or the journal; the street waits. Plays its lines after.
+func _open_panel(scene: PackedScene) -> void:
+	if GameState.mode != GameState.Mode.EXPLORE:
+		return
+	GameState.mode = GameState.Mode.CUTAWAY
+	var panel: MinigamePanel = scene.instantiate()
+	_minigame_layer.add_child(panel)
+	var lines_after: Array = await panel.finished
+	panel.queue_free()
+	GameState.mode = GameState.Mode.EXPLORE
+	if not lines_after.is_empty():
+		Events.dialogue_requested.emit(lines_after)
 
 
 func _clamp_camera(camera: Camera2D, rect: Rect2i) -> void:
@@ -175,7 +226,7 @@ func _play_opening() -> void:
 		_load_map(STREET_MAP)
 		_set_world_active(true)
 	await _transition(to_rome, GameState.Mode.EXPLORE)
-	_place_card.show_place(DataStore.get_place_name("onion_street"))
+	_arrive_on_street()
 	_start_quest()
 
 

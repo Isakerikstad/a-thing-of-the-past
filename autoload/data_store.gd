@@ -10,6 +10,7 @@ const STORIES_PATH: String = "res://data/dialogue/stories.json"
 const RELATIONSHIPS_PATH: String = "res://data/dialogue/relationships.json"
 const MAX_CHOICES: int = 3
 const MAX_CHOICE_LETTERS: int = 40
+const FUN_PATH: String = "res://data/dialogue/fun.json"
 const ITEMS_DIR: String = "res://data/items/"
 const FALLBACK_ITEM_ID: String = "pocket_knife"
 const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
@@ -17,6 +18,7 @@ const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
 var _backbone: Dictionary = {}
 var _homes: Dictionary = {}
 var _relations: Dictionary = {}
+var _fun: Dictionary = {}
 var _stories: Dictionary = {}
 var _patches: Dictionary = {}
 var _talk_counts: Dictionary = {}
@@ -34,6 +36,9 @@ func _ready() -> void:
 	_relations = read_json(RELATIONSHIPS_PATH)
 	for problem: String in check_relationships():
 		push_error("relationships.json: " + problem)
+	_fun = read_json(FUN_PATH)
+	for problem: String in check_fun():
+		push_error("fun.json: " + problem)
 	_stories = read_json(STORIES_PATH)
 	for problem: String in check_stories():
 		push_error("stories.json: " + problem)
@@ -106,6 +111,55 @@ func check_relationships() -> PackedStringArray:
 		if not ("\"favour_%s_go\"" % giver) in JSON.stringify(favour.get("offer", [])):
 			problems.append("favour %s: no choice sets favour_%s_go" % [giver, giver])
 	return problems
+
+
+## Mini-games and street events: every line is clean, every offer is a game.
+func check_fun() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	if _fun.is_empty():
+		problems.append("missing or broken")
+	_check_lines_in(_fun, "fun", problems)
+	for npc_id: Variant in get_fun("offers").keys():
+		if not "\"game\"" in JSON.stringify(get_fun("offers")[npc_id]):
+			problems.append("offer %s: no choice starts a game" % npc_id)
+	return problems
+
+
+## One part of fun.json ("pots", "tali", "clap", "thief", "journal", "offers").
+func get_fun(key: String) -> Dictionary:
+	var value: Variant = _fun.get(key, {})
+	return value if value is Dictionary else {}
+
+
+## A random string from a list in fun.json, e.g. ("pots", "warnings").
+func pick_fun(key: String, list: String) -> String:
+	var lines: Variant = get_fun(key).get(list, [])
+	return str(lines.pick_random()) if lines is Array and not lines.is_empty() else ""
+
+
+## Lines to play from fun.json, one picked at random if it is a list of lists.
+func fun_lines(key: String, list: String) -> Array:
+	var lines: Variant = get_fun(key).get(list, [])
+	if lines is Array and not lines.is_empty() and lines[0] is Array:
+		return lines.pick_random()
+	return lines if lines is Array else []
+
+
+## How many walls you can read, places you can visit and people you can meet.
+func count_readables() -> int:
+	return _section("readables").size()
+
+
+func count_places() -> int:
+	return _section("places").size()
+
+
+func count_people() -> int:
+	var people: int = 0
+	for speaker: Variant in _section("speakers").keys():
+		if not str(speaker) in ["player", "narrator", "stranger"]:
+			people += 1
+	return people
 
 
 func _check_lines_in(value: Variant, where: String, problems: PackedStringArray) -> void:
@@ -306,6 +360,8 @@ func get_speaker_name(speaker: String) -> String:
 
 ## A passer-by's mutter: about your item half the time, else street talk.
 func get_bark() -> String:
+	if GameState.flags.has(GameState.SMELLY_FLAG) and randf() < 0.7:
+		return pick_fun("pots", "smelly_barks")
 	var street: Array = _backbone.get("street_barks", [])
 	if not street.is_empty() and randf() < 0.5:
 		return str(street.pick_random())

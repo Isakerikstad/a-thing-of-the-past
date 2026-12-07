@@ -31,6 +31,7 @@ var _home: HomeQuest = HomeQuest.new()
 var stories: StoryQuests = StoryQuests.new(self)
 var _pending_favour: String = ""
 var _pending_asses: int = 0
+var _pending_game: String = ""
 
 
 func _ready() -> void:
@@ -49,7 +50,9 @@ func reset() -> void:
 	stories.reset()
 	_pending_favour = ""
 	_pending_asses = 0
+	_pending_game = ""
 	GameState.flags.clear()
+	GameState.reset_journal()
 	GameState.trust.clear()
 	DataStore.reset_talks()
 	changed.emit(state)
@@ -66,6 +69,7 @@ func advance() -> void:
 ## shoulder (trust 0), then their own chat.
 func lines_for(npc_id: String) -> Array:
 	GameState.talking_to = "" if DataStore.is_readable(npc_id) else npc_id
+	JournalBook.note("read" if DataStore.is_readable(npc_id) else "people", npc_id)
 	if state == State.COMPLETE:
 		var home_lines: Array = _home.lines_for(npc_id)
 		if not home_lines.is_empty():
@@ -83,9 +87,22 @@ func lines_for(npc_id: String) -> Array:
 		return favour
 	if GameState.get_trust(npc_id) <= GameState.TRUST_MIN and not DataStore.get_cold_lines(npc_id).is_empty():
 		return DataStore.get_cold_lines(npc_id)
+	var talked_before: bool = DataStore.has_talked(npc_id)
 	var talk: Array = DataStore.get_npc_talk(npc_id)
 	_pending_asses = DataStore.take_chat_asses()
-	return talk
+	return talk + _game_offer(npc_id) if talked_before else talk
+
+
+## From the second talk on, Tertulla and Gallus offer their games.
+func _game_offer(npc_id: String) -> Array:
+	var offer: Variant = DataStore.get_fun("offers").get(npc_id, [])
+	return offer if offer is Array else []
+
+
+## Money from games, thieves and gifts. Negative takes it away (never below 0).
+func add_asses(amount: int) -> void:
+	purse_asses = maxi(purse_asses + amount, 0)
+	changed.emit(state)
 
 
 func _rent_quest_lines(npc_id: String) -> Array:
@@ -199,6 +216,7 @@ func _on_choice_made(choice: Dictionary) -> void:
 	if not sets.is_empty():
 		GameState.flags[sets] = true
 	purse_asses += int(choice.get("asses", 0)) - int(choice.get("cost", 0))
+	_pending_game = str(choice.get("game", ""))
 	changed.emit(state)
 
 
@@ -206,6 +224,9 @@ func _on_dialogue_finished() -> void:
 	_home.on_dialogue_finished()
 	stories.on_dialogue_finished()
 	_finish_favour_talk()
+	if not _pending_game.is_empty():
+		Events.minigame_requested.emit.call_deferred(_pending_game)
+		_pending_game = ""
 	var step: String = _pending
 	_pending = ""
 	match step:
@@ -255,6 +276,7 @@ func objective() -> String:
 
 ## Walking into your garret (and other places) can be a home quest step.
 func _on_map_entered(map_id: String) -> void:
+	JournalBook.note("places", map_id)
 	var lines: Array = stories.lines_on_enter(map_id)
 	if lines.is_empty() and state == State.COMPLETE:
 		lines = _home.lines_on_enter(map_id)

@@ -22,11 +22,14 @@ var _shown_purse: int = 0
 
 var _toast_tween: Tween = null
 var _toast_rest_y: float = 0.0
+var _toast_queue: Array = []
+var _draining: bool = false
 
 
 func _ready() -> void:
 	QuestLog.changed.connect(_on_quest_changed)
 	Events.trust_changed.connect(_on_trust_changed)
+	Events.toast_requested.connect(_on_toast_requested)
 	_toast_rest_y = _toast.position.y
 	hide()
 
@@ -75,9 +78,31 @@ func _jingle_purse() -> void:
 func _on_trust_changed(npc_id: String, _trust: int, amount: int) -> void:
 	var key: String = "up" if amount > 0 else "down"
 	var text: String = DataStore.get_relation_text(key) % DataStore.get_speaker_name(npc_id)
-	_toast.text = text
-	_toast.add_theme_color_override("font_color", TRUST_UP_COLOR if amount > 0 else TRUST_DOWN_COLOR)
 	Sfx.play_ui(self, Sfx.CHIME if amount > 0 else Sfx.POP, -10.0, 1.4 if amount > 0 else 0.7)
+	_show_toast(text, TRUST_UP_COLOR if amount > 0 else TRUST_DOWN_COLOR)
+
+
+## Journal finds, dodged pots, thieves. One at a time, in order.
+func _on_toast_requested(text: String, color: Color) -> void:
+	if not visible or text.is_empty():
+		return
+	_toast_queue.append([text, color])
+	if _draining:
+		return
+	_draining = true
+	while not _toast_queue.is_empty():
+		if _toast_tween != null and _toast_tween.is_running():
+			await get_tree().process_frame
+			continue
+		var next: Array = _toast_queue.pop_front()
+		Sfx.play_ui(self, Sfx.TICK, -8.0, 1.6)
+		_show_toast(str(next[0]), next[1] as Color)
+	_draining = false
+
+
+func _show_toast(text: String, color: Color) -> void:
+	_toast.text = text
+	_toast.add_theme_color_override("font_color", color)
 	if _toast_tween != null:
 		_toast_tween.kill()
 	_toast.position.y = _toast_rest_y + TOAST_RISE_PX

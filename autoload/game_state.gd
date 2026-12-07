@@ -8,6 +8,8 @@ enum Mode { EXPLORE, DIALOGUE, CUTAWAY, TRANSITION }
 const TRUST_MIN: int = 0
 const TRUST_MAX: int = 5
 const TRUST_START: int = 2
+## Set while you wear a chamber pot. Passers-by notice.
+const SMELLY_FLAG: String = "smelly"
 
 var item_id: String = ""
 var mode: Mode = Mode.EXPLORE
@@ -17,6 +19,34 @@ var flags: Dictionary = {}
 var trust: Dictionary = {}
 ## Who the player is talking to now ("" for a wall). Choices change their trust.
 var talking_to: String = ""
+## What the journal counts: "read", "places", "people" -> {id: true}.
+var seen: Dictionary = {"read": {}, "places": {}, "people": {}}
+## Feats for the journal, e.g. "pots_dodged", "tali_won". Missing means 0.
+var stats: Dictionary = {}
+
+
+## A new run: forget the journal and the feats.
+func reset_journal() -> void:
+	seen = {"read": {}, "places": {}, "people": {}}
+	stats.clear()
+
+
+func add_stat(key: String, amount: int = 1) -> void:
+	stats[key] = get_stat(key) + amount
+
+
+func get_stat(key: String) -> int:
+	return int(stats.get(key, 0))
+
+
+## Marks something as found. True the first time only.
+func mark_seen(kind: String, id: String) -> bool:
+	var found: Dictionary = seen.get(kind, {})
+	if id.is_empty() or found.has(id):
+		return false
+	found[id] = true
+	seen[kind] = found
+	return true
 
 
 func get_trust(npc_id: String) -> int:
