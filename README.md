@@ -1,6 +1,6 @@
 # A Thing of the Past
 
-Et morsomt rollespill i Roma, år 175. Laget i Godot 4.
+Last ned spillet da bro!
 
 ## 1. Last ned
 
