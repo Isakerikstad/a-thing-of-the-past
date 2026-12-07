@@ -12,6 +12,8 @@ const TRUST_START: int = 2
 const SMELLY_FLAG: String = "smelly"
 
 var item_id: String = ""
+## The map you are on now ("" before Rome). Main sets it.
+var map_id: String = ""
 var mode: Mode = Mode.EXPLORE
 ## Flags set by chats and choices, e.g. "r3_1". Keys only.
 var flags: Dictionary = {}

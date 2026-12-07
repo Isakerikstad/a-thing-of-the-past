@@ -13,6 +13,9 @@ extends Node
 ## walk behind you outdoors. Key 8 skips to the politics path (Shift+8:
 ## ready for Bibulus, Ctrl+8: the Senate is open). Brawls end in the cell
 ## and the court (scripts/justice.gd). The minus key in Rome starts a brawl.
+## M opens the map of Rome. F1 (or the key under Esc) opens the testing
+## menu: go to any map, spot or person, or start any path or story step.
+## The "Testing" fields in the Inspector start the game straight there (F5).
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
 const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
@@ -56,6 +59,10 @@ const MINIGAMES: Dictionary = {
 	"bake": preload("res://scenes/minigames/bake_game.tscn"),
 }
 const JOURNAL_SCENE: PackedScene = preload("res://scenes/minigames/journal.tscn")
+const WORLD_MAP_SCENE: PackedScene = preload("res://scenes/ui/world_map.tscn")
+const DEBUG_MENU_SCENE: PackedScene = preload("res://scenes/ui/debug_menu.tscn")
+## Where you stand next to a person you jump to (below them, facing up).
+const NEXT_TO_PX: Vector2 = Vector2(0.0, 20.0)
 ## Maps with windows above (chamber pots) and crowds (pickpockets).
 const POT_MAPS: Array[String] = ["onion_street", "argiletum"]
 const THIEF_MAPS: Array[String] = ["argiletum", "forum", "amphitheatre", "riverbank"]
@@ -68,6 +75,20 @@ const ARRIVAL_DELAY: float = 2.0
 const TRANSITION_SECONDS: float = 0.8
 const MAX_BLOCK_PX: float = 48.0
 const FADE_SECONDS: float = 0.3
+
+@export_group("Testing")
+## Start straight in this map (an id like "forum"), skipping the title. Only
+## when run from Godot. Leave every Testing field empty for the real game.
+@export var test_map: String = ""
+## A spot on that map, like "FromCuria" (F1 menu shows them). Empty: its start.
+@export var test_spot: String = ""
+## Start a path from data/debug.json "presets": 1 is the first. 0: none.
+@export var test_preset: int = 0
+## Start a story (an id like "army") at a step: 1 is its first step.
+@export var test_story: String = ""
+@export var test_story_step: int = 1
+## The thing you brought ("gun", "smartphone", ...). Empty: the pocket knife.
+@export var test_item: String = ""
 
 @onready var _world_holder: Node2D = $WorldHolder
 @onready var _cutaway_layer: CanvasLayer = $CutawayLayer
@@ -87,6 +108,8 @@ var _gun: Gun = Gun.new()
 var _followers: FollowerTrain = FollowerTrain.new()
 var _justice: Justice = Justice.new()
 var _in_rome: bool = false
+var _player: CharacterBody2D = null
+var _jump: DebugJump = DebugJump.new(MAP_PATHS)
 
 
 func _ready() -> void:
@@ -103,6 +126,8 @@ func _ready() -> void:
 	_title = TITLE_SCENE.instantiate()
 	_title_layer.add_child(_title)
 	_title.start_pressed.connect(_on_start_pressed)
+	if OS.is_debug_build():
+		_start_testing.call_deferred()
 
 
 func _on_start_pressed() -> void:
@@ -117,6 +142,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo:
 		return
 	if GameState.mode != GameState.Mode.EXPLORE:
+		return
+	if key.keycode in [KEY_F1, KEY_QUOTELEFT] and OS.is_debug_build():
+		get_viewport().set_input_as_handled()
+		_open_debug_menu()
+		return
+	if _in_rome and key.keycode == KEY_M:
+		get_viewport().set_input_as_handled()
+		_open_panel(WORLD_MAP_SCENE)
 		return
 	if _in_rome and key.keycode in [KEY_J, KEY_TAB]:
 		get_viewport().set_input_as_handled()
@@ -215,8 +248,10 @@ func _load_map(map_scene: PackedScene, spot_name: String = "", map_id: String = 
 	var spot: Vector2 = map.get_spot(spot_name) if map.has_method("get_spot") else Vector2.ZERO
 	player.position = spot if spot != Vector2.ZERO else map.get_spawn_position()
 	map.get_entities().add_child(player)
+	_player = player
 	_clamp_camera(player.get_node("Camera"), map.get_pixel_rect())
 	_in_rome = map_scene != STATION_MAP
+	GameState.map_id = map_id if _in_rome else ""
 	_hud.set_active(_in_rome)
 	_pots.set_map(map, _in_rome and map_id in POT_MAPS)
 	_thieves.set_map(map, _in_rome and map_id in THIEF_MAPS)
@@ -229,12 +264,21 @@ func _load_map(map_scene: PackedScene, spot_name: String = "", map_id: String = 
 func _on_map_exit_entered(map_id: String, spot_name: String) -> void:
 	if GameState.mode != GameState.Mode.EXPLORE or not MAP_PATHS.has(map_id):
 		return
+	await _fade_to_map(map_id, spot_name)
+
+
+## Fades to black, loads the map (at a spot, or next to a person), fades in.
+func _fade_to_map(map_id: String, spot_name: String, npc_id: String = "") -> void:
 	GameState.mode = GameState.Mode.TRANSITION
 	_fade_rect.show()
 	var tween: Tween = create_tween()
 	tween.tween_property(_fade_rect, "color:a", 1.0, FADE_SECONDS)
 	await tween.finished
+	if is_instance_valid(_title):
+		_title.queue_free()
 	_load_map(load(str(MAP_PATHS[map_id])) as PackedScene, spot_name, map_id)
+	if not npc_id.is_empty():
+		_stand_next_to(npc_id)
 	await get_tree().process_frame
 	tween = create_tween()
 	tween.tween_property(_fade_rect, "color:a", 0.0, FADE_SECONDS)
@@ -330,3 +374,81 @@ func _set_pixelate(amount: float) -> void:
 	var material: ShaderMaterial = _pixelate.material as ShaderMaterial
 	material.set_shader_parameter("block_px", lerpf(1.0, MAX_BLOCK_PX, amount))
 	material.set_shader_parameter("darkness", amount)
+
+
+# ------------------------------------------------------------ testing
+
+## The testing menu (F1). Waits for a pick, then goes there.
+func _open_debug_menu() -> void:
+	GameState.mode = GameState.Mode.CUTAWAY
+	var menu: DebugMenu = DEBUG_MENU_SCENE.instantiate()
+	menu.jump = _jump
+	_minigame_layer.add_child(menu)
+	await menu.finished
+	var picked: Dictionary = menu.picked
+	menu.queue_free()
+	GameState.mode = GameState.Mode.EXPLORE
+	match str(picked.get("kind", "")):
+		"warp":
+			_debug_go({"map": picked["map"], "spot": picked["spot"], "npc": picked["npc"]})
+		"preset":
+			_debug_go(_jump.apply_preset(picked["preset"]))
+		"story":
+			_debug_go(_jump.apply_story(str(picked["story"]), int(picked["step"])))
+
+
+## The Inspector's Testing fields: skip the title and start there.
+func _start_testing() -> void:
+	if not test_item.is_empty():
+		GameState.item_id = test_item
+	var target: Dictionary = {}
+	if test_preset > 0 and test_preset <= _jump.presets().size():
+		target = _jump.apply_preset(_jump.presets()[test_preset - 1])
+	elif not test_story.is_empty():
+		target = _jump.apply_story(test_story, maxi(test_story_step - 1, 0))
+	if not test_map.is_empty():
+		target["map"] = test_map
+		target["spot"] = test_spot
+		target["npc"] = ""
+	if target.is_empty():
+		return
+	push_warning("Main: Testing fields are set in the Inspector, so the title is skipped.")
+	_debug_go(target)
+
+
+## Goes to {"map", "spot", "npc"} (Onion Street if no map), then does "then".
+func _debug_go(target: Dictionary) -> void:
+	if GameState.item_id.is_empty():
+		GameState.item_id = DataStore.FALLBACK_ITEM_ID
+	var map_id: String = str(target.get("map", ""))
+	if not MAP_PATHS.has(map_id):
+		map_id = "onion_street"
+	await _fade_to_map(map_id, str(target.get("spot", "")), str(target.get("npc", "")))
+	match str(target.get("then", "")):
+		"robber":
+			_robbers.start()
+		"hospital":
+			_robbers.wake_in_hospital()
+		"brawl":
+			_justice.test_fight()
+	if target.get("arrival", false):
+		_start_quest()
+
+
+## Puts the player just below this person, if they are on the map.
+func _stand_next_to(npc_id: String) -> void:
+	var person: Node2D = _find_npc(_world_holder.get_child(-1), npc_id)
+	if not is_instance_valid(_player) or person == null:
+		return
+	_player.global_position = person.global_position + NEXT_TO_PX
+	(_player.get_node("Camera") as Camera2D).reset_smoothing()
+
+
+func _find_npc(node: Node, npc_id: String) -> Node2D:
+	if node is Npc and (node as Npc).npc_id == npc_id:
+		return node as Node2D
+	for child: Node in node.get_children():
+		var found: Node2D = _find_npc(child, npc_id)
+		if found != null:
+			return found
+	return null
