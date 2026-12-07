@@ -49,7 +49,7 @@ All dialogue is already written: data/items/ and data/dialogue/.
 
 3. NOT IN THE FIRST VERSION
 Combat, shops, stats, companions, romance, sex scenes, typed items, live
-AI, voices, dialogue choices, gamepad, minimap, fast travel.
+AI, voices, gamepad, minimap, fast travel.
 
 Later, in this order: typed items with AI; companions and romance; the
 arena; language difficulty; more of Rome.

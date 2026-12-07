@@ -4,7 +4,7 @@ extends Node
 ## loads the Roman street and starts the quest. Maps and the player go into
 ## WorldHolder. Doors and district edges fade to black and swap the map
 ## (one map at a time, so big Rome stays light). Keys 1-4 (outside cutaways) jump straight to Rome with that
-## item, for testing.
+## item, for testing. Key 9 skips to the garret quest, key 0 to the vineyard.
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
 const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
@@ -21,7 +21,12 @@ const MAP_PATHS: Dictionary = {
 	"tavern": "res://scenes/maps/tavern.tscn",
 	"lamp_shop": "res://scenes/maps/lamp_shop.tscn",
 	"forum": "res://scenes/maps/forum.tscn",
+	"garret": "res://scenes/maps/garret.tscn",
+	"via_nomentana": "res://scenes/maps/via_nomentana.tscn",
+	"villa": "res://scenes/maps/villa.tscn",
 }
+## Testing keys: skip the rent quest and start a home quest.
+const HOME_QUEST_KEYS: Dictionary = {KEY_9: "house", KEY_0: "villa"}
 const OPENING_PATH: String = "res://data/opening.json"
 const ARRIVAL_DELAY: float = 2.0
 const TRANSITION_SECONDS: float = 0.8
@@ -60,6 +65,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if GameState.mode != GameState.Mode.EXPLORE:
 		return
+	if HOME_QUEST_KEYS.has(key.keycode):
+		get_viewport().set_input_as_handled()
+		_jump_to_home_quest(str(HOME_QUEST_KEYS[key.keycode]))
+		return
 	var item_ids: Array = DataStore.read_json(OPENING_PATH).get("item_ids", [])
 	var index: int = key.keycode - KEY_1
 	if index >= 0 and index < item_ids.size():
@@ -78,6 +87,20 @@ func _jump_to_rome(item_id: String) -> void:
 	await _transition(to_rome, GameState.Mode.EXPLORE)
 	_place_card.show_place(DataStore.get_place_name("onion_street"))
 	_start_quest()
+
+
+## Testing shortcut: rent quest done, start a home quest on Onion Street.
+func _jump_to_home_quest(quest: String) -> void:
+	if GameState.item_id.is_empty():
+		GameState.item_id = DataStore.FALLBACK_ITEM_ID
+	QuestLog.reset()
+	QuestLog.skip_to_home_quest(quest)
+	var to_rome: Callable = func() -> void:
+		if is_instance_valid(_title):
+			_title.queue_free()
+		_load_map(STREET_MAP)
+	await _transition(to_rome, GameState.Mode.EXPLORE)
+	_place_card.show_place(DataStore.get_place_name("onion_street"))
 
 
 ## cut_03 plays 2 s after reaching Rome (in a text box until M5).
@@ -121,6 +144,7 @@ func _on_map_exit_entered(map_id: String, spot_name: String) -> void:
 	_fade_rect.hide()
 	GameState.mode = GameState.Mode.EXPLORE
 	_place_card.show_place(DataStore.get_place_name(map_id))
+	Events.map_entered.emit(map_id)
 
 
 func _clamp_camera(camera: Camera2D, rect: Rect2i) -> void:

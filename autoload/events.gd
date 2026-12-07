@@ -6,9 +6,16 @@ signal dialogue_requested(lines: Array)
 signal dialogue_finished
 ## The player walked into a door or a district edge (map id, spot name).
 signal map_exit_entered(map_id: String, spot_name: String)
+## Main finished loading a map through a door and faded back in.
+signal map_entered(map_id: String)
 ## The player started talking to this person (camera leans in).
 signal talk_started(person: Node2D)
 ## The text box began a line (the speaker reacts).
 signal line_started(speaker: String, mood: String)
 ## Something jolted the screen. Strength in pixels.
 signal shake_requested(strength: float)
+## The player picked an answer in the text box. The choice dictionary
+## holds its text, "trust", "sets", "asses" and follow-up "lines".
+signal choice_made(choice: Dictionary)
+## Someone's trust in the player went up or down (new value 0-5).
+signal trust_changed(npc_id: String, trust: int, amount: int)

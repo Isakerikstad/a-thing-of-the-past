@@ -9,6 +9,7 @@ Writes:
   scenes/maps/tavern.tscn, lamp_shop.tscn     (rooms, interiors.py)
   scenes/maps/forum.tscn                      (the Forum, forum.py)
   assets/sprites/npc/<forum people>.png       (forum_people.py)
+  scenes/maps/garret, via_nomentana, villa    (the home quests, homes.py)
   tools/onion_street/preview*.png             (pictures of the whole maps)
 Needs Python 3 and Pillow. Everything is seeded, so a rerun gives the same map.
 """
@@ -29,6 +30,7 @@ import argiletum
 import interiors
 import forum
 import forum_people
+import homes
 
 SCRIPT_UID = "uid://dn4winmvo7dvn"
 
@@ -76,6 +78,7 @@ def main() -> None:
 	interiors.build()
 	forum_people.build()
 	forum.build()
+	homes.build()
 	print("done")
 
 

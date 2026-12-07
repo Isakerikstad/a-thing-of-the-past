@@ -43,7 +43,8 @@
     "gallus": { "speaker": "gallus", "mood": "neutral", "text": "Gallus. I clap at court. Three denarii a speech, five if I have to weep." },
     "felix": { "speaker": "felix", "mood": "neutral", "text": "Felix. I test coins. Yours I'd test twice." },
     "myrtale": { "speaker": "myrtale", "mood": "neutral", "text": "Myrtale, painter. Don't lean on the consul. He's wet." },
-    "tertulla": { "speaker": "tertulla", "mood": "neutral", "text": "Tertulla. Sit down. We're playing for walnuts. Officially." }
+    "tertulla": { "speaker": "tertulla", "mood": "neutral", "text": "Tertulla. Sit down. We're playing for walnuts. Officially." },
+    "tertius": { "speaker": "tertius", "mood": "neutral", "text": "Nomentan wine. Cheap, honest, and nobody has ever written a poem about it." }
   },
   "npc_chat": {
     "crispus": [
@@ -139,6 +140,37 @@
           { "speaker": "crispus", "mood": "neutral", "text": "Souvenirs of you. Your stance is very like his." }
         ],
         "after_quest": true
+      },
+      {
+        "lines": [
+          { "speaker": "crispus", "mood": "neutral", "text": "Be honest. Would you buy a lamp with two left feet?" },
+          {
+            "choices": [
+              {
+                "text": "Two? I'd buy three.",
+                "trust": 1,
+                "lines": [
+                  { "speaker": "crispus", "mood": "amused", "text": "Three! I'll do a three-pack! You're a genius!" }
+                ]
+              },
+              {
+                "text": "No. Nobody would.",
+                "trust": -1,
+                "lines": [
+                  { "speaker": "crispus", "mood": "neutral", "text": "Nobody would yet. Thank you for nothing." }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "crispus", "mood": "neutral", "text": "You're the only one who's never laughed at my lamps." },
+          { "speaker": "player", "mood": "neutral", "text": "I've laughed at them every day." },
+          { "speaker": "crispus", "mood": "neutral", "text": "Not in front of me. That's what friendship is." }
+        ]
       }
     ],
     "asellina": [
@@ -227,6 +259,23 @@
           { "speaker": "asellina", "mood": "amused", "text": "He said that to my mule. She's on a lamp now." }
         ],
         "needs": "r6_4"
+      },
+      {
+        "trust": 3,
+        "lines": [
+          { "speaker": "asellina", "mood": "neutral", "text": "Your usual?" },
+          { "speaker": "player", "mood": "neutral", "text": "I haven't got a usual." },
+          { "speaker": "asellina", "mood": "amused", "text": "You have now. It's the wine I give people I don't water." }
+        ]
+      },
+      {
+        "trust": 5,
+        "lines": [
+          { "speaker": "asellina", "mood": "neutral", "text": "Here. Twenty asses. Gaius left them in the stool." },
+          { "speaker": "player", "mood": "neutral", "text": "In the stool?" },
+          { "speaker": "asellina", "mood": "neutral", "text": "Don't ask where in the stool. Take it before Fannius smells it." }
+        ],
+        "asses": 20
       }
     ],
     "scaurus": [
@@ -338,6 +387,14 @@
         ],
         "needs": "r1_4",
         "after_quest": true
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "scaurus", "mood": "neutral", "text": "I've moved you up the queue." },
+          { "speaker": "player", "mood": "neutral", "text": "What queue?" },
+          { "speaker": "scaurus", "mood": "neutral", "text": "All of them. I keep one master queue. You're behind the skeleton now." }
+        ]
       }
     ],
     "hermeros": [
@@ -389,6 +446,37 @@
           { "speaker": "hermeros", "mood": "neutral", "text": "Now Great-grandfather is just a consul-shaped puddle." }
         ],
         "needs": "r5_3"
+      },
+      {
+        "lines": [
+          { "speaker": "hermeros", "mood": "neutral", "text": "Look at this ring. Go on. Say something about it." },
+          {
+            "choices": [
+              {
+                "text": "It's very tasteful.",
+                "trust": 1,
+                "lines": [
+                  { "speaker": "hermeros", "mood": "amused", "text": "It is. I paid extra for the taste." }
+                ]
+              },
+              {
+                "text": "It's a bit much.",
+                "trust": -1,
+                "lines": [
+                  { "speaker": "hermeros", "mood": "neutral", "text": "A bit much is the correct amount. You'll learn, when you're rich." }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "hermeros", "mood": "neutral", "text": "Between us, I was a slave once." },
+          { "speaker": "player", "mood": "neutral", "text": "Everyone knows." },
+          { "speaker": "hermeros", "mood": "neutral", "text": "Yes, but now you know it from me. That's worth something. Not money." }
+        ]
       }
     ],
     "fannius": [
@@ -464,6 +552,14 @@
         ],
         "after_quest": true,
         "needs": "r4_4"
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "fannius", "mood": "neutral", "text": "I've dedicated a poem to you." },
+          { "speaker": "player", "mood": "neutral", "text": "Is it rude?" },
+          { "speaker": "fannius", "mood": "amused", "text": "Only the bits that rhyme." }
+        ]
       }
     ],
     "lollia": [
@@ -526,6 +622,14 @@
           { "speaker": "scaurus", "mood": "amused", "text": "Double damages. I saw it. At last, a witness." }
         ],
         "needs": "r3_4"
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "lollia", "mood": "amused", "text": "Mind your head. No, stay. That one was flowers." },
+          { "speaker": "player", "mood": "neutral", "text": "Why flowers?" },
+          { "speaker": "lollia", "mood": "neutral", "text": "Because I like you. Don't get used to it. Tomorrow's Tuesday." }
+        ]
       }
     ],
     "ursus": [
@@ -557,6 +661,23 @@
         ],
         "after_quest": true,
         "sets": "r6_4"
+      },
+      {
+        "trust": 4,
+        "lines": [
+          { "speaker": "ursus", "mood": "neutral", "text": "Hold this pot. Just hold it." },
+          { "speaker": "player", "mood": "neutral", "text": "Why?" },
+          { "speaker": "ursus", "mood": "neutral", "text": "Customers trust a pot more when someone else is holding it. You're my partner now." }
+        ]
+      },
+      {
+        "trust": 5,
+        "lines": [
+          { "speaker": "ursus", "mood": "neutral", "text": "Twenty asses. Bet them on yourself at the Games." },
+          { "speaker": "player", "mood": "neutral", "text": "Will I win?" },
+          { "speaker": "ursus", "mood": "amused", "text": "No. But the odds are lovely." }
+        ],
+        "asses": 20
       }
     ],
     "fuller": [
@@ -572,14 +693,58 @@
         { "speaker": "fuller", "mood": "neutral", "text": "Emperor Vespasian's idea. His son said it was disgusting." },
         { "speaker": "fuller", "mood": "neutral", "text": "Vespasian held a coin under his nose and asked if it smelled." },
         { "speaker": "fuller", "mood": "neutral", "text": "It doesn't. I've checked. The coins are the only thing round here." }
-      ]
+      ],
+      {
+        "lines": [
+          { "speaker": "fuller", "mood": "neutral", "text": "Got anything for the pot? Every drop helps the laundry." },
+          {
+            "choices": [
+              {
+                "text": "Happy to contribute.",
+                "trust": 1,
+                "lines": [
+                  { "speaker": "fuller", "mood": "neutral", "text": "A citizen. A real citizen. I'll wash your trousers free." }
+                ]
+              },
+              {
+                "text": "Absolutely not.",
+                "lines": [
+                  { "speaker": "fuller", "mood": "neutral", "text": "Your loss. My whites are famous." }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ],
     "doctor": [
       [
         { "speaker": "doctor", "mood": "neutral", "text": "Headache? Fox's tongue, tied round the forehead." },
         { "speaker": "player", "mood": "neutral", "text": "Does it work?" },
         { "speaker": "doctor", "mood": "neutral", "text": "Not for the fox." }
-      ]
+      ],
+      {
+        "lines": [
+          { "speaker": "doctor", "mood": "neutral", "text": "You look pale. Let me take some blood. It's half price today." },
+          {
+            "choices": [
+              {
+                "text": "Just a little.",
+                "trust": 1,
+                "lines": [
+                  { "speaker": "doctor", "mood": "amused", "text": "Lovely. You'll feel lighter. Mostly because of the blood." }
+                ]
+              },
+              {
+                "text": "I'm fine, thanks.",
+                "lines": [
+                  { "speaker": "doctor", "mood": "neutral", "text": "Everyone's fine until I look at them." }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ],
     "gallus": [
       [
@@ -632,6 +797,26 @@
         { "speaker": "player", "mood": "neutral", "text": "What's the difference?" },
         { "speaker": "tertulla", "mood": "neutral", "text": "We're cheaper and we finish before dinner." }
       ]
+    ],
+    "tertius": [
+      [
+        { "speaker": "tertius", "mood": "neutral", "text": "Columella says a good vineyard pays for itself in two years." },
+        { "speaker": "player", "mood": "neutral", "text": "Who's Columella?" },
+        { "speaker": "tertius", "mood": "neutral", "text": "A man who's never met our vines." }
+      ],
+      [
+        { "speaker": "tertius", "mood": "neutral", "text": "Hermeros came out here once. Ate one grape." },
+        { "speaker": "player", "mood": "neutral", "text": "And?" },
+        { "speaker": "tertius", "mood": "amused", "text": "Called it rustic and went home in a litter." }
+      ],
+      {
+        "needs": "villa_owned",
+        "lines": [
+          { "speaker": "tertius", "mood": "neutral", "text": "I've been thinking. You and me. Partners." },
+          { "speaker": "player", "mood": "neutral", "text": "You work for me now." },
+          { "speaker": "tertius", "mood": "amused", "text": "Partners who work for each other. Mostly you for me." }
+        ]
+      }
     ]
   },
   "speakers": {
@@ -650,7 +835,8 @@
     "gallus": "Gallus",
     "felix": "Felix",
     "myrtale": "Myrtale",
-    "tertulla": "Tertulla"
+    "tertulla": "Tertulla",
+    "tertius": "Tertius"
   },
   "street_barks": [
     "Somebody's lost a barbarian.",
@@ -686,7 +872,8 @@
     "gallus": ["Bravo. No. Louder. BRAVO.", "Practising. You never know who's speaking.", "Three denarii and I'll faint for you."],
     "felix": ["Good. Good. Lead. Good.", "Who keeps coins in their mouth? Wipe it.", "Egyptian money? I'll give you half."],
     "myrtale": ["Pinker. No. Less pink. He was a general.", "Who drew a moustache on the hero? Children.", "Gold for the eyes. He paid for gold."],
-    "tertulla": ["Venus! No. Dogs. Again.", "Walnuts only. Officially.", "Who scratched \"Lucius cheats\"? Lucius?"]
+    "tertulla": ["Venus! No. Dogs. Again.", "Walnuts only. Officially.", "Who scratched \"Lucius cheats\"? Lucius?"],
+    "tertius": ["Not that jar. That jar's mine.", "Quiet, vines. I'm thinking.", "One more cup, then the pruning."]
   },
   "readables": {
     "graffiti_01": "Scratched on the wall: \"Wall, I'm amazed you haven't fallen down under all this rubbish.\"",
@@ -718,16 +905,29 @@
     "forum_caesar_altar": "Here they burned Julius Caesar. Someone has left him a honey cake. The wasps are taking it for him.",
     "forum_vesta": "The Temple of Vesta. Its fire has burned for eight hundred years. Someone is always on the night shift.",
     "forum_rope": "A rope across the Sacra Via. A senator is being carried up the hill in a chair. He set off at lunch.",
-    "forum_juturna": "Juturna's spring. Castor and Pollux watered their horses here. Now it's mostly pigeons."
+    "forum_juturna": "Juturna's spring. Castor and Pollux watered their horses here. Now it's mostly pigeons.",
+    "garret_window": "Through the window: roof tiles, then more roof tiles, then the top of somebody's washing.",
+    "garret_bed": "A straw mattress. The dent in it is the exact shape of the last tenant, who left in a hurry and without his shoes.",
+    "garret_wall": "Scratched by the bed: \"Rent paid to the Kalends of April. Hermeros, you thief.\" Under it, in another hand: \"Received. Hermeros.\"",
+    "road_tomb_1": "Carved on the tomb: \"Stop and read this, passer-by. Done? Thank you. That's all I wanted.\"",
+    "road_tomb_2": "Carved on the tomb: \"Here lies Lucius. Too many doctors killed him.\"",
+    "road_tomb_3": "Carved on the tomb: \"I was not. I was. I am not. I don't care.\"",
+    "road_milestone": "A milestone: \"II\". Two miles from the gate. Scratched underneath: \"Feels like more.\"",
+    "road_villa_sign": "Painted by the gate: \"Nomentan wine for sale. Bring your own jug and low hopes.\"",
+    "villa_dolium": "A great wine jar, buried to its neck. The lid is sticky.",
+    "villa_press": "The wine press: a beam as long as a boat and a stone to pull it down. In June it mostly holds up Tertius's washing.",
+    "villa_lararium": "The farm's house shrine. The painted snake is for luck. Someone has left it a cup of wine, half drunk.",
+    "villa_notice": "Painted on the wall: \"Picking starts on the Ides of September. Bring a knife and a hat.\""
   },
   "places": {
     "onion_street": "Onion Street",
     "argiletum": "The Argiletum",
     "tavern": "Asellina's Tavern",
     "lamp_shop": "Crispus's Lamps",
-    "forum": "The Forum"
+    "forum": "The Forum",
+    "garret": "Your Garret",
+    "via_nomentana": "The Via Nomentana",
+    "villa": "Hermeros's Vineyard"
   },
-  "ui": {
-    "purse": "%d asses"
-  }
+  "ui": { "purse": "%d asses" }
 }

@@ -1,0 +1,543 @@
+{
+  "levels": [
+    "Can't stand you",
+    "Wary",
+    "Knows your face",
+    "Likes you",
+    "Friend",
+    "Would lie for you"
+  ],
+  "ui": { "up": "%s likes you more", "down": "%s likes you less" },
+  "cold": {
+    "crispus": [
+      { "speaker": "crispus", "mood": "neutral", "text": "I'm not talking to you. I'm talking to the lamps. They listen." }
+    ],
+    "asellina": [
+      { "speaker": "asellina", "mood": "neutral", "text": "We're shut. For you. Everyone else, we're open." }
+    ],
+    "scaurus": [
+      { "speaker": "scaurus", "mood": "neutral", "text": "I've opened a file on you. It's very thick. Next." }
+    ],
+    "hermeros": [
+      { "speaker": "hermeros", "mood": "neutral", "text": "I've added you to my list. Not the good list." }
+    ],
+    "fannius": [
+      { "speaker": "fannius", "mood": "neutral", "text": "I'm writing a poem about you. It's mostly about your feet." }
+    ],
+    "lollia": [
+      { "speaker": "lollia", "mood": "amused", "text": "Stand still, stranger. Right there. Lovely." }
+    ],
+    "ursus": [
+      { "speaker": "ursus", "mood": "neutral", "text": "I used to kill people for less. Not much less. Go away." }
+    ],
+    "fuller": [
+      { "speaker": "fuller", "mood": "neutral", "text": "Your pot privileges are suspended." }
+    ],
+    "doctor": [
+      { "speaker": "doctor", "mood": "neutral", "text": "My advice is very expensive for you now." }
+    ]
+  },
+  "favours": {
+    "fannius": {
+      "title": "A rhyme for land",
+      "helper": "lollia",
+      "objective_go": "Ask Lollia for a rude rhyme.",
+      "objective_return": "Take the rhyme to Fannius.",
+      "offer": [
+        { "speaker": "fannius", "mood": "neutral", "text": "Stranger. Quick. What rhymes with \"land\"?" },
+        { "speaker": "player", "mood": "neutral", "text": "Sand?" },
+        { "speaker": "fannius", "mood": "neutral", "text": "Sand. He'll think I mean the arena. Far too kind." },
+        { "speaker": "fannius", "mood": "neutral", "text": "Lollia upstairs knows every rude word in Latin. Ask her for me?" },
+        {
+          "choices": [
+            {
+              "text": "Fine. I'll ask her.",
+              "sets": "favour_fannius_go",
+              "lines": [
+                { "speaker": "fannius", "mood": "amused", "text": "A patron of the arts. Patrons buy the next cup." }
+              ]
+            },
+            {
+              "text": "Write it yourself.",
+              "sets": "favour_fannius_no",
+              "lines": [
+                { "speaker": "fannius", "mood": "neutral", "text": "I can't go near her window. She's read my other poems." }
+              ]
+            }
+          ]
+        }
+      ],
+      "waiting": [
+        { "speaker": "fannius", "mood": "neutral", "text": "Any rhyme yet? I've had two cups waiting. That's a deadline." }
+      ],
+      "helper_lines": [
+        { "speaker": "player", "mood": "neutral", "text": "Fannius needs a rude rhyme for \"land\". It's for Hermeros." },
+        { "speaker": "lollia", "mood": "amused", "text": "For the rent man? I've had one ready for years." },
+        { "speaker": "lollia", "mood": "neutral", "text": "Lean in. I'm not shouting it out of a window. Twice was enough." },
+        { "speaker": "narrator", "mood": "neutral", "text": "She whispers it. It's very good. It's also legally a threat." },
+        {
+          "choices": [
+            {
+              "text": "Laugh until you cough.",
+              "trust": 1,
+              "lines": [
+                { "speaker": "lollia", "mood": "amused", "text": "That's the noise Hermeros made. Then he put my rent up." }
+              ]
+            },
+            {
+              "text": "That's disgusting.",
+              "trust": -1,
+              "lines": [
+                { "speaker": "lollia", "mood": "neutral", "text": "Then don't use it, love. Make one up. Clean as a vestal." }
+              ]
+            }
+          ]
+        }
+      ],
+      "return": [
+        {
+          "lines": [
+            { "speaker": "fannius", "mood": "neutral", "text": "Well? Did the widow give you anything?" },
+            {
+              "choices": [
+                {
+                  "text": "Give him Lollia's rhyme.",
+                  "trust": 2,
+                  "sets": "fannius_rude",
+                  "others": { "hermeros": -1 },
+                  "lines": [
+                    { "speaker": "fannius", "mood": "amused", "text": "Oh. Oh, that's beautiful. That's going on every wall to the Tiber." },
+                    { "speaker": "fannius", "mood": "neutral", "text": "He'll know it was me. Worth it." }
+                  ]
+                },
+                {
+                  "text": "Make one up: \"band\".",
+                  "trust": 1,
+                  "lines": [
+                    { "speaker": "player", "mood": "neutral", "text": "\"And nobody will join your band.\"" },
+                    { "speaker": "fannius", "mood": "neutral", "text": "It scans. It's dreadful. He'll hate it. Thank you." }
+                  ]
+                },
+                {
+                  "text": "Say the poem is cruel.",
+                  "trust": -1,
+                  "others": { "hermeros": 1 },
+                  "lines": [
+                    { "speaker": "fannius", "mood": "neutral", "text": "Cruel? He charges me rent for a room with a hole where the wall was." },
+                    { "speaker": "fannius", "mood": "neutral", "text": "Fine. I'll go back to his feet." }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "asellina": {
+      "title": "Gaius's stool",
+      "helper": "scaurus",
+      "objective_go": "Ask Scaurus where Gaius went.",
+      "objective_return": "Tell Asellina about Gaius.",
+      "offer": [
+        { "speaker": "asellina", "mood": "neutral", "text": "Gaius's tab is up to forty asses. He nipped out in March." },
+        { "speaker": "asellina", "mood": "neutral", "text": "Scaurus keeps the register. Ask him where Gaius went. Nicely. He likes nicely." },
+        {
+          "choices": [
+            {
+              "text": "I'll ask him.",
+              "sets": "favour_asellina_go",
+              "lines": [
+                { "speaker": "asellina", "mood": "neutral", "text": "Good. If he's dead, I want the stool in writing." }
+              ]
+            },
+            {
+              "text": "Not my problem.",
+              "sets": "favour_asellina_no",
+              "lines": [
+                { "speaker": "asellina", "mood": "neutral", "text": "Nothing's your problem, love. That's why you've got no money." }
+              ]
+            }
+          ]
+        }
+      ],
+      "waiting": [
+        { "speaker": "asellina", "mood": "neutral", "text": "Well? Is Gaius alive? Don't lie, I can see your face from here." }
+      ],
+      "helper_lines": [
+        { "speaker": "player", "mood": "neutral", "text": "Asellina wants to know where Gaius went." },
+        { "speaker": "scaurus", "mood": "neutral", "text": "Gaius son of Gaius, or Gaius son of nobody?" },
+        { "speaker": "player", "mood": "neutral", "text": "The one with the tab." },
+        { "speaker": "scaurus", "mood": "neutral", "text": "Ah. Register says \"Gone to Gaul with a baker.\"" },
+        { "speaker": "player", "mood": "neutral", "text": "Isn't that where her husband went?" },
+        { "speaker": "scaurus", "mood": "neutral", "text": "Same baker. He's a very popular baker." },
+        {
+          "choices": [
+            {
+              "text": "Can I see the register?",
+              "trust": 1,
+              "lines": [
+                { "speaker": "scaurus", "mood": "neutral", "text": "You can look. You can't touch. Touching is a separate form." }
+              ]
+            },
+            {
+              "text": "Someone should stop that baker.",
+              "lines": [
+                { "speaker": "scaurus", "mood": "neutral", "text": "I've written to Gaul. Gaul never writes back." }
+              ]
+            }
+          ]
+        }
+      ],
+      "return": [
+        {
+          "lines": [
+            { "speaker": "asellina", "mood": "neutral", "text": "Well? Where is he?" },
+            {
+              "choices": [
+                {
+                  "text": "Tell her the truth.",
+                  "trust": 2,
+                  "sets": "asellina_truth",
+                  "lines": [
+                    { "speaker": "player", "mood": "neutral", "text": "Gaul. With a baker. The same baker." },
+                    { "speaker": "asellina", "mood": "neutral", "text": "That baker. Every man I've ever fed, he takes to Gaul." },
+                    { "speaker": "asellina", "mood": "amused", "text": "Sit on Gaius's stool, love. It's yours now." },
+                    { "speaker": "player", "mood": "neutral", "text": "Does the tab come with it?" },
+                    { "speaker": "asellina", "mood": "neutral", "text": "Everything in here comes with a tab." }
+                  ]
+                },
+                {
+                  "text": "Say he died bravely.",
+                  "trust": 1,
+                  "sets": "asellina_lie",
+                  "lines": [
+                    { "speaker": "player", "mood": "neutral", "text": "He died. Bravely. In Gaul." },
+                    { "speaker": "asellina", "mood": "neutral", "text": "Gaius couldn't die bravely sitting down." },
+                    { "speaker": "asellina", "mood": "neutral", "text": "But it's a nice thought. I'll wipe his tab. Don't ever tell me the truth." }
+                  ]
+                },
+                {
+                  "text": "Pay his tab. 40 asses.",
+                  "trust": 2,
+                  "cost": 40,
+                  "sets": "asellina_paid",
+                  "lines": [
+                    { "speaker": "player", "mood": "neutral", "text": "Put Gaius's tab on me." },
+                    { "speaker": "asellina", "mood": "alarmed", "text": "Nobody has ever paid a tab in here. You've frightened the soup." },
+                    { "speaker": "asellina", "mood": "neutral", "text": "You drink free till the Kalends. Don't tell Fannius." }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lollia": {
+      "title": "Gone to Ostia",
+      "helper": "hermeros",
+      "objective_go": "Tell Hermeros that Lollia is away.",
+      "objective_return": "Go back to Lollia's window.",
+      "offer": [
+        { "speaker": "lollia", "mood": "neutral", "text": "Stranger. Up here. Hermeros is coming for the rent today." },
+        { "speaker": "lollia", "mood": "neutral", "text": "Tell him I've gone to my sister's in Ostia." },
+        { "speaker": "player", "mood": "neutral", "text": "Have you got a sister in Ostia?" },
+        { "speaker": "lollia", "mood": "neutral", "text": "I will have, if he checks." },
+        {
+          "choices": [
+            {
+              "text": "I'll tell him.",
+              "sets": "favour_lollia_go",
+              "lines": [
+                { "speaker": "lollia", "mood": "amused", "text": "You're sweet. There's wine up here for liars." }
+              ]
+            },
+            {
+              "text": "I don't lie to landlords.",
+              "sets": "favour_lollia_no",
+              "lines": [
+                { "speaker": "lollia", "mood": "neutral", "text": "Then you'll never own anything in Rome, love." }
+              ]
+            }
+          ]
+        }
+      ],
+      "waiting": [
+        { "speaker": "lollia", "mood": "neutral", "text": "Has he been? Don't look up at me. He'll see you looking." }
+      ],
+      "helper_lines": [
+        { "speaker": "hermeros", "mood": "neutral", "text": "Stranger. Have you seen the widow on the fourth floor?" },
+        {
+          "choices": [
+            {
+              "text": "She's at her sister's in Ostia.",
+              "sets": "lollia_covered",
+              "lines": [
+                { "speaker": "hermeros", "mood": "neutral", "text": "Ostia. She was in Ostia last month. She must love it there." },
+                { "speaker": "hermeros", "mood": "neutral", "text": "Tell her I'll be back at the Kalends. With a ladder." }
+              ]
+            },
+            {
+              "text": "She's upstairs. Hiding.",
+              "trust": 1,
+              "sets": "lollia_told",
+              "lines": [
+                { "speaker": "hermeros", "mood": "neutral", "text": "I know. I can hear her hiding. She hums." },
+                { "speaker": "hermeros", "mood": "neutral", "text": "You're honest. I hate it. I'll remember it." }
+              ]
+            }
+          ]
+        }
+      ],
+      "return": [
+        {
+          "needs": "lollia_covered",
+          "lines": [
+            { "speaker": "lollia", "mood": "amused", "text": "He's gone. You lied for me. Nobody's lied for me since my husband." },
+            { "speaker": "player", "mood": "neutral", "text": "What did he lie about?" },
+            { "speaker": "lollia", "mood": "neutral", "text": "Being alive." },
+            {
+              "choices": [
+                {
+                  "text": "Happy to help.",
+                  "trust": 2,
+                  "lines": [
+                    { "speaker": "lollia", "mood": "neutral", "text": "Then help me at the Kalends. He's bringing a ladder." }
+                  ]
+                },
+                {
+                  "text": "You owe me.",
+                  "trust": 1,
+                  "asses": 4,
+                  "lines": [
+                    { "speaker": "lollia", "mood": "neutral", "text": "I do. Here's four asses. Don't ask whose." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "lines": [
+            { "speaker": "lollia", "mood": "alarmed", "text": "You told him. He stood under my window and hummed back at me." },
+            {
+              "choices": [
+                {
+                  "text": "Honesty is my thing.",
+                  "trust": -1,
+                  "lines": [
+                    { "speaker": "lollia", "mood": "neutral", "text": "Then it's your only thing, love. Mind your head." }
+                  ]
+                },
+                {
+                  "text": "He tricked me.",
+                  "lines": [
+                    { "speaker": "lollia", "mood": "neutral", "text": "Hermeros couldn't trick a pigeon. Fine. You're forgiven. Nearly." }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ursus": {
+      "title": "Fresh this morning",
+      "helper": "doctor",
+      "objective_go": "Sell Ursus's sweat to the doctor.",
+      "objective_return": "Bring the money to Ursus.",
+      "offer": [
+        { "speaker": "ursus", "mood": "neutral", "text": "My sweat's not selling. The young ones say it smells old." },
+        { "speaker": "ursus", "mood": "neutral", "text": "That doctor buys anything. Sell him a pot for me?" },
+        {
+          "choices": [
+            {
+              "text": "Give me the pot.",
+              "sets": "favour_ursus_go",
+              "lines": [
+                { "speaker": "ursus", "mood": "neutral", "text": "Careful. That's three bouts and a hot afternoon in there." }
+              ]
+            },
+            {
+              "text": "I'm not carrying that.",
+              "sets": "favour_ursus_no",
+              "lines": [
+                { "speaker": "ursus", "mood": "neutral", "text": "Everyone says that. Then they ask to hold it." }
+              ]
+            }
+          ]
+        }
+      ],
+      "waiting": [
+        { "speaker": "ursus", "mood": "neutral", "text": "Did he buy it? Tell him it's from my good side." }
+      ],
+      "helper_lines": [
+        { "speaker": "player", "mood": "neutral", "text": "Ursus wants to sell you his sweat." },
+        { "speaker": "doctor", "mood": "neutral", "text": "Gladiator sweat? Very warming for the humours. How old is he?" },
+        {
+          "choices": [
+            {
+              "text": "Young. In his prime.",
+              "sets": "ursus_high",
+              "lines": [
+                { "speaker": "doctor", "mood": "neutral", "text": "Then it's ten asses. If he's old, I'll know. I'll taste it." }
+              ]
+            },
+            {
+              "text": "Old, but it's honest sweat.",
+              "trust": 1,
+              "sets": "ursus_low",
+              "lines": [
+                { "speaker": "doctor", "mood": "neutral", "text": "Honest sweat. Five asses. I'll sell it on as young." }
+              ]
+            }
+          ]
+        }
+      ],
+      "return": [
+        {
+          "needs": "ursus_high",
+          "lines": [
+            { "speaker": "player", "mood": "neutral", "text": "Ten asses." },
+            { "speaker": "ursus", "mood": "amused", "text": "Ten! I'm still worth ten! I'm going to sweat on purpose now." },
+            {
+              "choices": [
+                {
+                  "text": "Keep it all.",
+                  "trust": 2,
+                  "lines": [
+                    { "speaker": "ursus", "mood": "neutral", "text": "You're a good manager. I've never had one who didn't steal." }
+                  ]
+                },
+                {
+                  "text": "Half is mine.",
+                  "trust": 1,
+                  "asses": 5,
+                  "lines": [
+                    { "speaker": "ursus", "mood": "neutral", "text": "Fair. Five for you. Don't spend it on wine, spend it on oil." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "lines": [
+            { "speaker": "player", "mood": "neutral", "text": "Five asses. I told him you're old." },
+            { "speaker": "ursus", "mood": "alarmed", "text": "Old? I'm thirty-nine! That's two lifetimes in the arena!" },
+            {
+              "choices": [
+                {
+                  "text": "Old means you're alive.",
+                  "trust": 1,
+                  "lines": [
+                    { "speaker": "ursus", "mood": "neutral", "text": "That's true. Most of my friends are lamps now." }
+                  ]
+                },
+                {
+                  "text": "Sorry.",
+                  "lines": [
+                    { "speaker": "ursus", "mood": "neutral", "text": "Don't be. Be younger." }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "scaurus": {
+      "title": "The shrine inquiry",
+      "helper": "fannius",
+      "objective_go": "Get a statement from Fannius.",
+      "objective_return": "Take the statement to Scaurus.",
+      "offer": [
+        { "speaker": "scaurus", "mood": "neutral", "text": "There's been an incident at the shrine. A smell. With intent." },
+        { "speaker": "scaurus", "mood": "neutral", "text": "Fannius was nearest. And loudest. I need his statement." },
+        {
+          "choices": [
+            {
+              "text": "I'll get it.",
+              "sets": "favour_scaurus_go",
+              "lines": [
+                { "speaker": "scaurus", "mood": "neutral", "text": "In writing. Spoken statements just blow away." }
+              ]
+            },
+            {
+              "text": "It was probably a dog.",
+              "sets": "favour_scaurus_no",
+              "lines": [
+                { "speaker": "scaurus", "mood": "neutral", "text": "Dogs don't leave a smell of fish sauce." }
+              ]
+            }
+          ]
+        }
+      ],
+      "waiting": [
+        { "speaker": "scaurus", "mood": "neutral", "text": "Statement? I've left a space for it. The space is getting impatient." }
+      ],
+      "helper_lines": [
+        { "speaker": "player", "mood": "neutral", "text": "Scaurus wants a statement about the smell at the shrine." },
+        { "speaker": "fannius", "mood": "neutral", "text": "He made me breathe on him for evidence. He fell over." },
+        { "speaker": "fannius", "mood": "amused", "text": "Here. It's in verse. I've rhymed \"Scaurus\" with \"porous\"." }
+      ],
+      "return": [
+        {
+          "lines": [
+            { "speaker": "scaurus", "mood": "neutral", "text": "Well? What does the witness say?" },
+            {
+              "choices": [
+                {
+                  "text": "It was you, Scaurus.",
+                  "trust": 2,
+                  "sets": "scaurus_self",
+                  "lines": [
+                    { "speaker": "player", "mood": "neutral", "text": "You stand there all day eating beans. Fannius wrote a poem about it." },
+                    { "speaker": "scaurus", "mood": "neutral", "text": "The evidence is clear. I've fined myself." },
+                    { "speaker": "scaurus", "mood": "amused", "text": "I'm appealing. I'm very hopeful." }
+                  ]
+                },
+                {
+                  "text": "Blame the fish.",
+                  "trust": 1,
+                  "others": { "crispus": -1 },
+                  "lines": [
+                    { "speaker": "scaurus", "mood": "neutral", "text": "Crispus's fish. Of course. It's had motive since March." },
+                    { "speaker": "scaurus", "mood": "neutral", "text": "Crispus is fined one fish." }
+                  ]
+                },
+                {
+                  "text": "Blame Fannius.",
+                  "trust": 1,
+                  "others": { "fannius": -1 },
+                  "lines": [
+                    { "speaker": "scaurus", "mood": "neutral", "text": "Poets. It's always poets. I'll fine him one poem." },
+                    { "speaker": "scaurus", "mood": "neutral", "text": "He'll pay in verse. He always does." }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ending_friend": {
+    "crispus": { "speaker": "narrator", "mood": "neutral", "text": "Crispus has put your face on a lamp. It's the good lamp. It has two right feet." },
+    "asellina": { "speaker": "narrator", "mood": "neutral", "text": "Asellina has carved your name on Gaius's stool. Nobody else may sit on it." },
+    "scaurus": { "speaker": "narrator", "mood": "neutral", "text": "Scaurus has written you a reference. It's nine pages. Page six is warm." },
+    "hermeros": { "speaker": "narrator", "mood": "neutral", "text": "Hermeros lets you stand near his door for free. He tells people it's a lease." },
+    "fannius": { "speaker": "narrator", "mood": "neutral", "text": "Fannius has written your poster. It rhymes with \"land\". Everyone knows the word." },
+    "lollia": { "speaker": "narrator", "mood": "neutral", "text": "Lollia warns you before she empties the pot. Nobody else gets a warning." },
+    "ursus": { "speaker": "narrator", "mood": "neutral", "text": "Ursus will be in your corner at the Games. He's selling your sweat already." }
+  },
+  "ending_grudge": {
+    "crispus": { "speaker": "narrator", "mood": "neutral", "text": "Crispus tells everyone the lamps were your idea." },
+    "asellina": { "speaker": "narrator", "mood": "neutral", "text": "Asellina has put your name on the board behind the bar. It's the tab board." },
+    "scaurus": { "speaker": "narrator", "mood": "neutral", "text": "Scaurus has filed a complaint against you. Verbally. In writing." },
+    "hermeros": { "speaker": "narrator", "mood": "neutral", "text": "Hermeros has put your rent up. You don't rent anything. He's found a way." },
+    "fannius": { "speaker": "narrator", "mood": "neutral", "text": "Fannius has written a poem about you. It's on the fountain. It's mostly about your feet." },
+    "lollia": { "speaker": "narrator", "mood": "neutral", "text": "Lollia has stopped warning you about the pot." },
+    "ursus": { "speaker": "narrator", "mood": "neutral", "text": "Ursus is training your opponent. For free." }
+  }
+}

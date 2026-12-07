@@ -326,6 +326,8 @@ from city_props import CITY_PROPS
 PROPS.update(CITY_PROPS)
 from forum_props import FORUM_PROPS
 PROPS.update(FORUM_PROPS)
+from home_props import HOME_PROPS
+PROPS.update(HOME_PROPS)
 
 
 def ground_shadow(c: Canvas, name: str, x: int, y: int, w: int) -> None:
@@ -333,7 +335,7 @@ def ground_shadow(c: Canvas, name: str, x: int, y: int, w: int) -> None:
 	if name == "umbrella_pine":
 		c.shade_ellipse(x + 10, y - 2, 34, 9, 1, True)
 		c.shade_ellipse(x + 4, y, 5, 2, 1)
-	elif name in ("cat", "pigeons"):
+	elif name in ("cat", "pigeons", "dolium"):
 		return
 	else:
 		c.shade_ellipse(x + 3, y, w / 2 + 2, 3, 1, True)

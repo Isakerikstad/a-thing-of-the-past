@@ -1,6 +1,14 @@
 # res://autoload/quest_log.gd
 extends Node
-## The rent_day quest. Moves forward only. reset() at the title.
+## The rent_day quest, plus favours: small quests people ask of you that
+## change how much they trust you. reset() at the title. Once the rent
+## quest is complete, the home quests (scripts/home_quest.gd) take over.
+##
+## A favour (relationships.json "favours") is tracked with flags:
+##   favour_<giver>_go    you said yes (set by a choice in "offer")
+##   favour_<giver>_back  you talked to the helper
+##   favour_<giver>_done  you went back to the giver
+##   favour_<giver>_no    you said no (they ask again after one more chat)
 
 signal changed(state: State)
 
@@ -8,21 +16,37 @@ enum State { NOT_STARTED, GO, RETURN, COMPLETE }
 
 const SAVE_PATH: String = "user://save.json"
 const REWARD_ASSES: int = 224
+## Trust gained by finishing the rent quest: the target, then Crispus.
+const QUEST_TRUST: int = 1
+## Favours are offered from this trust up. At 0 people won't talk to you.
+const FAVOUR_MIN_TRUST: int = 1
+## Friends get a line in the ending.
+const FRIEND_TRUST: int = 4
 
 var state: State = State.NOT_STARTED
 var purse_asses: int = 0
 var _pending: String = ""
+var _home: HomeQuest = HomeQuest.new()
+var _pending_favour: String = ""
+var _pending_asses: int = 0
 
 
 func _ready() -> void:
 	Events.dialogue_finished.connect(_on_dialogue_finished)
+	Events.map_entered.connect(_on_map_entered)
+	_home.changed.connect(func() -> void: changed.emit(state))
+	Events.choice_made.connect(_on_choice_made)
 
 
 func reset() -> void:
 	state = State.NOT_STARTED
 	purse_asses = 0
 	_pending = ""
+	_home.reset()
+	_pending_favour = ""
+	_pending_asses = 0
 	GameState.flags.clear()
+	GameState.trust.clear()
 	DataStore.reset_talks()
 	changed.emit(state)
 
@@ -34,8 +58,28 @@ func advance() -> void:
 	changed.emit(state)
 
 
-## What an NPC says now. Quest talks win; otherwise their own chat.
+## What an NPC says now. The rent quest wins, then favours, then a cold
+## shoulder (trust 0), then their own chat.
 func lines_for(npc_id: String) -> Array:
+	GameState.talking_to = "" if DataStore.is_readable(npc_id) else npc_id
+	if state == State.COMPLETE:
+		var home_lines: Array = _home.lines_for(npc_id)
+		if not home_lines.is_empty():
+			return home_lines
+	var rent: Array = _rent_quest_lines(npc_id)
+	if not rent.is_empty():
+		return rent
+	var favour: Array = _favour_lines(npc_id)
+	if not favour.is_empty():
+		return favour
+	if GameState.get_trust(npc_id) <= GameState.TRUST_MIN and not DataStore.get_cold_lines(npc_id).is_empty():
+		return DataStore.get_cold_lines(npc_id)
+	var talk: Array = DataStore.get_npc_talk(npc_id)
+	_pending_asses = DataStore.take_chat_asses()
+	return talk
+
+
+func _rent_quest_lines(npc_id: String) -> Array:
 	if npc_id == "crispus":
 		return _crispus_lines()
 	if npc_id == target_npc_id() and state == State.GO:
@@ -43,7 +87,7 @@ func lines_for(npc_id: String) -> Array:
 		return DataStore.patch_lines("quest_override", "target_scene")
 	if npc_id == target_npc_id() and state == State.RETURN:
 		return DataStore.get_default_line(npc_id)
-	return DataStore.get_npc_talk(npc_id)
+	return []
 
 
 ## cut_03 in a text box: Crispus sees your item and gives the quest.
@@ -63,17 +107,95 @@ func _crispus_lines() -> Array:
 		State.RETURN:
 			_pending = "returned"
 			return DataStore.patch_lines("quest_override", "merchant_return")
-	return DataStore.get_npc_talk("crispus")
+	return []
 
 
-## cut_05 in a text box: the wall, your name, the billing.
+## cut_05 in a text box: the wall, your name, the billing, then what your
+## friends (trust 4+) and enemies (trust 0) do about it.
 func _ending_lines() -> Array:
 	var ending: Dictionary = DataStore.current_patch().get("ending", {})
 	var billing: Dictionary = {"speaker": "narrator", "mood": "neutral", "text": str(ending.get("billing", ""))}
-	return DataStore.get_scene_lines("cut_05_open") + [billing] + ending.get("lines", [])
+	return DataStore.get_scene_lines("cut_05_open") + [billing] + ending.get("lines", []) + _relationship_ending_lines()
+
+
+func _relationship_ending_lines() -> Array:
+	var lines: Array = []
+	for npc_id: Variant in GameState.trust.keys():
+		var trust: int = GameState.get_trust(str(npc_id))
+		if trust >= FRIEND_TRUST or trust <= GameState.TRUST_MIN:
+			var line: Dictionary = DataStore.get_ending_line(str(npc_id), trust >= FRIEND_TRUST)
+			if not line.is_empty():
+				lines.append(line)
+	return lines
+
+
+## Saves favour progress and gifts once the talk is over.
+func _finish_favour_talk() -> void:
+	if not _pending_favour.is_empty():
+		GameState.flags[_pending_favour] = true
+		_pending_favour = ""
+	if _pending_asses > 0:
+		purse_asses += _pending_asses
+		_pending_asses = 0
+	changed.emit(state)
+
+
+## Favour talks: the helper first, then the giver (offer, waiting, return).
+func _favour_lines(npc_id: String) -> Array:
+	for giver: Variant in DataStore.get_favour_givers():
+		var favour: Dictionary = DataStore.get_favour(str(giver))
+		if str(favour.get("helper", "")) == npc_id and favour_step(str(giver)) == "go":
+			_pending_favour = "favour_%s_back" % giver
+			return favour.get("helper_lines", [])
+	match favour_step(npc_id):
+		"offer":
+			return _offer_lines(npc_id)
+		"go":
+			return DataStore.get_favour(npc_id).get("waiting", [])
+		"back":
+			_pending_favour = "favour_%s_done" % npc_id
+			return DataStore.first_open_chat(DataStore.get_favour(npc_id).get("return", []), npc_id)
+	return []
+
+
+## Asks on the second talk, and again one chat after you said no.
+func _offer_lines(giver: String) -> Array:
+	if not DataStore.has_talked(giver) or GameState.get_trust(giver) < FAVOUR_MIN_TRUST:
+		return []
+	var refused: String = "favour_%s_no" % giver
+	if GameState.flags.has(refused):
+		GameState.flags.erase(refused)
+		return []
+	return DataStore.get_favour(giver).get("offer", [])
+
+
+## "none" (nobody asks), "offer", "go", "back" or "done".
+func favour_step(giver: String) -> String:
+	if DataStore.get_favour(giver).is_empty():
+		return "none"
+	for step: String in ["done", "back", "go"]:
+		if GameState.flags.has("favour_%s_%s" % [giver, step]):
+			return step
+	return "offer"
+
+
+## An answer in the text box: trust, flags and money change at once.
+func _on_choice_made(choice: Dictionary) -> void:
+	GameState.change_trust(GameState.talking_to, int(choice.get("trust", 0)))
+	var others: Variant = choice.get("others", {})
+	if others is Dictionary:
+		for npc_id: Variant in others.keys():
+			GameState.change_trust(str(npc_id), int(others[npc_id]))
+	var sets: String = str(choice.get("sets", ""))
+	if not sets.is_empty():
+		GameState.flags[sets] = true
+	purse_asses += int(choice.get("asses", 0)) - int(choice.get("cost", 0))
+	changed.emit(state)
 
 
 func _on_dialogue_finished() -> void:
+	_home.on_dialogue_finished()
+	_finish_favour_talk()
 	var step: String = _pending
 	_pending = ""
 	match step:
@@ -82,8 +204,10 @@ func _on_dialogue_finished() -> void:
 		"target_done":
 			if target_npc_id() != "hermeros":
 				purse_asses += REWARD_ASSES
+			GameState.change_trust(target_npc_id(), QUEST_TRUST)
 			advance()
 		"returned":
+			GameState.change_trust("crispus", QUEST_TRUST)
 			advance()
 			save_completed(GameState.item_id)
 			Events.dialogue_requested.emit(_ending_lines())
@@ -97,15 +221,42 @@ func target_npc_id() -> String:
 	return str(DataStore.current_patch().get("quest_override", {}).get("target_npc_id", ""))
 
 
-## The HUD line: quest title and what to do now. Empty before and after.
+## The HUD text: the rent quest title and what to do now, then one line
+## per favour under way. Empty when there is nothing to do.
 func objective() -> String:
+	var parts: PackedStringArray = []
 	var quest: Dictionary = DataStore.current_patch().get("quest_override", {})
 	match state:
 		State.GO:
-			return "%s\n%s" % [quest.get("title", ""), quest.get("objective_go", "")]
+			parts.append("%s\n%s" % [quest.get("title", ""), quest.get("objective_go", "")])
 		State.RETURN:
-			return "%s\n%s" % [quest.get("title", ""), quest.get("objective_return", "")]
-	return ""
+			parts.append("%s\n%s" % [quest.get("title", ""), quest.get("objective_return", "")])
+		State.COMPLETE:
+			var home: String = _home.objective()
+			if not home.is_empty():
+				parts.append(home)
+	for giver: Variant in DataStore.get_favour_givers():
+		var step: String = favour_step(str(giver))
+		if step == "go" or step == "back":
+			parts.append("- " + str(DataStore.get_favour(str(giver)).get("objective_" + ("go" if step == "go" else "return"), "")))
+	return "\n".join(parts)
+
+
+## Walking into your garret (and other places) can be a home quest step.
+func _on_map_entered(map_id: String) -> void:
+	if state != State.COMPLETE:
+		return
+	var lines: Array = _home.lines_on_enter(map_id)
+	if not lines.is_empty():
+		Events.dialogue_requested.emit(lines)
+
+
+## Testing: the rent quest is done (with its pay), and the home quests
+## start at the first step of "house" or "villa".
+func skip_to_home_quest(quest: String) -> void:
+	state = State.COMPLETE
+	purse_asses = REWARD_ASSES
+	_home.skip_to(quest)
 
 
 ## Adds the finished item to user://save.json.
