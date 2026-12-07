@@ -264,6 +264,17 @@ def fart():
 	shape = np.clip(tt / 0.03, 0, 1) * np.clip((0.9 - tt) / 0.25, 0, 1)
 	wet = bandpass(local.uniform(-1, 1, len(tt)), 200, 1400) * 0.35
 	return lowpass((buzz * lowpass(flutter, 60) + wet) * shape, 900)
+def bang():
+	"""A pistol shot: a sharp crack, a low thump, and the street echoing back."""
+	local = np.random.default_rng(35)
+	tt = t(1.2)
+	crack = local.uniform(-1, 1, len(tt)) * env(len(tt), 0.0005, 0.02)
+	thump = np.sin(2 * np.pi * (70 - 30 * tt) * tt) * env(len(tt), 0.001, 0.09)
+	tail = lowpass(local.uniform(-1, 1, len(tt)), 900) * env(len(tt), 0.01, 0.35) * 0.5
+	out = crack + thump * 0.9 + tail
+	echo = int(0.14 * RATE)
+	out[echo:] += out[:-echo] * 0.3
+	return out
 
 
 def main():
@@ -287,6 +298,7 @@ def main():
 	save("slash", slash(), 0.5)
 	save("punch", punch(), 0.7)
 	save("fart", fart(), 0.6)
+	save("bang", bang(), 0.9)
 
 
 if __name__ == "__main__":

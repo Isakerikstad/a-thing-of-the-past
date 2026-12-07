@@ -14,6 +14,8 @@ const SKIN: Color = Color(0.85098, 0.631373, 0.45098)
 const SHADE: Color = Color(0.690196, 0.462745, 0.321569)
 const OUTLINE: Color = Color(0.117647, 0.0784314, 0.0980392)
 const NAIL: Color = Color(0.803922, 0.188235, 0.290196)   # painted toenails, very daring for AD 175
+const LEATHER: Color = Color(0.478431, 0.290196, 0.196078)   # army sandals (caligae), once you have kit
+const SANDALS_FLAG: String = "army_kit"
 const FOOT_X: Array[float] = [-6.0, 1.0]   # left and right foot, under the legs
 const FOOT_W: float = 5.0
 
@@ -21,6 +23,7 @@ var _phase: float = 0.0
 var _idle_time: float = 0.0
 var _facing: Vector2 = Vector2.DOWN
 var _last_position: Vector2
+var _sandals: bool = false
 
 @onready var _body: Node2D = get_parent() as Node2D
 
@@ -40,6 +43,7 @@ func _process(delta: float) -> void:
 	else:
 		_phase = 0.0
 		_idle_time += delta
+	_sandals = GameState.flags.has(SANDALS_FLAG)
 	queue_redraw()
 
 
@@ -67,6 +71,9 @@ func _draw_front_foot(i: int, swing: float, lift: float) -> void:
 		var toe_x: float = x + t if i == 1 else x + 4.0 - t
 		var toe_y: float = y + 2.0 - (toe_lift if t % 2 == 1 else 0.0)
 		_rect(toe_x, toe_y, 1.0, 1.0, NAIL if t % 2 == 0 else SKIN)
+	if _sandals:
+		_rect(x, y, FOOT_W, 1.0, LEATHER)
+		_rect(x + 2.0, y, 1.0, 2.0, LEATHER)
 
 
 ## Walking away: only the heels show.
@@ -76,6 +83,8 @@ func _draw_back_foot(i: int, swing: float, lift: float) -> void:
 	_rect(x - 1.0, y, FOOT_W + 2.0, 3.0, OUTLINE)
 	_rect(x, y, FOOT_W, 2.0, SHADE)
 	_rect(x + 1.0, y + 1.0, FOOT_W - 2.0, 1.0, SKIN)
+	if _sandals:
+		_rect(x, y, FOOT_W, 1.0, LEATHER)
 
 
 ## Side on: heel at the back, toes in front. The far foot (drawn first) is darker.
@@ -87,6 +96,9 @@ func _draw_side_foot(i: int, swing: float, lift: float) -> void:
 	_rect(heel_x - 1.0, y, 8.0, 4.0, OUTLINE)
 	_rect(heel_x, y, 6.0, 2.0, SHADE if i == 0 else SKIN)
 	_rect(heel_x + (1.0 if dir > 0.0 else 0.0), y + 2.0, 5.0, 1.0, SHADE if i == 0 else SKIN)
+	if _sandals:
+		_rect(heel_x, y, 6.0, 1.0, LEATHER)
+		_rect(heel_x + 2.0, y + 1.0, 1.0, 1.0, LEATHER)
 	var toe_x: float = heel_x + 5.0 if dir > 0.0 else heel_x
 	_rect(toe_x, y + 2.0 - _toe_wiggle(i), 1.0, 1.0, NAIL)
 

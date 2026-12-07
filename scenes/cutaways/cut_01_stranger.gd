@@ -81,6 +81,18 @@ func _build_options() -> void:
 		row.add_theme_font_override("font", OPTION_FONT)
 		row.add_theme_font_size_override("font_size", OPTION_SIZE)
 		_options.add_child(row)
+	_make_room_for_options()
+
+
+## More items than fit: push the description and the hint down, and make
+## the panel taller to hold them.
+func _make_room_for_options() -> void:
+	var overflow: float = _options.get_combined_minimum_size().y - _options.size.y
+	if overflow <= 0.0:
+		return
+	_description.position.y += overflow
+	$ChoicePanel/Hint.position.y += overflow
+	_choice_panel.size.y += overflow
 
 
 func _choose_item() -> Dictionary:

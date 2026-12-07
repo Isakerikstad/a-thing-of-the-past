@@ -82,7 +82,11 @@ func _lines_if(kind: String, id: String) -> Array:
 
 
 ## A story's first step waits for its "needs" flag; any step may have one too.
+## A story with "item" only happens to someone who brought that item.
 func _is_open(story_id: String, step: Dictionary) -> bool:
+	var item: String = str(DataStore.get_story(story_id).get("item", ""))
+	if not item.is_empty() and item != GameState.item_id:
+		return false
 	for gate: Variant in [DataStore.get_story(story_id).get("needs", ""), step.get("needs", "")]:
 		if not str(gate).is_empty() and not GameState.flags.has(str(gate)):
 			return false

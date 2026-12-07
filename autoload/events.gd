@@ -12,6 +12,8 @@ signal map_entered(map_id: String)
 signal talk_started(person: Node2D)
 ## The text box began a line (the speaker reacts).
 signal line_started(speaker: String, mood: String)
+## The text box began a line, with all its text (the gun goes off on "BANG").
+signal line_shown(line: Dictionary)
 ## Something jolted the screen. Strength in pixels.
 signal shake_requested(strength: float)
 ## The player picked an answer in the text box. The choice dictionary
