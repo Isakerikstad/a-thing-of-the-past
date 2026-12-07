@@ -1,0 +1,40 @@
+{
+  "_comment": "The testing menu (F1 or the key under Esc). Only in games run from Godot, never in a real release. A preset starts a new game: rent 'start' plays Crispus's arrival, 'done' skips the rent quest; home, politics and story skip ahead; map/spot say where you stand (else the story's person or place, else Onion Street); then 'robber', 'hospital' or 'brawl' happens on arrival.",
+  "ui": {
+    "title": "Testing menu",
+    "help": "Arrows: move.  E / Enter / Right: pick.  Left: back.  F1 or Esc: close.",
+    "sections": ["Go to a place (keep game)", "Start a path (new game)", "Story step (new game)", "Item", "Tweaks"],
+    "item_now": "Item now: %s",
+    "at_spot": "Spot: %s",
+    "next_to": "Next to %s",
+    "start_here": "Where you came in (SpawnPoint)",
+    "done": "Done: %s"
+  },
+  "presets": [
+    {"label": "Arrival: Crispus gives the rent quest", "rent": "start", "map": "onion_street"},
+    {"label": "Rent quest done: walk anywhere", "rent": "done", "map": "onion_street"},
+    {"label": "Home quest: the garret", "rent": "done", "home": "house"},
+    {"label": "Home quest: the vineyard", "rent": "done", "home": "villa"},
+    {"label": "Army path (pistol): meet Sextus", "item": "gun", "story": "army", "step": 0},
+    {"label": "Army path: report at the camp", "item": "gun", "story": "army", "step": 2},
+    {"label": "Bakery path (sourdough): meet Modestus", "item": "sourdough_starter", "rent": "done", "story": "bakery", "step": 0},
+    {"label": "Bakery path: the merchants from Bactria", "item": "sourdough_starter", "rent": "done", "story": "bun_road", "step": 0},
+    {"label": "Politics 1: the fish crate", "rent": "done", "politics": 1, "map": "forum", "spot": "FromArgiletum"},
+    {"label": "Politics 2: ready for Bibulus", "rent": "done", "politics": 2, "map": "forum", "spot": "FromArgiletum"},
+    {"label": "Politics 3: the Senate is open", "rent": "done", "politics": 3, "map": "forum", "spot": "FromCuria"},
+    {"label": "Arrested: wake in the cell (the trial)", "rent": "done", "story": "trial", "step": 0},
+    {"label": "Gladiator: Sabinus sponsors you", "rent": "done", "story": "trial", "step": 3},
+    {"label": "Knife robber, right now", "rent": "done", "map": "onion_street", "then": "robber"},
+    {"label": "Wake in the sick ward", "rent": "done", "then": "hospital"},
+    {"label": "Brawl with Scaurus", "rent": "done", "map": "onion_street", "then": "brawl"},
+    {"label": "Romance: Lucilla", "rent": "done", "story": "love_lucilla", "step": 0},
+    {"label": "Romance: Vibia", "rent": "done", "story": "love_vibia", "step": 0},
+    {"label": "Romance: Gallus", "rent": "done", "story": "love_gallus", "step": 0}
+  ],
+  "tweaks": [
+    {"label": "+100 asses", "asses": 100},
+    {"label": "Everyone trusts you (5)", "trust": 5},
+    {"label": "Nobody trusts you (0)", "trust": 0},
+    {"label": "Bullets back (pistol)", "bullets": true}
+  ]
+}

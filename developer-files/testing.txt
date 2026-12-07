@@ -1,0 +1,43 @@
+TESTING - jump anywhere, into any state
+
+Only works when you run the game from Godot (F5). Never in a release.
+
+1. IN THE GAME
+  M          Map of Rome. A blinking "You" shows where you are.
+             Dim places: you haven't been there yet.
+  F1 or `    Testing menu (the ` key is under Esc). Arrows move,
+             E / Enter / Right picks, Left goes back, F1 / Esc closes.
+
+  Testing menu sections:
+  Go to a place   Any map, then a spot (door) or "Next to <person>".
+                  Keeps your game as it is.
+  Start a path    New game set up for a path: rent quest done, home
+                  quests, army, bakery, politics 1-3, the cell, robber,
+                  sick ward, brawl, romances.
+  Story step      New game with any story ready at any step. You land
+                  next to the person (or walk into the place) for it.
+  Item            Swap the thing you brought. Keeps your game.
+  Tweaks          +100 asses, trust everyone 5 or 0, bullets back.
+
+  Old keys still work: 1-6 item, 7 robber, 8 politics, 9/0 homes,
+  minus brawl, J journal.
+
+2. IN THE GODOT EDITOR (start straight there with F5)
+  Open scenes/main/main.tscn. Click the Main node. In the Inspector,
+  open "Testing" and fill in ONE of:
+    Test Preset       number of a path in data/debug.json (1 = first)
+    Test Story        a story id like "army", plus Test Story Step (1 =
+                      first step). The F1 menu shows ids in brackets.
+    Test Map          a map id like "forum", plus Test Spot like
+                      "FromCuria" (optional)
+    Test Item         "gun", "smartphone", ... (works with the others)
+  Save (Ctrl+S) and press F5. The title is skipped.
+  Clear the fields when done (right-click > Reset, or the curly arrow).
+  The Output panel warns you while they are set.
+
+3. ADD YOUR OWN PATH
+  data/debug.json "presets": copy a line, change the label. Keys:
+  item, rent ("start"/"done"), home, politics (1-3), story + step
+  (0 = first step), map + spot, then ("robber"/"hospital"/"brawl").
+  World map layout: data/world_map.json (places "at" x,y in 640x360).
+  A new map needs a line there, or it won't show on the map.

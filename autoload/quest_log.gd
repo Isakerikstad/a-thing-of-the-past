@@ -313,6 +313,13 @@ func _on_map_entered(map_id: String) -> void:
 		Events.dialogue_requested.emit(lines)
 
 
+## Testing: the rent quest is done, with its pay.
+func skip_rent_quest() -> void:
+	state = State.COMPLETE
+	purse_asses = maxi(purse_asses, REWARD_ASSES)
+	changed.emit(state)
+
+
 ## Testing: the rent quest is done (with its pay), and the home quests
 ## start at the first step of "house" or "villa".
 func skip_to_home_quest(quest: String) -> void:

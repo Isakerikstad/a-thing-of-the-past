@@ -212,6 +212,44 @@ func objectives() -> PackedStringArray:
 	return parts
 
 
+## Testing (F1 menu): this story is ready at step "step" (0 = not begun),
+## as if every step before it was played. Stories it needs come first, and
+## every flag a step waits for is set. Choice flags are not.
+func skip_to(story_id: String, step: int) -> void:
+	var story: Dictionary = DataStore.get_story(story_id)
+	var needs: String = str(story.get("needs", ""))
+	var before: String = needs.trim_prefix("story_").trim_suffix("_done")
+	if needs.begins_with("story_") and not DataStore.get_story(before).is_empty() and not is_done(before):
+		skip_to(before, _steps(before).size())
+	if not needs.is_empty():
+		GameState.flags[needs] = true
+	var steps: Array = _steps(story_id)
+	for index: int in mini(step + 1, steps.size()):
+		var each: Dictionary = steps[index] if steps[index] is Dictionary else {}
+		if not str(each.get("needs", "")).is_empty():
+			GameState.flags[str(each["needs"])] = true
+		if index < step:
+			_skip_reward(each)
+	progress[story_id] = mini(step, steps.size())
+	if step > 0 and not story_id in _started:
+		_started.append(story_id)
+	if is_done(story_id):
+		GameState.flags["story_%s_done" % story_id] = true
+	changed.emit()
+
+
+## A step's flag, money and trust, without the toasts.
+func _skip_reward(done: Dictionary) -> void:
+	if not str(done.get("sets", "")).is_empty():
+		GameState.flags[str(done["sets"])] = true
+	QuestLog.purse_asses += int(done.get("asses", 0))
+	var trust: Variant = done.get("trust", {})
+	if trust is Dictionary:
+		for npc_id: Variant in trust.keys():
+			var after: int = GameState.get_trust(str(npc_id)) + int(trust[npc_id])
+			GameState.trust[str(npc_id)] = clampi(after, GameState.TRUST_MIN, GameState.TRUST_MAX)
+
+
 ## How many stories are finished, of how many.
 func count_done() -> Vector2i:
 	var done: int = 0
