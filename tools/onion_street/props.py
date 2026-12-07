@@ -334,6 +334,8 @@ from hospital_props import HOSPITAL_PROPS
 PROPS.update(HOSPITAL_PROPS)
 from castra_props import CASTRA_PROPS
 PROPS.update(CASTRA_PROPS)
+from curia_props import CURIA_PROPS
+PROPS.update(CURIA_PROPS)
 
 
 def ground_shadow(c: Canvas, name: str, x: int, y: int, w: int) -> None:

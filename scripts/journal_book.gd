@@ -51,6 +51,8 @@ static func rank_index() -> int:
 
 
 static func rank_name() -> String:
+	if QuestLog.politics.is_senator():
+		return str(DataStore.get_politics_section("ui").get("journal_rank", ""))
 	var ranks: Variant = DataStore.get_fun("journal").get("ranks", [])
 	if not ranks is Array or ranks.is_empty():
 		return ""

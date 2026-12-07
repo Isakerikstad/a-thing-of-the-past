@@ -19,7 +19,7 @@ const GOLD: Color = Color("#EBC873")
 const CREAM_DIM: Color = Color("#A89F8C")
 const PIP_EMPTY: Color = Color("#3D2A2E")
 ## Speakers without trust pips.
-const NO_PIPS: Array[String] = ["player", "narrator", "stranger", "robber"]
+const NO_PIPS: Array[String] = ["player", "narrator", "stranger", "robber", "crowd", "herald"]
 ## Voice pitch per speaker. Others use 1.0.
 const VOICE_PITCH: Dictionary = {
 	"player": 1.0, "crispus": 0.8, "asellina": 1.15, "scaurus": 0.9,
@@ -29,6 +29,7 @@ const VOICE_PITCH: Dictionary = {
 	"lucilla": 1.2, "vettius": 0.7, "ferox": 0.55, "vibia": 1.1, "galla": 1.0,
 	"nauta": 0.8, "amazonia": 1.05, "pugnax": 0.65, "dexter": 1.15,
 	"robber": 0.7, "diocles": 1.05, "syrus": 1.2, "pansa": 0.6, "opimia": 1.35, "celadus": 0.75,
+	"bibulus": 0.85, "lentulus": 0.9, "strabo": 0.6, "consul": 0.8, "herald": 1.25, "crowd": 1.0,
 }
 ## Name colours from the palette, so each voice looks different.
 const NAME_COLOR: Dictionary = {
@@ -42,6 +43,8 @@ const NAME_COLOR: Dictionary = {
 	"amazonia": Color("#A32E2B"), "pugnax": Color("#B89F7E"), "dexter": Color("#A3A557"),
 	"robber": Color("#868892"), "diocles": Color("#DCC7A0"), "syrus": Color("#8FBCC4"),
 	"pansa": Color("#3C7391"), "opimia": Color("#A32E2B"), "celadus": Color("#D98656"),
+	"bibulus": Color("#D98656"), "lentulus": Color("#CF9A3B"), "strabo": Color("#DCC7A0"),
+	"consul": Color("#A32E2B"), "herald": Color("#8FBCC4"), "crowd": Color("#B89F7E"),
 }
 
 var _lines: Array = []

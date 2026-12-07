@@ -207,7 +207,7 @@ ROBBER (data/dialogue/robbery.json, scenes/npc/robber_spawner.gd)
   swing (min 0.65). Arrow key dodge (down beats high, up beats low, step
   away from the side), then E within 0.9 s hits. Win: his purse, 8-30.
   Lose: he takes the whole purse, 3 shakes, you wake in the sick ward on
-  the Tiber Island and stink for 60 s. Keys: 8 robber now, 7 sick ward.
+  the Tiber Island and stink for 60 s. Keys: 7 robber now, Shift+7 sick ward.
 SICK WARD (map hospital, door from the quay by the bridge)
   Temple of Aesculapius: Romans dumped the sick here. Diocles the doctor
   (cabbage for everything), Pansa (oysters), Opimia (bets on the bucket),
@@ -230,6 +230,31 @@ GUN AND ARMY (data/items/gun.json, data/dialogue/military.json)
   Extras    military.json "backbone"/"fun"/"stories" parts are added to
             those files at start. "visitors" place story people on maps,
             "flag_barks" change street barks, "voices" give name colours.
+POLITICS (data/dialogue/politics.json, scripts/politics.gd), after the
+  rent quest. Prophet to senator. Nobody believes a word at first.
+  Start      walk into the Forum: a crank falls off the fish crate below
+             the Rostra. Climb on: you're pelted; a dog stays (1 follower).
+  Proofs     Felix's sums (zero, +6), the doctor's hands (fuller's piss
+             jar, +10), prophecies made on the crate: Commodus's toga on
+             the Nones of July (+10, 3 doors later), Cassius's head (+15,
+             5 doors). A herald brings the news outdoors.
+  Speeches   8 on the crate, 3 offered at a time. Jeered (0) until one
+             proof; then +2 to +5 each (the Goths: -4). Then an encore,
+             +2, forever. Smelly from a pot: -2.
+  Debates    Bibulus at the Rostra (25 followers, +15), Lentulus at the
+             amphitheatre square (45, +20), Strabo in the Senate (+25).
+             Each round: a jab, a hint from the crowd, three answers:
+             FUTURE, FILTH, FLATTERY. The jab's weak kind +2, its strong
+             kind -2, else 0 (FUTURE +1 from 40 followers). Win at +4
+             (Strabo +5). Lose: -3 followers; a rematch never needs more.
+  Senate     Vettius (60 followers): a million sestertii, or the Emperor.
+             Once Cassius's head is true, the Emperor enrols you among
+             the former quaestors; the Senate House door opens; beat Strabo;
+             the Senate votes by walking across. You get shoes.
+  Followers  walk behind you outdoors: the dog, then one person per 6
+             (max 8). They talk. From 20, passers-by talk about you.
+  Testing    key 8 starts at the crate, Shift+8 ready for Bibulus,
+             Ctrl+8 the Senate House is open.
 
 CUTAWAYS START WHEN
   cut_01 talk to Stranger. cut_02 after cut_01. cut_03 2 s after reaching

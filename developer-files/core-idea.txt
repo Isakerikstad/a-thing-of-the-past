@@ -36,7 +36,9 @@ House, basilicas, Rostra, statues, four talkers (Gallus, Felix, Myrtale,
 Tertulla) and things to read. East of the Forum: the amphitheatre square, the Baths
 of Titus and the gladiator school; down the lane: the Tiber quay. Side
 stories run there (bible part 3). Upriver from the quay: the army camp on
-the Field of Mars, for the pistol's army story. All maps are painted by
+the Field of Mars, for the pistol's army story. After the rent quest, the politics
+path: impress Rome with the future, gain followers, debate politicians,
+enter the Senate House (bible part 3 POLITICS). All maps are painted by
 tools/onion_street/build.py.
 
 The problem, every time: Crispus bought 200 gladiator lamps with two left

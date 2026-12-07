@@ -68,5 +68,7 @@ func _draw_feats(at: Vector2, text: Dictionary) -> void:
 	]
 	if GameState.item_id == Gun.ITEM_ID:
 		lines.append(str(text.get("bullets", "%d / %d")) % [Gun.bullets_left(), Gun.MAGAZINE])
+	if QuestLog.politics.is_started():
+		lines.append(QuestLog.politics.journal_line())
 	for i: int in lines.size():
 		write(at + Vector2(0.0, 16.0 + i * LINE_PX), lines[i], 11, CREAM)

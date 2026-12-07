@@ -13,6 +13,7 @@ Writes:
   scenes/maps/amphitheatre, baths, ludus, riverbank (side stories, southeast.py)
   scenes/maps/hospital.tscn                   (the sick ward on the Tiber Island, hospital.py)
   scenes/maps/castra                          (the army camp, castra.py)
+  scenes/maps/curia.tscn + politicians' sprites (the politics path, curia.py)
   tools/onion_street/preview*.png             (pictures of the whole maps)
 Needs Python 3 and Pillow. Everything is seeded, so a rerun gives the same map.
 """
@@ -37,6 +38,7 @@ import homes
 import southeast
 import hospital
 import castra
+import curia
 
 SCRIPT_UID = "uid://dn4winmvo7dvn"
 
@@ -83,11 +85,13 @@ def main() -> None:
 	argiletum.build()
 	interiors.build()
 	forum_people.build()
+	curia.build_people()
 	forum.build()
 	homes.build()
 	southeast.build()
 	hospital.build()
 	castra.build()
+	curia.build()
 	print("done")
 
 
