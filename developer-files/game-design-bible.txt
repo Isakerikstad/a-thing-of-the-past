@@ -3,8 +3,9 @@ GAME DESIGN BIBLE
 === 1. VISUALS ===
 
 SCREEN
-640x360, scaled by whole numbers. Tiles 16x16. Camera zoom 2, locked to
-the player, clamped to the map. Pokemon-style top-down view.
+640x360, scaled by whole numbers. Tiles 16x16. Camera zoom 2, follows the
+player softly, clamped to the map; leans to 2.5 towards whoever you talk
+to. Pokemon-style top-down view.
 
 PIXEL PALETTE (32 colours, no others)
   Darks       #1E1419 (outline) #3A2430 #5A3A2E
@@ -116,15 +117,24 @@ FRIENDS, ROMANCE AND SEX (after the first version)
 === 3. GAMEPLAY ===
 
 MOVE: walk 90 px/s, run 160. Four directions, vertical wins. Instant stop.
+DOORS: walk into a door or street end while pressing towards it. Fade to
+  black 0.3 s, swap the map, fade in 0.3 s. One map loaded at a time.
+  The place name shows: 0.4 s in, 1.6 s, 0.6 s out.
 INTERACT: ray 20 px ahead. Teal "E" over the NPC. Press to talk.
-EXTRAS: walk 30 px/s back and forth; mutter one line for 3 s when you pass
-  within 32 px, then wait 10 s. Half the time a backbone.json street_bark,
+EXTRAS: walk 30 px/s back and forth, stop now and then to look about;
+  stop and mutter one line for 3 s when you pass within 32 px, then wait 10 s. Half the time a backbone.json street_bark,
   else barks_by_tag using the item's first tag.
 TALK: first talk plays npc_default, then each open npc_chat not heard yet,
   then cycles. A chat may be {"lines", "needs", "sets", "item",
   "after_quest"}: flags chain runner episodes across NPCs.
-TEXT BOX: 600x84 at (20, 264). 45 letters/s. Press to finish the line,
-  press again for the next.
+TEXT BOX: 600x84 at (20, 264). 45 letters/s, a breath at , . ! ? and a
+  voice blip per two letters (pitch per person). Alarmed lines shake.
+  Press to finish the line, press again for the next.
+LIFE (nobody waits for the player): everyone breathes, bobs when walking
+  and has a shadow. NPCs look at you within 48 px, say "!" the first time
+  within 56 px, and talk to themselves (backbone.json "overheard") within
+  96 px, one voice at a time. Pigeons fly off within 36 px (72 running).
+  Sounds are placeholders from tools/sfx/build_sfx.py until M7.
 INVENTORY: one item, never used up. Purse counted in asses (int). Gain
   224 when target_scene ends, unless the target is Hermeros.
 
@@ -164,6 +174,9 @@ will hire anyone. That is how you get in. (Our Games are invented.)
 WHERE: the Subura, a poor, crowded district by the Forum. Our street,
 Onion Street, is invented. The Colosseum is 95 years old, in full use,
 and called "the amphitheatre".
+FORUM: Senate House, Saturn (the treasury), Basilicas Aemilia (money-
+changers) and Julia (courts, game boards on its steps), Castor, Vesta,
+the Deified Julius, Antoninus and Faustina, Rostra. All marble painted.
 
 STREET: brick flats 4-5 floors high, shops below, red band on cream
 plaster, dark stone paving, fountain, crossroads shrine, graffiti, painted

@@ -37,8 +37,11 @@ Main (Node)                       never unloaded; loads everything else
 During a cutaway, Main hides WorldHolder and sets its process_mode to
 DISABLED. Never use change_scene_to_file().
 
-Map (Node2D): Ground, Walls (TileMapLayer), Entities (Node2D, y-sorted),
-  Overhead (TileMapLayer), SpawnPoint (Marker2D)
+Map (Node2D, scenes/maps/city_map.gd): Ground, Walls (TileMapLayer),
+  Entities (Node2D, y-sorted), Overhead (TileMapLayer), SpawnPoint,
+  Spots (Marker2D), Exits (map_exit.tscn: target_map, target_spot).
+  Main.MAP_PATHS lists every map id. Maps are generated: edit the
+  painter in tools/onion_street/, never the .tscn.
 Player (CharacterBody2D, origin at the feet): Sprite, BodyShape (10x6),
   InteractRay (RayCast2D: areas only, layer 3, hit_from_inside),
   Camera (zoom 2)

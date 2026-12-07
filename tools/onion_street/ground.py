@@ -191,6 +191,12 @@ def paint_ground(c: Canvas, rng: random.Random) -> None:
 	slabs(c, SQ_X0, SWALK_Y0, SQ_X1, LANE_Y1, rng, 12, 20, 36)
 	for x in range(SQ_X0, SQ_X1):
 		c.set(x, SWALK_Y0, B0); c.set(x, SWALK_Y0 + 1, P2)
+	# Passage under the houses to the Argiletum, darker as it goes.
+	slabs(c, ARCH_X0, LANE_Y1, ARCH_X1, MAP_H, rng, 12, 14, 26)
+	for i in range(4):
+		c.shade_rect(ARCH_X0, LANE_Y1 + 8 + i * 14, ARCH_X1 - ARCH_X0, 14, 1, i < 2)
+	for y in range(LANE_Y1, MAP_H):
+		c.shade(ARCH_X0, y, 2); c.shade(ARCH_X0 + 1, y); c.shade(ARCH_X1 - 1, y)
 	for (x, w) in ((SQ_X0, 6), (SQ_X1 - 6, 6)):
 		polygonal_paving(c, x, SWALK_Y0 + 2, x + w, LANE_Y0, rng, 6)
 	# A ring of dark stones around the fountain.

@@ -29,7 +29,12 @@ The player is 23, from today, a man or woman (looks only). Romans say
 
 Street, west to east: Asellina's tavern, Crispus's stall, a square with
 the fountain and Scaurus's shrine, Hermeros's door. A back lane runs
-behind. The map is painted by tools/onion_street/build.py.
+behind. Doors lead into Asellina's tavern and Crispus's shop. An arch
+south of the square leads down the Argiletum (booksellers' street) to the
+Forum gate. The Forum is big and walkable all round: temples, Senate
+House, basilicas, Rostra, statues, four talkers (Gallus, Felix, Myrtale,
+Tertulla) and things to read. All maps are painted by
+tools/onion_street/build.py.
 
 The problem, every time: Crispus bought 200 gladiator lamps with two left
 feet. Rent is due: 60 sestertii. He has 4, and a fish.

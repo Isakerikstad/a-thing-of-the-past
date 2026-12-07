@@ -2,7 +2,8 @@
 extends Node
 ## Never unloaded. Runs the opening (title, station, cut_01, cut_02), then
 ## loads the Roman street and starts the quest. Maps and the player go into
-## WorldHolder. Keys 1-4 (outside cutaways) jump straight to Rome with that
+## WorldHolder. Doors and district edges fade to black and swap the map
+## (one map at a time, so big Rome stays light). Keys 1-4 (outside cutaways) jump straight to Rome with that
 ## item, for testing.
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
@@ -13,22 +14,34 @@ const CUTAWAYS: Dictionary = {
 	"cut_01": preload("res://scenes/cutaways/cut_01_stranger.tscn"),
 	"cut_02": preload("res://scenes/cutaways/cut_02_departure.tscn"),
 }
+## Every map of Rome you can walk into, by id. Loaded when you enter.
+const MAP_PATHS: Dictionary = {
+	"onion_street": "res://scenes/maps/roman_street.tscn",
+	"argiletum": "res://scenes/maps/argiletum.tscn",
+	"tavern": "res://scenes/maps/tavern.tscn",
+	"lamp_shop": "res://scenes/maps/lamp_shop.tscn",
+	"forum": "res://scenes/maps/forum.tscn",
+}
 const OPENING_PATH: String = "res://data/opening.json"
 const ARRIVAL_DELAY: float = 2.0
 const TRANSITION_SECONDS: float = 0.8
 const MAX_BLOCK_PX: float = 48.0
+const FADE_SECONDS: float = 0.3
 
 @onready var _world_holder: Node2D = $WorldHolder
 @onready var _cutaway_layer: CanvasLayer = $CutawayLayer
 @onready var _title_layer: CanvasLayer = $TitleLayer
 @onready var _pixelate: ColorRect = $TransitionLayer/PixelateRect
 @onready var _hud: Control = $HudLayer/Hud
+@onready var _place_card: Label = $HudLayer/PlaceCard
+@onready var _fade_rect: ColorRect = $TransitionLayer/FadeRect
 
 var _title: Control = null
 
 
 func _ready() -> void:
 	QuestLog.reset()
+	Events.map_exit_entered.connect(_on_map_exit_entered)
 	_title = TITLE_SCENE.instantiate()
 	_title_layer.add_child(_title)
 	_title.start_pressed.connect(_on_start_pressed)
@@ -63,6 +76,7 @@ func _jump_to_rome(item_id: String) -> void:
 			_title.queue_free()
 		_load_map(STREET_MAP)
 	await _transition(to_rome, GameState.Mode.EXPLORE)
+	_place_card.show_place(DataStore.get_place_name("onion_street"))
 	_start_quest()
 
 
@@ -74,7 +88,8 @@ func _start_quest() -> void:
 	Events.dialogue_requested.emit(QuestLog.arrival_lines())
 
 
-func _load_map(map_scene: PackedScene) -> void:
+## Puts the player at spot_name if the map has it, else at its SpawnPoint.
+func _load_map(map_scene: PackedScene, spot_name: String = "") -> void:
 	for old: Node in _world_holder.get_children():
 		old.queue_free()
 	var map: Node2D = map_scene.instantiate()
@@ -82,10 +97,30 @@ func _load_map(map_scene: PackedScene) -> void:
 	if map.has_signal("cutaway_requested"):
 		map.cutaway_requested.connect(_on_cutaway_requested)
 	var player: CharacterBody2D = PLAYER_SCENE.instantiate()
-	player.position = map.get_spawn_position()
+	var spot: Vector2 = map.get_spot(spot_name) if map.has_method("get_spot") else Vector2.ZERO
+	player.position = spot if spot != Vector2.ZERO else map.get_spawn_position()
 	map.get_entities().add_child(player)
 	_clamp_camera(player.get_node("Camera"), map.get_pixel_rect())
-	_hud.set_active(map_scene == STREET_MAP)
+	_hud.set_active(map_scene != STATION_MAP)
+
+
+## A door or district edge: fade to black, load the new map, fade back in.
+func _on_map_exit_entered(map_id: String, spot_name: String) -> void:
+	if GameState.mode != GameState.Mode.EXPLORE or not MAP_PATHS.has(map_id):
+		return
+	GameState.mode = GameState.Mode.TRANSITION
+	_fade_rect.show()
+	var tween: Tween = create_tween()
+	tween.tween_property(_fade_rect, "color:a", 1.0, FADE_SECONDS)
+	await tween.finished
+	_load_map(load(str(MAP_PATHS[map_id])) as PackedScene, spot_name)
+	await get_tree().process_frame
+	tween = create_tween()
+	tween.tween_property(_fade_rect, "color:a", 0.0, FADE_SECONDS)
+	await tween.finished
+	_fade_rect.hide()
+	GameState.mode = GameState.Mode.EXPLORE
+	_place_card.show_place(DataStore.get_place_name(map_id))
 
 
 func _clamp_camera(camera: Camera2D, rect: Rect2i) -> void:
@@ -112,6 +147,7 @@ func _play_opening() -> void:
 		_load_map(STREET_MAP)
 		_set_world_active(true)
 	await _transition(to_rome, GameState.Mode.EXPLORE)
+	_place_card.show_place(DataStore.get_place_name("onion_street"))
 	_start_quest()
 
 

@@ -90,7 +90,7 @@ npc_id = "graffiti_02"
 texture = ExtResource("16_graffiti")
 
 [node name="Graffiti04" parent="." instance=ExtResource("2_npc")]
-position = Vector2(448, 212)
+position = Vector2(428, 212)
 npc_id = "graffiti_04"
 texture = ExtResource("16_graffiti")
 

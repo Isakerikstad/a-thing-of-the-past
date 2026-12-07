@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/place_card.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/fonts/cinzel.ttf" id="2_cinzel"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_place"]
+font = ExtResource("2_cinzel")
+font_size = 20
+font_color = Color(0.9216, 0.7843, 0.451, 1)
+outline_size = 6
+outline_color = Color(0.1176, 0.0784, 0.098, 1)
+
+[node name="PlaceCard" type="Label"]
+texture_filter = 4
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 44.0
+offset_bottom = 74.0
+grow_horizontal = 2
+mouse_filter = 2
+label_settings = SubResource("LabelSettings_place")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_script")
