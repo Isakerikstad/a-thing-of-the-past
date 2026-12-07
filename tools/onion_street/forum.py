@@ -75,8 +75,8 @@ PLACEMENTS = [
 	("umbrella_pine", 1960, 1080), ("potted_bay", 344, NF + 14),
 	("potted_bay", 492, NF + 14), ("potted_bay", 1372, NF + 14),
 	("potted_bay", 1572, NF + 14),
-	# the rope across the Sacra Via, east end
-	("rope_posts", 2016, SACRA_Y1 + 6),
+	# a signpost where the Sacra Via and the lane leave the Forum
+	("notice_pillar", 1990, SACRA_Y1 + 20),
 	# small life
 	("pigeons", 700, 620), ("pigeons", 1220, 600), ("pigeons", 1850, 760),
 	("pigeons", 320, 1110), ("pigeons", 1000, 400), ("dog", 1720, 1110),
@@ -87,10 +87,18 @@ PLACEMENTS = [
 	("bench", 1300, 560), ("bench", 470, 640), ("crates", 1060, 1090),
 ]
 
-SPOTS = {"FromArgiletum": ((ROAD_X0 + ROAD_X1) // 2, 48)}
+SPOTS = {
+	"FromArgiletum": ((ROAD_X0 + ROAD_X1) // 2, 48),
+	"FromAmphitheatre": (MAP_W - 24, (SACRA_Y0 + SACRA_Y1) // 2),
+	"FromRiver": (MAP_W - 24, (LANE_Y0 + LANE_Y1) // 2),
+}
 SPAWN = SPOTS["FromArgiletum"]
-EXITS = [("ToArgiletum", (ROAD_X0, 0, ROAD_X1 - ROAD_X0, 12),
-	"argiletum", "FromForum", (0, -1))]
+EXITS = [
+	("ToArgiletum", (ROAD_X0, 0, ROAD_X1 - ROAD_X0, 12), "argiletum", "FromForum", (0, -1)),
+	# the Sacra Via goes on east to the amphitheatre; the lane goes down to the river
+	("ToAmphitheatre", (MAP_W - 12, SACRA_Y0, 12, SACRA_Y1 - SACRA_Y0), "amphitheatre", "FromForum", (1, 0)),
+	("ToRiver", (MAP_W - 12, LANE_Y0, 12, LANE_Y1 - LANE_Y0), "riverbank", "FromForum", (1, 0)),
+]
 # People: (node, "npc" or "walker", readable or npc id, texture, x, y)
 PEOPLE = [
 	("Gallus", "npc", "gallus", "gallus", 330, 506),
@@ -107,7 +115,7 @@ PEOPLE = [
 	("GameBoard", "npc", "forum_game_board", "readable_spot", 216, BJ_FEET[1] + 22),
 	("CaesarAltar", "npc", "forum_caesar_altar", "readable_spot", DJ_FEET[0], DJ_FEET[1] + 8),
 	("Vesta", "npc", "forum_vesta", "readable_spot", VESTA_FEET[0], VESTA_FEET[1] + 10),
-	("Rope", "npc", "forum_rope", "readable_spot", 2000, (SACRA_Y0 + SACRA_Y1) // 2),
+	("Signpost", "npc", "forum_signpost", "readable_spot", 1990, SACRA_Y1 + 26),
 	("Juturna", "npc", "forum_juturna", "readable_spot", 1392, 1012),
 	("Walker1", "walker", "", "extra_a", 620, 600),
 	("Walker2", "walker", "", "extra_b", 1120, 520),

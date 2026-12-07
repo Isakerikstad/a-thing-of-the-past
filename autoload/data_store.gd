@@ -6,6 +6,7 @@ extends Node
 
 const BACKBONE_PATH: String = "res://data/dialogue/backbone.json"
 const HOMES_PATH: String = "res://data/dialogue/homes.json"
+const STORIES_PATH: String = "res://data/dialogue/stories.json"
 const RELATIONSHIPS_PATH: String = "res://data/dialogue/relationships.json"
 const MAX_CHOICES: int = 3
 const MAX_CHOICE_LETTERS: int = 40
@@ -18,6 +19,7 @@ var _backbone: Dictionary = {}
 var _homes: Dictionary = {}
 var _relations: Dictionary = {}
 var _fun: Dictionary = {}
+var _stories: Dictionary = {}
 var _patches: Dictionary = {}
 var _talk_counts: Dictionary = {}
 var _heard: Dictionary = {}
@@ -37,6 +39,9 @@ func _ready() -> void:
 	_fun = read_json(FUN_PATH)
 	for problem: String in check_fun():
 		push_error("fun.json: " + problem)
+	_stories = read_json(STORIES_PATH)
+	for problem: String in check_stories():
+		push_error("stories.json: " + problem)
 
 
 ## Reads one JSON object. Returns {} (and reports it) if it is broken.
@@ -69,6 +74,25 @@ func check_homes() -> PackedStringArray:
 			problems.append("a step needs talk or enter, and lines")
 		elif not _homes.get("quests", {}).has(str(step.get("quest", ""))):
 			problems.append("unknown quest " + str(step.get("quest", "")))
+	return problems
+
+
+## Every story has a title and steps; a step talks or enters, and has lines.
+## A beating names a map to wake up in.
+func check_stories() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	_check_lines_in(_stories, "stories", problems)
+	for story_id: Variant in get_stories().keys():
+		var steps: Variant = get_story(str(story_id)).get("steps", [])
+		if not steps is Array or steps.is_empty():
+			problems.append("%s: no steps" % story_id)
+			continue
+		for step: Variant in steps:
+			var ok: bool = step is Dictionary and (step.has("talk") or step.has("enter"))
+			if not ok or not step.get("lines") is Array or step["lines"].is_empty():
+				problems.append("%s: a step needs talk or enter, and lines" % story_id)
+			elif step.get("beaten") is Dictionary and not _section("places").has(str(step["beaten"].get("map", ""))):
+				problems.append("%s: beaten in an unknown map" % story_id)
 	return problems
 
 
@@ -295,6 +319,23 @@ func get_locked_lines(map_id: String) -> Array:
 	var locked: Variant = _homes.get("locked", {})
 	var lines: Variant = locked.get(map_id, []) if locked is Dictionary else []
 	return lines if lines is Array and not lines.is_empty() else [_narrator("Locked.")]
+
+
+## All side stories, by id (see scripts/story_quests.gd).
+func get_stories() -> Dictionary:
+	var stories: Variant = _stories.get("stories", {})
+	return stories if stories is Dictionary else {}
+
+
+func get_story(story_id: String) -> Dictionary:
+	var story: Variant = get_stories().get(story_id, {})
+	return story if story is Dictionary else {}
+
+
+## Loose story texts, e.g. "bruises": one line per beating so far.
+func get_story_text(key: String) -> Array:
+	var text: Variant = _stories.get(key, [])
+	return text if text is Array else [str(text)]
 
 
 ## The name of a map, for the card shown when you arrive. "" if none.

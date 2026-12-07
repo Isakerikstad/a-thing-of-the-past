@@ -10,6 +10,7 @@ Writes:
   scenes/maps/forum.tscn                      (the Forum, forum.py)
   assets/sprites/npc/<forum people>.png       (forum_people.py)
   scenes/maps/garret, via_nomentana, villa    (the home quests, homes.py)
+  scenes/maps/amphitheatre, baths, ludus, riverbank (side stories, southeast.py)
   tools/onion_street/preview*.png             (pictures of the whole maps)
 Needs Python 3 and Pillow. Everything is seeded, so a rerun gives the same map.
 """
@@ -31,6 +32,7 @@ import interiors
 import forum
 import forum_people
 import homes
+import southeast
 
 SCRIPT_UID = "uid://dn4winmvo7dvn"
 
@@ -79,6 +81,7 @@ def main() -> None:
 	forum_people.build()
 	forum.build()
 	homes.build()
+	southeast.build()
 	print("done")
 
 

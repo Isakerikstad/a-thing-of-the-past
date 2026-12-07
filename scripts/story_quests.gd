@@ -1,0 +1,171 @@
+# res://scripts/story_quests.gd
+class_name StoryQuests
+extends RefCounted
+## Side stories you stumble into all over Rome (data/dialogue/stories.json).
+## Each story is a list of steps, played in order, and several can run at
+## once. A step is "talk to someone" or "walk into a place". Its lines play,
+## then its rewards apply and the next step starts. The first step starts the
+## story; until then it shows nothing on the HUD. A step's "objective" is
+## what the HUD says once that step is done: where to go next.
+##
+## A step may end in a beating: "beaten": {"map", "spot", "cost", "lines"}.
+## The screen shakes, everything goes black, and you wake up at that spot.
+
+signal changed
+
+const BEATING_SHAKES: Array[float] = [6.0, 9.0, 12.0]
+const BEATING_GAP: float = 0.18
+const MAX_SHOWN: int = 2
+
+## Story id -> index of its current step.
+var progress: Dictionary = {}
+var beatings: int = 0
+## Story ids in the order you started them.
+var _started: Array[String] = []
+var _pending: String = ""
+var _wake_lines: Array = []
+var _owner: Node
+
+
+func _init(owner: Node) -> void:
+	_owner = owner
+
+
+func reset() -> void:
+	progress.clear()
+	_started.clear()
+	beatings = 0
+	_pending = ""
+	_wake_lines = []
+
+
+func is_done(story_id: String) -> bool:
+	return step_index(story_id) >= _steps(story_id).size()
+
+
+func step_index(story_id: String) -> int:
+	return int(progress.get(story_id, 0))
+
+
+## Lines if talking to this person is a current step, else [].
+func lines_for(npc_id: String) -> Array:
+	return _lines_if("talk", npc_id)
+
+
+## Lines if walking into this place is a current step, else [].
+func lines_on_enter(map_id: String) -> Array:
+	if not _wake_lines.is_empty():
+		var wake: Array = _wake_lines
+		_wake_lines = []
+		return wake
+	return _lines_if("enter", map_id)
+
+
+func _lines_if(kind: String, id: String) -> Array:
+	for story_id: Variant in DataStore.get_stories().keys():
+		var now: Dictionary = _current(str(story_id))
+		if now.is_empty() or str(now.get(kind, "")) != id or not _is_open(str(story_id), now):
+			continue
+		_pending = str(story_id)
+		var lines: Variant = now.get("lines", [])
+		return lines if lines is Array else []
+	return []
+
+
+## A story's first step waits for its "needs" flag; any step may have one too.
+func _is_open(story_id: String, step: Dictionary) -> bool:
+	for gate: Variant in [DataStore.get_story(story_id).get("needs", ""), step.get("needs", "")]:
+		if not str(gate).is_empty() and not GameState.flags.has(str(gate)):
+			return false
+	return true
+
+
+## The text box closed. If it showed a current step, that step is done.
+func on_dialogue_finished() -> void:
+	var story_id: String = _pending
+	_pending = ""
+	if story_id.is_empty() or is_done(story_id):
+		return
+	var done: Dictionary = _current(story_id)
+	progress[story_id] = step_index(story_id) + 1
+	if not story_id in _started:
+		_started.append(story_id)
+	_reward(done)
+	if is_done(story_id):
+		GameState.flags["story_%s_done" % story_id] = true
+	changed.emit()
+	if done.get("beaten") is Dictionary:
+		_beat_up(done["beaten"])
+
+
+func _reward(done: Dictionary) -> void:
+	var sets: String = str(done.get("sets", ""))
+	if not sets.is_empty():
+		GameState.flags[sets] = true
+	QuestLog.purse_asses += int(done.get("asses", 0))
+	var trust: Variant = done.get("trust", {})
+	if trust is Dictionary:
+		for npc_id: Variant in trust.keys():
+			GameState.change_trust(str(npc_id), int(trust[npc_id]))
+
+
+## Three hits, a thud, black, and you wake up somewhere else, poorer.
+func _beat_up(beaten: Dictionary) -> void:
+	beatings += 1
+	var cost: int = mini(int(beaten.get("cost", 0)), QuestLog.purse_asses)
+	QuestLog.purse_asses -= cost
+	_wake_lines = []
+	var lines: Variant = beaten.get("lines", [])
+	if lines is Array:
+		_wake_lines = lines.duplicate()
+	_wake_lines.append(_bruise_line(cost))
+	for strength: float in BEATING_SHAKES:
+		Events.shake_requested.emit(strength)
+		await _owner.get_tree().create_timer(BEATING_GAP).timeout
+	while GameState.mode != GameState.Mode.EXPLORE:
+		await _owner.get_tree().process_frame
+	Events.map_exit_entered.emit(str(beaten.get("map", "")), str(beaten.get("spot", "")))
+
+
+## A narrator line that counts your beatings, from stories.json "bruises".
+func _bruise_line(cost: int) -> Dictionary:
+	var texts: Array = DataStore.get_story_text("bruises")
+	var text: String = str(texts[mini(beatings, texts.size()) - 1]) if not texts.is_empty() else ""
+	if cost > 0:
+		text += " " + DataStore.get_story_text("robbed_one")[0] % cost
+	return {"speaker": "narrator", "mood": "neutral", "text": text.strip_edges()}
+
+
+## HUD lines: what to do now in the stories under way. Only the newest
+## MAX_SHOWN fit; the rest are counted ("+2 more stories").
+func objectives() -> PackedStringArray:
+	var parts: PackedStringArray = []
+	for story_id: Variant in _started:
+		if not is_done(str(story_id)):
+			var just_done: Dictionary = _steps(str(story_id))[step_index(str(story_id)) - 1]
+			parts.append("- " + str(just_done.get("objective", "")))
+	var hidden: int = parts.size() - MAX_SHOWN
+	if hidden > 0:
+		parts = parts.slice(parts.size() - MAX_SHOWN)
+		parts.append(DataStore.get_story_text("more")[0] % hidden)
+	return parts
+
+
+## How many stories are finished, of how many.
+func count_done() -> Vector2i:
+	var done: int = 0
+	for story_id: Variant in DataStore.get_stories().keys():
+		if is_done(str(story_id)):
+			done += 1
+	return Vector2i(done, DataStore.get_stories().size())
+
+
+func _steps(story_id: String) -> Array:
+	var steps: Variant = DataStore.get_story(story_id).get("steps", [])
+	return steps if steps is Array else []
+
+
+func _current(story_id: String) -> Dictionary:
+	var steps: Array = _steps(story_id)
+	var index: int = step_index(story_id)
+	return steps[index] if index < steps.size() and steps[index] is Dictionary else {}

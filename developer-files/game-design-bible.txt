@@ -165,7 +165,7 @@ FUN (text in data/dialogue/fun.json; code in scenes/minigames, pots, thief)
   Pots      Onion Street and the Argiletum (Main.POT_MAPS): every 14-26 s
             someone shouts, a shadow grows 1.4 s, a pot lands where you
             are heading. Hit: shake, you smell for 25 s (barks change).
-  Thieves   Argiletum and Forum (THIEF_MAPS), 60% of visits, purse 12+:
+  Thieves   Argiletum, Forum, amphitheatre, quay (THIEF_MAPS), 60% of visits, purse 12+:
             steals half (max 40) and runs at 118 px/s. Catch him within
             11 s (run) for it back plus 6.
   Tali      Tertulla, from the 2nd talk. 4 bones of 1/3/4/6. Venus (all
@@ -175,6 +175,19 @@ FUN (text in data/dialogue/fun.json; code in scenes/minigames, pots, thief)
   Journal   J or Tab: doing now, people and trust, walls read, places,
             people met, feats, rank (5 ranks by finds).
   A choice with "game": "tali" or "clap" opens that game after the talk.
+SIDE STORIES (data/dialogue/stories.json, scripts/story_quests.gd)
+  Several run at once. Each is a list of steps (talk or enter), started by
+  its first step. A step's "objective" shows on the HUD once it is done
+  (two stories at most, then "+N more"). Rewards: asses, sets, trust.
+  A side story goes before favours and chat, but never takes Crispus or
+  the rent target while the rent quest needs them. Finishing sets
+  story_<id>_done.
+  BEATEN: "beaten": {map, spot, cost, lines}. Three shakes, fade, you
+  wake at that spot, lose up to cost asses, and a narrator line counts
+  your beatings ("bruises"). The damsel stories (Lucilla, Vibia,
+  Amazonia) each end with you hurt and the lady fine.
+  Places: Forum east edge -> amphitheatre square (Baths of Titus door,
+  gladiator school to the east); Forum lane east -> the Tiber quay.
 
 CUTAWAYS START WHEN
   cut_01 talk to Stranger. cut_02 after cut_01. cut_03 2 s after reaching

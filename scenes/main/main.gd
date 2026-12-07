@@ -27,6 +27,10 @@ const MAP_PATHS: Dictionary = {
 	"garret": "res://scenes/maps/garret.tscn",
 	"via_nomentana": "res://scenes/maps/via_nomentana.tscn",
 	"villa": "res://scenes/maps/villa.tscn",
+	"amphitheatre": "res://scenes/maps/amphitheatre.tscn",
+	"baths": "res://scenes/maps/baths.tscn",
+	"ludus": "res://scenes/maps/ludus.tscn",
+	"riverbank": "res://scenes/maps/riverbank.tscn",
 }
 ## Mini-games a dialogue choice can start ("game" in the choice).
 const MINIGAMES: Dictionary = {
@@ -36,7 +40,7 @@ const MINIGAMES: Dictionary = {
 const JOURNAL_SCENE: PackedScene = preload("res://scenes/minigames/journal.tscn")
 ## Maps with windows above (chamber pots) and crowds (pickpockets).
 const POT_MAPS: Array[String] = ["onion_street", "argiletum"]
-const THIEF_MAPS: Array[String] = ["argiletum", "forum"]
+const THIEF_MAPS: Array[String] = ["argiletum", "forum", "amphitheatre", "riverbank"]
 ## Testing keys: skip the rent quest and start a home quest.
 const HOME_QUEST_KEYS: Dictionary = {KEY_9: "house", KEY_0: "villa"}
 const OPENING_PATH: String = "res://data/opening.json"

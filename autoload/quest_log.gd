@@ -27,6 +27,8 @@ var state: State = State.NOT_STARTED
 var purse_asses: int = 0
 var _pending: String = ""
 var _home: HomeQuest = HomeQuest.new()
+## Side stories all over Rome (scripts/story_quests.gd).
+var stories: StoryQuests = StoryQuests.new(self)
 var _pending_favour: String = ""
 var _pending_asses: int = 0
 var _pending_game: String = ""
@@ -36,6 +38,7 @@ func _ready() -> void:
 	Events.dialogue_finished.connect(_on_dialogue_finished)
 	Events.map_entered.connect(_on_map_entered)
 	_home.changed.connect(func() -> void: changed.emit(state))
+	stories.changed.connect(func() -> void: changed.emit(state))
 	Events.choice_made.connect(_on_choice_made)
 
 
@@ -44,6 +47,7 @@ func reset() -> void:
 	purse_asses = 0
 	_pending = ""
 	_home.reset()
+	stories.reset()
 	_pending_favour = ""
 	_pending_asses = 0
 	_pending_game = ""
@@ -70,6 +74,11 @@ func lines_for(npc_id: String) -> Array:
 		var home_lines: Array = _home.lines_for(npc_id)
 		if not home_lines.is_empty():
 			return home_lines
+	# A side story goes first, unless the rent quest needs this person now.
+	if npc_id != "crispus" and not (npc_id == target_npc_id() and state == State.GO):
+		var story: Array = stories.lines_for(npc_id)
+		if not story.is_empty():
+			return story
 	var rent: Array = _rent_quest_lines(npc_id)
 	if not rent.is_empty():
 		return rent
@@ -213,6 +222,7 @@ func _on_choice_made(choice: Dictionary) -> void:
 
 func _on_dialogue_finished() -> void:
 	_home.on_dialogue_finished()
+	stories.on_dialogue_finished()
 	_finish_favour_talk()
 	if not _pending_game.is_empty():
 		Events.minigame_requested.emit.call_deferred(_pending_game)
@@ -256,6 +266,7 @@ func objective() -> String:
 			var home: String = _home.objective()
 			if not home.is_empty():
 				parts.append(home)
+	parts.append_array(stories.objectives())
 	for giver: Variant in DataStore.get_favour_givers():
 		var step: String = favour_step(str(giver))
 		if step == "go" or step == "back":
@@ -266,9 +277,9 @@ func objective() -> String:
 ## Walking into your garret (and other places) can be a home quest step.
 func _on_map_entered(map_id: String) -> void:
 	JournalBook.note("places", map_id)
-	if state != State.COMPLETE:
-		return
-	var lines: Array = _home.lines_on_enter(map_id)
+	var lines: Array = stories.lines_on_enter(map_id)
+	if lines.is_empty() and state == State.COMPLETE:
+		lines = _home.lines_on_enter(map_id)
 	if not lines.is_empty():
 		Events.dialogue_requested.emit(lines)
 
