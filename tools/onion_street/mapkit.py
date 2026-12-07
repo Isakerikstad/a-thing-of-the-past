@@ -11,7 +11,8 @@ A map is a dict (a "spec") with:
   spots       {"Name": (x, y)}   feet positions for people and arrivals
   spawn       (x, y)
   exits       [(node name, (x, y, w, h), target map id, target spot, (dx, dy))]
-              the player must be walking that way to go through
+              the player must be walking that way to go through. An optional
+              sixth entry is a story flag: the door stays locked without it
   people      [(node name, "npc" or "walker", npc id, texture name, x, y)]
   preview     path for a picture of the whole map
 """
@@ -235,11 +236,12 @@ def _marker_nodes(spec: dict, ids: dict) -> list:
 			f"position = Vector2({x}, {y})", ""]
 	if spec.get("exits"):
 		n += ["[node name=\"Exits\" type=\"Node2D\" parent=\".\"]", ""]
-		for node, (x, y, w, h), target, target_spot, (dx, dy) in spec["exits"]:
+		for node, (x, y, w, h), target, target_spot, (dx, dy), *flag in spec["exits"]:
 			n += [f"[node name=\"{node}\" parent=\"Exits\" instance=ExtResource(\"{ids['exit']}\")]",
 				f"position = Vector2({x + w / 2}, {y + h / 2})",
 				f"size = Vector2({w}, {h})", f"direction = Vector2({dx}, {dy})",
-				f"target_map = \"{target}\"", f"target_spot = \"{target_spot}\"", ""]
+				f"target_map = \"{target}\"", f"target_spot = \"{target_spot}\""]
+			n += [f"needs_flag = \"{flag[0]}\"", ""] if flag else [""]
 	return n
 
 

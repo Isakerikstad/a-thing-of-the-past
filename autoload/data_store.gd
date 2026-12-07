@@ -8,12 +8,14 @@ const BACKBONE_PATH: String = "res://data/dialogue/backbone.json"
 const RELATIONSHIPS_PATH: String = "res://data/dialogue/relationships.json"
 const MAX_CHOICES: int = 3
 const MAX_CHOICE_LETTERS: int = 40
+const HOMES_PATH: String = "res://data/dialogue/homes.json"
 const ITEMS_DIR: String = "res://data/items/"
 const FALLBACK_ITEM_ID: String = "pocket_knife"
 const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
 
 var _backbone: Dictionary = {}
 var _relations: Dictionary = {}
+var _homes: Dictionary = {}
 var _patches: Dictionary = {}
 var _talk_counts: Dictionary = {}
 var _heard: Dictionary = {}
@@ -27,6 +29,9 @@ func _ready() -> void:
 	_relations = read_json(RELATIONSHIPS_PATH)
 	for problem: String in check_relationships():
 		push_error("relationships.json: " + problem)
+	_homes = read_json(HOMES_PATH)
+	for problem: String in check_homes():
+		push_error("homes.json: " + problem)
 
 
 ## Reads one JSON object. Returns {} (and reports it) if it is broken.
@@ -63,6 +68,19 @@ func check_relationships() -> PackedStringArray:
 			problems.append("favour %s: unknown helper" % giver)
 		if not ("\"favour_%s_go\"" % giver) in JSON.stringify(favour.get("offer", [])):
 			problems.append("favour %s: no choice sets favour_%s_go" % [giver, giver])
+	return problems
+
+
+## Every home quest step talks to someone or enters a place, and has lines.
+func check_homes() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	_check_lines_in(_homes, "homes", problems)
+	for step: Variant in get_home_steps():
+		var ok: bool = step is Dictionary and (step.has("talk") or step.has("enter"))
+		if not ok or not step.get("lines") is Array or step["lines"].is_empty():
+			problems.append("a step needs talk or enter, and lines")
+		elif not _homes.get("quests", {}).has(str(step.get("quest", ""))):
+			problems.append("unknown quest " + str(step.get("quest", "")))
 	return problems
 
 
@@ -207,6 +225,29 @@ func get_ui_text(key: String) -> String:
 	return str(_section("ui").get(key, ""))
 
 
+## The home quest steps, in order (see scripts/home_quest.gd).
+func get_home_steps() -> Array:
+	var steps: Variant = _homes.get("steps", [])
+	return steps if steps is Array else []
+
+
+func get_home_title(quest: String) -> String:
+	var titles: Variant = _homes.get("quests", {})
+	return str(titles.get(quest, "")) if titles is Dictionary else ""
+
+
+## What a locked door says, by the map behind it.
+func get_locked_lines(map_id: String) -> Array:
+	var locked: Variant = _homes.get("locked", {})
+	var lines: Variant = locked.get(map_id, []) if locked is Dictionary else []
+	return lines if lines is Array and not lines.is_empty() else [_narrator("Locked.")]
+
+
+## The name of a map, for the card shown when you arrive. "" if none.
+func get_place_name(map_id: String) -> String:
+	return str(_section("places").get(map_id, ""))
+
+
 ## True for walls you can read (graffiti), which are not people.
 func is_readable(npc_id: String) -> bool:
 	return _section("readables").has(npc_id)
@@ -216,11 +257,6 @@ func is_readable(npc_id: String) -> bool:
 func get_overheard(npc_id: String) -> String:
 	var lines: Variant = _section("overheard").get(npc_id, [])
 	return str(lines.pick_random()) if lines is Array and not lines.is_empty() else ""
-
-
-## The name of a map, for the card shown when you arrive. "" if none.
-func get_place_name(map_id: String) -> String:
-	return str(_section("places").get(map_id, ""))
 
 
 func get_speaker_name(speaker: String) -> String:

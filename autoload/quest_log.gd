@@ -1,7 +1,8 @@
 # res://autoload/quest_log.gd
 extends Node
 ## The rent_day quest, plus favours: small quests people ask of you that
-## change how much they trust you. reset() at the title.
+## change how much they trust you. reset() at the title. Once rent is
+## paid, the home quests (scripts/home_quest.gd) take over too.
 ##
 ## A favour (relationships.json "favours") is tracked with flags:
 ##   favour_<giver>_go    you said yes (set by a choice in "offer")
@@ -27,11 +28,14 @@ var purse_asses: int = 0
 var _pending: String = ""
 var _pending_favour: String = ""
 var _pending_asses: int = 0
+var _home: HomeQuest = HomeQuest.new()
 
 
 func _ready() -> void:
 	Events.dialogue_finished.connect(_on_dialogue_finished)
 	Events.choice_made.connect(_on_choice_made)
+	Events.map_entered.connect(_on_map_entered)
+	_home.changed.connect(func() -> void: changed.emit(state))
 
 
 func reset() -> void:
@@ -40,6 +44,7 @@ func reset() -> void:
 	_pending = ""
 	_pending_favour = ""
 	_pending_asses = 0
+	_home.reset()
 	GameState.flags.clear()
 	GameState.trust.clear()
 	DataStore.reset_talks()
@@ -57,6 +62,10 @@ func advance() -> void:
 ## shoulder (trust 0), then their own chat.
 func lines_for(npc_id: String) -> Array:
 	GameState.talking_to = "" if DataStore.is_readable(npc_id) else npc_id
+	if state == State.COMPLETE:
+		var home_lines: Array = _home.lines_for(npc_id)
+		if not home_lines.is_empty():
+			return home_lines
 	var rent: Array = _rent_quest_lines(npc_id)
 	if not rent.is_empty():
 		return rent
@@ -186,6 +195,7 @@ func _on_choice_made(choice: Dictionary) -> void:
 
 func _on_dialogue_finished() -> void:
 	_finish_favour_talk()
+	_home.on_dialogue_finished()
 	var step: String = _pending
 	_pending = ""
 	match step:
@@ -221,11 +231,32 @@ func objective() -> String:
 			parts.append("%s\n%s" % [quest.get("title", ""), quest.get("objective_go", "")])
 		State.RETURN:
 			parts.append("%s\n%s" % [quest.get("title", ""), quest.get("objective_return", "")])
+		State.COMPLETE:
+			var home: String = _home.objective()
+			if not home.is_empty():
+				parts.append(home)
 	for giver: Variant in DataStore.get_favour_givers():
 		var step: String = favour_step(str(giver))
 		if step == "go" or step == "back":
 			parts.append("- " + str(DataStore.get_favour(str(giver)).get("objective_" + ("go" if step == "go" else "return"), "")))
 	return "\n".join(parts)
+
+
+## Walking into your garret (and other places) can be a home quest step.
+func _on_map_entered(map_id: String) -> void:
+	if state != State.COMPLETE:
+		return
+	var lines: Array = _home.lines_on_enter(map_id)
+	if not lines.is_empty():
+		Events.dialogue_requested.emit(lines)
+
+
+## Testing: the rent quest is done (with its pay), and the home quests
+## start at the first step of "house" or "villa".
+func skip_to_home_quest(quest: String) -> void:
+	state = State.COMPLETE
+	purse_asses = REWARD_ASSES
+	_home.skip_to(quest)
 
 
 ## Adds the finished item to user://save.json.

@@ -499,32 +499,6 @@ texture = ExtResource("6_crates")
 centered = false
 offset = Vector2(-10, -22)
 
-[node name="Sacks4" type="StaticBody2D" parent="Entities"]
-position = Vector2(1589, 270)
-collision_mask = 0
-
-[node name="Body" type="CollisionShape2D" parent="Entities/Sacks4"]
-position = Vector2(0, -2.0)
-shape = SubResource("Shape_20x6")
-
-[node name="Sprite" type="Sprite2D" parent="Entities/Sacks4"]
-texture = ExtResource("17_sacks")
-centered = false
-offset = Vector2(-11, -12)
-
-[node name="AmphoraStack5" type="StaticBody2D" parent="Entities"]
-position = Vector2(1585, 302)
-collision_mask = 0
-
-[node name="Body" type="CollisionShape2D" parent="Entities/AmphoraStack5"]
-position = Vector2(0, -2.0)
-shape = SubResource("Shape_26x6")
-
-[node name="Sprite" type="Sprite2D" parent="Entities/AmphoraStack5"]
-texture = ExtResource("3_amphora_stack")
-centered = false
-offset = Vector2(-15, -20)
-
 [node name="Crates6" type="StaticBody2D" parent="Entities"]
 position = Vector2(1590, 344)
 collision_mask = 0
@@ -538,15 +512,15 @@ texture = ExtResource("6_crates")
 centered = false
 offset = Vector2(-10, -22)
 
-[node name="Sacks5" type="StaticBody2D" parent="Entities"]
+[node name="Sacks4" type="StaticBody2D" parent="Entities"]
 position = Vector2(1589, 366)
 collision_mask = 0
 
-[node name="Body" type="CollisionShape2D" parent="Entities/Sacks5"]
+[node name="Body" type="CollisionShape2D" parent="Entities/Sacks4"]
 position = Vector2(0, -2.0)
 shape = SubResource("Shape_20x6")
 
-[node name="Sprite" type="Sprite2D" parent="Entities/Sacks5"]
+[node name="Sprite" type="Sprite2D" parent="Entities/Sacks4"]
 texture = ExtResource("17_sacks")
 centered = false
 offset = Vector2(-11, -12)
@@ -564,15 +538,15 @@ texture = ExtResource("6_crates")
 centered = false
 offset = Vector2(-10, -22)
 
-[node name="AmphoraStack6" type="StaticBody2D" parent="Entities"]
+[node name="AmphoraStack5" type="StaticBody2D" parent="Entities"]
 position = Vector2(14, 664)
 collision_mask = 0
 
-[node name="Body" type="CollisionShape2D" parent="Entities/AmphoraStack6"]
+[node name="Body" type="CollisionShape2D" parent="Entities/AmphoraStack5"]
 position = Vector2(0, -2.0)
 shape = SubResource("Shape_26x6")
 
-[node name="Sprite" type="Sprite2D" parent="Entities/AmphoraStack6"]
+[node name="Sprite" type="Sprite2D" parent="Entities/AmphoraStack5"]
 texture = ExtResource("3_amphora_stack")
 centered = false
 offset = Vector2(-15, -20)
@@ -603,15 +577,15 @@ texture = ExtResource("6_crates")
 centered = false
 offset = Vector2(-10, -22)
 
-[node name="Sacks6" type="StaticBody2D" parent="Entities"]
+[node name="Sacks5" type="StaticBody2D" parent="Entities"]
 position = Vector2(1589, 664)
 collision_mask = 0
 
-[node name="Body" type="CollisionShape2D" parent="Entities/Sacks6"]
+[node name="Body" type="CollisionShape2D" parent="Entities/Sacks5"]
 position = Vector2(0, -2.0)
 shape = SubResource("Shape_20x6")
 
-[node name="Sprite" type="Sprite2D" parent="Entities/Sacks6"]
+[node name="Sprite" type="Sprite2D" parent="Entities/Sacks5"]
 texture = ExtResource("17_sacks")
 centered = false
 offset = Vector2(-11, -12)
@@ -700,15 +674,15 @@ texture = ExtResource("5_cat")
 centered = false
 offset = Vector2(-6, -8)
 
-[node name="AmphoraStack7" type="StaticBody2D" parent="Entities"]
+[node name="AmphoraStack6" type="StaticBody2D" parent="Entities"]
 position = Vector2(1280, 616)
 collision_mask = 0
 
-[node name="Body" type="CollisionShape2D" parent="Entities/AmphoraStack7"]
+[node name="Body" type="CollisionShape2D" parent="Entities/AmphoraStack6"]
 position = Vector2(0, -2.0)
 shape = SubResource("Shape_26x6")
 
-[node name="Sprite" type="Sprite2D" parent="Entities/AmphoraStack7"]
+[node name="Sprite" type="Sprite2D" parent="Entities/AmphoraStack6"]
 texture = ExtResource("3_amphora_stack")
 centered = false
 offset = Vector2(-15, -20)
@@ -719,15 +693,15 @@ texture = ExtResource("8_dog")
 centered = false
 offset = Vector2(-10, -9)
 
-[node name="Sacks7" type="StaticBody2D" parent="Entities"]
+[node name="Sacks6" type="StaticBody2D" parent="Entities"]
 position = Vector2(96, 616)
 collision_mask = 0
 
-[node name="Body" type="CollisionShape2D" parent="Entities/Sacks7"]
+[node name="Body" type="CollisionShape2D" parent="Entities/Sacks6"]
 position = Vector2(0, -2.0)
 shape = SubResource("Shape_20x6")
 
-[node name="Sprite" type="Sprite2D" parent="Entities/Sacks7"]
+[node name="Sprite" type="Sprite2D" parent="Entities/Sacks6"]
 texture = ExtResource("17_sacks")
 centered = false
 offset = Vector2(-11, -12)
@@ -789,6 +763,12 @@ position = Vector2(458, 226)
 [node name="FromArgiletum" type="Marker2D" parent="Spots"]
 position = Vector2(848, 728)
 
+[node name="FromGarret" type="Marker2D" parent="Spots"]
+position = Vector2(296, 226)
+
+[node name="FromNomentana" type="Marker2D" parent="Spots"]
+position = Vector2(1568, 288)
+
 [node name="Exits" type="Node2D" parent="."]
 
 [node name="ToTavern" parent="Exits" instance=ExtResource("21_exit")]
@@ -811,6 +791,21 @@ size = Vector2(96, 16)
 direction = Vector2(0, 1)
 target_map = "argiletum"
 target_spot = "FromOnionStreet"
+
+[node name="ToGarret" parent="Exits" instance=ExtResource("21_exit")]
+position = Vector2(296.0, 208.0)
+size = Vector2(24, 8)
+direction = Vector2(0, -1)
+target_map = "garret"
+target_spot = "FromStreet"
+needs_flag = "house_key"
+
+[node name="ToNomentana" parent="Exits" instance=ExtResource("21_exit")]
+position = Vector2(1593.0, 288.0)
+size = Vector2(14, 96)
+direction = Vector2(1, 0)
+target_map = "via_nomentana"
+target_spot = "FromCity"
 
 [node name="Bounds" type="StaticBody2D" parent="."]
 collision_mask = 0

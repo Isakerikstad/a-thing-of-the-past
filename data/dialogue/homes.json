@@ -1,0 +1,356 @@
+{
+	"quests": {
+		"house": "A Roof Near the Gods",
+		"villa": "A Vineyard and a Drunk"
+	},
+	"steps": [
+		{
+			"quest": "house",
+			"talk": "crispus",
+			"objective": "Ask Crispus where you can sleep tonight.",
+			"lines": [
+				{
+					"speaker": "crispus",
+					"mood": "neutral",
+					"text": "You can't keep sleeping in the shop. The lamps watch you."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "They're lamps."
+				},
+				{
+					"speaker": "crispus",
+					"mood": "neutral",
+					"text": "Gladiator lamps. They're trained to watch."
+				},
+				{
+					"speaker": "crispus",
+					"mood": "neutral",
+					"text": "Tomorrow's the Kalends of July. Every lease in Rome starts tomorrow. Half the city is carrying its bed down the street."
+				},
+				{
+					"speaker": "crispus",
+					"mood": "neutral",
+					"text": "Hermeros has a garret free, up the stairs next to my shop. Fifth floor. Close to the gods, and to the fires."
+				}
+			]
+		},
+		{
+			"quest": "house",
+			"talk": "hermeros",
+			"objective": "Ask Hermeros about the garret.",
+			"lines": [
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "The garret. Lovely room. Very high. You see the fires before they reach you."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "How much?"
+				},
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "Six months up front. Or someone respectable to vouch for you."
+				},
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "Whose are you?"
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "Nobody's."
+				},
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "Then find a somebody. Not Crispus. Crispus vouching for you is a fish vouching for a fish."
+				},
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "Asellina has a business. Several. One of them is legal."
+				}
+			]
+		},
+		{
+			"quest": "house",
+			"talk": "asellina",
+			"objective": "Get Asellina to vouch for you.",
+			"lines": [
+				{
+					"speaker": "asellina",
+					"mood": "neutral",
+					"text": "Vouch for you? I've known you two days."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "That's longer than anyone else here."
+				},
+				{
+					"speaker": "asellina",
+					"mood": "neutral",
+					"text": "True. Fine. If you run off, I get your bed."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "It's straw."
+				},
+				{
+					"speaker": "asellina",
+					"mood": "amused",
+					"text": "Then I get that strange thing you carry about."
+				},
+				{
+					"speaker": "asellina",
+					"mood": "neutral",
+					"text": "Tell Hermeros I said so. And tell him the rings make him look like a curtain rail."
+				}
+			]
+		},
+		{
+			"quest": "house",
+			"talk": "hermeros",
+			"objective": "Tell Hermeros that Asellina vouches for you.",
+			"sets": "house_key",
+			"lines": [
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "Asellina vouches for me. She also says you look like a curtain rail."
+				},
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "She says that to everyone. It's how I know she's honest."
+				},
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "Here. The key. Iron. Lose it and the lock costs more than you do."
+				},
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "Rent on the Kalends. Late is a kind of owing."
+				},
+				{
+					"speaker": "narrator",
+					"mood": "neutral",
+					"text": "You have a key. In Rome that makes you somebody. A small, upstairs somebody."
+				}
+			]
+		},
+		{
+			"quest": "house",
+			"enter": "garret",
+			"objective": "Climb the stairs next to Crispus's shop to your garret.",
+			"lines": [
+				{
+					"speaker": "narrator",
+					"mood": "neutral",
+					"text": "Ninety-one steps. Then a room the size of a big cupboard, right under the roof tiles."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "Mine."
+				},
+				{
+					"speaker": "narrator",
+					"mood": "neutral",
+					"text": "Below, someone is frying fish. Above, a pigeon is walking about on your ceiling."
+				}
+			]
+		},
+		{
+			"quest": "villa",
+			"talk": "hermeros",
+			"objective": "Hermeros wants a word. He's smiling, which is bad.",
+			"sets": "villa_letter",
+			"lines": [
+				{
+					"speaker": "hermeros",
+					"mood": "amused",
+					"text": "My tenant! Settled in? Good. You look like someone who's good with drunks."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "I've met Fannius."
+				},
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "I own a vineyard on the Via Nomentana. Out past the east end of this street, a morning's walk."
+				},
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "My manager there, Tertius, drinks what it makes. Faster than it makes it."
+				},
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "Take the place as my tenant. Work it. Half the wine is mine, half is yours."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "And Tertius?"
+				},
+				{
+					"speaker": "hermeros",
+					"mood": "neutral",
+					"text": "Give him this letter. It sacks him politely. I paid a man who does politeness."
+				},
+				{
+					"speaker": "narrator",
+					"mood": "neutral",
+					"text": "Hermeros hands you a wax tablet, sealed with one of his eleven rings."
+				}
+			]
+		},
+		{
+			"quest": "villa",
+			"talk": "tertius",
+			"objective": "Take the letter to Hermeros's vineyard. Leave by the east end of Onion Street.",
+			"lines": [
+				{
+					"speaker": "tertius",
+					"mood": "amused",
+					"text": "A visitor! Help yourself to a cup. Not from that jar. That jar's mine."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "A letter from Hermeros."
+				},
+				{
+					"speaker": "tertius",
+					"mood": "neutral",
+					"text": "Read it to me. My eyes are resting."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "\"Tertius is to give the keys to the new tenant and stop drinking the vintage.\""
+				},
+				{
+					"speaker": "tertius",
+					"mood": "neutral",
+					"text": "It doesn't say the second bit."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "It does."
+				},
+				{
+					"speaker": "tertius",
+					"mood": "neutral",
+					"text": "Then it's a forgery. Hermeros can't spell vintage."
+				},
+				{
+					"speaker": "tertius",
+					"mood": "alarmed",
+					"text": "Fine! The keys. I put them somewhere safe. In a jar. One of the jars."
+				},
+				{
+					"speaker": "tertius",
+					"mood": "neutral",
+					"text": "The corner one. Probably. Mind your sleeve."
+				}
+			]
+		},
+		{
+			"quest": "villa",
+			"talk": "villa_dolium",
+			"objective": "Find the keys. Tertius dropped them in the corner wine jar.",
+			"sets": "villa_keys",
+			"lines": [
+				{
+					"speaker": "narrator",
+					"mood": "neutral",
+					"text": "You lift the lid. Last year's wine looks back up at you, and it holds a grudge."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "Got them. Right at the bottom."
+				},
+				{
+					"speaker": "narrator",
+					"mood": "neutral",
+					"text": "Your arm is purple to the shoulder. The keys are sticky."
+				}
+			]
+		},
+		{
+			"quest": "villa",
+			"talk": "tertius",
+			"objective": "Show Tertius the keys.",
+			"sets": "villa_owned",
+			"lines": [
+				{
+					"speaker": "tertius",
+					"mood": "neutral",
+					"text": "You found them! I'd have found them myself. In September."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "The vineyard's mine to run now."
+				},
+				{
+					"speaker": "tertius",
+					"mood": "neutral",
+					"text": "Then here's the advice. Prune in winter, drink in autumn. The bit in between is mostly worry."
+				},
+				{
+					"speaker": "tertius",
+					"mood": "neutral",
+					"text": "I'll stay on, if you'll have me. I know every vine by name."
+				},
+				{
+					"speaker": "player",
+					"mood": "neutral",
+					"text": "They have names?"
+				},
+				{
+					"speaker": "tertius",
+					"mood": "amused",
+					"text": "They do after a cup."
+				},
+				{
+					"speaker": "narrator",
+					"mood": "neutral",
+					"text": "A garret in Rome and a vineyard outside it. Two days ago you were waiting for a train."
+				}
+			]
+		}
+	],
+	"locked": {
+		"garret": [
+			{
+				"speaker": "narrator",
+				"mood": "neutral",
+				"text": "The stairs go up to Hermeros's garret. The door at the top is locked."
+			}
+		],
+		"villa": [
+			{
+				"speaker": "narrator",
+				"mood": "neutral",
+				"text": "The gate is barred. Somewhere inside, a man is singing to a jar."
+			}
+		]
+	}
+}

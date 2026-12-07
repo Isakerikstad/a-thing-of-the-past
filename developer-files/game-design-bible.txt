@@ -150,6 +150,17 @@ QUEST (QuestLog.advance(), forward only; reset() at title)
   COMPLETE     -                 -          plays cut_05
 Other NPCs say npc_default. The HUD shows objective_go / objective_return.
 
+HOME QUESTS (after the rent quest; steps in data/dialogue/homes.json)
+  House: Crispus -> Hermeros (no patron, so he wants someone to vouch)
+    -> Asellina vouches -> Hermeros gives the key (flag house_key opens
+    the stairs next to Crispus's shop) -> walk into your garret.
+  Villa: Hermeros offers his Nomentan vineyard as tenant, half the wine
+    as rent -> letter to Tertius, his drunk farm manager (gate needs
+    villa_letter) -> keys from the corner wine jar -> back to Tertius.
+  The east end of Onion Street leads out to the Via Nomentana (tombs line
+  the road, as outside every gate). Leases start on the Kalends of July.
+  Testing keys: 9 starts the house quest, 0 the villa quest.
+
 CUTAWAYS START WHEN
   cut_01 talk to Stranger. cut_02 after cut_01. cut_03 2 s after reaching
   Rome. cut_04 talk to target, press "<Show/Give/Use> <item>". cut_05
