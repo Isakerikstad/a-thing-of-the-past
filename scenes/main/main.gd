@@ -24,6 +24,10 @@ const MAP_PATHS: Dictionary = {
 	"garret": "res://scenes/maps/garret.tscn",
 	"via_nomentana": "res://scenes/maps/via_nomentana.tscn",
 	"villa": "res://scenes/maps/villa.tscn",
+	"amphitheatre": "res://scenes/maps/amphitheatre.tscn",
+	"baths": "res://scenes/maps/baths.tscn",
+	"ludus": "res://scenes/maps/ludus.tscn",
+	"riverbank": "res://scenes/maps/riverbank.tscn",
 }
 ## Testing keys: skip the rent quest and start a home quest.
 const HOME_QUEST_KEYS: Dictionary = {KEY_9: "house", KEY_0: "villa"}
