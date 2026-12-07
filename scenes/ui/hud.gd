@@ -1,6 +1,7 @@
 # res://scenes/ui/hud.gd
 extends Control
 ## Quest objective (top left) and purse (top right). Shown only in Rome.
+## The guide (scenes/ui/guide.gd) draws the arrow to your goal and names.
 ## A new objective slides in with a lyre chime; money makes the purse jump.
 ## When someone's trust changes, a line ("Fannius likes you more") floats up.
 
@@ -19,6 +20,7 @@ var _shown_purse: int = 0
 @onready var _purse: PanelContainer = $Purse
 @onready var _purse_label: Label = $Purse/Label
 @onready var _toast: Label = $TrustToast
+@onready var _guide: Guide = $Guide
 
 var _toast_tween: Tween = null
 var _toast_rest_y: float = 0.0
@@ -32,6 +34,11 @@ func _ready() -> void:
 	Events.toast_requested.connect(_on_toast_requested)
 	_toast_rest_y = _toast.position.y
 	hide()
+
+
+## Main calls this once: the guide arrow learns the maps in the background.
+func start_guide(map_paths: Dictionary) -> void:
+	_guide.start(map_paths)
 
 
 ## Main calls this when Rome is loaded or left.

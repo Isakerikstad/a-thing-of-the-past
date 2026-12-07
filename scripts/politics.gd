@@ -363,6 +363,26 @@ func objectives() -> PackedStringArray:
 	return parts
 
 
+## Where the rise and the proofs send you (same order as the HUD). Short of
+## followers, the crate is where you win them.
+func targets() -> Array:
+	var found: Array = []
+	if not is_started() and rise_step == 0:
+		return found
+	var step: Dictionary = _rise_step()
+	var text: String = str(_rise_done_step().get("objective", ""))
+	if _is_reached(step) and followers < int(step.get("followers_min", 0)) and not _is_open(step):
+		found.append({"talk": SOAPBOX, "text": text})
+	elif _is_reached(step):
+		found.append(Guide.step_target(step, text))
+	for chain_id: Variant in chain_steps.keys():
+		var index: int = int(chain_steps[chain_id])
+		var steps: Array = _chain_steps(str(chain_id))
+		if index > 0 and index < steps.size():
+			found.append(Guide.step_target(_chain_step(str(chain_id)), str(steps[index - 1].get("objective", ""))))
+	return found
+
+
 func followers_line() -> String:
 	if is_senator():
 		return _ui("hud_senator") % followers

@@ -21,6 +21,8 @@ Last ned spillet da bro!
 | Shift | Løp |
 | E / Mellomrom / Enter | Snakk, bruk |
 | J / Tab | Dagbok |
+| M | Kart over Roma |
+| G | Bytt mål for den gule pila |
 | Esc | Pause |
 
 ## 3. Bidra

@@ -16,11 +16,14 @@ const ROOM_COLOR: Color = Color("#2A1E1A")
 const BLINK_SPEED: float = 5.0
 
 var _data: Dictionary = {}
+var _guide_data: Dictionary = {}
 var _time: float = 0.0
 
 
 func _ready() -> void:
 	_data = DataStore.read_json(DATA_PATH)
+	var guide_ui: Variant = DataStore.read_json(Guide.DATA_PATH).get("ui", {})
+	_guide_data = guide_ui if guide_ui is Dictionary else {}
 
 
 func _process(delta: float) -> void:
@@ -87,6 +90,8 @@ func _draw_place(map_id: String, place: Dictionary) -> void:
 	var font_size: int = 8 if inside else 10
 	var colour: Color = (GOLD if here else CREAM) if been else Color(CREAM_DIM, 0.7)
 	_write_fitted(box, name.trim_prefix("The "), font_size, colour)
+	if map_id == Guide.goal_map and not here:
+		_draw_goal(box)
 	if here and fmod(_time * BLINK_SPEED, 2.0) < 1.4:
 		_draw_you(box)
 
@@ -104,6 +109,13 @@ func _draw_you(box: Rect2) -> void:
 	var arrow: PackedVector2Array = PackedVector2Array([tip, tip + Vector2(-5.0, -8.0), tip + Vector2(5.0, -8.0)])
 	draw_colored_polygon(arrow, RED)
 	write_centred(tip.x, tip.y - 10.0, str(_data.get("you_are_here", "")), 10, RED)
+
+
+## Where your goal is: a pulsing gold ring and "Go here" under the box.
+func _draw_goal(box: Rect2) -> void:
+	var pulse: float = 2.0 + absf(sin(_time * 3.0)) * 3.0
+	draw_rect(box.grow(pulse), GOLD, false, 2.0)
+	write_centred(box.get_center().x, box.end.y + pulse + 10.0, str(_guide_data.get("map_goal", "")), 10, GOLD)
 
 
 func _draw_objective() -> void:
