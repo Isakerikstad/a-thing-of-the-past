@@ -44,7 +44,16 @@
     "felix": { "speaker": "felix", "mood": "neutral", "text": "Felix. I test coins. Yours I'd test twice." },
     "myrtale": { "speaker": "myrtale", "mood": "neutral", "text": "Myrtale, painter. Don't lean on the consul. He's wet." },
     "tertulla": { "speaker": "tertulla", "mood": "neutral", "text": "Tertulla. Sit down. We're playing for walnuts. Officially." },
-    "tertius": { "speaker": "tertius", "mood": "neutral", "text": "Nomentan wine. Cheap, honest, and nobody has ever written a poem about it." }
+    "tertius": { "speaker": "tertius", "mood": "neutral", "text": "Nomentan wine. Cheap, honest, and nobody has ever written a poem about it." },
+    "lucilla": { "speaker": "lucilla", "mood": "neutral", "text": "Lucilla. Widow. I come here for the hot water and the gossip. Mostly the gossip." },
+    "vettius": { "speaker": "vettius", "mood": "neutral", "text": "Gaius Vettius, senator. I'd shake your hand but you're a barbarian and I'm wet." },
+    "ferox": { "speaker": "ferox", "mood": "neutral", "text": "Ferox. Recruit. Don't look at me." },
+    "vibia": { "speaker": "vibia", "mood": "neutral", "text": "Vibia. I own four barges, two warehouses and no patience." },
+    "galla": { "speaker": "galla", "mood": "neutral", "text": "Galla. Fish. Best on the river, worst in the Forum." },
+    "nauta": { "speaker": "nauta", "mood": "neutral", "text": "Nauta. Bargeman. Wet from the knees down since I was six." },
+    "amazonia": { "speaker": "amazonia", "mood": "neutral", "text": "Amazonia. Don't laugh at the name. The last man who laughed is in two places now." },
+    "pugnax": { "speaker": "pugnax", "mood": "neutral", "text": "Pugnax. I own this school, its fighters and most of its debts." },
+    "dexter": { "speaker": "dexter", "mood": "neutral", "text": "Dexter. Seats for the Games. Any Games. Some Games." }
   },
   "npc_chat": {
     "crispus": [
@@ -817,6 +826,154 @@
           { "speaker": "tertius", "mood": "amused", "text": "Partners who work for each other. Mostly you for me." }
         ]
       }
+    ],
+    "lucilla": [
+      [
+        { "speaker": "lucilla", "mood": "neutral", "text": "See the senator in the towel? Vettius. Ninety and still writing me poems." },
+        { "speaker": "player", "mood": "neutral", "text": "Are they good?" },
+        { "speaker": "lucilla", "mood": "amused", "text": "They rhyme 'Lucilla' with 'Lucilla'. Every line." }
+      ],
+      [
+        { "speaker": "lucilla", "mood": "neutral", "text": "Men bathe in the morning, women after lunch. Except here. Here it's chaos." },
+        { "speaker": "player", "mood": "neutral", "text": "Is that allowed?" },
+        { "speaker": "lucilla", "mood": "neutral", "text": "Nothing's allowed. Everything happens." }
+      ],
+      {
+        "needs": "story_vettius_done",
+        "lines": [
+          { "speaker": "lucilla", "mood": "neutral", "text": "Vettius asked me to dinner. In the hot pool. Wearing his toga." },
+          { "speaker": "player", "mood": "neutral", "text": "In the water?" },
+          { "speaker": "lucilla", "mood": "amused", "text": "He said a senator is never naked. He nearly drowned. I said yes, out of pity." }
+        ]
+      }
+    ],
+    "vettius": [
+      [
+        { "speaker": "vettius", "mood": "neutral", "text": "The Emperor writes philosophy in his tent on the Danube." },
+        { "speaker": "player", "mood": "neutral", "text": "What about?" },
+        { "speaker": "vettius", "mood": "neutral", "text": "How nothing matters. Easy to say with an army." }
+      ],
+      [
+        { "speaker": "vettius", "mood": "neutral", "text": "The doctor says I need hot baths and less wine." },
+        { "speaker": "player", "mood": "neutral", "text": "And?" },
+        { "speaker": "vettius", "mood": "amused", "text": "So I bathe in wine. Compromise." }
+      ],
+      {
+        "needs": "story_vettius_done",
+        "lines": [
+          { "speaker": "vettius", "mood": "neutral", "text": "I asked her. In the hot pool." },
+          { "speaker": "player", "mood": "neutral", "text": "And?" },
+          { "speaker": "vettius", "mood": "alarmed", "text": "She said yes. To dinner. I'm terrified. I haven't eaten with a woman since Hadrian." }
+        ]
+      }
+    ],
+    "ferox": [
+      [
+        { "speaker": "ferox", "mood": "neutral", "text": "Back home I was a farmer." },
+        { "speaker": "player", "mood": "neutral", "text": "What happened?" },
+        { "speaker": "ferox", "mood": "neutral", "text": "Sheep. Long story. I don't want to talk about the sheep." }
+      ],
+      [
+        { "speaker": "ferox", "mood": "neutral", "text": "Amazonia beat me three times this morning." },
+        { "speaker": "player", "mood": "neutral", "text": "Before breakfast?" },
+        { "speaker": "ferox", "mood": "neutral", "text": "She was my breakfast. I mean the beating. I mean I'm hungry." }
+      ],
+      {
+        "needs": "story_lucilla_done",
+        "lines": [
+          { "speaker": "ferox", "mood": "neutral", "text": "I still itch. Behind the knees. Tell the lady sorry again." },
+          { "speaker": "player", "mood": "neutral", "text": "She knows." },
+          { "speaker": "ferox", "mood": "alarmed", "text": "Tell her again. Louder. Towards the gods." }
+        ]
+      }
+    ],
+    "vibia": [
+      [
+        { "speaker": "vibia", "mood": "neutral", "text": "Oil from Spain, wine from Gaul, grain from Egypt." },
+        { "speaker": "player", "mood": "neutral", "text": "And what goes back?" },
+        { "speaker": "vibia", "mood": "neutral", "text": "Empty jars and complaints. We throw the jars on the heap." }
+      ],
+      [
+        { "speaker": "vibia", "mood": "neutral", "text": "My husband left me the business." },
+        { "speaker": "player", "mood": "neutral", "text": "I'm sorry. When did he die?" },
+        { "speaker": "vibia", "mood": "amused", "text": "Die? He went to Gaul with a flute player. Best gift he ever gave me." }
+      ]
+    ],
+    "galla": [
+      [
+        { "speaker": "galla", "mood": "neutral", "text": "Don't buy fish from the Forum. They come from here, but slower." },
+        { "speaker": "player", "mood": "neutral", "text": "Slower how?" },
+        { "speaker": "galla", "mood": "neutral", "text": "Through three men's hands and one dog's." }
+      ],
+      [
+        { "speaker": "galla", "mood": "neutral", "text": "Fish sauce? I make my own. In the sun. For three months." },
+        { "speaker": "player", "mood": "neutral", "text": "That smells..." },
+        { "speaker": "galla", "mood": "amused", "text": "Like money. Rotten money." }
+      ]
+    ],
+    "nauta": [
+      [
+        { "speaker": "nauta", "mood": "neutral", "text": "We pull the barges up from Ostia with oxen." },
+        { "speaker": "player", "mood": "neutral", "text": "All the way?" },
+        { "speaker": "nauta", "mood": "neutral", "text": "Three days. The oxen do the pulling. I do the swearing." }
+      ],
+      [
+        { "speaker": "nauta", "mood": "neutral", "text": "Vibia fires me every week." },
+        { "speaker": "player", "mood": "neutral", "text": "Why do you stay?" },
+        { "speaker": "nauta", "mood": "neutral", "text": "She pays better than the river. The river only pays in drowning." }
+      ],
+      {
+        "needs": "story_vibia_done",
+        "lines": [
+          { "speaker": "nauta", "mood": "neutral", "text": "No hard feelings?" },
+          { "speaker": "player", "mood": "neutral", "text": "You broke two of my ribs." },
+          { "speaker": "nauta", "mood": "amused", "text": "Hard fists. Soft feelings. That's me." }
+        ]
+      }
+    ],
+    "amazonia": [
+      [
+        { "speaker": "amazonia", "mood": "neutral", "text": "Women fight in the arena. Not often. That's why the crowd goes mad." },
+        { "speaker": "player", "mood": "neutral", "text": "Is it dangerous?" },
+        { "speaker": "amazonia", "mood": "amused", "text": "For the other one." }
+      ],
+      [
+        { "speaker": "amazonia", "mood": "neutral", "text": "I have a fan who sends me poems." },
+        { "speaker": "player", "mood": "neutral", "text": "Nice?" },
+        { "speaker": "amazonia", "mood": "neutral", "text": "He's ninety and a senator. Everything rhymes with 'Amazonia'. Nothing does." }
+      ]
+    ],
+    "pugnax": [
+      [
+        { "speaker": "pugnax", "mood": "neutral", "text": "The Emperor took my best fighters for the army." },
+        { "speaker": "player", "mood": "neutral", "text": "To fight barbarians?" },
+        { "speaker": "pugnax", "mood": "neutral", "text": "Yes. So now I hire barbarians to fight. It goes round." }
+      ],
+      [
+        { "speaker": "pugnax", "mood": "neutral", "text": "Nine years a champion. Then I bought a school." },
+        { "speaker": "player", "mood": "neutral", "text": "Was it hard?" },
+        { "speaker": "pugnax", "mood": "neutral", "text": "The fighting was easy. The accountants nearly killed me." }
+      ],
+      {
+        "needs": "gladiator_signed",
+        "lines": [
+          { "speaker": "pugnax", "mood": "neutral", "text": "Train every day. Eat for two. Get hit for three." },
+          { "speaker": "player", "mood": "neutral", "text": "When are the Games?" },
+          { "speaker": "pugnax", "mood": "neutral", "text": "When someone pays for them. Ask Dexter. He's sold them twice." }
+        ]
+      }
+    ],
+    "dexter": [
+      [
+        { "speaker": "dexter", "mood": "neutral", "text": "Front row? Shade? A seat next to a senator?" },
+        { "speaker": "player", "mood": "neutral", "text": "How much?" },
+        { "speaker": "dexter", "mood": "neutral", "text": "For you? I don't know yet. I'll know when I see your purse." }
+      ],
+      [
+        { "speaker": "dexter", "mood": "neutral", "text": "The amphitheatre holds fifty thousand." },
+        { "speaker": "player", "mood": "neutral", "text": "That's a lot of tickets." },
+        { "speaker": "dexter", "mood": "amused", "text": "Tickets are free, friend. I sell the idea of tickets." }
+      ]
     ]
   },
   "speakers": {
@@ -836,7 +993,16 @@
     "felix": "Felix",
     "myrtale": "Myrtale",
     "tertulla": "Tertulla",
-    "tertius": "Tertius"
+    "tertius": "Tertius",
+    "lucilla": "Lucilla",
+    "vettius": "Vettius",
+    "ferox": "Ferox",
+    "vibia": "Vibia",
+    "galla": "Galla",
+    "nauta": "Nauta",
+    "amazonia": "Amazonia",
+    "pugnax": "Pugnax",
+    "dexter": "Dexter"
   },
   "street_barks": [
     "Somebody's lost a barbarian.",
@@ -873,7 +1039,16 @@
     "felix": ["Good. Good. Lead. Good.", "Who keeps coins in their mouth? Wipe it.", "Egyptian money? I'll give you half."],
     "myrtale": ["Pinker. No. Less pink. He was a general.", "Who drew a moustache on the hero? Children.", "Gold for the eyes. He paid for gold."],
     "tertulla": ["Venus! No. Dogs. Again.", "Walnuts only. Officially.", "Who scratched \"Lucius cheats\"? Lucius?"],
-    "tertius": ["Not that jar. That jar's mine.", "Quiet, vines. I'm thinking.", "One more cup, then the pruning."]
+    "tertius": ["Not that jar. That jar's mine.", "Quiet, vines. I'm thinking.", "One more cup, then the pruning."],
+    "lucilla": ["Who's had my oil flask? Again.", "Hotter. HOTTER. Boy! The furnace!", "My poor tunic. Somewhere, a thief is looking lovely."],
+    "vettius": ["When I was young the water was hotter.", "Don't splash. I'm a senator.", "Fifty years in the Senate. Spoke twice. Both times about drains."],
+    "ferox": ["Sand in everything. Everything.", "Left foot, right foot. Which one first?", "Nobody tell Pugnax I cried."],
+    "vibia": ["Help! Help! ...No, it's fine, they've paid.", "Who stacked these jars? A poet?", "Nauta! NAUTA! Where's the oil from Baetica?"],
+    "galla": ["Mullet! Bream! Something with legs!", "This one's fresh. It's still arguing.", "Eels! Morays! Pets for senators!"],
+    "nauta": ["Mind the rope. Mind the rope! Never mind.", "That's not a fish. Don't touch it.", "Lead? Who pays in lead? Ha. Ha. Nobody."],
+    "amazonia": ["Again. Again. AGAIN.", "Who left a sword in the sand? Pick it up!", "My shoulder's fine. Ask it."],
+    "pugnax": ["Shield UP! Your face is not a shield!", "Who's eating the barley? That's for the fighters!", "Money, money. Gladiators eat like horses."],
+    "dexter": ["Seats! Seats! Shade or sun!", "Nobody's announced it, so it's exclusive!", "Front row, bring a towel, things fly."]
   },
   "readables": {
     "graffiti_01": "Scratched on the wall: \"Wall, I'm amazed you haven't fallen down under all this rubbish.\"",
@@ -904,7 +1079,6 @@
     "forum_game_board": "A game board scratched into the Basilica steps. Next to it, smaller: \"Lucius cheats.\"",
     "forum_caesar_altar": "Here they burned Julius Caesar. Someone has left him a honey cake. The wasps are taking it for him.",
     "forum_vesta": "The Temple of Vesta. Its fire has burned for eight hundred years. Someone is always on the night shift.",
-    "forum_rope": "A rope across the Sacra Via. A senator is being carried up the hill in a chair. He set off at lunch.",
     "forum_juturna": "Juturna's spring. Castor and Pollux watered their horses here. Now it's mostly pigeons.",
     "garret_window": "Through the window: roof tiles, then more roof tiles, then the top of somebody's washing.",
     "garret_bed": "A straw mattress. The dent in it is the exact shape of the last tenant, who left in a hurry and without his shoes.",
@@ -917,7 +1091,23 @@
     "villa_dolium": "A great wine jar, buried to its neck. The lid is sticky.",
     "villa_press": "The wine press: a beam as long as a boat and a stone to pull it down. In June it mostly holds up Tertius's washing.",
     "villa_lararium": "The farm's house shrine. The painted snake is for luck. Someone has left it a cup of wine, half drunk.",
-    "villa_notice": "Painted on the wall: \"Picking starts on the Ides of September. Bring a knife and a hat.\""
+    "villa_notice": "Painted on the wall: \"Picking starts on the Ides of September. Bring a knife and a hat.\"",
+    "forum_signpost": "A post where the Sacra Via leaves the Forum. Painted arrows: \"Amphitheatre, Baths\" east. \"River, fish, smells\" down the lane.",
+    "amph_gate": "Gate LII of the amphitheatre. Shut. Chalked on it: \"Games soon. Which? Soon.\"",
+    "amph_colossus": "The Colossus. Nero built it as himself; Vespasian gave it a sun crown and called it the Sun. Twenty men high, and still a bit Nero round the chin.",
+    "amph_meta_sudans": "The Meta Sudans: a brick cone that 'sweats' water. Charioteers' horses drink here. So does everyone after the Games.",
+    "amph_notice": "A painted notice: \"Twenty pairs of gladiators. Hunts. Awnings for shade.\" The date has been scratched out so many times it's a hole.",
+    "amph_baths_sign": "\"Baths of Titus. Men and women. Bring your own oil. The management is not responsible for your clothes.\"",
+    "baths_hot": "The hot pool. The water is the temperature of soup, and so is the man in it.",
+    "baths_cold": "The cold pool. Romans jump in after the hot one, scream, and call it health.",
+    "baths_furnace": "The furnace. Under the floor, hot air runs through brick pillars. A boy shovels wood in all day. He has never been warm enough to stop.",
+    "baths_strigil": "Oil flasks and a strigil: you oil yourself, then scrape the oil and dirt off with this bronze spoon. Gladiators sell their scrapings. People buy them.",
+    "ludus_rules": "School rules: \"No real swords before the Games. No biting. No crying where the public can see.\"",
+    "ludus_cell": "A cell. A straw bed, a lamp shaped like a gladiator, and scratched on the wall: \"Celadus makes the girls sigh.\"",
+    "ludus_rack": "Wooden swords, twice as heavy as real ones. If you can fight with these, the real ones feel like spoons.",
+    "river_hercules": "The round Temple of Hercules the Victor. Oil merchants built it. Hercules has never sold a jar of oil.",
+    "river_heap": "Broken oil jars, smashed and stacked. Down the river there's a heap so big it's turning into a hill. People will climb it in two thousand years.",
+    "river_water": "The Tiber. Brown, fast, and full of everything Rome has ever thrown away. Do not drink. Do not fall in. Do not ask."
   },
   "places": {
     "onion_street": "Onion Street",
@@ -927,7 +1117,11 @@
     "forum": "The Forum",
     "garret": "Your Garret",
     "via_nomentana": "The Via Nomentana",
-    "villa": "Hermeros's Vineyard"
+    "villa": "Hermeros's Vineyard",
+    "amphitheatre": "The Amphitheatre",
+    "baths": "The Baths of Titus",
+    "ludus": "The Great Gladiator School",
+    "riverbank": "The Tiber Quay"
   },
   "ui": { "purse": "%d asses" }
 }

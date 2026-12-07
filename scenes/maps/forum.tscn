@@ -15,11 +15,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/props/fountain.png" id="13_fountain"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/golden_milestone.png" id="14_golden_milestone"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/money_table.png" id="15_money_table"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/olive_tree.png" id="16_olive_tree"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/pigeons.png" id="17_pigeons"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/potted_bay.png" id="18_potted_bay"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/rider_statue.png" id="19_rider_statue"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/rope_posts.png" id="20_rope_posts"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/notice_pillar.png" id="16_notice_pillar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/olive_tree.png" id="17_olive_tree"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/pigeons.png" id="18_pigeons"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/potted_bay.png" id="19_potted_bay"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/rider_statue.png" id="20_rider_statue"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/rostra.png" id="21_rostra"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/sacks.png" id="22_sacks"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/scroll_stall.png" id="23_scroll_stall"]
@@ -119,8 +119,8 @@ size = Vector2(10, 6)
 [sub_resource type="RectangleShape2D" id="Shape_10x4"]
 size = Vector2(10, 4)
 
-[sub_resource type="RectangleShape2D" id="Shape_8x72"]
-size = Vector2(8, 72)
+[sub_resource type="RectangleShape2D" id="Shape_12x4"]
+size = Vector2(12, 4)
 
 [sub_resource type="RectangleShape2D" id="Shape_18x6"]
 size = Vector2(18, 6)
@@ -244,7 +244,7 @@ position = Vector2(0, -6.0)
 shape = SubResource("Shape_46x14")
 
 [node name="Sprite" type="Sprite2D" parent="Entities/RiderStatue"]
-texture = ExtResource("19_rider_statue")
+texture = ExtResource("20_rider_statue")
 centered = false
 offset = Vector2(-35, -90)
 
@@ -270,7 +270,7 @@ position = Vector2(0, -1.5)
 shape = SubResource("Shape_8x5")
 
 [node name="Sprite" type="Sprite2D" parent="Entities/OliveTree"]
-texture = ExtResource("16_olive_tree")
+texture = ExtResource("17_olive_tree")
 centered = false
 offset = Vector2(-25, -54)
 
@@ -558,7 +558,7 @@ position = Vector2(0, -1.0)
 shape = SubResource("Shape_10x4")
 
 [node name="Sprite" type="Sprite2D" parent="Entities/PottedBay"]
-texture = ExtResource("18_potted_bay")
+texture = ExtResource("19_potted_bay")
 centered = false
 offset = Vector2(-8, -26)
 
@@ -571,7 +571,7 @@ position = Vector2(0, -1.0)
 shape = SubResource("Shape_10x4")
 
 [node name="Sprite" type="Sprite2D" parent="Entities/PottedBay2"]
-texture = ExtResource("18_potted_bay")
+texture = ExtResource("19_potted_bay")
 centered = false
 offset = Vector2(-8, -26)
 
@@ -584,7 +584,7 @@ position = Vector2(0, -1.0)
 shape = SubResource("Shape_10x4")
 
 [node name="Sprite" type="Sprite2D" parent="Entities/PottedBay3"]
-texture = ExtResource("18_potted_bay")
+texture = ExtResource("19_potted_bay")
 centered = false
 offset = Vector2(-8, -26)
 
@@ -597,50 +597,50 @@ position = Vector2(0, -1.0)
 shape = SubResource("Shape_10x4")
 
 [node name="Sprite" type="Sprite2D" parent="Entities/PottedBay4"]
-texture = ExtResource("18_potted_bay")
+texture = ExtResource("19_potted_bay")
 centered = false
 offset = Vector2(-8, -26)
 
-[node name="RopePosts" type="StaticBody2D" parent="Entities"]
-position = Vector2(2016, 414)
+[node name="NoticePillar" type="StaticBody2D" parent="Entities"]
+position = Vector2(1990, 428)
 collision_mask = 0
 
-[node name="Body" type="CollisionShape2D" parent="Entities/RopePosts"]
-position = Vector2(0, -35.0)
-shape = SubResource("Shape_8x72")
+[node name="Body" type="CollisionShape2D" parent="Entities/NoticePillar"]
+position = Vector2(0, -1.0)
+shape = SubResource("Shape_12x4")
 
-[node name="Sprite" type="Sprite2D" parent="Entities/RopePosts"]
-texture = ExtResource("20_rope_posts")
+[node name="Sprite" type="Sprite2D" parent="Entities/NoticePillar"]
+texture = ExtResource("16_notice_pillar")
 centered = false
-offset = Vector2(-8, -74)
+offset = Vector2(-10, -45)
 
 [node name="Pigeons" type="Sprite2D" parent="Entities"]
 position = Vector2(700, 620)
-texture = ExtResource("17_pigeons")
+texture = ExtResource("18_pigeons")
 centered = false
 offset = Vector2(-9, -7)
 
 [node name="Pigeons2" type="Sprite2D" parent="Entities"]
 position = Vector2(1220, 600)
-texture = ExtResource("17_pigeons")
+texture = ExtResource("18_pigeons")
 centered = false
 offset = Vector2(-9, -7)
 
 [node name="Pigeons3" type="Sprite2D" parent="Entities"]
 position = Vector2(1850, 760)
-texture = ExtResource("17_pigeons")
+texture = ExtResource("18_pigeons")
 centered = false
 offset = Vector2(-9, -7)
 
 [node name="Pigeons4" type="Sprite2D" parent="Entities"]
 position = Vector2(320, 1110)
-texture = ExtResource("17_pigeons")
+texture = ExtResource("18_pigeons")
 centered = false
 offset = Vector2(-9, -7)
 
 [node name="Pigeons5" type="Sprite2D" parent="Entities"]
 position = Vector2(1000, 400)
-texture = ExtResource("17_pigeons")
+texture = ExtResource("18_pigeons")
 centered = false
 offset = Vector2(-9, -7)
 
@@ -849,9 +849,9 @@ position = Vector2(1664, 1002)
 npc_id = "forum_vesta"
 texture = ExtResource("40_tex_readable_spot")
 
-[node name="Rope" parent="Entities" instance=ExtResource("31_npc")]
-position = Vector2(2000, 384)
-npc_id = "forum_rope"
+[node name="Signpost" parent="Entities" instance=ExtResource("31_npc")]
+position = Vector2(1990, 434)
+npc_id = "forum_signpost"
 texture = ExtResource("40_tex_readable_spot")
 
 [node name="Juturna" parent="Entities" instance=ExtResource("31_npc")]
@@ -911,6 +911,12 @@ position = Vector2(576, 48)
 [node name="FromArgiletum" type="Marker2D" parent="Spots"]
 position = Vector2(576, 48)
 
+[node name="FromAmphitheatre" type="Marker2D" parent="Spots"]
+position = Vector2(2024, 384)
+
+[node name="FromRiver" type="Marker2D" parent="Spots"]
+position = Vector2(2024, 1112)
+
 [node name="Exits" type="Node2D" parent="."]
 
 [node name="ToArgiletum" parent="Exits" instance=ExtResource("30_exit")]
@@ -918,6 +924,20 @@ position = Vector2(576.0, 6.0)
 size = Vector2(96, 12)
 direction = Vector2(0, -1)
 target_map = "argiletum"
+target_spot = "FromForum"
+
+[node name="ToAmphitheatre" parent="Exits" instance=ExtResource("30_exit")]
+position = Vector2(2042.0, 384.0)
+size = Vector2(12, 48)
+direction = Vector2(1, 0)
+target_map = "amphitheatre"
+target_spot = "FromForum"
+
+[node name="ToRiver" parent="Exits" instance=ExtResource("30_exit")]
+position = Vector2(2042.0, 1112.0)
+size = Vector2(12, 80)
+direction = Vector2(1, 0)
+target_map = "riverbank"
 target_spot = "FromForum"
 
 [node name="Bounds" type="StaticBody2D" parent="."]

@@ -1,0 +1,1013 @@
+{
+	"stories": {
+		"lucilla": {
+			"title": "The Widow's Tunic",
+			"steps": [
+				{
+					"talk": "lucilla",
+					"objective": "Find the sandy thief. Try the gladiator school.",
+					"lines": [
+						{
+							"speaker": "lucilla",
+							"mood": "alarmed",
+							"text": "Don't look. Or look, I don't care. Someone has stolen my clothes."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "From the baths?"
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "From the cubby. The attendant was asleep. He's paid to watch them, not to dream."
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "Blue tunic. Saffron shawl. The thief was huge and smelled of sand."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "I'll get them back."
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "amused",
+							"text": "You? Lovely. Bring a friend. Bring several."
+						}
+					]
+				},
+				{
+					"talk": "ferox",
+					"objective": "Tell Lucilla what happened.",
+					"lines": [
+						{
+							"speaker": "ferox",
+							"mood": "neutral",
+							"text": "What."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "That tunic belongs to a lady."
+						},
+						{
+							"speaker": "ferox",
+							"mood": "neutral",
+							"text": "It belongs to me. I'm wearing it."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "It's got LUCILLA sewn in the collar."
+						},
+						{
+							"speaker": "ferox",
+							"mood": "neutral",
+							"text": "My sword has a dead man's name on it. Same rules."
+						},
+						{
+							"speaker": "player",
+							"mood": "alarmed",
+							"text": "Give it back. Or else."
+						},
+						{
+							"speaker": "ferox",
+							"mood": "neutral",
+							"text": "Or else what?"
+						},
+						{
+							"speaker": "narrator",
+							"mood": "alarmed",
+							"text": "You find out what."
+						}
+					],
+					"beaten": {
+						"map": "amphitheatre",
+						"spot": "WakeUp",
+						"cost": 10,
+						"lines": [
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "You wake up next to the Meta Sudans. It is sweating on you."
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "Ow. Everything."
+							}
+						]
+					}
+				},
+				{
+					"talk": "lucilla",
+					"objective": "Drop Lucilla's curse into Juturna's spring in the Forum.",
+					"lines": [
+						{
+							"speaker": "lucilla",
+							"mood": "amused",
+							"text": "You've got a face like a fig that fell off the cart."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "He was wearing your tunic. It suited him."
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "Then we do this properly. With the gods."
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "I've scratched a curse on lead. 'Whoever took my tunic, may he itch until he gives it back.'"
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "Throw it in Juturna's spring, in the Forum. The water carries it down to whoever's listening."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Does that work?"
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "Better than you did."
+						}
+					]
+				},
+				{
+					"talk": "forum_juturna",
+					"objective": "See if the curse worked on Ferox at the gladiator school.",
+					"lines": [
+						{
+							"speaker": "narrator",
+							"mood": "neutral",
+							"text": "You drop the lead tablet into Juturna's spring. It sinks, quick, as if someone was waiting for it."
+						},
+						{
+							"speaker": "narrator",
+							"mood": "neutral",
+							"text": "Something down there gurgles. Probably Mercury. Possibly a drain."
+						}
+					]
+				},
+				{
+					"talk": "ferox",
+					"objective": "Bring Lucilla her tunic at the baths.",
+					"lines": [
+						{
+							"speaker": "ferox",
+							"mood": "alarmed",
+							"text": "You."
+						},
+						{
+							"speaker": "ferox",
+							"mood": "neutral",
+							"text": "Take it. Take the tunic. It itches. Everything itches. My sword itches."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "That's the curse."
+						},
+						{
+							"speaker": "ferox",
+							"mood": "alarmed",
+							"text": "Tell the lady sorry. Tell the gods sorry. Tell my skin sorry."
+						}
+					]
+				},
+				{
+					"talk": "lucilla",
+					"objective": "",
+					"asses": 32,
+					"trust": {
+						"lucilla": 1
+					},
+					"lines": [
+						{
+							"speaker": "lucilla",
+							"mood": "amused",
+							"text": "My tunic! It smells of sand and regret."
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "Here. Two denarii. One for the tunic, one for your face."
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "If anyone ever robs you, come to me. I curse cheap."
+						}
+					]
+				}
+			]
+		},
+		"vibia": {
+			"title": "The Lady on the Quay",
+			"steps": [
+				{
+					"talk": "vibia",
+					"objective": "Ask Vibia what that was about.",
+					"lines": [
+						{
+							"speaker": "vibia",
+							"mood": "alarmed",
+							"text": "Help! Help! These men won't let me go!"
+						},
+						{
+							"speaker": "nauta",
+							"mood": "neutral",
+							"text": "We just want what you owe us, Vibia!"
+						},
+						{
+							"speaker": "player",
+							"mood": "alarmed",
+							"text": "Unhand her, you brutes!"
+						},
+						{
+							"speaker": "nauta",
+							"mood": "neutral",
+							"text": "Who's this?"
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "Nobody. Ignore him."
+						},
+						{
+							"speaker": "player",
+							"mood": "alarmed",
+							"text": "I said UNHAND HER."
+						},
+						{
+							"speaker": "nauta",
+							"mood": "neutral",
+							"text": "Lads."
+						},
+						{
+							"speaker": "narrator",
+							"mood": "alarmed",
+							"text": "The lads."
+						}
+					],
+					"beaten": {
+						"map": "riverbank",
+						"spot": "WakeUp",
+						"cost": 8,
+						"lines": [
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "You wake up on the quay. A gull is standing on you, thinking."
+							},
+							{
+								"speaker": "vibia",
+								"mood": "neutral",
+								"text": "You were very brave. And very wrong. I was haggling."
+							}
+						]
+					}
+				},
+				{
+					"talk": "vibia",
+					"objective": "Take Vibia's coins to Felix the money-changer in the Forum.",
+					"lines": [
+						{
+							"speaker": "vibia",
+							"mood": "amused",
+							"text": "Those are my bargemen. I own the boats. I shout 'help' when I want a better price."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Does it work?"
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "Usually someone stupid turns up and they feel bad. Today it was you."
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "You're honest, though. You couldn't steal a fish. Look at your hands."
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "One of my men paid his debt in these coins. Take them to Felix in the Forum. He'll know."
+						}
+					]
+				},
+				{
+					"talk": "felix",
+					"objective": "Tell Vibia her money is lead.",
+					"lines": [
+						{
+							"speaker": "felix",
+							"mood": "neutral",
+							"text": "Lead. Lead. Lead with a silver coat. Lead."
+						},
+						{
+							"speaker": "felix",
+							"mood": "neutral",
+							"text": "And one real one. Nero's. Nobody's paid with Nero since Nero."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "So it's fake."
+						},
+						{
+							"speaker": "felix",
+							"mood": "amused",
+							"text": "It's a fake with taste. One as for looking."
+						}
+					]
+				},
+				{
+					"talk": "vibia",
+					"objective": "Tell Nauta the bargeman that he's fired.",
+					"lines": [
+						{
+							"speaker": "vibia",
+							"mood": "alarmed",
+							"text": "LEAD?"
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "It was Nauta. It's always Nauta. Go and tell him he's fired."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Why me?"
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "Because if I tell him, he cries."
+						}
+					]
+				},
+				{
+					"talk": "nauta",
+					"objective": "Tell Vibia how Nauta took it.",
+					"lines": [
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Vibia says you're fired."
+						},
+						{
+							"speaker": "nauta",
+							"mood": "neutral",
+							"text": "She says that every week."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "She means it this time. The coins were lead."
+						},
+						{
+							"speaker": "nauta",
+							"mood": "alarmed",
+							"text": "Lead? I was robbed! By a man who looked exactly like you!"
+						},
+						{
+							"speaker": "narrator",
+							"mood": "alarmed",
+							"text": "He takes it badly. Mostly out on your ribs."
+						}
+					],
+					"beaten": {
+						"map": "riverbank",
+						"spot": "WakeUp",
+						"cost": 0,
+						"lines": [
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "You wake up by the broken jars. Nauta is sitting next to you, crying."
+							},
+							{
+								"speaker": "nauta",
+								"mood": "neutral",
+								"text": "I'm sorry. I'm under a lot of stress."
+							}
+						]
+					}
+				},
+				{
+					"talk": "vibia",
+					"objective": "",
+					"asses": 48,
+					"trust": {
+						"vibia": 1,
+						"nauta": -1
+					},
+					"lines": [
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "Did he take it well?"
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "He took it out on me."
+						},
+						{
+							"speaker": "vibia",
+							"mood": "amused",
+							"text": "Perfect. You're hired. Three asses a day, to get hit instead of me."
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "Here's a start. Don't spend it on bandages. Mud is free."
+						}
+					]
+				}
+			]
+		},
+		"amazonia": {
+			"title": "The Prisoner of the School",
+			"steps": [
+				{
+					"talk": "amazonia",
+					"objective": "Get the gate key from Pugnax, the trainer. Somehow.",
+					"lines": [
+						{
+							"speaker": "amazonia",
+							"mood": "neutral",
+							"text": "Psst. You. Trousers."
+						},
+						{
+							"speaker": "amazonia",
+							"mood": "neutral",
+							"text": "They keep me here. Locked in. Every night. I'm a prisoner."
+						},
+						{
+							"speaker": "player",
+							"mood": "alarmed",
+							"text": "That's terrible! How can I help?"
+						},
+						{
+							"speaker": "amazonia",
+							"mood": "neutral",
+							"text": "Pugnax has the key on his belt. Get it. Be clever. Be quick."
+						},
+						{
+							"speaker": "amazonia",
+							"mood": "neutral",
+							"text": "Be quicker than that."
+						}
+					]
+				},
+				{
+					"talk": "pugnax",
+					"objective": "Tell Amazonia the plan went badly.",
+					"lines": [
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Look! A senator!"
+						},
+						{
+							"speaker": "pugnax",
+							"mood": "neutral",
+							"text": "Where?"
+						},
+						{
+							"speaker": "narrator",
+							"mood": "alarmed",
+							"text": "You reach for the key."
+						},
+						{
+							"speaker": "pugnax",
+							"mood": "alarmed",
+							"text": "There's no senator."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "He just left."
+						},
+						{
+							"speaker": "narrator",
+							"mood": "alarmed",
+							"text": "Pugnax was a champion for nine years. You were one for no seconds."
+						}
+					],
+					"beaten": {
+						"map": "amphitheatre",
+						"spot": "WakeUp",
+						"cost": 6,
+						"lines": [
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "Someone has thrown you out of the school and over the road. You land next to the fountain."
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "I think I won. In a way."
+							}
+						]
+					}
+				},
+				{
+					"talk": "amazonia",
+					"objective": "Buy gladiator sweat from Ursus on Onion Street.",
+					"lines": [
+						{
+							"speaker": "amazonia",
+							"mood": "amused",
+							"text": "You actually tried. That's sweet."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "You're not a prisoner, are you."
+						},
+						{
+							"speaker": "amazonia",
+							"mood": "neutral",
+							"text": "I'm the star. I'm under contract. They lock the gate so fans don't get in."
+						},
+						{
+							"speaker": "amazonia",
+							"mood": "neutral",
+							"text": "I wanted to see if you'd do it. You did it badly. But you did it."
+						},
+						{
+							"speaker": "amazonia",
+							"mood": "neutral",
+							"text": "Pugnax needs fighters for the Games. Women, slaves, barbarians, anyone with legs. I'll train you."
+						},
+						{
+							"speaker": "amazonia",
+							"mood": "neutral",
+							"text": "First, your image. You smell of nothing. Go to Onion Street and buy some arena sweat off Ursus."
+						}
+					]
+				},
+				{
+					"talk": "ursus",
+					"objective": "Bring the sweat to Amazonia at the gladiator school.",
+					"lines": [
+						{
+							"speaker": "ursus",
+							"mood": "neutral",
+							"text": "Real gladiator sweat? For you? Half price."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Why half?"
+						},
+						{
+							"speaker": "ursus",
+							"mood": "amused",
+							"text": "Because soon you'll be making your own. Then you can sell it to me."
+						},
+						{
+							"speaker": "narrator",
+							"mood": "neutral",
+							"text": "He hands you a small, warm jar. You don't ask why it's warm."
+						}
+					]
+				},
+				{
+					"talk": "amazonia",
+					"objective": "Talk to Pugnax about the Games.",
+					"lines": [
+						{
+							"speaker": "amazonia",
+							"mood": "neutral",
+							"text": "Good. Rub it in. Behind the ears."
+						},
+						{
+							"speaker": "amazonia",
+							"mood": "neutral",
+							"text": "Now, lesson one. Stand there. Hands up."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Like this?"
+						},
+						{
+							"speaker": "amazonia",
+							"mood": "alarmed",
+							"text": "Lesson one is getting hit."
+						}
+					],
+					"beaten": {
+						"map": "ludus",
+						"spot": "WakeUp",
+						"cost": 0,
+						"lines": [
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "You wake up in the middle of the practice ring. The recruits are clapping."
+							},
+							{
+								"speaker": "amazonia",
+								"mood": "amused",
+								"text": "Lesson one: passed. You're very good at it. It's rare."
+							}
+						]
+					}
+				},
+				{
+					"talk": "pugnax",
+					"objective": "",
+					"asses": 64,
+					"sets": "gladiator_signed",
+					"trust": {
+						"amazonia": 2,
+						"pugnax": 1
+					},
+					"lines": [
+						{
+							"speaker": "pugnax",
+							"mood": "neutral",
+							"text": "Amazonia says you can take a hit. She says it like it's a skill."
+						},
+						{
+							"speaker": "pugnax",
+							"mood": "neutral",
+							"text": "It is. The crowd loves a man who keeps getting up. Sign here."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "What name do I fight under?"
+						},
+						{
+							"speaker": "pugnax",
+							"mood": "amused",
+							"text": "'The Barbarian Who Won't Lie Down.' We'll paint it big."
+						},
+						{
+							"speaker": "pugnax",
+							"mood": "neutral",
+							"text": "Here's your advance. Spend it on food. You'll need a lot of face."
+						}
+					]
+				}
+			]
+		},
+		"vettius": {
+			"title": "The Senator's Ring",
+			"steps": [
+				{
+					"talk": "vettius",
+					"objective": "Search the cold pool in the baths for Vettius's ring.",
+					"lines": [
+						{
+							"speaker": "vettius",
+							"mood": "neutral",
+							"text": "Young man. Barbarian. Whatever. I've lost my ring in the cold pool."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Why don't you get it?"
+						},
+						{
+							"speaker": "vettius",
+							"mood": "neutral",
+							"text": "It's cold. I'm a senator. We don't do cold. We send letters about it."
+						},
+						{
+							"speaker": "vettius",
+							"mood": "neutral",
+							"text": "Gold. Heavy. An eagle on it. Fish it out and I'll be grateful, in a small way."
+						}
+					]
+				},
+				{
+					"talk": "baths_cold",
+					"objective": "Give the ring to Vettius.",
+					"lines": [
+						{
+							"speaker": "narrator",
+							"mood": "neutral",
+							"text": "You wade into the cold pool. Your whole body files a complaint."
+						},
+						{
+							"speaker": "narrator",
+							"mood": "neutral",
+							"text": "At the bottom: three teeth, a hairpin, a lead curse tablet, and a gold ring."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Got one."
+						}
+					]
+				},
+				{
+					"talk": "vettius",
+					"objective": "Ask Lucilla if the ring is hers.",
+					"lines": [
+						{
+							"speaker": "vettius",
+							"mood": "neutral",
+							"text": "That's not my ring. Mine has an eagle. This has a little heart."
+						},
+						{
+							"speaker": "vettius",
+							"mood": "alarmed",
+							"text": "And it says LUCILLA. Oh dear."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Do you know her?"
+						},
+						{
+							"speaker": "vettius",
+							"mood": "neutral",
+							"text": "Know is a strong word. Give it back to her. Don't mention me."
+						}
+					]
+				},
+				{
+					"talk": "lucilla",
+					"objective": "Tell Vettius what Lucilla said.",
+					"lines": [
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "My ring! Where did you find it?"
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "In the cold pool. Vettius sent me."
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "amused",
+							"text": "Vettius gave it to me. Then he asked for it back. So I threw it in the pool."
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "Tell him if he wants anything else from me, he can ask himself. In the hot pool. Like a man."
+						}
+					]
+				},
+				{
+					"talk": "vettius",
+					"objective": "",
+					"asses": 24,
+					"trust": {
+						"vettius": 1
+					},
+					"lines": [
+						{
+							"speaker": "vettius",
+							"mood": "alarmed",
+							"text": "She said what? In the hot pool?"
+						},
+						{
+							"speaker": "vettius",
+							"mood": "neutral",
+							"text": "Here. Twenty-four asses. For forgetting this whole thing."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "And your ring?"
+						},
+						{
+							"speaker": "vettius",
+							"mood": "neutral",
+							"text": "Ah. That's on my finger. It always was. I'm old."
+						}
+					]
+				}
+			]
+		},
+		"galla": {
+			"title": "An Eel for Asellina",
+			"steps": [
+				{
+					"talk": "galla",
+					"objective": "Carry the eel to Asellina's tavern on Onion Street.",
+					"lines": [
+						{
+							"speaker": "galla",
+							"mood": "neutral",
+							"text": "You! Legs! You going up to the Subura?"
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "I live there. Sort of."
+						},
+						{
+							"speaker": "galla",
+							"mood": "neutral",
+							"text": "Asellina at the tavern ordered a moray. Take it. Don't let it bite."
+						},
+						{
+							"speaker": "narrator",
+							"mood": "alarmed",
+							"text": "She hands you a wet basket. Something inside it has opinions."
+						}
+					]
+				},
+				{
+					"talk": "asellina",
+					"objective": "Tell Galla at the river that Asellina paid. In wine.",
+					"lines": [
+						{
+							"speaker": "asellina",
+							"mood": "neutral",
+							"text": "Is that my eel?"
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "It bit me twice. Once on purpose."
+						},
+						{
+							"speaker": "asellina",
+							"mood": "neutral",
+							"text": "Rich men keep these as pets. One wears earrings. Hortensius cried when his died."
+						},
+						{
+							"speaker": "asellina",
+							"mood": "amused",
+							"text": "This one's going in a sauce. Tell Galla she's paid. In wine. She'll understand."
+						}
+					]
+				},
+				{
+					"talk": "galla",
+					"objective": "",
+					"asses": 12,
+					"trust": {
+						"galla": 1,
+						"asellina": 1
+					},
+					"lines": [
+						{
+							"speaker": "galla",
+							"mood": "neutral",
+							"text": "Paid in wine? Lovely. That's the only money that makes you richer as you spend it."
+						},
+						{
+							"speaker": "galla",
+							"mood": "amused",
+							"text": "Here's twelve asses. You can come back. I've got an octopus that needs a home."
+						}
+					]
+				}
+			]
+		},
+		"dexter": {
+			"title": "Tickets to Nothing",
+			"steps": [
+				{
+					"talk": "dexter",
+					"objective": "Get Gallus the clapper in the Forum to cheer for the Games.",
+					"lines": [
+						{
+							"speaker": "dexter",
+							"mood": "neutral",
+							"text": "Tickets! Best seats! For the Games!"
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Which Games?"
+						},
+						{
+							"speaker": "dexter",
+							"mood": "neutral",
+							"text": "The next ones. Nobody's announced them. That's why it's cheap."
+						},
+						{
+							"speaker": "dexter",
+							"mood": "neutral",
+							"text": "I need noise. Go to the Forum and get Gallus to clap for the Games. He claps for anything."
+						}
+					]
+				},
+				{
+					"talk": "gallus",
+					"objective": "Get Tertulla to take bets on the Games.",
+					"lines": [
+						{
+							"speaker": "gallus",
+							"mood": "neutral",
+							"text": "Clap for the Games? Which Games?"
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "The next ones."
+						},
+						{
+							"speaker": "gallus",
+							"mood": "neutral",
+							"text": "Ah, the best kind. Nobody can be disappointed. Bravo! BRAVO!"
+						},
+						{
+							"speaker": "narrator",
+							"mood": "neutral",
+							"text": "Several people clap without knowing why. A man buys a ticket from nobody."
+						}
+					]
+				},
+				{
+					"talk": "tertulla",
+					"objective": "Tell Dexter the Forum is buzzing.",
+					"lines": [
+						{
+							"speaker": "tertulla",
+							"mood": "neutral",
+							"text": "Bets on the Games? Walnuts only. Officially."
+						},
+						{
+							"speaker": "tertulla",
+							"mood": "neutral",
+							"text": "Who's fighting?"
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "No idea."
+						},
+						{
+							"speaker": "tertulla",
+							"mood": "amused",
+							"text": "Then everyone loses. I love it. Put me down for ten on 'nobody'."
+						}
+					]
+				},
+				{
+					"talk": "dexter",
+					"objective": "",
+					"asses": 20,
+					"lines": [
+						{
+							"speaker": "dexter",
+							"mood": "neutral",
+							"text": "The whole Forum's talking about Games that don't exist!"
+						},
+						{
+							"speaker": "dexter",
+							"mood": "neutral",
+							"text": "I've sold forty seats. To a wall. Here's your share."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "What if they never happen?"
+						},
+						{
+							"speaker": "dexter",
+							"mood": "amused",
+							"text": "Then nobody can say I lied. Business!"
+						}
+					]
+				}
+			]
+		}
+	},
+	"bruises": [
+		"Your first Roman beating. Something to tell the grandchildren, in about eighteen hundred years.",
+		"Second beating. Your face knows the way now.",
+		"Third beating. A man passing says you look well. He means for a corpse.",
+		"Fourth beating. You're starting to see why gladiators get paid.",
+		"Fifth beating. Your bruises have bruises. Some of them are applying for citizenship.",
+		"Another beating. You've stopped counting. Rome hasn't."
+	],
+	"more": [
+		"+%d more stories on the go"
+	],
+	"robbed_one": [
+		"They took %d asses while you were out."
+	]
+}
