@@ -1,0 +1,542 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/maps/hospital.gd" id="1_script"]
+[ext_resource type="TileSet" path="res://assets/tilesets/hospital.tres" id="2_tiles"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/brazier.png" id="3_brazier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/dog.png" id="4_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/latrine_bucket.png" id="5_latrine_bucket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/patient_a.png" id="6_patient_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/patient_b.png" id="7_patient_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/patient_c.png" id="8_patient_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/patient_d.png" id="9_patient_d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/sick_mat.png" id="10_sick_mat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/statue.png" id="11_statue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/votive_table.png" id="12_votive_table"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/water_jug.png" id="13_water_jug"]
+[ext_resource type="PackedScene" path="res://scenes/maps/map_exit.tscn" id="14_exit"]
+[ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="15_npc"]
+[ext_resource type="PackedScene" path="res://scenes/npc/walker.tscn" id="16_walker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/celadus.png" id="17_tex_celadus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/diocles.png" id="18_tex_diocles"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_a.png" id="19_tex_extra_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_d.png" id="20_tex_extra_d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/graffiti.png" id="21_tex_graffiti"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/opimia.png" id="22_tex_opimia"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/pansa.png" id="23_tex_pansa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/readable_spot.png" id="24_tex_readable_spot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/sacred_snake.png" id="25_tex_sacred_snake"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/syrus.png" id="26_tex_syrus"]
+
+[sub_resource type="RectangleShape2D" id="Shape_20x8"]
+size = Vector2(20, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_40x6"]
+size = Vector2(40, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_14x6"]
+size = Vector2(14, 6)
+
+[sub_resource type="AtlasTexture" id="Atlas_latrine_bucket_0"]
+atlas = ExtResource("5_latrine_bucket")
+region = Rect2(0, 0, 22, 26)
+
+[sub_resource type="AtlasTexture" id="Atlas_latrine_bucket_1"]
+atlas = ExtResource("5_latrine_bucket")
+region = Rect2(22, 0, 22, 26)
+
+[sub_resource type="AtlasTexture" id="Atlas_latrine_bucket_2"]
+atlas = ExtResource("5_latrine_bucket")
+region = Rect2(44, 0, 22, 26)
+
+[sub_resource type="SpriteFrames" id="Frames_latrine_bucket"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("Atlas_latrine_bucket_0")}, {"duration": 1.0, "texture": SubResource("Atlas_latrine_bucket_1")}, {"duration": 1.0, "texture": SubResource("Atlas_latrine_bucket_2")}], "loop": true, "name": &"default", "speed": 5.0}]
+
+[sub_resource type="RectangleShape2D" id="Shape_8x4"]
+size = Vector2(8, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x4"]
+size = Vector2(12, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_brazier_0"]
+atlas = ExtResource("3_brazier")
+region = Rect2(0, 0, 16, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_brazier_1"]
+atlas = ExtResource("3_brazier")
+region = Rect2(16, 0, 16, 18)
+
+[sub_resource type="SpriteFrames" id="Frames_brazier"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("Atlas_brazier_0")}, {"duration": 1.0, "texture": SubResource("Atlas_brazier_1")}], "loop": true, "name": &"default", "speed": 4.0}]
+
+[sub_resource type="RectangleShape2D" id="Shape_30x6"]
+size = Vector2(30, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_28x6"]
+size = Vector2(28, 6)
+
+[sub_resource type="AtlasTexture" id="Atlas_patient_a_0"]
+atlas = ExtResource("6_patient_a")
+region = Rect2(0, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_patient_a_1"]
+atlas = ExtResource("6_patient_a")
+region = Rect2(32, 0, 32, 24)
+
+[sub_resource type="SpriteFrames" id="Frames_patient_a"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("Atlas_patient_a_0")}, {"duration": 1.0, "texture": SubResource("Atlas_patient_a_1")}], "loop": true, "name": &"default", "speed": 1.0}]
+
+[sub_resource type="AtlasTexture" id="Atlas_patient_c_0"]
+atlas = ExtResource("8_patient_c")
+region = Rect2(0, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_patient_c_1"]
+atlas = ExtResource("8_patient_c")
+region = Rect2(32, 0, 32, 24)
+
+[sub_resource type="SpriteFrames" id="Frames_patient_c"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("Atlas_patient_c_0")}, {"duration": 1.0, "texture": SubResource("Atlas_patient_c_1")}], "loop": true, "name": &"default", "speed": 1.0}]
+
+[sub_resource type="AtlasTexture" id="Atlas_patient_d_0"]
+atlas = ExtResource("9_patient_d")
+region = Rect2(0, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_patient_d_1"]
+atlas = ExtResource("9_patient_d")
+region = Rect2(32, 0, 32, 24)
+
+[sub_resource type="SpriteFrames" id="Frames_patient_d"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("Atlas_patient_d_0")}, {"duration": 1.0, "texture": SubResource("Atlas_patient_d_1")}], "loop": true, "name": &"default", "speed": 1.0}]
+
+[sub_resource type="AtlasTexture" id="Atlas_patient_b_0"]
+atlas = ExtResource("7_patient_b")
+region = Rect2(0, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_patient_b_1"]
+atlas = ExtResource("7_patient_b")
+region = Rect2(32, 0, 32, 24)
+
+[sub_resource type="SpriteFrames" id="Frames_patient_b"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("Atlas_patient_b_0")}, {"duration": 1.0, "texture": SubResource("Atlas_patient_b_1")}], "loop": true, "name": &"default", "speed": 1.0}]
+
+[sub_resource type="RectangleShape2D" id="Shape_bound_h"]
+size = Vector2(544, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_bound_v"]
+size = Vector2(32, 336)
+
+[node name="Hospital" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAAUAAAAIAAYAAAACAAUAAAAJAAYAAAADAAUAAAAKAAYAAAAEAAUAAAALAAYAAAAFAAUAAAAMAAYAAAAGAAUAAAANAAYAAAAHAAUAAAAOAAYAAAAIAAUAAAAPAAYAAAAJAAUAAAAQAAYAAAAKAAUAAAARAAYAAAALAAUAAAASAAYAAAAMAAUAAAATAAYAAAANAAUAAAAUAAYAAAAOAAUAAAAVAAYAAAAPAAUAAAAWAAYAAAAQAAUAAAAXAAYAAAARAAUAAAAYAAYAAAASAAUAAAAZAAYAAAATAAUAAAAaAAYAAAAUAAUAAAAbAAYAAAAVAAUAAAAcAAYAAAAWAAUAAAAdAAYAAAAXAAUAAAAeAAYAAAAYAAUAAAAfAAYAAAAZAAUAAAAAAAcAAAAaAAUAAAABAAcAAAAbAAUAAAACAAcAAAAcAAUAAAADAAcAAAABAAYAAAAEAAcAAAACAAYAAAAFAAcAAAADAAYAAAAGAAcAAAAEAAYAAAAHAAcAAAAFAAYAAAAIAAcAAAAGAAYAAAAJAAcAAAAHAAYAAAAKAAcAAAAIAAYAAAALAAcAAAAJAAYAAAAMAAcAAAAKAAYAAAANAAcAAAALAAYAAAAOAAcAAAAMAAYAAAAPAAcAAAANAAYAAAAQAAcAAAAOAAYAAAARAAcAAAAPAAYAAAASAAcAAAAQAAYAAAATAAcAAAARAAYAAAAUAAcAAAASAAYAAAAVAAcAAAATAAYAAAAWAAcAAAAUAAYAAAAXAAcAAAAVAAYAAAAYAAcAAAAWAAYAAAAZAAcAAAAXAAYAAAAaAAcAAAAYAAYAAAAbAAcAAAAZAAYAAAAcAAcAAAAaAAYAAAAdAAcAAAAbAAYAAAAeAAcAAAAcAAYAAAAfAAcAAAABAAcAAAAAAAgAAAACAAcAAAABAAgAAAADAAcAAAACAAgAAAAEAAcAAAADAAgAAAAFAAcAAAAEAAgAAAAGAAcAAAAFAAgAAAAHAAcAAAAGAAgAAAAIAAcAAAAHAAgAAAAJAAcAAAAIAAgAAAAKAAcAAAAJAAgAAAALAAcAAAAKAAgAAAAMAAcAAAALAAgAAAANAAcAAAAMAAgAAAAOAAcAAAANAAgAAAAPAAcAAAAOAAgAAAAQAAcAAAAPAAgAAAARAAcAAAAQAAgAAAASAAcAAAARAAgAAAATAAcAAAASAAgAAAAUAAcAAAATAAgAAAAVAAcAAAAUAAgAAAAWAAcAAAAVAAgAAAAXAAcAAAAWAAgAAAAYAAcAAAAXAAgAAAAZAAcAAAAYAAgAAAAaAAcAAAAZAAgAAAAbAAcAAAAaAAgAAAAcAAcAAAAbAAgAAAABAAgAAAAcAAgAAAACAAgAAAAdAAgAAAADAAgAAAAeAAgAAAAEAAgAAAAfAAgAAAAFAAgAAAAAAAkAAAAGAAgAAAABAAkAAAAHAAgAAAACAAkAAAAIAAgAAAADAAkAAAAJAAgAAAAEAAkAAAAKAAgAAAAFAAkAAAALAAgAAAAGAAkAAAAMAAgAAAAHAAkAAAANAAgAAAAIAAkAAAAOAAgAAAAJAAkAAAAPAAgAAAAKAAkAAAAQAAgAAAALAAkAAAARAAgAAAAMAAkAAAASAAgAAAANAAkAAAATAAgAAAAOAAkAAAAUAAgAAAAPAAkAAAAVAAgAAAAQAAkAAAAWAAgAAAARAAkAAAAXAAgAAAASAAkAAAAYAAgAAAATAAkAAAAZAAgAAAAUAAkAAAAaAAgAAAAVAAkAAAAbAAgAAAAWAAkAAAAcAAgAAAAXAAkAAAABAAkAAAAYAAkAAAACAAkAAAAZAAkAAAADAAkAAAAaAAkAAAAEAAkAAAAbAAkAAAAFAAkAAAAcAAkAAAAGAAkAAAAdAAkAAAAHAAkAAAAeAAkAAAAIAAkAAAAfAAkAAAAJAAkAAAAAAAoAAAAKAAkAAAABAAoAAAALAAkAAAACAAoAAAAMAAkAAAADAAoAAAANAAkAAAAEAAoAAAAOAAkAAAAFAAoAAAAPAAkAAAAGAAoAAAAQAAkAAAAHAAoAAAARAAkAAAAIAAoAAAASAAkAAAAJAAoAAAATAAkAAAAKAAoAAAAUAAkAAAALAAoAAAAVAAkAAAAMAAoAAAAWAAkAAAANAAoAAAAXAAkAAAAOAAoAAAAYAAkAAAAPAAoAAAAZAAkAAAAQAAoAAAAaAAkAAAARAAoAAAAbAAkAAAASAAoAAAAcAAkAAAATAAoAAAABAAoAAAAUAAoAAAACAAoAAAAVAAoAAAADAAoAAAAWAAoAAAAEAAoAAAAXAAoAAAAFAAoAAAAYAAoAAAAGAAoAAAAZAAoAAAAHAAoAAAAaAAoAAAAIAAoAAAAbAAoAAAAJAAoAAAAcAAoAAAAKAAoAAAAdAAoAAAALAAoAAAAeAAoAAAAMAAoAAAAfAAoAAAANAAoAAAAAAAsAAAAOAAoAAAABAAsAAAAPAAoAAAACAAsAAAAQAAoAAAADAAsAAAARAAoAAAAEAAsAAAASAAoAAAAFAAsAAAATAAoAAAAGAAsAAAAUAAoAAAAHAAsAAAAVAAoAAAAIAAsAAAAWAAoAAAAJAAsAAAAXAAoAAAAKAAsAAAAYAAoAAAALAAsAAAAZAAoAAAAMAAsAAAAaAAoAAAANAAsAAAAbAAoAAAAOAAsAAAAcAAoAAAAPAAsAAAABAAsAAAAQAAsAAAACAAsAAAARAAsAAAADAAsAAAASAAsAAAAEAAsAAAATAAsAAAAFAAsAAAAUAAsAAAAGAAsAAAAVAAsAAAAHAAsAAAAWAAsAAAAIAAsAAAAXAAsAAAAJAAsAAAAYAAsAAAAKAAsAAAAZAAsAAAALAAsAAAAaAAsAAAAMAAsAAAAbAAsAAAANAAsAAAAcAAsAAAAOAAsAAAAdAAsAAAAPAAsAAAAeAAsAAAAQAAsAAAAfAAsAAAARAAsAAAAAAAwAAAASAAsAAAABAAwAAAATAAsAAAACAAwAAAAUAAsAAAADAAwAAAAVAAsAAAAEAAwAAAAWAAsAAAAFAAwAAAAXAAsAAAAGAAwAAAAYAAsAAAAHAAwAAAAZAAsAAAAIAAwAAAAaAAsAAAAJAAwAAAAbAAsAAAAKAAwAAAAcAAsAAAALAAwAAAABAAwAAAAMAAwAAAACAAwAAAANAAwAAAADAAwAAAAOAAwAAAAEAAwAAAAPAAwAAAAFAAwAAAAQAAwAAAAGAAwAAAARAAwAAAAHAAwAAAASAAwAAAAIAAwAAAATAAwAAAAJAAwAAAAUAAwAAAAKAAwAAAAVAAwAAAALAAwAAAAWAAwAAAAMAAwAAAAXAAwAAAANAAwAAAAYAAwAAAAOAAwAAAAZAAwAAAAPAAwAAAAaAAwAAAAQAAwAAAAbAAwAAAARAAwAAAAcAAwAAAASAAwAAAAdAAwAAAATAAwAAAAeAAwAAAAUAAwAAAAfAAwAAAAVAAwAAAAAAA0AAAAWAAwAAAABAA0AAAAXAAwAAAACAA0AAAAYAAwAAAADAA0AAAAZAAwAAAAEAA0AAAAaAAwAAAAFAA0AAAAbAAwAAAAGAA0AAAAcAAwAAAAHAA0AAAABAA0AAAAIAA0AAAACAA0AAAAJAA0AAAADAA0AAAAKAA0AAAAEAA0AAAALAA0AAAAFAA0AAAAMAA0AAAAGAA0AAAANAA0AAAAHAA0AAAAOAA0AAAAIAA0AAAAPAA0AAAAJAA0AAAAQAA0AAAAKAA0AAAARAA0AAAALAA0AAAASAA0AAAAMAA0AAAATAA0AAAANAA0AAAAUAA0AAAAOAA0AAAAVAA0AAAAPAA0AAAAWAA0AAAAQAA0AAAAXAA0AAAARAA0AAAAYAA0AAAASAA0AAAAZAA0AAAATAA0AAAAaAA0AAAAUAA0AAAAbAA0AAAAVAA0AAAAcAA0AAAAWAA0AAAAdAA0AAAAXAA0AAAAeAA0AAAAYAA0AAAAfAA0AAAAZAA0AAAAAAA4AAAAaAA0AAAABAA4AAAAbAA0AAAACAA4AAAAcAA0AAAADAA4AAAABAA4AAAAEAA4AAAACAA4AAAAFAA4AAAADAA4AAAAGAA4AAAAEAA4AAAAHAA4AAAAFAA4AAAAIAA4AAAAGAA4AAAAJAA4AAAAHAA4AAAAKAA4AAAAIAA4AAAALAA4AAAAJAA4AAAAMAA4AAAAKAA4AAAANAA4AAAALAA4AAAAOAA4AAAAMAA4AAAAPAA4AAAANAA4AAAAQAA4AAAAOAA4AAAARAA4AAAAPAA4AAAASAA4AAAAQAA4AAAATAA4AAAARAA4AAAAUAA4AAAASAA4AAAAVAA4AAAATAA4AAAAWAA4AAAAUAA4AAAAXAA4AAAAVAA4AAAAYAA4AAAAWAA4AAAAZAA4AAAAXAA4AAAAaAA4AAAAYAA4AAAAbAA4AAAAZAA4AAAAcAA4AAAAaAA4AAAAdAA4AAAAbAA4AAAAeAA4AAAAcAA4AAAAfAA4AAAABAA8AAAAAAA8AAAACAA8AAAABAA8AAAADAA8AAAACAA8AAAAEAA8AAAADAA8AAAAFAA8AAAAEAA8AAAAGAA8AAAAFAA8AAAAHAA8AAAAGAA8AAAAIAA8AAAAHAA8AAAAJAA8AAAAIAA8AAAAKAA8AAAAJAA8AAAALAA8AAAAKAA8AAAAMAA8AAAALAA8AAAANAA8AAAAMAA8AAAAOAA8AAAANAA8AAAAPAA8AAAAOAA8AAAAQAA8AAAAPAA8AAAARAA8AAAAQAA8AAAASAA8AAAARAA8AAAATAA8AAAASAA8AAAAUAA8AAAATAA8AAAAVAA8AAAAUAA8AAAAWAA8AAAAVAA8AAAAXAA8AAAAWAA8AAAAYAA8AAAAXAA8AAAAZAA8AAAAYAA8AAAAaAA8AAAAZAA8AAAAbAA8AAAAaAA8AAAAcAA8AAAAbAA8AAAAOABAAAAAcAA8AAAAPABAAAAAcAA8AAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="Walls" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAAAAAADAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAGAAAAAAAHAAAAAAAHAAAAAAAIAAAAAAAIAAAAAAAJAAAAAAAJAAAAAAAKAAAAAAAKAAAAAAALAAAAAAALAAAAAAAMAAAAAAAMAAAAAAANAAAAAAANAAAAAAAOAAAAAAAOAAAAAAAPAAAAAAAPAAAAAAAQAAAAAAAQAAAAAAARAAAAAAARAAAAAAASAAAAAAASAAAAAAATAAAAAAATAAAAAAAUAAAAAAAUAAAAAAAVAAAAAAAVAAAAAAAWAAAAAAAWAAAAAAAXAAAAAAAXAAAAAAAYAAAAAAAYAAAAAAAZAAAAAAAZAAAAAAAaAAAAAAAaAAAAAAAbAAAAAAAbAAAAAAAcAAAAAAAcAAAAAAAdAAAAAAAdAAAAAAAAAAEAAAAeAAAAAAABAAEAAAAfAAAAAAACAAEAAAAAAAEAAAADAAEAAAABAAEAAAAEAAEAAAACAAEAAAAFAAEAAAADAAEAAAAGAAEAAAAEAAEAAAAHAAEAAAAFAAEAAAAIAAEAAAAGAAEAAAAJAAEAAAAHAAEAAAAKAAEAAAAIAAEAAAALAAEAAAAJAAEAAAAMAAEAAAAKAAEAAAANAAEAAAALAAEAAAAOAAEAAAAMAAEAAAAPAAEAAAANAAEAAAAQAAEAAAAOAAEAAAARAAEAAAAPAAEAAAASAAEAAAAQAAEAAAATAAEAAAARAAEAAAAUAAEAAAASAAEAAAAVAAEAAAATAAEAAAAWAAEAAAAUAAEAAAAXAAEAAAAVAAEAAAAYAAEAAAAWAAEAAAAZAAEAAAAXAAEAAAAaAAEAAAAYAAEAAAAbAAEAAAAZAAEAAAAcAAEAAAAaAAEAAAAdAAEAAAAbAAEAAAAAAAIAAAAcAAEAAAABAAIAAAAdAAEAAAACAAIAAAAeAAEAAAADAAIAAAAfAAEAAAAEAAIAAAAAAAIAAAAFAAIAAAABAAIAAAAGAAIAAAACAAIAAAAHAAIAAAADAAIAAAAIAAIAAAAEAAIAAAAJAAIAAAAFAAIAAAAKAAIAAAAGAAIAAAALAAIAAAAHAAIAAAAMAAIAAAAIAAIAAAANAAIAAAAJAAIAAAAOAAIAAAAKAAIAAAAPAAIAAAALAAIAAAAQAAIAAAAMAAIAAAARAAIAAAANAAIAAAASAAIAAAAOAAIAAAATAAIAAAAPAAIAAAAUAAIAAAAQAAIAAAAVAAIAAAARAAIAAAAWAAIAAAASAAIAAAAXAAIAAAATAAIAAAAYAAIAAAAUAAIAAAAZAAIAAAAVAAIAAAAaAAIAAAAWAAIAAAAbAAIAAAAXAAIAAAAcAAIAAAAYAAIAAAAdAAIAAAAZAAIAAAAAAAMAAAAaAAIAAAABAAMAAAAbAAIAAAACAAMAAAAcAAIAAAADAAMAAAAdAAIAAAAEAAMAAAAeAAIAAAAFAAMAAAAfAAIAAAAGAAMAAAAAAAMAAAAHAAMAAAABAAMAAAAIAAMAAAACAAMAAAAJAAMAAAADAAMAAAAKAAMAAAAEAAMAAAALAAMAAAAFAAMAAAAMAAMAAAAGAAMAAAANAAMAAAAHAAMAAAAOAAMAAAAIAAMAAAAPAAMAAAAJAAMAAAAQAAMAAAAKAAMAAAARAAMAAAALAAMAAAASAAMAAAAMAAMAAAATAAMAAAANAAMAAAAUAAMAAAAOAAMAAAAVAAMAAAAPAAMAAAAWAAMAAAAQAAMAAAAXAAMAAAARAAMAAAAYAAMAAAASAAMAAAAZAAMAAAATAAMAAAAaAAMAAAAUAAMAAAAbAAMAAAAVAAMAAAAcAAMAAAAWAAMAAAAdAAMAAAAXAAMAAAAAAAQAAAAYAAMAAAABAAQAAAAZAAMAAAACAAQAAAAaAAMAAAADAAQAAAAbAAMAAAAEAAQAAAAcAAMAAAAFAAQAAAAdAAMAAAAGAAQAAAAeAAMAAAAHAAQAAAAfAAMAAAAIAAQAAAAAAAQAAAAJAAQAAAABAAQAAAAKAAQAAAACAAQAAAALAAQAAAADAAQAAAAMAAQAAAAEAAQAAAANAAQAAAAFAAQAAAAOAAQAAAAGAAQAAAAPAAQAAAAHAAQAAAAQAAQAAAAIAAQAAAARAAQAAAAJAAQAAAASAAQAAAAKAAQAAAATAAQAAAALAAQAAAAUAAQAAAAMAAQAAAAVAAQAAAANAAQAAAAWAAQAAAAOAAQAAAAXAAQAAAAPAAQAAAAYAAQAAAAQAAQAAAAZAAQAAAARAAQAAAAaAAQAAAASAAQAAAAbAAQAAAATAAQAAAAcAAQAAAAUAAQAAAAdAAQAAAAVAAQAAAAAAAUAAAAWAAQAAAAdAAUAAAAXAAQAAAAAAAYAAAAYAAQAAAAdAAYAAAAZAAQAAAAAAAcAAAAaAAQAAAAdAAcAAAAbAAQAAAAAAAgAAAAcAAQAAAAdAAgAAAAdAAQAAAAAAAkAAAAeAAQAAAAdAAkAAAAfAAQAAAAAAAoAAAAAAAUAAAAdAAoAAAABAAUAAAAAAAsAAAACAAUAAAAdAAsAAAADAAUAAAAAAAwAAAAEAAUAAAAdAAwAAAAFAAUAAAAAAA0AAAAGAAUAAAAdAA0AAAAHAAUAAAAAAA4AAAAIAAUAAAAdAA4AAAAJAAUAAAAAAA8AAAAKAAUAAAAdAA8AAAALAAUAAAAAABAAAAAMAAUAAAABABAAAAANAAUAAAACABAAAAAOAAUAAAADABAAAAAPAAUAAAAEABAAAAAQAAUAAAAFABAAAAARAAUAAAAGABAAAAASAAUAAAAHABAAAAATAAUAAAAIABAAAAAUAAUAAAAJABAAAAAVAAUAAAAKABAAAAAWAAUAAAALABAAAAAXAAUAAAAMABAAAAAYAAUAAAANABAAAAAZAAUAAAAQABAAAAAaAAUAAAARABAAAAAbAAUAAAASABAAAAAcAAUAAAATABAAAAAdAAUAAAAUABAAAAAeAAUAAAAVABAAAAAfAAUAAAAWABAAAAAAAAYAAAAXABAAAAABAAYAAAAYABAAAAACAAYAAAAZABAAAAADAAYAAAAaABAAAAAEAAYAAAAbABAAAAAFAAYAAAAcABAAAAAGAAYAAAAdABAAAAAHAAYAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Statue" type="StaticBody2D" parent="Entities"]
+position = Vector2(240, 98)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/Statue"]
+position = Vector2(0, -3.0)
+shape = SubResource("Shape_20x8")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/Statue"]
+texture = ExtResource("11_statue")
+centered = false
+offset = Vector2(-13, -60)
+
+[node name="VotiveTable" type="StaticBody2D" parent="Entities"]
+position = Vector2(96, 92)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/VotiveTable"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_40x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/VotiveTable"]
+texture = ExtResource("12_votive_table")
+centered = false
+offset = Vector2(-22, -22)
+
+[node name="LatrineBucket" type="StaticBody2D" parent="Entities"]
+position = Vector2(432, 118)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/LatrineBucket"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_14x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/LatrineBucket"]
+sprite_frames = SubResource("Frames_latrine_bucket")
+autoplay = "default"
+centered = false
+offset = Vector2(-11, -24)
+
+[node name="WaterJug" type="StaticBody2D" parent="Entities"]
+position = Vector2(384, 90)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/WaterJug"]
+position = Vector2(0, -1.0)
+shape = SubResource("Shape_8x4")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/WaterJug"]
+texture = ExtResource("13_water_jug")
+centered = false
+offset = Vector2(-6, -17)
+
+[node name="Brazier" type="StaticBody2D" parent="Entities"]
+position = Vector2(32, 160)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/Brazier"]
+position = Vector2(0, -1.0)
+shape = SubResource("Shape_12x4")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/Brazier"]
+sprite_frames = SubResource("Frames_brazier")
+autoplay = "default"
+centered = false
+offset = Vector2(-8, -17)
+
+[node name="Dog" type="Sprite2D" parent="Entities"]
+position = Vector2(288, 238)
+texture = ExtResource("4_dog")
+centered = false
+offset = Vector2(-10, -9)
+
+[node name="SickMat" type="StaticBody2D" parent="Entities"]
+position = Vector2(64, 116)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/SickMat"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_30x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/SickMat"]
+texture = ExtResource("10_sick_mat")
+centered = false
+offset = Vector2(-17, -13)
+
+[node name="PatientA" type="StaticBody2D" parent="Entities"]
+position = Vector2(112, 116)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/PatientA"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_28x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/PatientA"]
+sprite_frames = SubResource("Frames_patient_a")
+autoplay = "default"
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="PatientC" type="StaticBody2D" parent="Entities"]
+position = Vector2(296, 116)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/PatientC"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_28x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/PatientC"]
+sprite_frames = SubResource("Frames_patient_c")
+autoplay = "default"
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="SickMat2" type="StaticBody2D" parent="Entities"]
+position = Vector2(336, 116)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/SickMat2"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_30x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/SickMat2"]
+texture = ExtResource("10_sick_mat")
+centered = false
+offset = Vector2(-17, -13)
+
+[node name="PatientD" type="StaticBody2D" parent="Entities"]
+position = Vector2(376, 116)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/PatientD"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_28x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/PatientD"]
+sprite_frames = SubResource("Frames_patient_d")
+autoplay = "default"
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="SickMat3" type="StaticBody2D" parent="Entities"]
+position = Vector2(112, 192)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/SickMat3"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_30x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/SickMat3"]
+texture = ExtResource("10_sick_mat")
+centered = false
+offset = Vector2(-17, -13)
+
+[node name="PatientB" type="StaticBody2D" parent="Entities"]
+position = Vector2(160, 192)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/PatientB"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_28x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/PatientB"]
+sprite_frames = SubResource("Frames_patient_b")
+autoplay = "default"
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="PatientA2" type="StaticBody2D" parent="Entities"]
+position = Vector2(320, 192)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/PatientA2"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_28x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/PatientA2"]
+sprite_frames = SubResource("Frames_patient_a")
+autoplay = "default"
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="SickMat4" type="StaticBody2D" parent="Entities"]
+position = Vector2(368, 192)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/SickMat4"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_30x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/SickMat4"]
+texture = ExtResource("10_sick_mat")
+centered = false
+offset = Vector2(-17, -13)
+
+[node name="PatientC2" type="StaticBody2D" parent="Entities"]
+position = Vector2(416, 192)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/PatientC2"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_28x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/PatientC2"]
+sprite_frames = SubResource("Frames_patient_c")
+autoplay = "default"
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="PatientD2" type="StaticBody2D" parent="Entities"]
+position = Vector2(64, 232)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/PatientD2"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_28x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/PatientD2"]
+sprite_frames = SubResource("Frames_patient_d")
+autoplay = "default"
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="PatientB2" type="StaticBody2D" parent="Entities"]
+position = Vector2(128, 232)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/PatientB2"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_28x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/PatientB2"]
+sprite_frames = SubResource("Frames_patient_b")
+autoplay = "default"
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="PatientA3" type="StaticBody2D" parent="Entities"]
+position = Vector2(176, 232)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/PatientA3"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_28x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/PatientA3"]
+sprite_frames = SubResource("Frames_patient_a")
+autoplay = "default"
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="PatientC3" type="StaticBody2D" parent="Entities"]
+position = Vector2(336, 232)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/PatientC3"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_28x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/PatientC3"]
+sprite_frames = SubResource("Frames_patient_c")
+autoplay = "default"
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="SickMat5" type="StaticBody2D" parent="Entities"]
+position = Vector2(384, 232)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/SickMat5"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_30x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/SickMat5"]
+texture = ExtResource("10_sick_mat")
+centered = false
+offset = Vector2(-17, -13)
+
+[node name="PatientB3" type="StaticBody2D" parent="Entities"]
+position = Vector2(432, 232)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/PatientB3"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_28x6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Entities/PatientB3"]
+sprite_frames = SubResource("Frames_patient_b")
+autoplay = "default"
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="Diocles" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(208, 162)
+npc_id = "diocles"
+texture = ExtResource("18_tex_diocles")
+
+[node name="Syrus" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(404, 136)
+npc_id = "syrus"
+texture = ExtResource("26_tex_syrus")
+
+[node name="Pansa" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(168, 116)
+npc_id = "pansa"
+texture = ExtResource("23_tex_pansa")
+
+[node name="Opimia" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(264, 192)
+npc_id = "opimia"
+texture = ExtResource("22_tex_opimia")
+
+[node name="Celadus" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(56, 192)
+npc_id = "celadus"
+texture = ExtResource("17_tex_celadus")
+
+[node name="Snake" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(96, 202)
+npc_id = "hospital_snake"
+texture = ExtResource("25_tex_sacred_snake")
+
+[node name="Votives" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(96, 98)
+npc_id = "hospital_votives"
+texture = ExtResource("24_tex_readable_spot")
+
+[node name="God" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(240, 104)
+npc_id = "hospital_god"
+texture = ExtResource("24_tex_readable_spot")
+
+[node name="Bucket" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(432, 124)
+npc_id = "hospital_bucket"
+texture = ExtResource("24_tex_readable_spot")
+
+[node name="Prices" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(304, 86)
+npc_id = "hospital_prices"
+texture = ExtResource("24_tex_readable_spot")
+
+[node name="Wall" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(144, 86)
+npc_id = "hospital_graffiti"
+texture = ExtResource("21_tex_graffiti")
+
+[node name="Water" parent="Entities" instance=ExtResource("15_npc")]
+position = Vector2(384, 96)
+npc_id = "hospital_water"
+texture = ExtResource("24_tex_readable_spot")
+
+[node name="Orderly" parent="Entities" instance=ExtResource("16_walker")]
+position = Vector2(128, 168)
+texture = ExtResource("19_tex_extra_a")
+
+[node name="Hurrying" parent="Entities" instance=ExtResource("16_walker")]
+position = Vector2(336, 172)
+texture = ExtResource("20_tex_extra_d")
+
+[node name="Overhead" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(240, 238)
+
+[node name="Spots" type="Node2D" parent="."]
+
+[node name="Bed" type="Marker2D" parent="Spots"]
+position = Vector2(336, 126)
+
+[node name="FromBridge" type="Marker2D" parent="Spots"]
+position = Vector2(240, 238)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="ToRiver" parent="Exits" instance=ExtResource("14_exit")]
+position = Vector2(240.0, 266.0)
+size = Vector2(32, 12)
+direction = Vector2(0, 1)
+target_map = "riverbank"
+target_spot = "FromIsland"
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="North" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(240.0, -16)
+shape = SubResource("Shape_bound_h")
+
+[node name="South" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(240.0, 288)
+shape = SubResource("Shape_bound_h")
+
+[node name="West" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-16, 136.0)
+shape = SubResource("Shape_bound_v")
+
+[node name="East" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(496, 136.0)
+shape = SubResource("Shape_bound_v")

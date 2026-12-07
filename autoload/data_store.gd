@@ -12,6 +12,9 @@ const MAX_CHOICES: int = 3
 const MAX_CHOICE_LETTERS: int = 40
 const FUN_PATH: String = "res://data/dialogue/fun.json"
 const BANTER_PATH: String = "res://data/dialogue/banter.json"
+## The knife robber, the knife fight and the sick ward. Its "backbone" part
+## (speakers, people, walls, places) joins backbone.json when loaded.
+const ROBBERY_PATH: String = "res://data/dialogue/robbery.json"
 const ITEMS_DIR: String = "res://data/items/"
 const FALLBACK_ITEM_ID: String = "pocket_knife"
 const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
@@ -20,6 +23,7 @@ var _backbone: Dictionary = {}
 var _homes: Dictionary = {}
 var _relations: Dictionary = {}
 var _fun: Dictionary = {}
+var _robbery: Dictionary = {}
 var _stories: Dictionary = {}
 var _patches: Dictionary = {}
 var _talk_counts: Dictionary = {}
@@ -31,6 +35,8 @@ func _ready() -> void:
 	var banter: Dictionary = read_json(BANTER_PATH)
 	_backbone = read_json(BACKBONE_PATH)
 	add_banter(_backbone, banter.get("backbone", {}))
+	_robbery = read_json(ROBBERY_PATH)
+	add_banter(_backbone, _robbery.get("backbone", {}))
 	for problem: String in check_backbone():
 		push_error("backbone.json: " + problem)
 	_homes = read_json(HOMES_PATH)
@@ -47,6 +53,8 @@ func _ready() -> void:
 	_stories = read_json(STORIES_PATH)
 	for problem: String in check_stories():
 		push_error("stories.json: " + problem)
+	for problem: String in check_robbery():
+		push_error("robbery.json: " + problem)
 
 
 ## Reads one JSON object. Returns {} (and reports it) if it is broken.
@@ -160,6 +168,42 @@ func check_fun() -> PackedStringArray:
 		if not "\"game\"" in JSON.stringify(get_fun("offers")[npc_id]):
 			problems.append("offer %s: no choice starts a game" % npc_id)
 	return problems
+
+
+## The robber, the fight and the sick ward: every line clean, every
+## answer to the robber says what it does.
+func check_robbery() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	for key: String in ["robber", "fight", "hospital"]:
+		if get_robbery(key).is_empty():
+			problems.append("missing " + key)
+	_check_lines_in(_robbery, "robbery", problems)
+	for choice: Variant in get_robbery("robber").get("answers", {}).get("choices", []):
+		if not str(choice.get("robber", "")) in ["pay", "fight", "run"]:
+			problems.append("robber choice without pay, fight or run")
+	return problems
+
+
+## One part of robbery.json ("robber", "fight", "hospital").
+func get_robbery(key: String) -> Dictionary:
+	var value: Variant = _robbery.get(key, {})
+	return value if value is Dictionary else {}
+
+
+## A string from robbery.json: one at random if it is a list.
+func robbery_text(key: String, entry: String) -> String:
+	var value: Variant = get_robbery(key).get(entry, "")
+	if value is Array:
+		return str(value.pick_random()) if not value.is_empty() else ""
+	return str(value)
+
+
+## Lines to play from robbery.json, one set picked at random if it is a list of lists.
+func robbery_lines(key: String, entry: String) -> Array:
+	var lines: Variant = get_robbery(key).get(entry, [])
+	if lines is Array and not lines.is_empty() and lines[0] is Array:
+		return (lines.pick_random() as Array).duplicate()
+	return (lines as Array).duplicate() if lines is Array else []
 
 
 ## One part of fun.json ("pots", "tali", "clap", "thief", "journal", "offers").

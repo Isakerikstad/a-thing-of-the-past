@@ -1,0 +1,270 @@
+{
+	"backbone": {
+		"speakers": {
+			"robber": "Man with a Knife",
+			"diocles": "Diocles",
+			"syrus": "Syrus",
+			"pansa": "Pansa",
+			"opimia": "Opimia",
+			"celadus": "Celadus"
+		},
+		"places": {
+			"hospital": "Sick Ward of Aesculapius"
+		},
+		"readables": {
+			"hospital_votives": "Clay thank-yous to the god, for body parts he mended. Two feet, an ear, an eye, a womb, and eleven willies. Rome has a type of problem.",
+			"hospital_god": "Aesculapius, god of medicine, holding his staff with a snake round it. Someone has hung a wet loincloth on the snake. The snake has accepted this.",
+			"hospital_bucket": "The bucket. One bucket for twenty-two patients. The sponge on a stick is for wiping, and it is shared, and it is rinsed in vinegar on feast days.",
+			"hospital_prices": "CURES. Cabbage, raw: 2 asses. Cabbage, mashed: 3. Cabbage, up the bum: 5. Bloodletting: 4. Bloodletting, stopped: 20. Prayer: free, no refunds.",
+			"hospital_graffiti": "LUCIUS WAS HERE. Under it: LUCIUS IS STILL HERE. Under that, shakier: SEND A SPONGE.",
+			"hospital_water": "A jug of drinking water, fresh from the Tiber. The great sewer comes out a little way upstream. Someone has scratched on the jug: DON'T.",
+			"hospital_snake": "A sacred snake of Aesculapius. They're kept here to lick wounds clean. It licks your knee, then your ear, then looks at you as if you owe it dinner.",
+			"river_island_sign": "TO THE ISLAND. TEMPLE OF AESCULAPIUS. Sick slaves left here at the owner's risk. Below, in chalk: IF YOU CAN READ THIS YOU'RE TOO WELL. GO HOME."
+		},
+		"npc_default": {
+			"diocles": {"speaker": "diocles", "mood": "amused", "text": "Up already? Good. Somebody needs that mat. Somebody always needs that mat, and they always need it fast."},
+			"syrus": {"speaker": "syrus", "mood": "amused", "text": "My master dumped me here to die. If I live, the law says I'm free. So I'm living. Very hard. Watch me."},
+			"pansa": {"speaker": "pansa", "mood": "alarmed", "text": "Don't stand there! That's my run-up to the bucket!"},
+			"opimia": {"speaker": "opimia", "mood": "neutral", "text": "You're blocking my light. And my view of the bucket. Two asses says the fat one doesn't make it."},
+			"celadus": {"speaker": "celadus", "mood": "neutral", "text": "Don't look at me. I'm Celadus. Girls sigh when I walk past. Now they'd sigh for different reasons."}
+		},
+		"npc_chat": {
+			"diocles": [
+				[
+					{"speaker": "diocles", "mood": "neutral", "text": "Your treatment so far: I sewed you up with horsehair, rubbed goose fat in it, and said a prayer. Mostly the goose fat."},
+					{"speaker": "player", "mood": "neutral", "text": "Did you wash your hands first?"},
+					{"speaker": "diocles", "mood": "amused", "text": "Why? My hands aren't the ones that are ill."}
+				],
+				[
+					{"speaker": "diocles", "mood": "neutral", "text": "The great Cato says cabbage cures everything. Eat it, mash it, put it in the wound."},
+					{"speaker": "diocles", "mood": "neutral", "text": "And if you're really ill, you collect the piss of a man who eats a lot of cabbage, and you bathe in it."},
+					{"speaker": "player", "mood": "alarmed", "text": "Who's the man who eats a lot of cabbage?"},
+					{"speaker": "diocles", "mood": "amused", "text": "Me. I'm also the bath."}
+				],
+				{
+					"lines": [
+						{"speaker": "diocles", "mood": "neutral", "text": "There's the small matter of the bill. Bed, stitches, goose, cabbage, and your share of the sponge. Fifteen asses."},
+						{"choices": [
+							{"text": "Pay him. Fifteen asses.", "cost": 15, "trust": 1, "lines": [
+								{"speaker": "diocles", "mood": "amused", "text": "A patient who pays! I'll have the god write you a thank-you foot."}
+							]},
+							{"text": "I was robbed. I have nothing.", "lines": [
+								{"speaker": "diocles", "mood": "neutral", "text": "Everyone on this island was robbed. By their own bowels, mostly."},
+								{"speaker": "diocles", "mood": "neutral", "text": "I'll put it on the slate. The god has a long memory and a snake."}
+							]},
+							{"text": "Fifteen asses? For a sponge?", "trust": -1, "lines": [
+								{"speaker": "diocles", "mood": "alarmed", "text": "Not FOR the sponge. AFTER the sponge. The sponge was the free part."}
+							]}
+						]}
+					]
+				},
+				[
+					{"speaker": "diocles", "mood": "neutral", "text": "If you sleep in the temple tonight, the god may send you a dream that tells you the cure."},
+					{"speaker": "player", "mood": "neutral", "text": "What did he tell you?"},
+					{"speaker": "diocles", "mood": "neutral", "text": "To change jobs. I'm still thinking about it."}
+				]
+			],
+			"syrus": [
+				[
+					{"speaker": "syrus", "mood": "amused", "text": "I had a fever when they brought me. Now I have nothing. I'm healthier than the doctor."},
+					{"speaker": "syrus", "mood": "neutral", "text": "The trouble is the water. One cup and you're back in the queue."},
+					{"speaker": "player", "mood": "neutral", "text": "So don't drink the water."},
+					{"speaker": "syrus", "mood": "alarmed", "text": "Then I'd die of thirst, and my master gets to keep me. Dead. Out of spite."}
+				],
+				[
+					{"speaker": "syrus", "mood": "neutral", "text": "I've been timing the queue. Nine people, one bucket, a sponge every third go."},
+					{"speaker": "syrus", "mood": "amused", "text": "Freedom's going to be wonderful. I'm going to have my own bucket."}
+				]
+			],
+			"pansa": [
+				[
+					{"speaker": "pansa", "mood": "alarmed", "text": "Oysters. From Brundisium. Eight days on a cart in the sun. The man swore they were fresh."},
+					{"speaker": "pansa", "mood": "alarmed", "text": "Three days now, I've been leaving the way they came in."}
+				],
+				[
+					{"speaker": "pansa", "mood": "neutral", "text": "News from the front. Fourth attack on the bucket since dawn. The bucket held. I did not."},
+					{"speaker": "player", "mood": "neutral", "text": "I didn't need to know that."},
+					{"speaker": "pansa", "mood": "alarmed", "text": "Nobody needs to know it! I have to LIVE it!"}
+				],
+				[
+					{"speaker": "pansa", "mood": "alarmed", "text": "Oh no. Oh no no no. Get out of the way. GET OUT OF THE WAY."},
+					{"speaker": "narrator", "mood": "neutral", "text": "He doesn't get up. He decides it's too late to get up. You step back three paces. Then three more."}
+				]
+			],
+			"opimia": [
+				[
+					{"speaker": "opimia", "mood": "neutral", "text": "I came in with a cough when Hadrian was emperor. The cough went. The free porridge didn't."},
+					{"speaker": "opimia", "mood": "neutral", "text": "The porridge is terrible. I've told them every day for forty years."}
+				],
+				{
+					"lines": [
+						{"speaker": "opimia", "mood": "amused", "text": "I run the book. Who gets to the bucket in time and who doesn't. Fancy a bet?"},
+						{"choices": [
+							{"text": "Two asses on Pansa.", "cost": 2, "lines": [
+								{"speaker": "pansa", "mood": "alarmed", "text": "Don't bet on me! I can feel it in my legs! It's not in my legs!"},
+								{"speaker": "opimia", "mood": "amused", "text": "Thank you, dear. The house always wins. The house has a solid bottom."}
+							]},
+							{"text": "Two asses on the snake.", "cost": 2, "lines": [
+								{"speaker": "narrator", "mood": "neutral", "text": "The snake doesn't go to the bucket. Snakes never need to. You lose."},
+								{"speaker": "opimia", "mood": "amused", "text": "Lovely. I'll spend it on porridge and complaining."}
+							]},
+							{"text": "You're horrible.", "trust": -1, "lines": [
+								{"speaker": "opimia", "mood": "neutral", "text": "I'm eighty-four and I'm lying in a sewer, dear. I'll be what I like."}
+							]}
+						]}
+					]
+				},
+				[
+					{"speaker": "opimia", "mood": "neutral", "text": "You stink, you know. I've been here forty years, so if I say you stink, that's an expert opinion."}
+				]
+			],
+			"celadus": [
+				[
+					{"speaker": "celadus", "mood": "neutral", "text": "Stabbed in the arena by a Thracian. Came here to heal. Drank the water. Now I'm on my eighth day of not leaving this mat."},
+					{"speaker": "celadus", "mood": "alarmed", "text": "Twenty-one fights. Never ran from anyone. Now I run from my own lunch."}
+				],
+				[
+					{"speaker": "celadus", "mood": "neutral", "text": "A man with a knife put you here? Short, smells of onions, hood?"},
+					{"speaker": "player", "mood": "neutral", "text": "That's him."},
+					{"speaker": "celadus", "mood": "amused", "text": "That's everyone in Rome. Next time hit him first. In the plums. Nobody fights well after the plums."}
+				]
+			]
+		},
+		"overheard": {
+			"diocles": ["Who's been in the cabbage?", "Next! No, the OTHER end first!", "Breathe through your mouth. No. Not near me."],
+			"syrus": ["Still alive! Still alive!", "Free in four days. Three if I stop drinking.", "That's my place in the queue!"],
+			"pansa": ["Oh gods. Oh gods of the lower parts.", "Brrrrrt. Sorry. Brrrt.", "MAKE WAY!"],
+			"opimia": ["Two to one on the fat one.", "In my day you held it in till the Kalends.", "This porridge has a hair in it. A long one."],
+			"celadus": ["I am the sigh of the girls...", "Don't tell the ludus about this.", "Where is the sponge? WHO HAS THE SPONGE?"]
+		}
+	},
+	"robber": {
+		"shouts": ["You. Trousers.", "Oi. Purse.", "Don't run.", "Stand still, darling."],
+		"meet": [
+			[
+				{"speaker": "robber", "mood": "neutral", "text": "Purse. Now. Or I open you up like a letter."},
+				{"speaker": "player", "mood": "alarmed", "text": "That is a very large knife."},
+				{"speaker": "robber", "mood": "amused", "text": "Thank you. I get that a lot."}
+			],
+			[
+				{"speaker": "robber", "mood": "neutral", "text": "Hand over the money, barbarian, or I cut your balls off and sell them at the market as olives."},
+				{"speaker": "narrator", "mood": "neutral", "text": "Nobody in the street looks up. Somebody nearby asks how much for the olives."}
+			],
+			[
+				{"speaker": "robber", "mood": "neutral", "text": "Don't scream. Everybody screams. It's so boring."},
+				{"speaker": "player", "mood": "neutral", "text": "I wasn't going to scream."},
+				{"speaker": "robber", "mood": "amused", "text": "Everybody says that too. Then they scream. Money."}
+			],
+			[
+				{"speaker": "robber", "mood": "neutral", "text": "Evening. This is a robbery. It's nothing personal."},
+				{"speaker": "robber", "mood": "amused", "text": "Well, the knife's a bit personal. I've had it since I was a boy. It's killed four men and a goat."}
+			],
+			[
+				{"speaker": "robber", "mood": "neutral", "text": "Nice trousers. Shame about what's about to happen in them."},
+				{"speaker": "robber", "mood": "neutral", "text": "Money. All of it. I can count."},
+				{"speaker": "narrator", "mood": "neutral", "text": "He can't count. But he has a knife, and that's better than counting."}
+			]
+		],
+		"answers": {"choices": [
+			{"text": "Here. Take it all.", "robber": "pay", "lines": [
+				{"speaker": "player", "mood": "neutral", "text": "Fine. Here. Don't stab me."}
+			]},
+			{"text": "Put that down, little man.", "robber": "fight", "lines": [
+				{"speaker": "player", "mood": "neutral", "text": "Put that down before I make you eat it."},
+				{"speaker": "robber", "mood": "amused", "text": "Oh, I like you. I'm going to stab you a lot."}
+			]},
+			{"text": "Run!", "robber": "run", "lines": [
+				{"speaker": "player", "mood": "alarmed", "text": "Is that a centurion behind you?"}
+			]}
+		]},
+		"paid": [
+			{"speaker": "robber", "mood": "amused", "text": "Pleasure doing business. Mind how you go. Rome's full of criminals."}
+		],
+		"paid_text": "He takes %d asses and strolls off, whistling. It's very cheerful whistling.",
+		"paid_empty": [
+			{"speaker": "robber", "mood": "alarmed", "text": "Empty? You walk round Rome with NOTHING? Not even shoes?"},
+			{"speaker": "robber", "mood": "neutral", "text": "That's an insult to my profession. I'm going to cut you for that."}
+		],
+		"ran": [
+			[
+				{"speaker": "narrator", "mood": "neutral", "text": "He turns to look. You run. He's in sandals, you're barefoot and terrified. Terror wins."},
+				{"speaker": "robber", "mood": "alarmed", "text": "There's no centurion! You liar! I'll find you!"}
+			],
+			[
+				{"speaker": "narrator", "mood": "neutral", "text": "You run like a Gaul at a bath house. He gives up after twenty steps and robs a nearby priest instead."}
+			]
+		],
+		"caught": [
+			[
+				{"speaker": "narrator", "mood": "neutral", "text": "You run straight into a wall. A Roman wall. They build them to last a thousand years, and this one was ready for you."},
+				{"speaker": "robber", "mood": "neutral", "text": "Right. Now I'm cross."}
+			],
+			[
+				{"speaker": "narrator", "mood": "neutral", "text": "You slip on something a dog left behind. You land on your back. He stands over you, picking his teeth with the knife."},
+				{"speaker": "robber", "mood": "amused", "text": "Get up. I don't stab people lying down. It's bad for my knees."}
+			]
+		],
+		"won": [
+			[
+				{"speaker": "narrator", "mood": "neutral", "text": "He drops the knife, clutches what's left of his dignity, and runs off crying for his mother."},
+				{"speaker": "narrator", "mood": "neutral", "text": "He drops his purse too. Robbing a robber isn't a crime. You're fairly sure. You don't check."}
+			],
+			[
+				{"speaker": "robber", "mood": "alarmed", "text": "All right! All right! Not the face! I'm getting married on the Ides!"},
+				{"speaker": "narrator", "mood": "neutral", "text": "He limps away. His purse stays behind, like a tip."}
+			]
+		],
+		"loot_text": "His purse: %d asses. Some of them are even real.",
+		"lost": [
+			{"speaker": "robber", "mood": "amused", "text": "Nighty night, trousers."}
+		],
+		"stats": "Knife robbers: beaten %d, beaten by %d"
+	},
+	"fight": {
+		"title": "Knife Fight",
+		"help": "Dodge with the arrow keys. When he's open, hit with E.",
+		"you": "You",
+		"him": "Him",
+		"open": "He's open! Hit him! (E)",
+		"attacks": {
+			"high": {"tell": "He swings at your head!", "hint": "Duck! (down)"},
+			"low": {"tell": "He slashes at your legs!", "hint": "Jump! (up)"},
+			"left": {"tell": "He lunges from the left!", "hint": "Step right!"},
+			"right": {"tell": "He lunges from the right!", "hint": "Step left!"}
+		},
+		"cut": ["He cuts your tunic. And a bit of you.", "Ow! That was attached!", "He nicks your ear. You only had two.", "A cut on the bum. You'll be sitting sideways for a week."],
+		"dodged": ["Missed!", "Too slow, knife boy!", "Not today!", "Whoosh."],
+		"hit": ["You punch him on the nose. It makes a noise like a wet sandal.", "Knee to the plums. Every man in the street winces.", "You slap him. It's not a punch. It still counts.", "Headbutt. You both regret it. He regrets it more."],
+		"whiff": ["You hit the air. The air wins.", "Too late. He's ready again."],
+		"won": "He's down! He's crying! He's running!",
+		"lost": "You go down. The pavement is cold. Then it's dark."
+	},
+	"hospital": {
+		"wake_first": [
+			{"speaker": "narrator", "mood": "neutral", "text": "You wake up on a straw mat. The straw is damp. You decide not to ask why."},
+			{"speaker": "opimia", "mood": "amused", "text": "He's awake! Pay up, Pansa. I said he'd live."},
+			{"speaker": "pansa", "mood": "alarmed", "text": "Double or nothing he doesn't make it to the bucket before me."},
+			{"speaker": "narrator", "mood": "neutral", "text": "You are on the Tiber Island, in the sick ward of Aesculapius, the god of medicine. Romans leave their sick here like old furniture."},
+			{"speaker": "diocles", "mood": "amused", "text": "The knife one! You're lucky. He missed everything important. I sewed you up with horsehair and optimism."},
+			{"speaker": "diocles", "mood": "neutral", "text": "Rules: don't drink the water, and don't touch the sponge. The sponge is for afterwards. Everyone's afterwards."}
+		],
+		"wake_again": [
+			[
+				{"speaker": "opimia", "mood": "amused", "text": "Back again! We kept your mat warm. Pansa kept it warm. Don't ask how."},
+				{"speaker": "diocles", "mood": "neutral", "text": "Same knife, same hole, same horsehair. I'm giving you a discount and a name on the wall."}
+			],
+			[
+				{"speaker": "diocles", "mood": "neutral", "text": "You again. I'm naming this mat after you. Don't be flattered, I named the bucket after my brother-in-law."},
+				{"speaker": "celadus", "mood": "neutral", "text": "You're losing to a man the size of a goat. Hit him in the plums. I told you."}
+			],
+			[
+				{"speaker": "narrator", "mood": "neutral", "text": "You wake up. Something is licking your ear. It's the sacred snake. It seems pleased to see you."},
+				{"speaker": "syrus", "mood": "amused", "text": "Welcome back! If you die here, can I have your trousers? I'll be free soon. A free man needs trousers."}
+			]
+		],
+		"robbed_text": "Your purse is lighter by %d asses. The man with the knife took them, and your dignity, which was worth less.",
+		"stink_toast": "You smell like the Tiber Island.",
+		"noises": ["Prrrt.", "Brrraaap.", "Pfffff...", "Oh no.", "Sorry.", "Not sorry.", "BUCKET!", "Thrrrp."],
+		"stats": "Nights in the sick ward: %d"
+	}
+}

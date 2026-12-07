@@ -23,3 +23,7 @@ signal trust_changed(npc_id: String, trust: int, amount: int)
 signal minigame_requested(game_id: String)
 ## Float a short line over the street (journal finds, pots, thieves).
 signal toast_requested(text: String, color: Color)
+## The knife fight with a robber is over (true if the player won).
+signal knife_fight_ended(won: bool)
+## The player should stink for this many seconds (pots, the sick ward).
+signal stink_requested(seconds: float)

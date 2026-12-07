@@ -7,7 +7,9 @@ extends Node
 ## item, for testing. Key 9 skips to the garret quest, key 0 to the vineyard.
 ## In Rome, J or Tab opens the journal. Mini-games (knucklebones, clapping)
 ## open over the street when a choice asks for one. Pots fall in streets
-## with flats, and pickpockets work the crowded places.
+## with flats, and pickpockets work the crowded places. Once an hour a man
+## with a knife robs you in the street (key 8 brings him now, key 7 wakes
+## you in the sick ward he sends you to).
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
 const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
@@ -31,16 +33,20 @@ const MAP_PATHS: Dictionary = {
 	"baths": "res://scenes/maps/baths.tscn",
 	"ludus": "res://scenes/maps/ludus.tscn",
 	"riverbank": "res://scenes/maps/riverbank.tscn",
+	"hospital": "res://scenes/maps/hospital.tscn",
 }
 ## Mini-games a dialogue choice can start ("game" in the choice).
 const MINIGAMES: Dictionary = {
 	"tali": preload("res://scenes/minigames/tali_game.tscn"),
 	"clap": preload("res://scenes/minigames/clap_game.tscn"),
+	"knife_fight": preload("res://scenes/minigames/knife_fight.tscn"),
 }
 const JOURNAL_SCENE: PackedScene = preload("res://scenes/minigames/journal.tscn")
 ## Maps with windows above (chamber pots) and crowds (pickpockets).
 const POT_MAPS: Array[String] = ["onion_street", "argiletum"]
 const THIEF_MAPS: Array[String] = ["argiletum", "forum", "amphitheatre", "riverbank"]
+## Out in the street, where the man with the knife works.
+const ROBBER_MAPS: Array[String] = ["onion_street", "argiletum", "forum", "via_nomentana", "amphitheatre", "riverbank"]
 ## Testing keys: skip the rent quest and start a home quest.
 const HOME_QUEST_KEYS: Dictionary = {KEY_9: "house", KEY_0: "villa"}
 const OPENING_PATH: String = "res://data/opening.json"
@@ -61,6 +67,7 @@ const FADE_SECONDS: float = 0.3
 var _title: Control = null
 var _pots: PotDropper = PotDropper.new()
 var _thieves: ThiefSpawner = ThiefSpawner.new()
+var _robbers: RobberSpawner = RobberSpawner.new()
 var _in_rome: bool = false
 
 
@@ -70,6 +77,7 @@ func _ready() -> void:
 	Events.minigame_requested.connect(_on_minigame_requested)
 	add_child(_pots)
 	add_child(_thieves)
+	add_child(_robbers)
 	_title = TITLE_SCENE.instantiate()
 	_title_layer.add_child(_title)
 	_title.start_pressed.connect(_on_start_pressed)
@@ -91,6 +99,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _in_rome and key.keycode in [KEY_J, KEY_TAB]:
 		get_viewport().set_input_as_handled()
 		_open_panel(JOURNAL_SCENE)
+		return
+	if _in_rome and key.keycode in [KEY_7, KEY_8]:
+		get_viewport().set_input_as_handled()
+		if key.keycode == KEY_8:
+			_robbers.start()
+		else:
+			_robbers.wake_in_hospital()
 		return
 	if HOME_QUEST_KEYS.has(key.keycode):
 		get_viewport().set_input_as_handled()
@@ -160,6 +175,7 @@ func _load_map(map_scene: PackedScene, spot_name: String = "", map_id: String = 
 	_hud.set_active(_in_rome)
 	_pots.set_map(map, _in_rome and map_id in POT_MAPS)
 	_thieves.set_map(map, _in_rome and map_id in THIEF_MAPS)
+	_robbers.set_map(map, _in_rome, map_id in ROBBER_MAPS)
 
 
 ## A door or district edge: fade to black, load the new map, fade back in.

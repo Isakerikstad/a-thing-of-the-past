@@ -198,6 +198,21 @@ SIDE STORIES (data/dialogue/stories.json, scripts/story_quests.gd)
   Places: Forum east edge -> amphitheatre square (Baths of Titus door,
   gladiator school to the east); Forum lane east -> the Tiber quay.
 
+ROBBER (data/dialogue/robbery.json, scenes/npc/robber_spawner.gd)
+  Once per hour of play, at a random minute (not the first or last 3),
+  a man with a knife walks up in an outdoor street (Main.ROBBER_MAPS).
+  Inside, he waits till you come out. Answers: pay (whole purse; empty
+  purse makes him fight), fight, run (50% get away, else fight one cut
+  down). Knife fight: 3 hearts each. He winds up 1.5 s, 0.15 s quicker a
+  swing (min 0.65). Arrow key dodge (down beats high, up beats low, step
+  away from the side), then E within 0.9 s hits. Win: his purse, 8-30.
+  Lose: he takes the whole purse, 3 shakes, you wake in the sick ward on
+  the Tiber Island and stink for 60 s. Keys: 8 robber now, 7 sick ward.
+SICK WARD (map hospital, door from the quay by the bridge)
+  Temple of Aesculapius: Romans dumped the sick here. Diocles the doctor
+  (cabbage for everything), Pansa (oysters), Opimia (bets on the bucket),
+  Syrus (dumped slave, free if he lives), Celadus (gladiator). One
+  bucket, one sponge. A patient lets go every 4-9 s.
 CUTAWAYS START WHEN
   cut_01 talk to Stranger. cut_02 after cut_01. cut_03 2 s after reaching
   Rome. cut_04 talk to target, press "<Show/Give/Use> <item>". cut_05

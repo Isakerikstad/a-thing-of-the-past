@@ -236,6 +236,36 @@ def whistle():
 	return np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.clip(tt / 0.05, 0, 1) * 0.6
 
 
+def slash():
+	"""A knife through the air: a quick hiss that sweeps up."""
+	local = np.random.default_rng(35)
+	tt = t(0.22)
+	noise = local.uniform(-1, 1, len(tt))
+	hiss = bandpass(noise, 1500, 6000) * np.sin(np.pi * np.clip(tt / 0.22, 0, 1)) ** 2
+	return hiss
+
+
+def punch():
+	"""A fist meeting a face: low thud plus a slap."""
+	local = np.random.default_rng(36)
+	tt = t(0.18)
+	thud = np.sin(2 * np.pi * np.cumsum(140 - 300 * tt) / RATE) * env(len(tt), 0.002, 0.05)
+	slap = bandpass(local.uniform(-1, 1, len(tt)), 600, 3500) * env(len(tt), 0.001, 0.012)
+	return thud + slap * 0.7
+
+
+def fart():
+	"""The sick ward's song: a buzzing low tone that wobbles and sputters."""
+	local = np.random.default_rng(37)
+	tt = t(0.9)
+	freq = 85 + 25 * np.sin(2 * np.pi * 3.0 * tt) + local.uniform(-8, 8, len(tt))
+	buzz = np.sign(np.sin(2 * np.pi * np.cumsum(freq) / RATE))
+	flutter = (np.sin(2 * np.pi * 23 * tt) > -0.3).astype(float)
+	shape = np.clip(tt / 0.03, 0, 1) * np.clip((0.9 - tt) / 0.25, 0, 1)
+	wet = bandpass(local.uniform(-1, 1, len(tt)), 200, 1400) * 0.35
+	return lowpass((buzz * lowpass(flutter, 60) + wet) * shape, 900)
+
+
 def main():
 	save("talk_blip", talk_blip(), 0.6)
 	for i in range(3):
@@ -254,6 +284,9 @@ def main():
 	save("cheer", cheer(), 0.5)
 	save("rattle", rattle(), 0.5)
 	save("whistle", whistle(), 0.4)
+	save("slash", slash(), 0.5)
+	save("punch", punch(), 0.7)
+	save("fart", fart(), 0.6)
 
 
 if __name__ == "__main__":

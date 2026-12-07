@@ -407,10 +407,14 @@ RIVER_PLACEMENTS = [
 RIVERBANK = {
 	"name": "riverbank", "node": "Riverbank", "script": OPEN_SCRIPT,
 	"size": (RW, RH), "collides": river_collides, "placements": RIVER_PLACEMENTS,
-	"spots": {"FromForum": (24, (WEST_LANE[0] + WEST_LANE[1]) // 2), "WakeUp": (40 * TS, 19 * TS + 8)},
+	"spots": {"FromForum": (24, (WEST_LANE[0] + WEST_LANE[1]) // 2), "WakeUp": (40 * TS, 19 * TS + 8),
+		"FromIsland": (59 * TS, QUAY_Y - 36)},
 	"spawn": (24, (WEST_LANE[0] + WEST_LANE[1]) // 2),
-	"exits": [("ToForum", (0, WEST_LANE[0], 12, WEST_LANE[1] - WEST_LANE[0]), "forum", "FromRiver", (-1, 0))],
+	"exits": [("ToForum", (0, WEST_LANE[0], 12, WEST_LANE[1] - WEST_LANE[0]), "forum", "FromRiver", (-1, 0)),
+		# down the steps onto the bridge, to the sick ward on the Tiber Island
+		("ToIsland", (57 * TS, QUAY_Y - 10, 4 * TS, 10), "hospital", "FromBridge", (0, 1))],
 	"people": [
+		("IslandSign", "npc", "river_island_sign", "readable_spot", 55 * TS + 8, QUAY_Y - 8),
 		("Vibia", "npc", "vibia", "vibia", 44 * TS, 19 * TS),
 		("Galla", "npc", "galla", "galla", 12 * TS, 20 * TS),
 		("Nauta", "npc", "nauta", "nauta", 26 * TS, QUAY_Y - 6),
