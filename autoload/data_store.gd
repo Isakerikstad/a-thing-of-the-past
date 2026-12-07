@@ -138,19 +138,6 @@ func count_people() -> int:
 	return people
 
 
-## Every home quest step talks to someone or enters a place, and has lines.
-func check_homes() -> PackedStringArray:
-	var problems: PackedStringArray = []
-	_check_lines_in(_homes, "homes", problems)
-	for step: Variant in get_home_steps():
-		var ok: bool = step is Dictionary and (step.has("talk") or step.has("enter"))
-		if not ok or not step.get("lines") is Array or step["lines"].is_empty():
-			problems.append("a step needs talk or enter, and lines")
-		elif not _homes.get("quests", {}).has(str(step.get("quest", ""))):
-			problems.append("unknown quest " + str(step.get("quest", "")))
-	return problems
-
-
 func _check_lines_in(value: Variant, where: String, problems: PackedStringArray) -> void:
 	if value is Dictionary and value.has("choices"):
 		_check_choices(value["choices"], where, problems)

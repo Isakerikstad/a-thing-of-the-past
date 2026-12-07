@@ -161,6 +161,21 @@ HOME QUESTS (after the rent quest; steps in data/dialogue/homes.json)
   the road, as outside every gate). Leases start on the Kalends of July.
   Testing keys: 9 starts the house quest, 0 the villa quest.
 
+FUN (text in data/dialogue/fun.json; code in scenes/minigames, pots, thief)
+  Pots      Onion Street and the Argiletum (Main.POT_MAPS): every 14-26 s
+            someone shouts, a shadow grows 1.4 s, a pot lands where you
+            are heading. Hit: shake, you smell for 25 s (barks change).
+  Thieves   Argiletum and Forum (THIEF_MAPS), 60% of visits, purse 12+:
+            steals half (max 40) and runs at 118 px/s. Catch him within
+            11 s (run) for it back plus 6.
+  Tali      Tertulla, from the 2nd talk. 4 bones of 1/3/4/6. Venus (all
+            different) pays 3x, the Dogs (two 1s) lose. Stakes 0-32.
+  Clapping  Gallus, from the 2nd talk. 8 lines; clap on the big ones.
+            6 asses a good clap (8 = 3 denarii), wrong clap -4.
+  Journal   J or Tab: doing now, people and trust, walls read, places,
+            people met, feats, rank (5 ranks by finds).
+  A choice with "game": "tali" or "clap" opens that game after the talk.
+
 CUTAWAYS START WHEN
   cut_01 talk to Stranger. cut_02 after cut_01. cut_03 2 s after reaching
   Rome. cut_04 talk to target, press "<Show/Give/Use> <item>". cut_05
