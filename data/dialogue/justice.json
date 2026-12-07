@@ -1,0 +1,1677 @@
+{
+	"backbone_extra": {
+		"speakers": {
+			"praetor": "The Praetor",
+			"sabinus": "Sabinus",
+			"custos": "The Jailer",
+			"bibulus": "Bibulus",
+			"rufio": "Rufio"
+		},
+		"places": {
+			"carcer": "The Carcer",
+			"basilica": "The Basilica Julia"
+		},
+		"npc_default": {
+			"praetor": {
+				"speaker": "praetor",
+				"mood": "neutral",
+				"text": "If you're not a case, you're in the way. If you're a case, you're early."
+			},
+			"sabinus": {
+				"speaker": "sabinus",
+				"mood": "neutral",
+				"text": "Vote Sabinus for aedile. Clean streets, full bellies, and Games with real blood."
+			},
+			"custos": {
+				"speaker": "custos",
+				"mood": "neutral",
+				"text": "No visitors. No food. No fun. Unless you pay. Then some fun."
+			},
+			"bibulus": {
+				"speaker": "bibulus",
+				"mood": "neutral",
+				"text": "If anyone asks, I was never near a goose. Geese were near me."
+			},
+			"rufio": {
+				"speaker": "rufio",
+				"mood": "neutral",
+				"text": "Rufio, advocate. I'll speak for anyone, for anything, by the jar."
+			}
+		},
+		"npc_chat": {
+			"praetor": [
+				[
+					{
+						"speaker": "praetor",
+						"mood": "neutral",
+						"text": "Today I've judged a stolen cloak, a stolen wife, and a cloak that was the wife's."
+					},
+					{
+						"speaker": "praetor",
+						"mood": "neutral",
+						"text": "Nobody's happy. That's how you know it's justice."
+					}
+				],
+				[
+					{
+						"speaker": "praetor",
+						"mood": "neutral",
+						"text": "The emperor writes me letters about mercy. From a war. He's very calm, for a man in a swamp."
+					}
+				],
+				{
+					"needs": "verdict_free",
+					"lines": [
+						{
+							"speaker": "praetor",
+							"mood": "neutral",
+							"text": "Not guilty doesn't mean innocent. It means the jurors were hungry."
+						}
+					]
+				},
+				{
+					"needs": "verdict_ludus",
+					"lines": [
+						{
+							"speaker": "praetor",
+							"mood": "neutral",
+							"text": "Still free? Sabinus bought you. Different thing. Better food."
+						}
+					]
+				}
+			],
+			"sabinus": [
+				[
+					{
+						"speaker": "sabinus",
+						"mood": "neutral",
+						"text": "I'm giving forty pairs of gladiators, two bears and a man who juggles knives."
+					},
+					{
+						"speaker": "sabinus",
+						"mood": "neutral",
+						"text": "The bears are for the voters. The knives are for the man."
+					}
+				],
+				[
+					{
+						"speaker": "sabinus",
+						"mood": "neutral",
+						"text": "My father gave Games with one lion. It died of age in the cage. The crowd voted for the lion."
+					}
+				],
+				{
+					"needs": "gladiator_sponsored",
+					"lines": [
+						{
+							"speaker": "sabinus",
+							"mood": "neutral",
+							"text": "There's my defendant. Fall over beautifully. That's all I ask."
+						},
+						{
+							"speaker": "sabinus",
+							"mood": "neutral",
+							"text": "And smile at the senators. They can't smile back, but they notice."
+						}
+					]
+				}
+			],
+			"custos": [
+				[
+					{
+						"speaker": "custos",
+						"mood": "neutral",
+						"text": "Best job in Rome. People come to me. They can't leave. And they can't complain."
+					}
+				],
+				[
+					{
+						"speaker": "custos",
+						"mood": "neutral",
+						"text": "The bread's free. The water's free. The rats are free. Everything else is two asses."
+					}
+				]
+			],
+			"bibulus": [
+				[
+					{
+						"speaker": "bibulus",
+						"mood": "neutral",
+						"text": "Third time I've been in for geese. The geese never come in. That's justice for you."
+					}
+				],
+				[
+					{
+						"speaker": "bibulus",
+						"mood": "neutral",
+						"text": "If you get out, tell my wife I'm innocent. Then tell her where the goose is."
+					},
+					{
+						"speaker": "player",
+						"mood": "neutral",
+						"text": "Where's the goose?"
+					},
+					{
+						"speaker": "bibulus",
+						"mood": "neutral",
+						"text": "Inside me. She'll understand."
+					}
+				]
+			],
+			"rufio": [
+				[
+					{
+						"speaker": "rufio",
+						"mood": "neutral",
+						"text": "I once spoke for six jars on a stolen sandal. The thief confessed just to stop me."
+					}
+				],
+				[
+					{
+						"speaker": "rufio",
+						"mood": "neutral",
+						"text": "My fee? Depends. Guilty clients pay more. They need more words."
+					}
+				],
+				[
+					{
+						"speaker": "rufio",
+						"mood": "neutral",
+						"text": "See them on the stools? Paid clappers. Half of them clap for me, half for whoever's losing."
+					},
+					{
+						"speaker": "rufio",
+						"mood": "neutral",
+						"text": "The other courts can hear us through the curtains. Once, I won a case I wasn't in."
+					}
+				]
+			]
+		},
+		"overheard": {
+			"praetor": [
+				"Next.",
+				"Is it lunch? It feels like lunch.",
+				"Stop shouting. That's my job."
+			],
+			"sabinus": [
+				"Vote Sabinus!",
+				"Bears are expensive. Voters are worse.",
+				"Forty pairs. Forty-one, if the barbarian lives."
+			],
+			"custos": [
+				"Keys. Keys. Where are my... Ah.",
+				"Bucket day tomorrow.",
+				"Quiet in there."
+			],
+			"bibulus": [
+				"Honk. Sorry. Habit.",
+				"I can still taste it.",
+				"It was looking at me funny."
+			],
+			"rufio": [
+				"Gentlemen of the jury...",
+				"One more jar, please, I'm nearly at the point.",
+				"Objection. To everything."
+			]
+		},
+		"readables": {
+			"carcer_tally": "Scratched marks in the wall. Forty-one days. Then, smaller: 'they let me out, it was a mistake, I came back for my sandals'.",
+			"carcer_bucket": "The bucket. It's watching you.",
+			"court_clock": "A water clock. Each lawyer gets so many jars to speak. Rufio's clients pay for extra water.",
+			"court_board": "A game board scratched into the marble floor. Someone's carved 'LOSER' next to it, in Greek, to be posh about it.",
+			"court_curtain": "Behind the curtain, another court. Someone is being sued over a goat. The goat is in the room.",
+			"court_urn": "The voting urn. Wax tablets: A frees you, C condemns you. Someone's drawn something rude on one."
+		}
+	},
+	"quarrels": {
+		"scaurus": [
+			{
+				"speaker": "scaurus",
+				"mood": "neutral",
+				"text": "You again. You've joined my queue four times and complained about nothing."
+			},
+			{
+				"speaker": "scaurus",
+				"mood": "neutral",
+				"text": "That's an abuse of the queue. There's a form for it. You can't have one."
+			},
+			{
+				"choices": [
+					{
+						"text": "Sorry. I'll queue properly.",
+						"sets": "quarrel_scaurus",
+						"lines": [
+							{
+								"speaker": "scaurus",
+								"mood": "neutral",
+								"text": "Back of the line. Which is also the front. It's you."
+							}
+						]
+					},
+					{
+						"text": "Here's a complaint: you.",
+						"sets": "quarrel_scaurus",
+						"trust": -1,
+						"lines": [
+							{
+								"speaker": "scaurus",
+								"mood": "neutral",
+								"text": "Noted. Filed. Rejected. Next."
+							}
+						]
+					},
+					{
+						"text": "Your ankles look like bread.",
+						"sets": "quarrel_scaurus",
+						"trust": -2,
+						"game": "brawl",
+						"lines": [
+							{
+								"speaker": "scaurus",
+								"mood": "neutral",
+								"text": "They're swollen with civic duty."
+							},
+							{
+								"speaker": "scaurus",
+								"mood": "alarmed",
+								"text": "Take that back or I'll take it off you. In writing first, then with my hands."
+							}
+						]
+					}
+				]
+			}
+		],
+		"hermeros": [
+			{
+				"speaker": "hermeros",
+				"mood": "neutral",
+				"text": "Stop looking at my rings. You're making them nervous."
+			},
+			{
+				"speaker": "hermeros",
+				"mood": "neutral",
+				"text": "I earned every one of these. Some of them twice, from the same man."
+			},
+			{
+				"choices": [
+					{
+						"text": "They're very nice rings.",
+						"sets": "quarrel_hermeros",
+						"lines": [
+							{
+								"speaker": "hermeros",
+								"mood": "neutral",
+								"text": "They're not nice. Nice is for bread. These are expensive."
+							}
+						]
+					},
+					{
+						"text": "Can I touch one?",
+						"sets": "quarrel_hermeros",
+						"trust": -1,
+						"lines": [
+							{
+								"speaker": "hermeros",
+								"mood": "neutral",
+								"text": "You can look. From there. With one eye."
+							}
+						]
+					},
+					{
+						"text": "Who did you rob for those?",
+						"sets": "quarrel_hermeros",
+						"trust": -2,
+						"game": "brawl",
+						"lines": [
+							{
+								"speaker": "hermeros",
+								"mood": "neutral",
+								"text": "Rob? I was a slave, not a thief. A thief gets to keep his money."
+							},
+							{
+								"speaker": "hermeros",
+								"mood": "alarmed",
+								"text": "Hold my rings. No. Nobody holds my rings. Come here."
+							}
+						]
+					}
+				]
+			}
+		],
+		"fannius": [
+			{
+				"speaker": "fannius",
+				"mood": "neutral",
+				"text": "I wrote a poem about you. It rhymes 'barbarian' with 'arse-hairy-an'."
+			},
+			{
+				"speaker": "fannius",
+				"mood": "neutral",
+				"text": "It's my best work. Say something nice about it or I'll read the second verse."
+			},
+			{
+				"choices": [
+					{
+						"text": "It's lovely.",
+						"sets": "quarrel_fannius",
+						"lines": [
+							{
+								"speaker": "fannius",
+								"mood": "neutral",
+								"text": "Liar. A generous liar. Buy me a drink and lie again."
+							}
+						]
+					},
+					{
+						"text": "That doesn't rhyme.",
+						"sets": "quarrel_fannius",
+						"trust": -1,
+						"lines": [
+							{
+								"speaker": "fannius",
+								"mood": "neutral",
+								"text": "It does after four cups. You're listening wrong."
+							}
+						]
+					},
+					{
+						"text": "Your poems smell like your breath.",
+						"sets": "quarrel_fannius",
+						"trust": -2,
+						"game": "brawl",
+						"lines": [
+							{
+								"speaker": "fannius",
+								"mood": "neutral",
+								"text": "My breath is wine. Wine is poetry. You've insulted two arts at once."
+							},
+							{
+								"speaker": "fannius",
+								"mood": "alarmed",
+								"text": "I challenge you to a duel. Fists. Iambic fists."
+							}
+						]
+					}
+				]
+			}
+		],
+		"ursus": [
+			{
+				"speaker": "ursus",
+				"mood": "neutral",
+				"text": "Smell that? Champion's sweat. Twelve years on the sand."
+			},
+			{
+				"speaker": "ursus",
+				"mood": "neutral",
+				"text": "Women used to scrape it off me and sell it. Now I do it myself. Cuts out the women."
+			},
+			{
+				"choices": [
+					{
+						"text": "Very impressive.",
+						"sets": "quarrel_ursus",
+						"lines": [
+							{
+								"speaker": "ursus",
+								"mood": "neutral",
+								"text": "I know. Don't breathe it in too long. It's not free."
+							}
+						]
+					},
+					{
+						"text": "Did you win much?",
+						"sets": "quarrel_ursus",
+						"trust": -1,
+						"lines": [
+							{
+								"speaker": "ursus",
+								"mood": "neutral",
+								"text": "I'm alive. That's winning. Everybody else is a tombstone with a nickname."
+							}
+						]
+					},
+					{
+						"text": "Smells like a goat's arse.",
+						"sets": "quarrel_ursus",
+						"trust": -2,
+						"game": "brawl",
+						"lines": [
+							{
+								"speaker": "ursus",
+								"mood": "neutral",
+								"text": "Forty-one fights. One wooden sword from the Emperor. And a barbarian calls me a goat."
+							},
+							{
+								"speaker": "ursus",
+								"mood": "alarmed",
+								"text": "Come here, little goat."
+							}
+						]
+					}
+				]
+			}
+		],
+		"felix": [
+			{
+				"speaker": "felix",
+				"mood": "neutral",
+				"text": "I don't change money for barbarians. Your coins might be cursed."
+			},
+			{
+				"speaker": "felix",
+				"mood": "neutral",
+				"text": "So might your face. I'd have to weigh it to be sure."
+			},
+			{
+				"choices": [
+					{
+						"text": "Fair enough.",
+						"sets": "quarrel_felix",
+						"lines": [
+							{
+								"speaker": "felix",
+								"mood": "neutral",
+								"text": "It isn't fair. It's just correct. Off you go."
+							}
+						]
+					},
+					{
+						"text": "My money's as good as yours.",
+						"sets": "quarrel_felix",
+						"trust": -1,
+						"lines": [
+							{
+								"speaker": "felix",
+								"mood": "neutral",
+								"text": "Nobody's money is good. That's why I have a job."
+							}
+						]
+					},
+					{
+						"text": "Your face looks like a clipped coin.",
+						"sets": "quarrel_felix",
+						"trust": -2,
+						"game": "brawl",
+						"lines": [
+							{
+								"speaker": "felix",
+								"mood": "neutral",
+								"text": "Clipped? This face is full weight. Ask my wife. Ask her sister."
+							},
+							{
+								"speaker": "felix",
+								"mood": "alarmed",
+								"text": "I'll clip you, barbarian. Free of charge, for once."
+							}
+						]
+					}
+				]
+			}
+		],
+		"galla": [
+			{
+				"speaker": "galla",
+				"mood": "neutral",
+				"text": "OI. TROUSERS. ARE YOU BUYING FISH OR JUST SMELLING IT?"
+			},
+			{
+				"speaker": "galla",
+				"mood": "neutral",
+				"text": "SMELLING IS ONE AS. I DON'T CARE IF IT'S FREE WHERE YOU'RE FROM."
+			},
+			{
+				"choices": [
+					{
+						"text": "Fine. One as for the smell.",
+						"sets": "quarrel_galla",
+						"lines": [
+							{
+								"speaker": "galla",
+								"mood": "neutral",
+								"text": "PLEASURE DOING BUSINESS. COME AND SMELL ANY TIME."
+							}
+						],
+						"cost": 1
+					},
+					{
+						"text": "Could you say that quieter?",
+						"sets": "quarrel_galla",
+						"trust": -1,
+						"lines": [
+							{
+								"speaker": "galla",
+								"mood": "neutral",
+								"text": "NO."
+							}
+						]
+					},
+					{
+						"text": "Your fish smell like you do.",
+						"sets": "quarrel_galla",
+						"trust": -2,
+						"game": "brawl",
+						"lines": [
+							{
+								"speaker": "galla",
+								"mood": "neutral",
+								"text": "SAY THAT AGAIN. LOUDER. SO THE WHOLE RIVER HEARS IT."
+							},
+							{
+								"speaker": "galla",
+								"mood": "alarmed",
+								"text": "I GUT TUNA BIGGER THAN YOU FOR A LIVING, LOVE."
+							}
+						]
+					}
+				]
+			}
+		],
+		"nauta": [
+			{
+				"speaker": "nauta",
+				"mood": "neutral",
+				"text": "You're standing on my bit of the quay."
+			},
+			{
+				"speaker": "player",
+				"mood": "neutral",
+				"text": "It's a public quay."
+			},
+			{
+				"speaker": "nauta",
+				"mood": "neutral",
+				"text": "Then I'm the public. Move."
+			},
+			{
+				"choices": [
+					{
+						"text": "Moving.",
+						"sets": "quarrel_nauta",
+						"lines": [
+							{
+								"speaker": "nauta",
+								"mood": "neutral",
+								"text": "Good. Mind the edge. Mind it from over there."
+							}
+						]
+					},
+					{
+						"text": "Can you even swim?",
+						"sets": "quarrel_nauta",
+						"trust": -1,
+						"lines": [
+							{
+								"speaker": "nauta",
+								"mood": "neutral",
+								"text": "Nobody on the river can swim. That's why we're so rude about it."
+							}
+						]
+					},
+					{
+						"text": "Make me, wet legs.",
+						"sets": "quarrel_nauta",
+						"trust": -2,
+						"game": "brawl",
+						"lines": [
+							{
+								"speaker": "nauta",
+								"mood": "neutral",
+								"text": "Wet legs. Wet legs, he says."
+							},
+							{
+								"speaker": "nauta",
+								"mood": "alarmed",
+								"text": "My legs are wet for Rome! Every jar of oil you ever ate came past these legs!"
+							}
+						]
+					}
+				]
+			}
+		],
+		"dexter": [
+			{
+				"speaker": "dexter",
+				"mood": "neutral",
+				"text": "Tickets for the Games. Front row. Very front. Practically in it."
+			},
+			{
+				"speaker": "dexter",
+				"mood": "neutral",
+				"text": "Which Games? Doesn't matter. When? Soon. Price? Yes."
+			},
+			{
+				"choices": [
+					{
+						"text": "No thanks.",
+						"sets": "quarrel_dexter",
+						"lines": [
+							{
+								"speaker": "dexter",
+								"mood": "neutral",
+								"text": "Your loss. And mine. Mostly mine."
+							}
+						]
+					},
+					{
+						"text": "The Games aren't even announced.",
+						"sets": "quarrel_dexter",
+						"trust": -1,
+						"lines": [
+							{
+								"speaker": "dexter",
+								"mood": "neutral",
+								"text": "Which makes these tickets very rare. Rare costs more."
+							}
+						]
+					},
+					{
+						"text": "You're a crook with a face like a boil.",
+						"sets": "quarrel_dexter",
+						"trust": -2,
+						"game": "brawl",
+						"lines": [
+							{
+								"speaker": "dexter",
+								"mood": "neutral",
+								"text": "A boil. I'm a businessman. Businessmen hit back."
+							},
+							{
+								"speaker": "dexter",
+								"mood": "alarmed",
+								"text": "Low, usually. Hold still."
+							}
+						]
+					}
+				]
+			}
+		],
+		"fuller": [
+			{
+				"speaker": "fuller",
+				"mood": "neutral",
+				"text": "Pot's half empty. Shameful. The whole street's holding it in to spite me."
+			},
+			{
+				"speaker": "fuller",
+				"mood": "neutral",
+				"text": "You. Barbarian. Do your bit for clean togas."
+			},
+			{
+				"choices": [
+					{
+						"text": "Sorry, I went at the tavern.",
+						"sets": "quarrel_fuller",
+						"lines": [
+							{
+								"speaker": "fuller",
+								"mood": "neutral",
+								"text": "Traitor. Asellina's got her own pot now. It's a war, and I'm losing."
+							}
+						]
+					},
+					{
+						"text": "What do you pay for it?",
+						"sets": "quarrel_fuller",
+						"trust": -1,
+						"lines": [
+							{
+								"speaker": "fuller",
+								"mood": "neutral",
+								"text": "Pay? You get the honour. Clean conscience. Clean tunic is extra."
+							}
+						]
+					},
+					{
+						"text": "I'd sooner piss in your mouth.",
+						"sets": "quarrel_fuller",
+						"trust": -2,
+						"game": "brawl",
+						"lines": [
+							{
+								"speaker": "fuller",
+								"mood": "neutral",
+								"text": "That's my trade you're mocking. Four generations of fullers. All of us stand in it."
+							},
+							{
+								"speaker": "fuller",
+								"mood": "alarmed",
+								"text": "Right. Cloak off. I'll wash the floor with you."
+							}
+						]
+					}
+				]
+			}
+		],
+		"asellina": [
+			{
+				"speaker": "asellina",
+				"mood": "neutral",
+				"text": "You've been sitting there an hour. One cup of water."
+			},
+			{
+				"speaker": "asellina",
+				"mood": "neutral",
+				"text": "Water's for horses, love. At least horses leave something behind."
+			},
+			{
+				"choices": [
+					{
+						"text": "Wine, then. The cheap one.",
+						"sets": "quarrel_asellina",
+						"lines": [
+							{
+								"speaker": "asellina",
+								"mood": "neutral",
+								"text": "They're all the cheap one. Sit. Don't touch the soup."
+							}
+						],
+						"cost": 1
+					},
+					{
+						"text": "I'm saving up.",
+						"sets": "quarrel_asellina",
+						"trust": -1,
+						"lines": [
+							{
+								"speaker": "asellina",
+								"mood": "neutral",
+								"text": "For what? A personality? They don't sell those on this street."
+							}
+						]
+					},
+					{
+						"text": "Your wine tastes like dog piss.",
+						"sets": "quarrel_asellina",
+						"trust": -2,
+						"game": "brawl",
+						"lines": [
+							{
+								"speaker": "asellina",
+								"mood": "amused",
+								"text": "It does. I know it does. Everybody knows. Nobody says it."
+							},
+							{
+								"speaker": "asellina",
+								"mood": "alarmed",
+								"text": "Nobody says it in my tavern."
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"fighters": {
+		"default": {
+			"hp": 4,
+			"windup": 0.6,
+			"hits": 1,
+			"block": 0.3,
+			"claim": "The barbarian hit me. I was only standing there. Mostly.",
+			"brag": "And stay down.",
+			"sulk": "I slipped. Write that down. I slipped.",
+			"blame": "The barbarian. Obviously. Look at the trousers."
+		},
+		"scaurus": {
+			"hp": 2,
+			"windup": 0.9,
+			"block": 0.15,
+			"claim": "The barbarian struck a public official. In the queue. Out of turn.",
+			"brag": "Ha! That's for the ankles. I'll invoice you for my knuckles.",
+			"sulk": "I want it noted that I was assaulted in the order I arrived.",
+			"blame": "The barbarian. I have it in writing. I wrote it during."
+		},
+		"hermeros": {
+			"hp": 3,
+			"windup": 0.7,
+			"claim": "This barbarian insulted my rings and then my face. In that order. The rings first!",
+			"brag": "Ex-slave, lad. I've been hit by professionals. You hit like a customer.",
+			"sulk": "My rings! Count them! Somebody count my rings!",
+			"blame": "That one. I'd like it flogged. Not hard. I'd like to watch."
+		},
+		"fannius": {
+			"hp": 3,
+			"windup": 0.5,
+			"block": 0.1,
+			"claim": "The barbarian assaulted a poet. That's an attack on literature.",
+			"brag": "Victory! I'll write an epic about it. You die in book two.",
+			"sulk": "I'm not beaten. I'm lying down to compose.",
+			"blame": "The foreigner! Arrest it! Then let me buy it a drink."
+		},
+		"ursus": {
+			"hp": 7,
+			"windup": 0.5,
+			"hits": 2,
+			"block": 0.45,
+			"claim": "The barbarian called me a goat. I'm a champion. I'm a goat at most on weekends.",
+			"brag": "Forty-two fights. I'll tell people you lasted a while. I'll lie.",
+			"sulk": "I let you win. For the crowd. I'm a performer.",
+			"blame": "Not me. I'm retired. Retired men don't brawl. We discuss."
+		},
+		"felix": {
+			"hp": 3,
+			"windup": 0.75,
+			"claim": "The barbarian called my face a clipped coin. My face is legal tender.",
+			"brag": "Change for your teeth, barbarian? I'll give you a bad rate.",
+			"sulk": "My scales! You've knocked my scales! Now nothing weighs right!",
+			"blame": "The barbarian. I'll swear to it. I'll swear to anything, for a fee."
+		},
+		"galla": {
+			"hp": 5,
+			"windup": 0.55,
+			"hits": 2,
+			"claim": "THE BARBARIAN SAID MY FISH SMELL LIKE ME. MY FISH ARE FRESH.",
+			"brag": "AND DON'T COME BACK UNLESS YOU'RE BUYING.",
+			"sulk": "ALL RIGHT. ALL RIGHT. YOU CAN SMELL THE FISH FOR FREE.",
+			"blame": "THAT ONE STARTED IT. I FINISHED IT. WRITE THAT DOWN."
+		},
+		"nauta": {
+			"hp": 5,
+			"windup": 0.65,
+			"claim": "The barbarian called me wet legs. On my own quay. In front of the barges.",
+			"brag": "That's river strength. Hauling jars since I was six.",
+			"sulk": "Lucky punch. The quay's slippery. That's my excuse and I'm wet.",
+			"blame": "The dry one. The one with the dry legs."
+		},
+		"dexter": {
+			"hp": 3,
+			"windup": 0.45,
+			"block": 0.2,
+			"claim": "The barbarian hit me while I was offering a very fair price.",
+			"brag": "Good fight. Want tickets to the rematch? Front row.",
+			"sulk": "Ow. That's my selling face.",
+			"blame": "Big one in trousers. Ran that way. No, this way. It's this one."
+		},
+		"fuller": {
+			"hp": 4,
+			"windup": 0.6,
+			"claim": "The barbarian refused to piss in my pot, then offered to piss in my mouth.",
+			"brag": "That's for my pot. Now go and fill it.",
+			"sulk": "Look what you've done. You've knocked me into my own pot.",
+			"blame": "The barbarian. And I've got evidence. Lots. In a pot."
+		},
+		"asellina": {
+			"hp": 5,
+			"windup": 0.55,
+			"hits": 2,
+			"claim": "The barbarian insulted my wine in my own tavern. On a Tuesday.",
+			"brag": "Third this month. I keep a tally behind the bar.",
+			"sulk": "You've broken a stool. That's going on your tab.",
+			"blame": "This one. Take it. And tell the watch they still owe me for Saturnalia."
+		},
+		"ferox": {
+			"hp": 6,
+			"windup": 0.5,
+			"hits": 1,
+			"block": 0.35,
+			"brag": "Sorry. Sorry. Was that too hard? I can't tell.",
+			"sulk": "I'm so sorry. Did I lose? I wasn't watching."
+		}
+	},
+	"brawl": {
+		"title": "A brawl",
+		"arena_title": "First bout, in the practice ring",
+		"help": "E  punch      S  duck",
+		"you": "You",
+		"ready": "Fists up.",
+		"go": "Now!",
+		"hit": "Hit!",
+		"blocked": "Blocked",
+		"counter": "Counter!",
+		"ducked": "Ducked!",
+		"ouch": "Ouch",
+		"missed": "Too slow",
+		"you_won": "%s is sitting in something.",
+		"you_lost": "You are lying down. It's quite comfortable.",
+		"press": "E  go on",
+		"journal": "Brawls: won %d, lost %d    Arrests: %d",
+		"shouts": [
+			"Hit him in the trousers!",
+			"Mind the onions!",
+			"Not the face! It's all they've got!",
+			"Two asses on whoever's bleeding less!",
+			"Use your feet, you're a barbarian!",
+			"This is better than the Games, and it's free!",
+			"Somebody get the watch! After this bit.",
+			"Go for the ear! The ear!",
+			"My money's on the foreigner. No. Not any more.",
+			"Kick him where the Emperor can't see!",
+			"Oi! Watch my stall, you animals!",
+			"Bite something!",
+			"Someone hold my baby. No, the other way up."
+		],
+		"arena_shouts": [
+			"Ferox, marry me!",
+			"Kill him! Gently, it's a Tuesday!",
+			"Show us your barbarian tricks!",
+			"My grandmother hits harder, and she's an urn!",
+			"The trousers are winning!",
+			"Ferox, you've got his blood on your nice tunic!",
+			"Get up! I bet on you getting up!"
+		],
+		"won": [
+			{
+				"speaker": "narrator",
+				"mood": "neutral",
+				"text": "%name% sits down in the gutter and stays there."
+			},
+			{
+				"speaker": "player",
+				"mood": "neutral",
+				"text": "I'd like it noted that I won."
+			}
+		],
+		"lost": [
+			{
+				"speaker": "narrator",
+				"mood": "neutral",
+				"text": "You wake up looking at the sky. %name% is standing on your hand."
+			}
+		],
+		"arrest": [
+			{
+				"speaker": "narrator",
+				"mood": "alarmed",
+				"text": "Whistles. Seven men of the watch come round the corner with buckets and a hook."
+			},
+			{
+				"speaker": "vigiles",
+				"mood": "neutral",
+				"text": "Fire? No fire. Pity. Who started it?"
+			},
+			{
+				"speaker": "opponent",
+				"mood": "neutral",
+				"text": "%blame%"
+			},
+			{
+				"speaker": "vigiles",
+				"mood": "neutral",
+				"text": "Right. The one in trousers. You're coming with us."
+			},
+			{
+				"speaker": "player",
+				"mood": "neutral",
+				"text": "They called me... I mean, I called them..."
+			},
+			{
+				"speaker": "vigiles",
+				"mood": "neutral",
+				"text": "We put fires out. We don't listen to them."
+			},
+			{
+				"speaker": "narrator",
+				"mood": "alarmed",
+				"text": "Someone puts a bucket over your head. It isn't empty."
+			}
+		],
+		"arena_won": [
+			{
+				"speaker": "narrator",
+				"mood": "neutral",
+				"text": "Ferox sits down in the sand. The recruits throw bread at you. It's a compliment."
+			},
+			{
+				"speaker": "ferox",
+				"mood": "neutral",
+				"text": "Can we do it again? I liked the bit where you hit me."
+			}
+		],
+		"arena_lost": [
+			{
+				"speaker": "narrator",
+				"mood": "neutral",
+				"text": "The recruits wave their rags: let the barbarian live. It's a practice bout, so they have to."
+			},
+			{
+				"speaker": "ferox",
+				"mood": "neutral",
+				"text": "Sorry. Sorry. I'll do it softer next time. I don't know how, but I'll try."
+			}
+		]
+	},
+	"trial": {
+		"title": "The Basilica Julia. The praetor's court.",
+		"jurors": "Jurors for you: %d of %d",
+		"help": "Up and Down  choose      E  answer",
+		"press": "E  go on",
+		"vote": "The jurors drop their wax tablets in the urn. A sets you free. C condemns you.",
+		"tally": "A: %d     C: %d",
+		"free_word": "ABSOLVO",
+		"guilty_word": "CONDEMNO",
+		"you": "You",
+		"rounds": [
+			{
+				"name": "The charge",
+				"say": [
+					{
+						"speaker": "praetor",
+						"mood": "neutral",
+						"text": "Next. A brawl. Lovely. Who accuses?"
+					},
+					{
+						"speaker": "opponent",
+						"mood": "neutral",
+						"text": "%claim%"
+					},
+					{
+						"speaker": "praetor",
+						"mood": "neutral",
+						"text": "Defendant. Anything to say before we all get bored?"
+					}
+				],
+				"choices": [
+					{
+						"text": "They started it.",
+						"votes": 1,
+						"lines": [
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "Everyone says that. It's usually true. It never helps."
+							}
+						]
+					},
+					{
+						"text": "I've never seen them before.",
+						"votes": -2,
+						"lines": [
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "You've got their teeth marks on your knuckles."
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "Could be anyone's teeth."
+							}
+						]
+					},
+					{
+						"text": "Where I'm from, that's hello.",
+						"votes": 2,
+						"lines": [
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "Where's that?"
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "Britain. Roughly."
+							},
+							{
+								"speaker": "juror",
+								"mood": "amused",
+								"text": "That explains the trousers."
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "The witness",
+				"say": [
+					{
+						"speaker": "praetor",
+						"mood": "neutral",
+						"text": "Witness."
+					},
+					{
+						"speaker": "witness",
+						"mood": "neutral",
+						"text": "I saw it all from my window. The barbarian swung first and screamed like a goose."
+					},
+					{
+						"speaker": "praetor",
+						"mood": "neutral",
+						"text": "Did you scream like a goose?"
+					},
+					{
+						"speaker": "player",
+						"mood": "neutral",
+						"text": "I screamed like a person who was being punched."
+					}
+				],
+				"choices": [
+					{
+						"text": "Ask what the witness was paid.",
+						"votes": 2,
+						"lines": [
+							{
+								"speaker": "witness",
+								"mood": "neutral",
+								"text": "Four asses."
+							},
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "Same as yesterday. Get out."
+							}
+						]
+					},
+					{
+						"text": "Object!",
+						"votes": -1,
+						"lines": [
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "To what?"
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "In general."
+							},
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "Overruled. In general."
+							}
+						]
+					}
+				],
+				"item_choices": {
+					"smartphone": {
+						"text": "Show them a picture of a cat.",
+						"votes": 3,
+						"lines": [
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "You pass your glass tablet down the row of jurors. It shows a cat."
+							},
+							{
+								"speaker": "juror",
+								"mood": "neutral",
+								"text": "It's very still. Is it dead?"
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "It's a picture."
+							},
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "A picture of a dead cat. We'll allow it. Lovely cat."
+							}
+						]
+					},
+					"bible": {
+						"text": "Swear on your book.",
+						"votes": 1,
+						"lines": [
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "Swear by which god?"
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "Just the one."
+							},
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "Bit stingy. Fine. One god's worth of truth."
+							}
+						]
+					},
+					"ibuprofen": {
+						"text": "Offer the praetor a pill.",
+						"votes": 3,
+						"lines": [
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "What does it do?"
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "Headaches."
+							},
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "This whole job is a headache. Give me two."
+							},
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "Ten minutes later the praetor is smiling at a pillar."
+							}
+						]
+					},
+					"pocket_knife": {
+						"text": "Say the knife stayed shut.",
+						"votes": 1,
+						"lines": [
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "You had a knife and you didn't use it?"
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "Not even the little scissors."
+							},
+							{
+								"speaker": "juror",
+								"mood": "neutral",
+								"text": "Restraint. In a barbarian. Weird."
+							}
+						]
+					},
+					"default": {
+						"text": "Say you're sorry.",
+						"votes": 1,
+						"lines": [
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "Sorry doesn't mend a nose. It's a start. A small, wet start."
+							}
+						]
+					}
+				}
+			},
+			{
+				"name": "The speech",
+				"say": [
+					{
+						"speaker": "praetor",
+						"mood": "neutral",
+						"text": "Closing speech. You get one jar on the water clock. Go."
+					},
+					{
+						"speaker": "narrator",
+						"mood": "neutral",
+						"text": "A clerk turns the water clock over. It drips. Loudly."
+					}
+				],
+				"choices": [
+					{
+						"text": "Cry.",
+						"votes": 2,
+						"lines": [
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "I'm a long way from home. I haven't had breakfast."
+							},
+							{
+								"speaker": "juror",
+								"mood": "alarmed",
+								"text": "No breakfast!"
+							},
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "Two jurors are crying. One is eating, to make a point."
+							}
+						]
+					},
+					{
+						"text": "Insult the jury.",
+						"votes": -3,
+						"lines": [
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "You lot look like you'd convict a fish."
+							},
+							{
+								"speaker": "juror",
+								"mood": "neutral",
+								"text": "We did. Last week. It was guilty."
+							}
+						]
+					},
+					{
+						"text": "Say nothing. Let it drip.",
+						"votes": 1,
+						"lines": [
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "You stand in silence while the clock drips. It takes eleven minutes."
+							},
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "Best speech I've heard all week."
+							}
+						]
+					}
+				]
+			}
+		],
+		"free": [
+			{
+				"speaker": "praetor",
+				"mood": "neutral",
+				"text": "Not guilty. Costs to the accused: five hundred sestertii."
+			},
+			{
+				"speaker": "player",
+				"mood": "neutral",
+				"text": "I have %purse% asses."
+			},
+			{
+				"speaker": "praetor",
+				"mood": "neutral",
+				"text": "Then you have a problem. Next case. The goat."
+			},
+			{
+				"speaker": "narrator",
+				"mood": "neutral",
+				"text": "At the back, a man in a very clean toga is waving at you. He's smiling like he's bought you."
+			}
+		],
+		"guilty": [
+			{
+				"speaker": "praetor",
+				"mood": "neutral",
+				"text": "Guilty. Ad ludum: to the gladiator school, three years."
+			},
+			{
+				"speaker": "player",
+				"mood": "neutral",
+				"text": "That's a sentence?"
+			},
+			{
+				"speaker": "praetor",
+				"mood": "neutral",
+				"text": "It's a career if you're good. It's a sentence if you're not. Next. The goat."
+			},
+			{
+				"speaker": "narrator",
+				"mood": "neutral",
+				"text": "At the back, a man in a very clean toga is waving at you. He looks like he's won a bet."
+			}
+		]
+	},
+	"repeat": {
+		"cell": [
+			{
+				"speaker": "narrator",
+				"mood": "neutral",
+				"text": "You wake up in the Carcer again. Same straw. Same smell. Slightly more of it."
+			},
+			{
+				"speaker": "custos",
+				"mood": "neutral",
+				"text": "You again. The praetor says he's not seeing your face twice in one summer."
+			},
+			{
+				"speaker": "custos",
+				"mood": "neutral",
+				"text": "Fine of %fine% asses. Pay me. I'll pass it on. Most of it."
+			}
+		],
+		"paid": "You pay %d asses. The jailer bites every coin, then bites one again to be sure.",
+		"broke": "You can't pay. The jailer takes your sandal straps instead. Then he gives them back. They smell.",
+		"sabinus": "A slave brings a purse from Sabinus. The note says: 'Save it for the arena.'",
+		"out": "The jailer kicks you out into the Forum. He means it kindly. His foot doesn't."
+	},
+	"stories": {
+		"trial": {
+			"title": "Up before the praetor",
+			"needs": "arrested",
+			"steps": [
+				{
+					"enter": "carcer",
+					"objective": "Get the jailer's attention.",
+					"lines": [
+						{
+							"speaker": "narrator",
+							"mood": "neutral",
+							"text": "You wake up in the Carcer, the cell by the Forum. It smells like a cellar that has given up."
+						},
+						{
+							"speaker": "bibulus",
+							"mood": "neutral",
+							"text": "Morning. Mind the bucket. That's not a pillow. Not any more."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "What are you in for?"
+						},
+						{
+							"speaker": "bibulus",
+							"mood": "neutral",
+							"text": "Goose. Allegedly. It followed me home. Then into a pot. Then into me."
+						},
+						{
+							"speaker": "bibulus",
+							"mood": "neutral",
+							"text": "You? You look like a brawl. Brawls go to the praetor before lunch. He's hungry. Good luck."
+						}
+					]
+				},
+				{
+					"talk": "custos",
+					"objective": "Face the praetor in the Basilica Julia.",
+					"sets": "carcer_door_open",
+					"lines": [
+						{
+							"speaker": "custos",
+							"mood": "neutral",
+							"text": "You're up. The praetor's doing brawls before lunch."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Do I get a lawyer?"
+						},
+						{
+							"speaker": "custos",
+							"mood": "neutral",
+							"text": "If you pay a lawyer you get a lawyer. If you don't, you get a bucket."
+						},
+						{
+							"speaker": "custos",
+							"mood": "neutral",
+							"text": "Walk. Don't run. Running looks guilty. So does the trousers, but walk anyway."
+						}
+					],
+					"moved": {
+						"map": "basilica",
+						"spot": "Dock",
+						"lines": [
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "The jailer marches you across the Forum. A dog follows the whole way, to see how it ends."
+							},
+							{
+								"speaker": "praetor",
+								"mood": "neutral",
+								"text": "Is that my brawl? Put it in front of me. Don't let it touch the urn."
+							}
+						]
+					}
+				},
+				{
+					"talk": "praetor",
+					"objective": "Find out who the man in the clean toga is.",
+					"game": "trial",
+					"lines": [
+						{
+							"speaker": "praetor",
+							"mood": "neutral",
+							"text": "You're the barbarian with the fists. Stand there. Hands where I can see them."
+						},
+						{
+							"speaker": "praetor",
+							"mood": "neutral",
+							"text": "Fifteen jurors. A tablet each. A for free, C for condemned. Try to be likeable."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "How likeable?"
+						},
+						{
+							"speaker": "praetor",
+							"mood": "neutral",
+							"text": "More than you are now."
+						}
+					]
+				},
+				{
+					"talk": "sabinus",
+					"objective": "Show Pugnax your contract at the gladiator school, east of the amphitheatre.",
+					"asses": 32,
+					"lines": [
+						{
+							"speaker": "sabinus",
+							"mood": "neutral",
+							"text": "Gaius Sabinus. I'm giving Games this summer. I'm standing for aedile in the autumn."
+						},
+						{
+							"speaker": "sabinus",
+							"mood": "neutral",
+							"text": "Guilty, not guilty, who cares. You owe the court either way. I'll pay it."
+						},
+						{
+							"speaker": "sabinus",
+							"mood": "neutral",
+							"text": "In return, you fight for me. The crowd will love you. A barbarian who talks back."
+						},
+						{
+							"choices": [
+								{
+									"text": "Deal.",
+									"sets": "sponsored",
+									"lines": [
+										{
+											"speaker": "sabinus",
+											"mood": "neutral",
+											"text": "Good. I'll pay the court. You pay me back in blood. Small amounts, weekly."
+										}
+									]
+								},
+								{
+									"text": "Do I have to swear anything?",
+									"sets": "sponsored",
+									"lines": [
+										{
+											"speaker": "sabinus",
+											"mood": "neutral",
+											"text": "The oath. Repeat after me: to be burned, chained, beaten and killed by the sword."
+										},
+										{
+											"speaker": "player",
+											"mood": "neutral",
+											"text": "That's the contract?"
+										},
+										{
+											"speaker": "sabinus",
+											"mood": "neutral",
+											"text": "That's the short version. The long one has a bit about sandals."
+										}
+									]
+								},
+								{
+									"text": "No.",
+									"sets": "sponsored",
+									"lines": [
+										{
+											"speaker": "sabinus",
+											"mood": "neutral",
+											"text": "Without me you go to the school anyway, and they feed you barley and regret."
+										},
+										{
+											"speaker": "sabinus",
+											"mood": "neutral",
+											"text": "With me, you eat meat. I'll put you down as yes."
+										}
+									]
+								}
+							]
+						},
+						{
+							"speaker": "sabinus",
+							"mood": "neutral",
+							"text": "Here's your signing money. Go to Pugnax at the gladiator school. Tell him Sabinus sent you."
+						},
+						{
+							"speaker": "sabinus",
+							"mood": "neutral",
+							"text": "And try not to hit anyone on the way. Anyone who isn't paid for."
+						}
+					]
+				},
+				{
+					"talk": "pugnax",
+					"objective": "Tell Pugnax you're still alive.",
+					"game": "arena",
+					"lines": [
+						{
+							"speaker": "pugnax",
+							"mood": "neutral",
+							"text": "Sabinus sent you? He pays late, but he pays. Mostly in promises."
+						},
+						{
+							"speaker": "pugnax",
+							"mood": "neutral",
+							"text": "Let's see what he bought. Ferox! In the ring. Go gently."
+						},
+						{
+							"speaker": "ferox",
+							"mood": "neutral",
+							"text": "I don't know how."
+						},
+						{
+							"speaker": "pugnax",
+							"mood": "neutral",
+							"text": "Then go quickly. Barbarian, hands up. Duck when he winds up. Hit when he's open."
+						}
+					]
+				},
+				{
+					"talk": "pugnax",
+					"objective": "",
+					"asses": 64,
+					"sets": "gladiator_sponsored",
+					"trust": {
+						"pugnax": 1,
+						"sabinus": 1
+					},
+					"lines": [
+						{
+							"speaker": "pugnax",
+							"mood": "neutral",
+							"text": "Sabinus watched from the wall. He says you fall over like money. Slowly, and loudly."
+						},
+						{
+							"speaker": "pugnax",
+							"mood": "neutral",
+							"text": "That sells. You're on the bill for his Games. We'll paint your name on every wall."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Which name?"
+						},
+						{
+							"speaker": "pugnax",
+							"mood": "neutral",
+							"text": "'The Defendant.' People love a criminal. Here, your first wages. Don't spend it on fights."
+						}
+					]
+				}
+			]
+		}
+	}
+}

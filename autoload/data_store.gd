@@ -12,6 +12,9 @@ const MAX_CHOICES: int = 3
 const MAX_CHOICE_LETTERS: int = 40
 const FUN_PATH: String = "res://data/dialogue/fun.json"
 const BANTER_PATH: String = "res://data/dialogue/banter.json"
+## Brawls, the cell, the court and the sponsor. Its people, places and the
+## trial story are added to backbone.json's and stories.json's at load.
+const JUSTICE_PATH: String = "res://data/dialogue/justice.json"
 const ITEMS_DIR: String = "res://data/items/"
 const FALLBACK_ITEM_ID: String = "pocket_knife"
 const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
@@ -21,6 +24,7 @@ var _homes: Dictionary = {}
 var _relations: Dictionary = {}
 var _fun: Dictionary = {}
 var _stories: Dictionary = {}
+var _justice: Dictionary = {}
 var _patches: Dictionary = {}
 var _talk_counts: Dictionary = {}
 var _heard: Dictionary = {}
@@ -45,8 +49,12 @@ func _ready() -> void:
 	for problem: String in check_fun():
 		push_error("fun.json: " + problem)
 	_stories = read_json(STORIES_PATH)
+	_justice = read_json(JUSTICE_PATH)
+	_merge_justice()
 	for problem: String in check_stories():
 		push_error("stories.json: " + problem)
+	for problem: String in check_justice():
+		push_error("justice.json: " + problem)
 
 
 ## Reads one JSON object. Returns {} (and reports it) if it is broken.
@@ -130,6 +138,8 @@ func check_stories() -> PackedStringArray:
 				problems.append("%s: beaten in an unknown map" % story_id)
 			elif step.get("night") is Dictionary and not _section("places").has(str(step["night"].get("map", ""))):
 				problems.append("%s: night in an unknown map" % story_id)
+			elif step.get("moved") is Dictionary and not _section("places").has(str(step["moved"].get("map", ""))):
+				problems.append("%s: moved to an unknown map" % story_id)
 	return problems
 
 
@@ -160,6 +170,50 @@ func check_fun() -> PackedStringArray:
 		if not "\"game\"" in JSON.stringify(get_fun("offers")[npc_id]):
 			problems.append("offer %s: no choice starts a game" % npc_id)
 	return problems
+
+
+## Adds justice.json's people, places and walls to the backbone (never over
+## one already there), and its stories to the side stories.
+func _merge_justice() -> void:
+	var extra: Variant = _justice.get("backbone_extra", {})
+	if extra is Dictionary:
+		for section: Variant in extra.keys():
+			var into: Variant = _backbone.get(section, {})
+			if into is Dictionary and extra[section] is Dictionary:
+				for key: Variant in extra[section].keys():
+					if not into.has(key):
+						into[key] = extra[section][key]
+				_backbone[section] = into
+	var stories: Variant = _justice.get("stories", {})
+	var all: Variant = _stories.get("stories", {})
+	if stories is Dictionary and all is Dictionary:
+		for story_id: Variant in stories.keys():
+			if not all.has(story_id):
+				all[story_id] = stories[story_id]
+		_stories["stories"] = all
+
+
+## Every quarrel ends in a choice that starts a brawl; every fighter is known.
+func check_justice() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	if _justice.is_empty():
+		problems.append("missing or broken")
+	_check_lines_in(_justice.get("quarrels", {}), "quarrels", problems)
+	_check_lines_in(_justice.get("backbone_extra", {}), "backbone_extra", problems)
+	for npc_id: Variant in get_justice("quarrels").keys():
+		if not "\"brawl\"" in JSON.stringify(get_justice("quarrels")[npc_id]):
+			problems.append("quarrel %s: no choice starts a brawl" % npc_id)
+		if not get_justice("fighters").has(npc_id):
+			problems.append("quarrel %s: not in fighters" % npc_id)
+	if not get_justice("trial").get("rounds") is Array:
+		problems.append("trial: no rounds")
+	return problems
+
+
+## One part of justice.json ("quarrels", "fighters", "brawl", "trial", "repeat").
+func get_justice(key: String) -> Dictionary:
+	var value: Variant = _justice.get(key, {})
+	return value if value is Dictionary else {}
 
 
 ## One part of fun.json ("pots", "tali", "clap", "thief", "journal", "offers").

@@ -16,6 +16,8 @@ extends RefCounted
 ## the story after that step unless a choice set the flag (you stayed
 ## friends). "night": {"map", "spot", "lines"} fades to black with no shakes
 ## and you wake up there: the love scene happens off screen.
+## "moved": {"map", "spot", "lines"} is the same walk without the beating
+## (someone takes you there). "game": "trial" opens that mini-game after.
 
 signal changed
 
@@ -110,6 +112,11 @@ func on_dialogue_finished() -> void:
 		_beat_up(done["beaten"])
 	elif done.get("night") is Dictionary:
 		_spend_night(done["night"])
+	elif done.get("moved") is Dictionary:
+		_move(done["moved"])
+	var game: String = str(done.get("game", ""))
+	if not game.is_empty():
+		Events.minigame_requested.emit.call_deferred(game)
 
 
 func _reward(done: Dictionary) -> void:
@@ -153,6 +160,13 @@ func _spend_night(night: Dictionary) -> void:
 	Events.map_exit_entered.emit(str(night.get("map", "")), str(night.get("spot", "")))
 	if not toast.is_empty():
 		Events.toast_requested.emit(toast, LOVE_COLOR)
+## Fade out and in somewhere else, with lines to play on arrival.
+func _move(moved: Dictionary) -> void:
+	var lines: Variant = moved.get("lines", [])
+	_wake_lines = lines.duplicate() if lines is Array else []
+	while GameState.mode != GameState.Mode.EXPLORE:
+		await _owner.get_tree().process_frame
+	Events.map_exit_entered.emit(str(moved.get("map", "")), str(moved.get("spot", "")))
 
 
 ## A narrator line that counts your beatings, from stories.json "bruises".

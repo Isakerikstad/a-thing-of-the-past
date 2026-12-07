@@ -917,6 +917,9 @@ position = Vector2(2024, 384)
 [node name="FromRiver" type="Marker2D" parent="Spots"]
 position = Vector2(2024, 1112)
 
+[node name="FromBasilica" type="Marker2D" parent="Spots"]
+position = Vector2(544, 1052)
+
 [node name="Exits" type="Node2D" parent="."]
 
 [node name="ToArgiletum" parent="Exits" instance=ExtResource("30_exit")]
@@ -938,6 +941,13 @@ position = Vector2(2042.0, 1112.0)
 size = Vector2(12, 80)
 direction = Vector2(1, 0)
 target_map = "riverbank"
+target_spot = "FromForum"
+
+[node name="ToBasilica" parent="Exits" instance=ExtResource("30_exit")]
+position = Vector2(544.0, 1028.0)
+size = Vector2(48, 16)
+direction = Vector2(0, -1)
+target_map = "basilica"
 target_spot = "FromForum"
 
 [node name="Bounds" type="StaticBody2D" parent="."]

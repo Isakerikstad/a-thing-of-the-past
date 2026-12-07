@@ -7,7 +7,8 @@ extends Node
 ## item, for testing. Key 9 skips to the garret quest, key 0 to the vineyard.
 ## In Rome, J or Tab opens the journal. Mini-games (knucklebones, clapping)
 ## open over the street when a choice asks for one. Pots fall in streets
-## with flats, and pickpockets work the crowded places.
+## with flats, and pickpockets work the crowded places. Brawls end in the
+## cell and the court (scripts/justice.gd). Key 8 in Rome starts a brawl.
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
 const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
@@ -31,11 +32,16 @@ const MAP_PATHS: Dictionary = {
 	"baths": "res://scenes/maps/baths.tscn",
 	"ludus": "res://scenes/maps/ludus.tscn",
 	"riverbank": "res://scenes/maps/riverbank.tscn",
+	"carcer": "res://scenes/maps/carcer.tscn",
+	"basilica": "res://scenes/maps/basilica.tscn",
 }
 ## Mini-games a dialogue choice can start ("game" in the choice).
 const MINIGAMES: Dictionary = {
 	"tali": preload("res://scenes/minigames/tali_game.tscn"),
 	"clap": preload("res://scenes/minigames/clap_game.tscn"),
+	"brawl": preload("res://scenes/minigames/brawl_game.tscn"),
+	"arena": preload("res://scenes/minigames/arena_game.tscn"),
+	"trial": preload("res://scenes/minigames/trial_game.tscn"),
 }
 const JOURNAL_SCENE: PackedScene = preload("res://scenes/minigames/journal.tscn")
 ## Maps with windows above (chamber pots) and crowds (pickpockets).
@@ -61,6 +67,7 @@ const FADE_SECONDS: float = 0.3
 var _title: Control = null
 var _pots: PotDropper = PotDropper.new()
 var _thieves: ThiefSpawner = ThiefSpawner.new()
+var _justice: Justice = Justice.new()
 var _in_rome: bool = false
 
 
@@ -70,6 +77,7 @@ func _ready() -> void:
 	Events.minigame_requested.connect(_on_minigame_requested)
 	add_child(_pots)
 	add_child(_thieves)
+	add_child(_justice)
 	_title = TITLE_SCENE.instantiate()
 	_title_layer.add_child(_title)
 	_title.start_pressed.connect(_on_start_pressed)
@@ -91,6 +99,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _in_rome and key.keycode in [KEY_J, KEY_TAB]:
 		get_viewport().set_input_as_handled()
 		_open_panel(JOURNAL_SCENE)
+		return
+	if _in_rome and key.keycode == KEY_8:
+		get_viewport().set_input_as_handled()
+		_justice.test_fight()
 		return
 	if HOME_QUEST_KEYS.has(key.keycode):
 		get_viewport().set_input_as_handled()

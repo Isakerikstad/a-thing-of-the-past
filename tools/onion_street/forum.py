@@ -91,6 +91,7 @@ SPOTS = {
 	"FromArgiletum": ((ROAD_X0 + ROAD_X1) // 2, 48),
 	"FromAmphitheatre": (MAP_W - 24, (SACRA_Y0 + SACRA_Y1) // 2),
 	"FromRiver": (MAP_W - 24, (LANE_Y0 + LANE_Y1) // 2),
+	"FromBasilica": (BJ_FEET[0], BJ_FEET[1] + 28),
 }
 SPAWN = SPOTS["FromArgiletum"]
 EXITS = [
@@ -98,6 +99,8 @@ EXITS = [
 	# the Sacra Via goes on east to the amphitheatre; the lane goes down to the river
 	("ToAmphitheatre", (MAP_W - 12, SACRA_Y0, 12, SACRA_Y1 - SACRA_Y0), "amphitheatre", "FromForum", (1, 0)),
 	("ToRiver", (MAP_W - 12, LANE_Y0, 12, LANE_Y1 - LANE_Y0), "riverbank", "FromForum", (1, 0)),
+	# the middle arch of the Basilica Julia: the courts
+	("ToBasilica", (BJ_FEET[0] - 24, BJ_FEET[1] - 4, 48, 16), "basilica", "FromForum", (0, -1)),
 ]
 # People: (node, "npc" or "walker", readable or npc id, texture, x, y)
 PEOPLE = [
