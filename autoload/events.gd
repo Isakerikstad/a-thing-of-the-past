@@ -6,6 +6,8 @@ signal dialogue_requested(lines: Array)
 signal dialogue_finished
 ## The player walked into a door or a district edge (map id, spot name).
 signal map_exit_entered(map_id: String, spot_name: String)
+## Main finished loading a map through a door and faded back in.
+signal map_entered(map_id: String)
 ## The player started talking to this person (camera leans in).
 signal talk_started(person: Node2D)
 ## The text box began a line (the speaker reacts).
