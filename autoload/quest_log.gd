@@ -109,9 +109,15 @@ func lines_for(npc_id: String) -> Array:
 	return talk + _game_offer(npc_id) if talked_before else talk
 
 
-## From the second talk on, Tertulla and Gallus offer their games.
+## From the second talk on, Tertulla and Gallus offer their games. An offer
+## may be {"needs": flag, "lines": [...]}: then only once that flag is set.
 func _game_offer(npc_id: String) -> Array:
 	var offer: Variant = DataStore.get_fun("offers").get(npc_id, [])
+	if offer is Dictionary:
+		var needs: String = str(offer.get("needs", ""))
+		if not needs.is_empty() and not GameState.flags.has(needs):
+			return []
+		offer = offer.get("lines", [])
 	return offer if offer is Array else []
 
 
@@ -233,6 +239,8 @@ func _on_choice_made(choice: Dictionary) -> void:
 		GameState.flags[sets] = true
 	purse_asses += int(choice.get("asses", 0)) - int(choice.get("cost", 0))
 	_pending_game = str(choice.get("game", ""))
+	if choice.get("beaten") is Dictionary:
+		stories.beat_after_talk(choice["beaten"])
 	changed.emit(state)
 
 

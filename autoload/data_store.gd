@@ -15,9 +15,11 @@ const BANTER_PATH: String = "res://data/dialogue/banter.json"
 ## The knife robber, the knife fight and the sick ward. Its "backbone" part
 ## (speakers, people, walls, places) joins backbone.json when loaded.
 const ROBBERY_PATH: String = "res://data/dialogue/robbery.json"
-## Extra files with their own story lines (like the army's). Each one's
+## Extra files with their own story lines (the army's, the bakery's). Each one's
 ## "backbone", "fun" and "stories" parts are added the same way as banter.
-const EXTRA_PATHS: Array[String] = ["res://data/dialogue/military.json"]
+const EXTRA_PATHS: Array[String] = [
+	"res://data/dialogue/military.json", "res://data/dialogue/bakery.json",
+]
 const POLITICS_PATH: String = "res://data/dialogue/politics.json"
 ## Sections of politics.json that add to the ones in backbone.json.
 const POLITICS_MERGED: Array[String] = ["speakers", "npc_default", "overheard", "readables", "places"]
@@ -32,6 +34,9 @@ const JUSTICE_PATH: String = "res://data/dialogue/justice.json"
 const ITEMS_DIR: String = "res://data/items/"
 const FALLBACK_ITEM_ID: String = "pocket_knife"
 const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
+## Once Rome talks about your buns, passers-by mutter about them too.
+const BUN_FAME_FLAG: String = "buns_talk"
+const BUN_BARK_CHANCE: float = 0.3
 
 var _backbone: Dictionary = {}
 var _homes: Dictionary = {}
@@ -600,6 +605,8 @@ func get_bark() -> String:
 	var fame: String = QuestLog.politics.fame_bark()
 	if not fame.is_empty() and randf() < FAME_BARK_CHANCE:
 		return fame
+	if GameState.flags.has(BUN_FAME_FLAG) and randf() < BUN_BARK_CHANCE:
+		return pick_fun("bake", "street_barks")
 	var street: Array = _backbone.get("street_barks", [])
 	if not street.is_empty() and randf() < 0.5:
 		return str(street.pick_random())

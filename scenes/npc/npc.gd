@@ -18,12 +18,15 @@ static var _last_overheard_msec: int = -100000
 
 @export var npc_id: String = ""
 @export var texture: Texture2D
+## A story flag. Without it this person isn't here (yet).
+@export var needs_flag: String = ""
 
 var _noticed: bool = false
 var _overhear_left: float = 2.0
 var _fidget_left: float = 0.0
 var _prompt_rest_y: float = 0.0
 var _is_person: bool = true
+var _present: bool = true
 
 @onready var _sprite: Sprite2D = $Sprite
 @onready var _prompt: Label = $Prompt
@@ -38,14 +41,28 @@ func _ready() -> void:
 	_prompt_rest_y = _prompt.position.y
 	_fidget_left = randf_range(FIDGET_GAP.x, FIDGET_GAP.y)
 	_is_person = not DataStore.is_readable(npc_id)
-	if not _is_person:
+	if _is_person:
+		_motion.speaker_id = npc_id
+	else:
 		_motion.queue_free()
-		set_process(false)
-		return
-	_motion.speaker_id = npc_id
+	_set_present(needs_flag.is_empty() or GameState.flags.has(needs_flag))
+	set_process(_is_person or not _present)
+
+
+## Hidden and out of the way until their story flag is set, then they turn up.
+func _set_present(on: bool) -> void:
+	_present = on
+	visible = on
+	collision_layer = 1 if on else 0
+	$InteractArea.collision_layer = 4 if on else 0
 
 
 func _process(delta: float) -> void:
+	if not _present:
+		if GameState.flags.has(needs_flag):
+			_set_present(true)
+			set_process(_is_person)
+		return
 	_prompt.position.y = _prompt_rest_y - absf(sin(Time.get_ticks_msec() / 200.0)) * PROMPT_BOB_PX
 	if GameState.mode != GameState.Mode.EXPLORE:
 		return

@@ -31,6 +31,7 @@ const VOICE_PITCH: Dictionary = {
 	"robber": 0.7, "diocles": 1.05, "syrus": 1.2, "pansa": 0.6, "opimia": 1.35, "celadus": 0.75,
 	"bibulus": 0.85, "lentulus": 0.9, "strabo": 0.6, "consul": 0.8, "herald": 1.25, "crowd": 1.0,
 	"praetor": 0.75, "sabinus": 0.9, "custos": 0.6, "gavius": 1.1, "rufio": 1.2, "vigiles": 0.85,
+	"modestus": 0.68, "huvishka": 0.78, "nanaivandak": 0.92, "galen": 1.08,
 }
 ## Name colours from the palette, so each voice looks different.
 const NAME_COLOR: Dictionary = {
@@ -48,6 +49,8 @@ const NAME_COLOR: Dictionary = {
 	"consul": Color("#A32E2B"), "herald": Color("#8FBCC4"), "crowd": Color("#B89F7E"),
 	"praetor": Color("#F4E9D0"), "sabinus": Color("#EBC873"), "custos": Color("#868892"),
 	"gavius": Color("#DCC7A0"), "rufio": Color("#3C7391"),
+	"modestus": Color("#F4E9D0"), "huvishka": Color("#3C7391"), "nanaivandak": Color("#B9573A"),
+	"galen": Color("#868892"),
 }
 
 var _lines: Array = []

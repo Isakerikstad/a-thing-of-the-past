@@ -338,6 +338,8 @@ from curia_props import CURIA_PROPS
 PROPS.update(CURIA_PROPS)
 from justice_props import JUSTICE_PROPS
 PROPS.update(JUSTICE_PROPS)
+from bakery_props import BAKERY_PROPS
+PROPS.update(BAKERY_PROPS)
 
 
 def ground_shadow(c: Canvas, name: str, x: int, y: int, w: int) -> None:

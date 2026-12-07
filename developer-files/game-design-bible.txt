@@ -277,6 +277,28 @@ FIGHTS, COURT, ARENA (data/dialogue/justice.json, scripts/justice.gd)
             sponsored), Pugnax gives a practice bout with Ferox (6 pips),
             then +64 and flag gladiator_sponsored.
   The minus key in Rome starts a brawl with Scaurus (testing).
+BAKERY (sourdough starter only; data/dialogue/bakery.json, an add-on
+  file DataStore merges into backbone, fun and stories)
+  Modestus's bakery: the door beside the oven counter on Onion Street.
+  Donkey mills, kneading table, domed oven (tools/onion_street/bakery.py).
+  Stories run after the rent quest, each needs the one before:
+    The Sourest Man in Rome  Modestus scorns Kevin (insult him: he beats
+      you onto the pavement), Scaurus judges a bake-off, night bake, you
+      win, you become partners (flag bakery_partner).
+    Nice Buns   needs buns_talk. Someone steals a spoonful of Kevin:
+      Felix the money-changer wants to sell shares in him.
+    The Bun Road  needs buns_legend. Huvishka (Bactrian) and Nanaivandak
+      (Sogdian) came with a camel for the buns. Galen eats one and takes
+      a basket to Commodus. You split Kevin for their caravan: the best
+      baker in the known world (flag best_baker).
+  Bake game (Modestus, from bakery_partner): 8 buns, each browns faster.
+    Pull with E. Perfect 3 asses, golden 2, raw or burnt 0. Buns sold
+    16 -> buns_talk (barks about buns), 40 -> buns_legend (merchants come).
+  Stories may need "item" and "after_quest". A choice may hold "beaten".
+  A person on a map may need a story flag (hidden until it is set).
+  Romans had leaven: dough kept from yesterday (Pliny). Galen wrote on
+  bread and looked after Commodus in Rome while Marcus was at war.
+
 CUTAWAYS START WHEN
   cut_01 talk to Stranger. cut_02 after cut_01. cut_03 2 s after reaching
   Rome. cut_04 talk to target, press "<Show/Give/Use> <item>". cut_05

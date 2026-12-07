@@ -41,6 +41,7 @@ const MAP_PATHS: Dictionary = {
 	"curia": "res://scenes/maps/curia.tscn",
 	"carcer": "res://scenes/maps/carcer.tscn",
 	"basilica": "res://scenes/maps/basilica.tscn",
+	"bakery": "res://scenes/maps/bakery.tscn",
 }
 ## Mini-games a dialogue choice can start ("game" in the choice).
 const MINIGAMES: Dictionary = {
@@ -52,6 +53,7 @@ const MINIGAMES: Dictionary = {
 	"brawl": preload("res://scenes/minigames/brawl_game.tscn"),
 	"arena": preload("res://scenes/minigames/arena_game.tscn"),
 	"trial": preload("res://scenes/minigames/trial_game.tscn"),
+	"bake": preload("res://scenes/minigames/bake_game.tscn"),
 }
 const JOURNAL_SCENE: PackedScene = preload("res://scenes/minigames/journal.tscn")
 ## Maps with windows above (chamber pots) and crowds (pickpockets).

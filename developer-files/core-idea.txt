@@ -50,6 +50,8 @@ feet. Rent is due: 60 sestertii. He has 4, and a fish.
   Bible         Read "ancestors" to a rent man who has none   Hermeros
   Ibuprofen     Cure the rent man's hangover                  Hermeros
   Pistol        Shoot a pigeon, get hired as a bodyguard      Hermeros
+  Sourdough     Bake salty bread so the drunks buy more wine  Asellina
+                (then the bakery path: bible part 3, BAKERY)
 
 All dialogue is already written: data/items/ and data/dialogue/.
 
@@ -64,7 +66,7 @@ arena; language difficulty; more of Rome.
   M1 Walk      settings, Main, Roman street, player walks and collides
   M2 Talk      four NPCs, interaction, text box
   M3 Data      load and check the JSON; NPCs say their real lines
-  M4 Quest     all 4 versions playable in text boxes; keys 1-4 pick item
+  M4 Quest     all 4 versions playable in text boxes; keys 1-6 pick item
   M5 Cutaways  pixel transition, cut_03, cut_04, cut_05
   M6 Loop      title, station, item choice, time travel, save
   M7 Art       real art and sound

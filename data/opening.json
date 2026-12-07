@@ -10,7 +10,7 @@
     "crispus": "Crispus",
     "narrator": ""
   },
-  "item_ids": ["smartphone", "pocket_knife", "bible", "ibuprofen", "gun"],
+  "item_ids": ["smartphone", "pocket_knife", "bible", "ibuprofen", "gun", "sourdough_starter"],
   "item_choice": {
     "heading": "Bring one thing",
     "hint": "Number keys or arrows, then E"
