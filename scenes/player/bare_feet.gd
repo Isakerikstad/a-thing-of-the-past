@@ -10,10 +10,12 @@ const STRIDE_PX: float = 3.0        # how far a foot swings forward
 const LIFT_PX: float = 1.5          # how high a foot lifts off the ground
 const WIGGLE_EVERY: float = 3.0     # seconds between toe wiggles when standing
 const WIGGLE_FOR: float = 0.6
-const SKIN: Color = Color(0.776471, 0.541176, 0.384314)
-const SHADE: Color = Color(0.588235, 0.372549, 0.262745)
-const NAIL: Color = Color(0.976471, 0.85098, 0.756863)
-const FOOT_X: Array[float] = [-5.0, 1.0]   # left and right foot, under the legs
+const SKIN: Color = Color(0.85098, 0.631373, 0.45098)
+const SHADE: Color = Color(0.690196, 0.462745, 0.321569)
+const OUTLINE: Color = Color(0.117647, 0.0784314, 0.0980392)
+const NAIL: Color = Color(0.803922, 0.188235, 0.290196)   # painted toenails, very daring for AD 175
+const FOOT_X: Array[float] = [-6.0, 1.0]   # left and right foot, under the legs
+const FOOT_W: float = 5.0
 
 var _phase: float = 0.0
 var _idle_time: float = 0.0
@@ -53,37 +55,40 @@ func _draw() -> void:
 			_draw_front_foot(i, swing, lift)
 
 
-## Facing the camera: four toes in a row, with shiny little nails.
+## Facing the camera: five toes in a row, painted nails on every other one.
 func _draw_front_foot(i: int, swing: float, lift: float) -> void:
 	var x: float = FOOT_X[i]
 	var y: float = roundf(swing * 0.7 - lift)
-	_rect(x, y, 4.0, 2.0, SKIN)
+	_rect(x - 1.0, y, FOOT_W + 2.0, 4.0, OUTLINE)
+	_rect(x, y, FOOT_W, 2.0, SKIN)
 	var toe_lift: float = _toe_wiggle(i)
-	for t: int in 4:
-		# t 0 is the big toe (inner side), t 3 the little piggy.
-		var toe_x: float = x + t if i == 1 else x + 3.0 - t
+	for t: int in 5:
+		# t 0 is the big toe (inner side), t 4 the little piggy.
+		var toe_x: float = x + t if i == 1 else x + 4.0 - t
 		var toe_y: float = y + 2.0 - (toe_lift if t % 2 == 1 else 0.0)
-		var color: Color = NAIL if t % 2 == 0 else (SHADE if t == 3 else SKIN)
-		_rect(toe_x, toe_y, 1.0, 1.0, color)
+		_rect(toe_x, toe_y, 1.0, 1.0, NAIL if t % 2 == 0 else SKIN)
 
 
 ## Walking away: only the heels show.
 func _draw_back_foot(i: int, swing: float, lift: float) -> void:
+	var x: float = FOOT_X[i]
 	var y: float = roundf(-swing * 0.7 - lift)
-	_rect(FOOT_X[i], y, 4.0, 2.0, SHADE)
-	_rect(FOOT_X[i] + 1.0, y + 1.0, 2.0, 1.0, SKIN)
+	_rect(x - 1.0, y, FOOT_W + 2.0, 3.0, OUTLINE)
+	_rect(x, y, FOOT_W, 2.0, SHADE)
+	_rect(x + 1.0, y + 1.0, FOOT_W - 2.0, 1.0, SKIN)
 
 
 ## Side on: heel at the back, toes in front. The far foot (drawn first) is darker.
 func _draw_side_foot(i: int, swing: float, lift: float) -> void:
 	var dir: float = signf(_facing.x)
-	var x: float = roundf(-2.0 + swing * STRIDE_PX)
+	var x: float = roundf(-1.0 + swing * STRIDE_PX)
 	var y: float = roundf(-lift) - (1.0 if i == 0 else 0.0)
-	var color: Color = SHADE if i == 0 else SKIN
-	var heel_x: float = x - 3.0 if dir > 0.0 else x - 1.0
-	_rect(heel_x, y, 5.0, 2.0, color)
-	var toe_x: float = heel_x + 5.0 if dir > 0.0 else heel_x - 1.0
-	_rect(toe_x, y + 1.0 - _toe_wiggle(i), 1.0, 1.0, NAIL)
+	var heel_x: float = x - 4.0 if dir > 0.0 else x - 2.0
+	_rect(heel_x - 1.0, y, 8.0, 4.0, OUTLINE)
+	_rect(heel_x, y, 6.0, 2.0, SHADE if i == 0 else SKIN)
+	_rect(heel_x + (1.0 if dir > 0.0 else 0.0), y + 2.0, 5.0, 1.0, SHADE if i == 0 else SKIN)
+	var toe_x: float = heel_x + 5.0 if dir > 0.0 else heel_x
+	_rect(toe_x, y + 2.0 - _toe_wiggle(i), 1.0, 1.0, NAIL)
 
 
 ## 1 while the toes are curled up in an idle wiggle, else 0.
