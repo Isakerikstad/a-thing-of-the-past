@@ -1,0 +1,3367 @@
+{
+ "_about": "The rude joke bank. DataStore adds these lists to backbone.json, fun.json and relationships.json. Add jokes here.",
+ "backbone": {
+  "npc_chat": {
+   "crispus": [
+    [
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "Don't touch the lamps. Your hands are barbarian. They leave barbarian on things."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "My hands are clean."
+     },
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "Clean where you come from. Here we use sand and shame."
+     }
+    ],
+    [
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "Someone pissed on my stall in the night."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "That's awful."
+     },
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "That's business. The fuller paid me for it. Best sale all week."
+     }
+    ],
+    [
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Do you trust me?"
+     },
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "I trust my fish more. And the fish has turned on me."
+     }
+    ],
+    [
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "New line. Lamp shaped like the Empress."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Is that allowed?"
+     },
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "Depends where you put the wick. I've put it somewhere loyal."
+     }
+    ],
+    [
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "Ursus says the Empress has a thing for gladiators."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Is that true?"
+     },
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "Look at young Commodus. Then look at Ursus. Then buy a lamp and keep quiet."
+     }
+    ],
+    [
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "Be honest. Do these lamps smell of fish?"
+     },
+     {
+      "choices": [
+       {
+        "text": "No. Lovely lamps.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "crispus",
+          "mood": "amused",
+          "text": "Liar. Thank you. That's what friends are for."
+         }
+        ]
+       },
+       {
+        "text": "Everything here smells of fish.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "crispus",
+          "mood": "neutral",
+          "text": "Get out of my shop. It's a stall. Get off it."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "crispus",
+       "mood": "neutral",
+       "text": "Show me the shiny thing again."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "It's a phone."
+      },
+      {
+       "speaker": "crispus",
+       "mood": "neutral",
+       "text": "It's a liar. It showed me a man with no beard and a cup of brown. Nobody drinks brown."
+      }
+     ],
+     "item": "smartphone"
+    },
+    [
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "You keep saying the future's better."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "It is."
+     },
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "Then why did you leave it with no money, no sandals and that face?"
+     }
+    ],
+    [
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "If you sneeze on the stock, you've bought it."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I didn't sneeze."
+     },
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "Not yet. I can see one coming. Sneeze towards the fish."
+     }
+    ]
+   ],
+   "asellina": [
+    [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "You've got a face like a slapped arse, love."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Thanks."
+     },
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Wasn't a compliment. The arse is my best customer."
+     }
+    ],
+    [
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Where's the toilet?"
+     },
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Out the back. Share the sponge on the stick with the others."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Everyone uses the same sponge?"
+     },
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Rinse it in the gutter. Don't be precious. It's seen senators."
+     }
+    ],
+    [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "That stool's dry. Don't sit on it."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Why not?"
+     },
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Because I'll have to dry another one, won't I?"
+     }
+    ],
+    [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "I water the wine for everyone except the soldiers."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Why not the soldiers?"
+     },
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "They water it themselves. On the wall. Out the front."
+     }
+    ],
+    [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Don't look at me like that. I'm not upstairs. Upstairs is Prima."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I wasn't..."
+     },
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Everyone was. Prima's dear, mind. She does voices."
+     }
+    ],
+    [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "The Emperor says suffering is all in the mind."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Is that true?"
+     },
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "He's not had the stew. The stew's in the bowels."
+     }
+    ],
+    [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Tip?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Here. Two asses.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "asellina",
+          "mood": "amused",
+          "text": "Ooh. I'll spit in the next one with feeling."
+         }
+        ]
+       },
+       {
+        "text": "Here's a tip: clean the cups.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "asellina",
+          "mood": "neutral",
+          "text": "Here's one back. The door opens outwards. Use it."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Fannius threw up in the amphora."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Which amphora?"
+     },
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Exactly. Drink up."
+     }
+    ],
+    [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Bones in the stew? Them's free."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What animal?"
+     },
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "One that stopped asking questions. Eat up."
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "asellina",
+       "mood": "neutral",
+       "text": "Those pills of yours. Do they cure the morning after?"
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "Sort of."
+      },
+      {
+       "speaker": "asellina",
+       "mood": "neutral",
+       "text": "Then keep them away from my customers. Hangovers are how I get them back."
+      }
+     ],
+     "item": "ibuprofen"
+    },
+    [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Wipe your feet."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I haven't got shoes."
+     },
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Then wipe your feet harder. You've brought half the Subura in on your toes."
+     }
+    ]
+   ],
+   "scaurus": [
+    [
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "Did you just breathe at me?"
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I breathe at everyone."
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "Not in my booth. That's a separate permit. You're over your breathing."
+     }
+    ],
+    [
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "Your feet are bare."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "My sandals are two thousand years away."
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "A barefoot barbarian in a public place. I'll need three witnesses and a foot."
+     }
+    ],
+    [
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "I've had a complaint about you."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "From who?"
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "Me. I've been watching. I've filed it with myself. It's going very badly for you."
+     }
+    ],
+    [
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Can you help me?"
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "Yes."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Great."
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "Not today. Today I can't. Come back on a day I can."
+     }
+    ],
+    [
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "The latrine on the corner is on fire again."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "How does a latrine catch fire?"
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "Marsh gas and a man with a lamp. I've written to the aediles. In capitals."
+     }
+    ],
+    [
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "Everyone wants something. Nobody wants to queue for it."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I'll queue."
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "alarmed",
+      "text": "There's no queue. That's what I'm complaining about."
+     }
+    ],
+    [
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "Your name, for the register."
+     },
+     {
+      "choices": [
+       {
+        "text": "Write \"Stranger\".",
+        "lines": [
+         {
+          "speaker": "scaurus",
+          "mood": "neutral",
+          "text": "Second one this week. Stranger's very busy."
+         }
+        ]
+       },
+       {
+        "text": "Mind your own business.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "scaurus",
+          "mood": "neutral",
+          "text": "This is my business. I've had it framed. You're in it now. Red ink."
+         }
+        ]
+       },
+       {
+        "text": "What's yours?",
+        "lines": [
+         {
+          "speaker": "scaurus",
+          "mood": "neutral",
+          "text": "Scaurus. It means swollen ankles. Don't."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "I don't believe in miracles."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Nobody asked."
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "Nobody asks. They just turn up with something glowing. I'm still not signing."
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "scaurus",
+       "mood": "neutral",
+       "text": "That glowing tablet. Is it registered?"
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "Registered where?"
+      },
+      {
+       "speaker": "scaurus",
+       "mood": "neutral",
+       "text": "Here. With me. It's glowing without a permit. That's two offences and a smell."
+      }
+     ],
+     "item": "smartphone"
+    },
+    [
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "People keep telling me what will happen in the future."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Do you believe them?"
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "I believe it'll be worse. Everything else is hearsay."
+     }
+    ],
+    [
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "I've lodged a complaint about the weather."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "With who?"
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "alarmed",
+      "text": "Jupiter. His office is the shrine. He's not been in for years."
+     }
+    ],
+    [
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "Somebody left a turd on the steps of the shrine."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "That's awful."
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "It's evidence. It's been in my booth since Tuesday. The booth agrees with you."
+     }
+    ]
+   ],
+   "hermeros": [
+    [
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "Do you know what you smell like?"
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "No."
+     },
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "Poor. You smell poor. It's in the trousers. It never washes out."
+     }
+    ],
+    [
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "Third floor's free. Bed, window, view of the wall."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "How much?"
+     },
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "More than you. The tenant before you fell out of the window. Lovely view on the way down."
+     }
+    ],
+    [
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "Don't touch the door. That's an investment door."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "It's just a door."
+     },
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "Everything's just something to people like you. That's why you rent."
+     }
+    ],
+    [
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "My tenants say the roof leaks."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Does it?"
+     },
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "Only on the ones who complain. I've had it tuned."
+     }
+    ],
+    [
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "I don't lend money."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I didn't ask."
+     },
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "You were going to. You've got the face. I've seen it on better people."
+     }
+    ],
+    [
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "Kneel."
+     },
+     {
+      "choices": [
+       {
+        "text": "I'm not kneeling.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "hermeros",
+          "mood": "neutral",
+          "text": "Then you can stand there poor. I'll charge for the standing."
+         }
+        ]
+       },
+       {
+        "text": "Fine. Kneeling.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "hermeros",
+          "mood": "amused",
+          "text": "Lovely. Now you're at the right height for my rings."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "I had a statue made of myself. Bronze."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Where is it?"
+     },
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "In the latrine. Facing the seats. Everyone has to look at me at their worst."
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "hermeros",
+       "mood": "neutral",
+       "text": "That book of yours. Does it mention me?"
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "No."
+      },
+      {
+       "speaker": "hermeros",
+       "mood": "neutral",
+       "text": "Then it's a bad book. Burn it and get one with money in."
+      }
+     ],
+     "item": "bible"
+    },
+    [
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "Smile when you pay me. It's in the lease."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I haven't got a lease."
+     },
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "Then smile for nothing. I'll bill you later."
+     }
+    ]
+   ],
+   "fannius": [
+    [
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "I wrote a poem on the latrine wall."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "How does it go?"
+     },
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "\"Here I sat, sad and spent. I came for wine. I came for rent.\""
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "That's dreadful."
+     },
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "It's site-specific."
+     }
+    ],
+    [
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "Futuo. It's Latin."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What does it mean?"
+     },
+     {
+      "speaker": "fannius",
+      "mood": "amused",
+      "text": "Ask Scaurus. Ask him loudly. In front of his mother."
+     }
+    ],
+    [
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "Stranger. I've had a vision."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Of what?"
+     },
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "A cup. Full. In my hand. You're paying for it. That's the whole vision."
+     }
+    ],
+    [
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "Martial wrote a poem about a man who kissed everyone."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What happened?"
+     },
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "Everyone moved house. I'm going to kiss Hermeros. See what it does to the rent."
+     }
+    ],
+    [
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "You've got a very forgettable face."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Thanks."
+     },
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "Compliment. I forget most faces after cup four. Yours I forgot sober."
+     }
+    ],
+    [
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "I've done a poem about your trousers."
+     },
+     {
+      "choices": [
+       {
+        "text": "Let's hear it.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "fannius",
+          "mood": "amused",
+          "text": "\"Two tubes of cloth, one stranger in them...\""
+         },
+         {
+          "speaker": "fannius",
+          "mood": "neutral",
+          "text": "The rest rhymes with a goat. I'll need a cup first."
+         }
+        ]
+       },
+       {
+        "text": "Please don't.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "fannius",
+          "mood": "neutral",
+          "text": "Too late. It's on the baths wall. With drawings. They're not your best side."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "Do you know why I drink?"
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Grief?"
+     },
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "Thirst. People always think it's grief. Grief's for amateurs."
+     }
+    ],
+    [
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "My piles are acting up."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Too much information."
+     },
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "I'm a poet. Everything's information. My piles have their own couplet."
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "fannius",
+       "mood": "neutral",
+       "text": "That knife. Little one. Lend it me."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "What for?"
+      },
+      {
+       "speaker": "fannius",
+       "mood": "neutral",
+       "text": "To cut Lollia's name off the latrine wall. I've changed my mind about her."
+      }
+     ],
+     "item": "pocket_knife"
+    },
+    [
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "You. You're a nobody."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Thanks."
+     },
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "Me too. Cheers. Nobodies, drinking. Someone pay."
+     }
+    ]
+   ],
+   "lollia": [
+    [
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "Don't look up my tunic, trousers."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "You're on the fourth floor."
+     },
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "And you're still trying. That's the sad bit."
+     }
+    ],
+    [
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "I was married three times."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What happened?"
+     },
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "One died, one ran, one's still in the cellar. Not dead. Just shy."
+     }
+    ],
+    [
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "Want to come up?"
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Maybe."
+     },
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "Too slow. I've changed my mind. And my tunic. Neither for you."
+     }
+    ],
+    [
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "That pot was last night's stew. It's had a second life."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Inside you?"
+     },
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "Inside the gods know who. I'm not the only one up here, love."
+     }
+    ],
+    [
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "Can you catch?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Yes.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "lollia",
+          "mood": "amused",
+          "text": "Good. Here it comes. Oh. You can't."
+         }
+        ]
+       },
+       {
+        "text": "Absolutely not.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "lollia",
+          "mood": "amused",
+          "text": "Wise. It wasn't a ball, love."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "Fannius wrote me a poem. Said I was a Venus."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "That's lovely."
+     },
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "In dice it's the best throw. He's never thrown one. He's still trying."
+     }
+    ],
+    [
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "Bare feet, trousers and a hood. You look like a bad dream I had after oysters."
+     }
+    ],
+    [
+     {
+      "speaker": "lollia",
+      "mood": "neutral",
+      "text": "My bed's broken."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Sorry to hear it."
+     },
+     {
+      "speaker": "lollia",
+      "mood": "amused",
+      "text": "Don't be. It went the way it lived. Loudly, and with a senator on it."
+     }
+    ]
+   ],
+   "ursus": [
+    [
+     {
+      "speaker": "ursus",
+      "mood": "neutral",
+      "text": "Smell my armpit."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "No."
+     },
+     {
+      "speaker": "ursus",
+      "mood": "neutral",
+      "text": "Two asses to smell it. Four to stop. People always pay the four."
+     }
+    ],
+    [
+     {
+      "speaker": "ursus",
+      "mood": "neutral",
+      "text": "I killed nineteen men."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "That's horrible."
+     },
+     {
+      "speaker": "ursus",
+      "mood": "neutral",
+      "text": "Eighteen. One fell over laughing at my helmet. Still counts."
+     }
+    ],
+    [
+     {
+      "speaker": "ursus",
+      "mood": "neutral",
+      "text": "You're soft. You've got soft hands, a soft neck, soft eyes."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I've had a long day."
+     },
+     {
+      "speaker": "ursus",
+      "mood": "neutral",
+      "text": "That's soft too. Hard people have short days."
+     }
+    ],
+    [
+     {
+      "speaker": "ursus",
+      "mood": "neutral",
+      "text": "I'm retired from the arena. Now I sell what's left of me."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Your sweat."
+     },
+     {
+      "speaker": "ursus",
+      "mood": "neutral",
+      "text": "And my bathwater. Ladies drink it. I don't ask what for. I just double the price."
+     }
+    ],
+    [
+     {
+      "speaker": "ursus",
+      "mood": "neutral",
+      "text": "Arm wrestle. Loser pays."
+     },
+     {
+      "choices": [
+       {
+        "text": "You're on.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "ursus",
+          "mood": "amused",
+          "text": "Your arm's on the floor. Pick it up. Pay me."
+         }
+        ]
+       },
+       {
+        "text": "I know when I'm beaten.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "ursus",
+          "mood": "neutral",
+          "text": "Clever. Clever's almost as good as strong. Almost."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "ursus",
+       "mood": "neutral",
+       "text": "Little knife. Ha. I pick my teeth with bigger."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "It's got a corkscrew."
+      },
+      {
+       "speaker": "ursus",
+       "mood": "neutral",
+       "text": "Pull it out again, slowly. I want to see if it's sad."
+      }
+     ],
+     "item": "pocket_knife"
+    },
+    [
+     {
+      "speaker": "ursus",
+      "mood": "neutral",
+      "text": "Ladies love a scar. Look at this one."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Where did you get it?"
+     },
+     {
+      "speaker": "ursus",
+      "mood": "neutral",
+      "text": "Fell off the latrine. Tell people it was a lion."
+     }
+    ]
+   ],
+   "fuller": [
+    [
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "You've been eating asparagus."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "How can you tell?"
+     },
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "I can tell from the pot. I can tell a lot from the pot. I can tell you've been lying."
+     }
+    ],
+    [
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "Somebody's been shitting in my piss pot."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Is that bad?"
+     },
+     {
+      "speaker": "fuller",
+      "mood": "alarmed",
+      "text": "It's a piss pot. It's in the name. People can't read."
+     }
+    ],
+    [
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "Don't stand there. You're downwind."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Of what?"
+     },
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "Everything. My whole life is downwind. You get used to it. You won't."
+     }
+    ],
+    [
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "Best urine in Rome? Cart drivers."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Why them?"
+     },
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "They hold it all day. It's aged. It's got opinions."
+     }
+    ],
+    [
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "My wife says I smell."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Do you?"
+     },
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "She can't tell. She's a fuller too. We met at the pot."
+     }
+    ],
+    [
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "Your feet. Lovely and dirty. Hop in the tub."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What's in it?"
+     },
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "Yesterday. Stamp it into the togas. Senators wear what you tread."
+     }
+    ],
+    [
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "Don't touch that toga. It belongs to a senator."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "It's yellow."
+     },
+     {
+      "speaker": "fuller",
+      "mood": "neutral",
+      "text": "Not my fault. Somebody gave me wine-coloured piss. I can taste the vintage. Don't ask."
+     }
+    ]
+   ],
+   "doctor": [
+    [
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "Galen's in Rome. He treats the Emperor."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Is he good?"
+     },
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "He's lucky. Same thing, with a better cloak. I treat the people who can't afford luck."
+     }
+    ],
+    [
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "Diarrhoea? Pomegranate rind and patience."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What if it doesn't work?"
+     },
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "Then lots of patience. And a sponge."
+     }
+    ],
+    [
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "Crocodile dung on the face. Makes you young."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Where do you get it?"
+     },
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "Egypt. Supposedly. Don't look at my dog."
+     }
+    ],
+    [
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "Open your mouth."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Why?"
+     },
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "Your teeth. I've a buyer for teeth. The one in front's worth a cup."
+     }
+    ],
+    [
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "Want to know what's wrong with you?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Go on, then.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "doctor",
+          "mood": "neutral",
+          "text": "Everything. Two asses. Next."
+         }
+        ]
+       },
+       {
+        "text": "No.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "doctor",
+          "mood": "amused",
+          "text": "Good. You'll live longer not knowing. Most of my patients would have."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "Gladiator's blood for falling sickness. Warm, from the sand."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "That's disgusting."
+     },
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "That's medicine. Disgusting is the bit that works."
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "doctor",
+       "mood": "neutral",
+       "text": "Pills? Little white ones? Show me."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "They help with pain."
+      },
+      {
+       "speaker": "doctor",
+       "mood": "neutral",
+       "text": "Pain's my business. You're putting me out of it. Hand them over, I'll dispose of them."
+      }
+     ],
+     "item": "ibuprofen"
+    },
+    [
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "Tongue out."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Ahh."
+     },
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "Yellow. Could be bile. Could be you ate a yellow thing. Either way, four asses."
+     }
+    ],
+    [
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "I've had the runs since the Ides."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Can't you cure it?"
+     },
+     {
+      "speaker": "doctor",
+      "mood": "neutral",
+      "text": "I've been taking my own medicine. That's how I know it's working. Look, I'm thinner."
+     }
+    ]
+   ],
+   "gallus": [
+    [
+     {
+      "speaker": "gallus",
+      "mood": "neutral",
+      "text": "Don't clap. You've got barbarian clapping. Flat. Wet."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "How do you clap wrong?"
+     },
+     {
+      "speaker": "gallus",
+      "mood": "alarmed",
+      "text": "Like that. Exactly like that. Stop."
+     }
+    ],
+    [
+     {
+      "speaker": "gallus",
+      "mood": "neutral",
+      "text": "I wept at a speech this morning. Real tears."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Was it moving?"
+     },
+     {
+      "speaker": "gallus",
+      "mood": "neutral",
+      "text": "It was about drains. I rubbed onion on my thumbs."
+     }
+    ],
+    [
+     {
+      "speaker": "gallus",
+      "mood": "neutral",
+      "text": "Who are you here for? The defence or the prosecution?"
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Neither."
+     },
+     {
+      "speaker": "gallus",
+      "mood": "neutral",
+      "text": "Then you're here for free. Nobody's here for free. Get out of my light."
+     }
+    ],
+    [
+     {
+      "speaker": "gallus",
+      "mood": "neutral",
+      "text": "I once booed a senator so hard he resigned."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What had he done?"
+     },
+     {
+      "speaker": "gallus",
+      "mood": "neutral",
+      "text": "Nothing. His rival paid better. I'm a professional, not a judge."
+     }
+    ],
+    [
+     {
+      "speaker": "gallus",
+      "mood": "neutral",
+      "text": "You're not a lawyer. You haven't got the smell."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Lawyers smell?"
+     },
+     {
+      "speaker": "gallus",
+      "mood": "neutral",
+      "text": "Old wine and new lies. You smell of feet. Feet don't win cases."
+     }
+    ]
+   ],
+   "felix": [
+    [
+     {
+      "speaker": "felix",
+      "mood": "neutral",
+      "text": "I don't trust you."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "You've just met me."
+     },
+     {
+      "speaker": "felix",
+      "mood": "neutral",
+      "text": "That's when it's most accurate. Later, people get charming."
+     }
+    ],
+    [
+     {
+      "speaker": "felix",
+      "mood": "neutral",
+      "text": "Bite this coin."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Why?"
+     },
+     {
+      "speaker": "felix",
+      "mood": "neutral",
+      "text": "So I don't have to. A man spat on it. Or worse. It's in the grain."
+     }
+    ],
+    [
+     {
+      "speaker": "felix",
+      "mood": "neutral",
+      "text": "You say you're from the future."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I didn't say that."
+     },
+     {
+      "speaker": "felix",
+      "mood": "neutral",
+      "text": "Good. Don't. I'd have to test you. Nobody likes how I test."
+     }
+    ],
+    [
+     {
+      "speaker": "felix",
+      "mood": "neutral",
+      "text": "Fake. Fake. Fake. Real. Fake."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Whose are those?"
+     },
+     {
+      "speaker": "felix",
+      "mood": "neutral",
+      "text": "The Senate's purse. The real one's mine. I'm keeping it as evidence."
+     }
+    ],
+    [
+     {
+      "speaker": "felix",
+      "mood": "neutral",
+      "text": "Lend me your hand."
+     },
+     {
+      "choices": [
+       {
+        "text": "Here.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "felix",
+          "mood": "neutral",
+          "text": "Soft. No calluses. You've never worked or fought. Liar or senator."
+         }
+        ]
+       },
+       {
+        "text": "Why?",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "felix",
+          "mood": "neutral",
+          "text": "Good. Suspicious. You might live here yet."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "felix",
+       "mood": "neutral",
+       "text": "Glowing slate? Show me."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "It's a phone."
+      },
+      {
+       "speaker": "felix",
+       "mood": "neutral",
+       "text": "Bronze back, glass front, nothing inside. Senator."
+      }
+     ],
+     "item": "smartphone"
+    },
+    [
+     {
+      "speaker": "felix",
+      "mood": "neutral",
+      "text": "Everyone in this Forum is lying."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Me too?"
+     },
+     {
+      "speaker": "felix",
+      "mood": "neutral",
+      "text": "You most. You've got honest eyes. That's how the best ones start."
+     }
+    ]
+   ],
+   "myrtale": [
+    [
+     {
+      "speaker": "myrtale",
+      "mood": "neutral",
+      "text": "Hold still. I need a colour for \"tired peasant\"."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I'm not a peasant."
+     },
+     {
+      "speaker": "myrtale",
+      "mood": "neutral",
+      "text": "Then hold still and I'll need a colour for \"liar\". It's the same colour."
+     }
+    ],
+    [
+     {
+      "speaker": "myrtale",
+      "mood": "neutral",
+      "text": "A pigeon shat on Augustus."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Can you clean it?"
+     },
+     {
+      "speaker": "myrtale",
+      "mood": "neutral",
+      "text": "I painted round it. It's a brooch now. He'd have wanted a brooch."
+     }
+    ],
+    [
+     {
+      "speaker": "myrtale",
+      "mood": "neutral",
+      "text": "I painted a general's statue with a big..."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "A big what?"
+     },
+     {
+      "speaker": "myrtale",
+      "mood": "amused",
+      "text": "Sword. Big sword. His widow paid double. She was very specific."
+     }
+    ],
+    [
+     {
+      "speaker": "myrtale",
+      "mood": "neutral",
+      "text": "Don't touch the paint."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I didn't."
+     },
+     {
+      "speaker": "myrtale",
+      "mood": "neutral",
+      "text": "You did. You've got consul on your thumb. That's vandalism. Or worship."
+     }
+    ],
+    [
+     {
+      "speaker": "myrtale",
+      "mood": "neutral",
+      "text": "Sit for a portrait?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Yes, please.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "myrtale",
+          "mood": "neutral",
+          "text": "Lovely. I'll need a darker colour. And a smaller pot for the nose."
+         }
+        ]
+       },
+       {
+        "text": "I'm not handsome.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "myrtale",
+          "mood": "amused",
+          "text": "No. But you're honest about it. I can paint honest. It's grey."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   ],
+   "tertulla": [
+    [
+     {
+      "speaker": "tertulla",
+      "mood": "neutral",
+      "text": "My husband's in prison for cheating at dice."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Did he?"
+     },
+     {
+      "speaker": "tertulla",
+      "mood": "neutral",
+      "text": "Of course. He got caught. That's the crime. Cheating's the skill."
+     }
+    ],
+    [
+     {
+      "speaker": "tertulla",
+      "mood": "neutral",
+      "text": "You've got a gambler's face."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Lucky?"
+     },
+     {
+      "speaker": "tertulla",
+      "mood": "neutral",
+      "text": "Poor. Lucky's a different face. You'll never see it in the water."
+     }
+    ],
+    [
+     {
+      "speaker": "tertulla",
+      "mood": "neutral",
+      "text": "Want to know the secret of dice?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Tell me.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "tertulla",
+          "mood": "neutral",
+          "text": "Don't play with me. That's the secret. One as."
+         }
+        ]
+       },
+       {
+        "text": "I've got my own secret.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "tertulla",
+          "mood": "amused",
+          "text": "Ooh. A cheat. Sit. Not too close. I've got a pin."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "tertulla",
+      "mood": "neutral",
+      "text": "Old Lucius lost his house, his wife and his trousers here."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "His trousers?"
+     },
+     {
+      "speaker": "tertulla",
+      "mood": "neutral",
+      "text": "He bet them last. He wore a basket home. Lovely evening."
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "tertulla",
+       "mood": "neutral",
+       "text": "Pocket knife? Ooh. For carving the bones?"
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "For opening wine."
+      },
+      {
+       "speaker": "tertulla",
+       "mood": "neutral",
+       "text": "Sad use for a good blade. Carve me a Venus on each side and we're friends."
+      }
+     ],
+     "item": "pocket_knife"
+    }
+   ],
+   "tertius": [
+    [
+     {
+      "speaker": "tertius",
+      "mood": "neutral",
+      "text": "The vines hate me. Look at them. Hating."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "They're just vines."
+     },
+     {
+      "speaker": "tertius",
+      "mood": "neutral",
+      "text": "That's what they want you to think. Then the frost comes and they laugh."
+     }
+    ],
+    [
+     {
+      "speaker": "tertius",
+      "mood": "neutral",
+      "text": "My back. My knees. The weather. The wine. The neighbours."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Anything good?"
+     },
+     {
+      "speaker": "tertius",
+      "mood": "neutral",
+      "text": "No. That's the good bit. When there's nothing good, nothing can go off."
+     }
+    ],
+    [
+     {
+      "speaker": "tertius",
+      "mood": "neutral",
+      "text": "Townspeople. Coming out here. Walking on the dung."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I'm only walking."
+     },
+     {
+      "speaker": "tertius",
+      "mood": "alarmed",
+      "text": "Walking on my dung. I spread that by hand. Respect it."
+     }
+    ],
+    [
+     {
+      "speaker": "tertius",
+      "mood": "neutral",
+      "text": "You want a taste?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Yes, please.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "tertius",
+          "mood": "amused",
+          "text": "It's vinegar. They're all vinegar. Now you know my life."
+         }
+        ]
+       },
+       {
+        "text": "Is it any good?",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "tertius",
+          "mood": "neutral",
+          "text": "Get off my farm. Good? Good! Like it's wine for a city mouth."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "tertius",
+      "mood": "neutral",
+      "text": "The Stoics say don't complain."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "And?"
+     },
+     {
+      "speaker": "tertius",
+      "mood": "neutral",
+      "text": "And that's easy for them. They don't have vines. They don't have my knees."
+     }
+    ]
+   ],
+   "lucilla": [
+    [
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "Who let you in? Barbarians bathe on Thursdays. Downstream."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "There isn't a Thursday."
+     },
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "Exactly. Off you go."
+     }
+    ],
+    [
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "The plucker's working. Hear him? Hear the screaming?"
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Who's screaming?"
+     },
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "The plucker. The customer's past screaming. That's an armpit man for you."
+     }
+    ],
+    [
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "Someone's pissed in the cold pool."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "How do you know?"
+     },
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "Because it's warm. I'm a widow, not a fool."
+     }
+    ],
+    [
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "Vettius proposed to me again. In verse."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "And?"
+     },
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "Every line ended in \"Lucilla\". The last one ended in a cough. I nearly said yes to the cough."
+     }
+    ],
+    [
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "Do I look old?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Not at all.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "lucilla",
+          "mood": "amused",
+          "text": "Liar. Good liar. You can stay."
+         }
+        ]
+       },
+       {
+        "text": "Older than what?",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "lucilla",
+          "mood": "neutral",
+          "text": "Than you'll ever get to be, if you don't run."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "You're new. I can tell. You still flinch at the plucker."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "He's ripping hair out."
+     },
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "From senators. It's the closest thing to justice we've got."
+     }
+    ]
+   ],
+   "vettius": [
+    [
+     {
+      "speaker": "vettius",
+      "mood": "neutral",
+      "text": "In my day, young people respected the Senate."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "When was that?"
+     },
+     {
+      "speaker": "vettius",
+      "mood": "alarmed",
+      "text": "Never. But we pretended. You're not even pretending."
+     }
+    ],
+    [
+     {
+      "speaker": "vettius",
+      "mood": "neutral",
+      "text": "My bowels are a disgrace to the Republic."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "There's no Republic."
+     },
+     {
+      "speaker": "vettius",
+      "mood": "neutral",
+      "text": "Exactly. My bowels and I miss it. We both still vote."
+     }
+    ],
+    [
+     {
+      "speaker": "vettius",
+      "mood": "neutral",
+      "text": "Don't splash. I outrank the water."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "You can't outrank water."
+     },
+     {
+      "speaker": "vettius",
+      "mood": "neutral",
+      "text": "I outrank everyone in this pool. The water comes from the Subura. Lower."
+     }
+    ],
+    [
+     {
+      "speaker": "vettius",
+      "mood": "neutral",
+      "text": "I've written a complaint to the Emperor."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "About what?"
+     },
+     {
+      "speaker": "vettius",
+      "mood": "neutral",
+      "text": "Everything. It's eighty scrolls. He's on the Danube. It's a long way to walk it."
+     }
+    ],
+    [
+     {
+      "speaker": "vettius",
+      "mood": "neutral",
+      "text": "Have you voted?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Voted for what?",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "vettius",
+          "mood": "alarmed",
+          "text": "Exactly. Ignorance! In my bath! Boy! Remove it!"
+         }
+        ]
+       },
+       {
+        "text": "Not since the Republic.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "vettius",
+          "mood": "amused",
+          "text": "Ha! A historian. Sit. Don't sit near the drain."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "vettius",
+       "mood": "neutral",
+       "text": "A medicine for pain? Nonsense. Pain is a Roman's birthright."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "Want one?"
+      },
+      {
+       "speaker": "vettius",
+       "mood": "alarmed",
+       "text": "Two. Quickly. And don't tell the Senate. Or my knees."
+      }
+     ],
+     "item": "ibuprofen"
+    },
+    [
+     {
+      "speaker": "vettius",
+      "mood": "neutral",
+      "text": "Young people. Bare feet. Trousers. Opinions."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I haven't said anything."
+     },
+     {
+      "speaker": "vettius",
+      "mood": "neutral",
+      "text": "You're thinking them. Loudly. Through the feet."
+     }
+    ]
+   ],
+   "ferox": [
+    [
+     {
+      "speaker": "ferox",
+      "mood": "neutral",
+      "text": "Amazonia kicked me in the plums this morning."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "That's not allowed."
+     },
+     {
+      "speaker": "ferox",
+      "mood": "neutral",
+      "text": "That's lesson one. Lesson two's the other plum."
+     }
+    ],
+    [
+     {
+      "speaker": "ferox",
+      "mood": "neutral",
+      "text": "Don't laugh at my helmet."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I'm not laughing."
+     },
+     {
+      "speaker": "ferox",
+      "mood": "neutral",
+      "text": "You're laughing inside. I can hear it. It sounds like Amazonia."
+     }
+    ],
+    [
+     {
+      "speaker": "ferox",
+      "mood": "neutral",
+      "text": "Barley porridge. Every day. Gladiators are called barley men."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Is it good for you?"
+     },
+     {
+      "speaker": "ferox",
+      "mood": "neutral",
+      "text": "It's good for the latrine. The latrine loves us."
+     }
+    ],
+    [
+     {
+      "speaker": "ferox",
+      "mood": "neutral",
+      "text": "The sheep. You want to know about the sheep."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I really don't."
+     },
+     {
+      "speaker": "ferox",
+      "mood": "neutral",
+      "text": "Good. Because I'm not telling. Even though I want to. Every day."
+     }
+    ],
+    [
+     {
+      "speaker": "ferox",
+      "mood": "neutral",
+      "text": "Amazonia says I fight like a sheep."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "That's harsh."
+     },
+     {
+      "speaker": "ferox",
+      "mood": "alarmed",
+      "text": "It's not the fighting I mind. It's how she knows about the sheep."
+     }
+    ]
+   ],
+   "vibia": [
+    [
+     {
+      "speaker": "vibia",
+      "mood": "neutral",
+      "text": "Are you selling something? You look like you're selling something."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I'm not."
+     },
+     {
+      "speaker": "vibia",
+      "mood": "neutral",
+      "text": "Then you're a beggar. Same posture, worse shoes. No shoes, actually."
+     }
+    ],
+    [
+     {
+      "speaker": "vibia",
+      "mood": "neutral",
+      "text": "My accounts are perfect."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "That's nice."
+     },
+     {
+      "speaker": "vibia",
+      "mood": "neutral",
+      "text": "It's suspicious. Nobody's accounts are perfect. I'm having myself audited."
+     }
+    ],
+    [
+     {
+      "speaker": "vibia",
+      "mood": "neutral",
+      "text": "Nauta says the barge sank by accident."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Did it?"
+     },
+     {
+      "speaker": "vibia",
+      "mood": "neutral",
+      "text": "Barges don't sink by accident. They sink by Nauta."
+     }
+    ],
+    [
+     {
+      "speaker": "vibia",
+      "mood": "neutral",
+      "text": "Help me lift this?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Sure.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "vibia",
+          "mood": "amused",
+          "text": "Well done. Now you work for me. Unpaid. Trial period."
+         }
+        ]
+       },
+       {
+        "text": "What's in it for me?",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "vibia",
+          "mood": "neutral",
+          "text": "A hernia, now. You had a chance."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "vibia",
+      "mood": "neutral",
+      "text": "You're a beggar, a spy or a poet."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "None of those."
+     },
+     {
+      "speaker": "vibia",
+      "mood": "neutral",
+      "text": "Worse, then. Stand over there, downwind of the money."
+     }
+    ]
+   ],
+   "galla": [
+    [
+     {
+      "speaker": "galla",
+      "mood": "neutral",
+      "text": "Smell this one. Go on."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "That's rotten."
+     },
+     {
+      "speaker": "galla",
+      "mood": "neutral",
+      "text": "It's mature. Like me. Two asses, or I throw it at you. Also two asses."
+     }
+    ],
+    [
+     {
+      "speaker": "galla",
+      "mood": "neutral",
+      "text": "Don't tell me you're from far away. Everyone's from far away."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I'm from very far away."
+     },
+     {
+      "speaker": "galla",
+      "mood": "neutral",
+      "text": "So's my eel. Eel doesn't whinge."
+     }
+    ],
+    [
+     {
+      "speaker": "galla",
+      "mood": "neutral",
+      "text": "You've got a haggling face."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I was going to ask nicely."
+     },
+     {
+      "speaker": "galla",
+      "mood": "neutral",
+      "text": "Nicely costs more. Nicely takes time. Time makes fish worse."
+     }
+    ],
+    [
+     {
+      "speaker": "galla",
+      "mood": "neutral",
+      "text": "Fish guts in the river. Shit in the river. Then they drink the river."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "That's disgusting."
+     },
+     {
+      "speaker": "galla",
+      "mood": "neutral",
+      "text": "That's Rome, love. I'm the bit with the knife."
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "galla",
+       "mood": "neutral",
+       "text": "That knife's too small for fish."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "It's for corks."
+      },
+      {
+       "speaker": "galla",
+       "mood": "neutral",
+       "text": "Corks. Nobody's been rich enough to need corks since Nero."
+      }
+     ],
+     "item": "pocket_knife"
+    }
+   ],
+   "nauta": [
+    [
+     {
+      "speaker": "nauta",
+      "mood": "neutral",
+      "text": "Don't step there. That's where the oxen shit."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Where should I step?"
+     },
+     {
+      "speaker": "nauta",
+      "mood": "neutral",
+      "text": "Not here. It's all here. It's a towpath."
+     }
+    ],
+    [
+     {
+      "speaker": "nauta",
+      "mood": "neutral",
+      "text": "Vibia shouted at me today."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What for?"
+     },
+     {
+      "speaker": "nauta",
+      "mood": "neutral",
+      "text": "Breathing near the grain. Sinking a barge. Mostly the breathing."
+     }
+    ],
+    [
+     {
+      "speaker": "nauta",
+      "mood": "neutral",
+      "text": "My back. My hands. My knees. My wife."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What's wrong with your wife?"
+     },
+     {
+      "speaker": "nauta",
+      "mood": "neutral",
+      "text": "She's got a bargeman. Me. She complains too. We're very well matched."
+     }
+    ],
+    [
+     {
+      "speaker": "nauta",
+      "mood": "neutral",
+      "text": "You want a ride to Ostia?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Yes!",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "nauta",
+          "mood": "amused",
+          "text": "Ha. You walk. You walk next to the ox. You hold its tail."
+         }
+        ]
+       },
+       {
+        "text": "I'd rather drown.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "nauta",
+          "mood": "neutral",
+          "text": "Good. You'd drown anyway. You'd do it in a hurry."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "nauta",
+      "mood": "neutral",
+      "text": "The oxen hate me. The river hates me. Vibia hates me."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Do you hate them?"
+     },
+     {
+      "speaker": "nauta",
+      "mood": "neutral",
+      "text": "No. I'm the only one round here who doesn't hate anyone. That's why I'm so tired."
+     }
+    ]
+   ],
+   "amazonia": [
+    [
+     {
+      "speaker": "amazonia",
+      "mood": "neutral",
+      "text": "Hit me."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What?"
+     },
+     {
+      "speaker": "amazonia",
+      "mood": "neutral",
+      "text": "Too slow. You'd be dead. Now you're just disappointing."
+     }
+    ],
+    [
+     {
+      "speaker": "amazonia",
+      "mood": "neutral",
+      "text": "Men in the crowd shout things at me."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Rude things?"
+     },
+     {
+      "speaker": "amazonia",
+      "mood": "neutral",
+      "text": "Proposals. I write down where they sit. After the Games I visit with a stick."
+     }
+    ],
+    [
+     {
+      "speaker": "amazonia",
+      "mood": "neutral",
+      "text": "Ferox cried this morning."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Why?"
+     },
+     {
+      "speaker": "amazonia",
+      "mood": "neutral",
+      "text": "I won. Twice. He was going to cry anyway. I just helped."
+     }
+    ],
+    [
+     {
+      "speaker": "amazonia",
+      "mood": "neutral",
+      "text": "Want a lesson?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Yes.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "amazonia",
+          "mood": "amused",
+          "text": "Lesson one: never say yes to me."
+         }
+        ]
+       },
+       {
+        "text": "No.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "amazonia",
+          "mood": "neutral",
+          "text": "Lesson one passed. You've got sense. Shame about the body."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "speaker": "amazonia",
+      "mood": "neutral",
+      "text": "Bare feet. Good. Now you can't run either."
+     }
+    ]
+   ],
+   "pugnax": [
+    [
+     {
+      "speaker": "pugnax",
+      "mood": "neutral",
+      "text": "Turn round. Show me your back."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Why?"
+     },
+     {
+      "speaker": "pugnax",
+      "mood": "neutral",
+      "text": "Checking for wounds. Running wounds. Cowards get them on the back."
+     }
+    ],
+    [
+     {
+      "speaker": "pugnax",
+      "mood": "neutral",
+      "text": "You've got a body for the sand."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Thanks."
+     },
+     {
+      "speaker": "pugnax",
+      "mood": "neutral",
+      "text": "Lying in it. Not fighting on it. Big difference. One sells better."
+     }
+    ],
+    [
+     {
+      "speaker": "pugnax",
+      "mood": "neutral",
+      "text": "Do you know what the crowd wants?"
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Blood?"
+     },
+     {
+      "speaker": "pugnax",
+      "mood": "neutral",
+      "text": "Blood, and a fart in the quiet bit. Last Games, the fart got the bigger cheer."
+     }
+    ],
+    [
+     {
+      "speaker": "pugnax",
+      "mood": "neutral",
+      "text": "Barbarians always think they're tough."
+     },
+     {
+      "choices": [
+       {
+        "text": "I am tough.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "pugnax",
+          "mood": "neutral",
+          "text": "Lovely. Prove it at the Games. Bring a will."
+         }
+        ]
+       },
+       {
+        "text": "I'm not tough.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "pugnax",
+          "mood": "amused",
+          "text": "Honest. Rare. You'll die honest, then."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "pugnax",
+       "mood": "neutral",
+       "text": "Good little knife. Fit for a gladiator."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "Really?"
+      },
+      {
+       "speaker": "pugnax",
+       "mood": "neutral",
+       "text": "For his toenails. Very important. A gladiator's toenail can take out an eye."
+      }
+     ],
+     "item": "pocket_knife"
+    }
+   ],
+   "dexter": [
+    [
+     {
+      "speaker": "dexter",
+      "mood": "neutral",
+      "text": "Want to sit near the Empress?"
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Can I?"
+     },
+     {
+      "speaker": "dexter",
+      "mood": "neutral",
+      "text": "No. But you can pay as if you could. That's the market."
+     }
+    ],
+    [
+     {
+      "speaker": "dexter",
+      "mood": "neutral",
+      "text": "Senator seat. Very exclusive."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Where is it?"
+     },
+     {
+      "speaker": "dexter",
+      "mood": "neutral",
+      "text": "Next to a senator. He farts. That's what makes it exclusive. Nobody else will sit there."
+     }
+    ],
+    [
+     {
+      "speaker": "dexter",
+      "mood": "neutral",
+      "text": "You've got that look."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What look?"
+     },
+     {
+      "speaker": "dexter",
+      "mood": "neutral",
+      "text": "A pigeon. Somebody I can sell to. Come closer."
+     }
+    ],
+    [
+     {
+      "speaker": "dexter",
+      "mood": "neutral",
+      "text": "Trust me?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Yes.",
+        "trust": -1,
+        "lines": [
+         {
+          "speaker": "dexter",
+          "mood": "amused",
+          "text": "Then you'll buy anything. Three denarii. That's for the trust."
+         }
+        ]
+       },
+       {
+        "text": "Not even slightly.",
+        "trust": 1,
+        "lines": [
+         {
+          "speaker": "dexter",
+          "mood": "neutral",
+          "text": "Good instincts. I'll knock off a sestertius. For the instincts."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    {
+     "lines": [
+      {
+       "speaker": "dexter",
+       "mood": "neutral",
+       "text": "Can that glowing thing make tickets?"
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "It can take pictures."
+      },
+      {
+       "speaker": "dexter",
+       "mood": "neutral",
+       "text": "Pictures of tickets. Genius. You make them, I sell them, the arena gets angry."
+      }
+     ],
+     "item": "smartphone"
+    }
+   ]
+  },
+  "overheard": {
+   "crispus": [
+    "Two left feet! Like your husband! Lamps!",
+    "Don't sniff the lamps. That's not the lamps.",
+    "If you're not buying, you're loitering. Loitering's extra."
+   ],
+   "asellina": [
+    "Nobody farts near the lamp. Last time we lost the curtains.",
+    "Gaius! Your tab's a wall now. I'm selling it.",
+    "Soup! It's hot! That's all I'm promising.",
+    "If you're sick, be sick outside. Outside is free."
+   ],
+   "scaurus": [
+    "Who's pissing on the shrine? I can hear you. Stop, in triplicate.",
+    "Rule eleven: no farting at the gods. Rule twelve: I mean it.",
+    "Unbelievable. Unstamped. Unbelievable.",
+    "My ankles. My ankles. Nobody cares about my ankles."
+   ],
+   "hermeros": [
+    "Rent's like a bowel, you know. It moves whether you like it or not.",
+    "The rich don't sweat. We perspire, and we charge for it.",
+    "Who's been shitting in my stairwell? I'll put the rent up. On everyone."
+   ],
+   "fannius": [
+    "A man from Ostia had a sword... that was too short. That's the joke. That's the poem.",
+    "Hermeros, Hermeros, your arse is a fortress...",
+    "I've rhymed \"Scaurus\" with \"walrus\". It doesn't. It doesn't matter.",
+    "Who's taken my cup? It was in my hand. Oh. It's in me."
+   ],
+   "lollia": [
+    "Look up, trousers. Not that far up.",
+    "Pot's full. Somebody's getting lucky.",
+    "Fannius, if you rhyme me with \"trollop\" again, the pot's coming with the pot in it.",
+    "Whose sandal's in my pot? Whose foot is still in it?"
+   ],
+   "ursus": [
+    "Sweat! Fresh! Still got hair in it!",
+    "Scraped from the thighs this morning! Costs extra! Worth extra!",
+    "Ladies, I'll bathe in front of you for one as. Gentlemen, two. Long story."
+   ],
+   "fuller": [
+    "Who's been drinking beer? I can taste... I mean, I can tell.",
+    "Pot's half full! Come on, Rome! Drink up!",
+    "If it's brown, it goes in the gutter. I'm not saying it twice.",
+    "Treading the tubs all day. My feet are the whitest thing in Rome."
+   ],
+   "doctor": [
+    "Leeches! Hungry leeches! Bring your own blood!",
+    "Bowels moving? Bowels not moving? I've got a pill for both. It's the same pill.",
+    "Rash? I'd call that a hobby. Two asses to stop it."
+   ],
+   "gallus": [
+    "Bravo. Bra-VO. Braaavo. No, that's sarcastic.",
+    "Who's paying for this weeping? Somebody's paying for this weeping.",
+    "Some of these lawyers fart in the pauses. Clapping covers it. That's extra."
+   ],
+   "felix": [
+    "Lead. Lead. Copper with ambitions. Lead.",
+    "Who spits on a coin? Who does that? Somebody from the Subura.",
+    "Nobody is honest. Some people are just slow."
+   ],
+   "myrtale": [
+    "Who scratched a willy on Trajan? Every day. Every single day.",
+    "Flesh tone. Flesh tone. Why is all flesh tone brown? Because it's Rome.",
+    "If one more drunk pisses on this pedestal, I'm painting him into it."
+   ],
+   "tertulla": [
+    "Dogs! DOGS! Who blew on these? Who blew on them?",
+    "Pay up, or pay later with interest. Interest is my cousin.",
+    "If you lose, don't cry. Crying makes the bones wet."
+   ],
+   "tertius": [
+    "Rain. Course it's rain. Rain for the townies, hail for me.",
+    "That goat's eaten my sandal again. And my hope.",
+    "In my father's day the grapes were bigger. And so was the shit."
+   ],
+   "lucilla": [
+    "My oil flask! Someone's oiled a senator with my oil!",
+    "Too hot. Too cold. Too many men. Not enough of the good ones.",
+    "Who farted in the steam room? Who? I'll find out. I always find out."
+   ],
+   "vettius": [
+    "Too hot. Too cold. Too young. Too barbarian.",
+    "Boy! The strigil! Not that end!",
+    "Augustus wouldn't have stood for this. He'd have sat. On someone."
+   ],
+   "ferox": [
+    "Left foot. No. The other left.",
+    "My mother thinks I'm a baker. My mother can never come to Rome.",
+    "Who keeps farting in the sparring ring? It's against the rules. It should be."
+   ],
+   "vibia": [
+    "Who signed for this? Who signed with a drawing of a penis?",
+    "If this oil's water again, somebody's drinking it.",
+    "Nauta! The jar's leaking! It's leaking on the paperwork!"
+   ],
+   "galla": [
+    "Eels! Fresh! Fat as a senator's thumb!",
+    "Stop poking the bream. It's not dead, it's sulking.",
+    "Fish sauce! Smell it from the Forum! Two steps closer and taste it!"
+   ],
+   "nauta": [
+    "River's high. River's low. River's full of somebody's dinner.",
+    "Rope! Rope! Not that rope, that's my belt.",
+    "My father pulled barges. And his father. None of us ever got a boat."
+   ],
+   "amazonia": [
+    "Ferox! Your guard's down! Your trousers are down!",
+    "Again. Harder. Not there. Unless you want to.",
+    "I'll put the next one who whistles in the sand. Face first."
+   ],
+   "pugnax": [
+    "Who's been in the barley? I can see the barley in your teeth!",
+    "Wipe the blood. Fold the blood. Sell the blood.",
+    "Five sestertii a fighter. Ten if he screams nicely."
+   ],
+   "dexter": [
+    "Seats! Seats! Shade, sun, splash zone!",
+    "Bring a sponge, the lions are nervous!",
+    "Your ticket's real, friend. The seat's a matter of opinion."
+   ]
+  },
+  "street_barks": [
+   "Trousers. Feet. Face. Somebody's having a bad day.",
+   "Is that barbarian barefoot? In this shit? Brave.",
+   "Watch it, toes. You stepped in my lunch.",
+   "My husband farts in his sleep. He says it's the gods.",
+   "The aqueduct's piss-warm again.",
+   "Don't drink the fountain. The fuller rinses in it.",
+   "There's a dead dog in the Argiletum. Been there since Saturnalia.",
+   "Senators. All bellies and opinions.",
+   "Mind the gutter. The gutter's alive today.",
+   "That's twice I've seen that face. Once too many.",
+   "Look at that one. Must have been born downwind.",
+   "Who do you think you are? No, really. Who?",
+   "Get out of the road, foreigner. Or stand in it and get a cart.",
+   "Eleven asses for an eel. Eleven! The eel should pay me.",
+   "My neighbour keeps a pig on the third floor. The pig pays more rent than me.",
+   "Bloody Gauls. And bloody you, whatever you are.",
+   "Lovely day. If you like smells.",
+   "I had diarrhoea for three days. It was the oysters. It's always the oysters.",
+   "The Empress has a soft spot for gladiators. Everyone knows which spot.",
+   "Avidius Cassius says he's Emperor now. Somebody should tell the Emperor.",
+   "Stop staring. You'll wear out my face.",
+   "Spare an as? No? Then piss off and do it fast.",
+   "That one smells like a wet senator.",
+   "My doctor says I'm full of bile. My wife says I'm full of shit.",
+   "Don't look at the latrine. Don't. You looked."
+  ],
+  "barks_by_tag": {
+   "default": [
+    "Look at it. Bare feet and an attitude.",
+    "Barbarian. Somebody fetch a bucket.",
+    "Do they not have mirrors where you're from?"
+   ],
+   "glows": [
+    "Glowing thing in its hand. Probably bad for the bowels.",
+    "It's got a little lamp in a box. Mine's got a fish."
+   ],
+   "sharp": [
+    "It's got a knife. Lovely. That's all we needed.",
+    "Little blade. For trimming nostrils, I'd say."
+   ],
+   "book": [
+    "Reading in public. Showing off.",
+    "A book? Wipe your arse on it. That's what scrolls are for."
+   ],
+   "medicine": [
+    "Rattling. Pills? Or teeth? Or both?",
+    "Smells like a doctor. They all smell like their mistakes."
+   ]
+  }
+ },
+ "fun": {
+  "pots": {
+   "warnings": [
+    "Shit incoming!",
+    "Pot! Pot! Pot!",
+    "Oi, trousers! Look up! No, don't!"
+   ],
+   "dodged": [
+    "Missed! Hold still next time!",
+    "Lucky barbarian. Next one's got lumps."
+   ],
+   "smelly_barks": [
+    "Something's died. Oh. It's walking.",
+    "Get that barbarian in the river. Hold it under.",
+    "Smells like Fannius after the Saturnalia.",
+    "Mother, why does that one smell of latrine? Don't point, love."
+   ]
+  }
+ },
+ "relationships": {
+  "cold": {
+   "gallus": [
+    {
+     "speaker": "gallus",
+     "mood": "neutral",
+     "text": "I'll boo you for free. First time in my career."
+    }
+   ],
+   "felix": [
+    {
+     "speaker": "felix",
+     "mood": "neutral",
+     "text": "Not you. You're counterfeit. I can tell from here."
+    }
+   ],
+   "myrtale": [
+    {
+     "speaker": "myrtale",
+     "mood": "neutral",
+     "text": "I'm painting you into the frieze. As the horse's back end."
+    }
+   ],
+   "tertulla": [
+    {
+     "speaker": "tertulla",
+     "mood": "neutral",
+     "text": "You're barred. From the steps, the dice and my eyeline."
+    }
+   ],
+   "tertius": [
+    {
+     "speaker": "tertius",
+     "mood": "neutral",
+     "text": "Off my land. Off my dung. Off my mind."
+    }
+   ],
+   "lucilla": [
+    {
+     "speaker": "lucilla",
+     "mood": "neutral",
+     "text": "I've told the whole baths about you. They agreed. Loudly."
+    }
+   ],
+   "vettius": [
+    {
+     "speaker": "vettius",
+     "mood": "neutral",
+     "text": "I've moved a motion against you. It passed. I was the only one there."
+    }
+   ],
+   "ferox": [
+    {
+     "speaker": "ferox",
+     "mood": "neutral",
+     "text": "Amazonia says I'm not to talk to you. Then she said I'm not to talk at all."
+    }
+   ],
+   "vibia": [
+    {
+     "speaker": "vibia",
+     "mood": "neutral",
+     "text": "You're on my list. It's a short list. It's written on a rock."
+    }
+   ],
+   "galla": [
+    {
+     "speaker": "galla",
+     "mood": "neutral",
+     "text": "Nothing for you. Not even the fish that's turned."
+    }
+   ],
+   "nauta": [
+    {
+     "speaker": "nauta",
+     "mood": "neutral",
+     "text": "Walk on. Walk in the river, if you like. It's deep there."
+    }
+   ],
+   "amazonia": [
+    {
+     "speaker": "amazonia",
+     "mood": "neutral",
+     "text": "Talk to me again and you'll talk through a reed."
+    }
+   ],
+   "pugnax": [
+    {
+     "speaker": "pugnax",
+     "mood": "neutral",
+     "text": "I've sold your seat. And your future. Both at a loss."
+    }
+   ],
+   "dexter": [
+    {
+     "speaker": "dexter",
+     "mood": "neutral",
+     "text": "Sold out. For you. Forever. Even standing room."
+    }
+   ]
+  }
+ }
+}
