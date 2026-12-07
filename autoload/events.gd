@@ -19,3 +19,7 @@ signal shake_requested(strength: float)
 signal choice_made(choice: Dictionary)
 ## Someone's trust in the player went up or down (new value 0-5).
 signal trust_changed(npc_id: String, trust: int, amount: int)
+## A mini-game should start now ("tali", "clap"). Main opens it.
+signal minigame_requested(game_id: String)
+## Float a short line over the street (journal finds, pots, thieves).
+signal toast_requested(text: String, color: Color)

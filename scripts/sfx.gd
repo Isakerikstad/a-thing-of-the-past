@@ -18,6 +18,11 @@ const FLAP: AudioStream = preload("res://assets/sfx/flap.wav")
 const COO: AudioStream = preload("res://assets/sfx/coo.wav")
 const FOUNTAIN_LOOP: AudioStream = preload("res://assets/sfx/fountain_loop.wav")
 const STREET_LOOP: AudioStream = preload("res://assets/sfx/street_loop.wav")
+const SPLAT: AudioStream = preload("res://assets/sfx/splat.wav")
+const CLAP: AudioStream = preload("res://assets/sfx/clap.wav")
+const CHEER: AudioStream = preload("res://assets/sfx/cheer.wav")
+const RATTLE: AudioStream = preload("res://assets/sfx/rattle.wav")
+const WHISTLE: AudioStream = preload("res://assets/sfx/whistle.wav")
 
 ## Pixels at which a world sound fades out completely.
 const HEARING_PX: float = 320.0

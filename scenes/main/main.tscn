@@ -31,6 +31,9 @@ layer = 30
 
 [node name="DialogueBox" parent="DialogueLayer" instance=ExtResource("3_dialogue")]
 
+[node name="MinigameLayer" type="CanvasLayer" parent="."]
+layer = 35
+
 [node name="TransitionLayer" type="CanvasLayer" parent="."]
 layer = 40
 

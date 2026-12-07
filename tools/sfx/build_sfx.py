@@ -182,6 +182,60 @@ def street_loop():
 	return loop_fade(lowpass(murmur, 2500), 1.0)
 
 
+def splat():
+	"""A pot of something landing: wet slap and drips."""
+	local = np.random.default_rng(31)
+	tt = t(0.5)
+	slap = lowpass(local.uniform(-1, 1, len(tt)), 1400) * env(len(tt), 0.002, 0.06)
+	thud = np.sin(2 * np.pi * (90 - 40 * tt) * tt) * env(len(tt), 0.002, 0.08)
+	out = slap + thud
+	for start in [0.18, 0.27, 0.39]:
+		s = int(start * RATE)
+		d = t(0.05)
+		drip = np.sin(2 * np.pi * np.cumsum(700 + 2500 * d) / RATE) * env(len(d), 0.001, 0.015)
+		out[s:s + len(d)] += drip * 0.3
+	return out
+
+
+def clap():
+	local = np.random.default_rng(32)
+	tt = t(0.08)
+	return bandpass(local.uniform(-1, 1, len(tt)), 800, 5000) * env(len(tt), 0.001, 0.012)
+
+
+def cheer():
+	"""A courtroom crowd clapping and shouting for a second or so."""
+	local = np.random.default_rng(33)
+	tt = t(1.4)
+	out = np.zeros(len(tt))
+	for _ in range(70):
+		s = local.integers(0, len(tt) - 2000)
+		d = t(0.06)
+		out[s:s + len(d)] += bandpass(local.uniform(-1, 1, len(d)), 700, 4500) * env(len(d), 0.001, 0.01)
+	voices = bandpass(local.uniform(-1, 1, len(tt)), 250, 1200) * 0.4
+	return (out + voices) * np.exp(-tt / 0.7)
+
+
+def rattle():
+	"""Knucklebones shaken in a hand, then tumbling."""
+	local = np.random.default_rng(34)
+	tt = t(0.6)
+	out = np.zeros(len(tt))
+	for start in np.sort(local.uniform(0, 0.55, 14)):
+		s = int(start * RATE)
+		d = t(0.03)
+		f = local.uniform(1800, 3200)
+		out[s:s + len(d)] += np.sin(2 * np.pi * f * d) * env(len(d), 0.001, 0.006)
+	return out
+
+
+def whistle():
+	"""Something falling: a tone sliding down."""
+	tt = t(0.4)
+	f = 1400 - 1800 * tt
+	return np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.clip(tt / 0.05, 0, 1) * 0.6
+
+
 def main():
 	save("talk_blip", talk_blip(), 0.6)
 	for i in range(3):
@@ -195,6 +249,11 @@ def main():
 	save("coo", coo(), 0.4)
 	save("fountain_loop", fountain_loop(), 0.5)
 	save("street_loop", street_loop(), 0.5)
+	save("splat", splat(), 0.7)
+	save("clap", clap(), 0.5)
+	save("cheer", cheer(), 0.5)
+	save("rattle", rattle(), 0.5)
+	save("whistle", whistle(), 0.4)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,316 @@
+{
+  "pots": {
+    "warnings": [
+      "Look out below!",
+      "Mind your head!",
+      "Pot coming down!",
+      "Sorry! Bit late!",
+      "Heads!"
+    ],
+    "dodged": [
+      "Missed!",
+      "Ha! Not today.",
+      "Close one.",
+      "Whoever's up there, your aim is awful."
+    ],
+    "hit": [
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "A pot of last night's dinner, second-hand. It lands on you."
+      },
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Splat. Somebody upstairs shouts \"Sorry!\" in a voice that isn't sorry."
+      },
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "It hits you square on the head. A window bangs shut. Then it opens again, to watch."
+      },
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "You're wearing it now. A dog comes over to check if it's food."
+      }
+    ],
+    "smelly_barks": [
+      "Somebody's been potted.",
+      "Smells like a fuller's yard over here.",
+      "Don't stand downwind of the barbarian.",
+      "Lucky. That's good luck, that is. For me, not you.",
+      "The fountain's that way, stranger. Please."
+    ]
+  },
+  "tali": {
+    "title": "Knucklebones with Tertulla",
+    "rules": "Four bones each. Highest score wins. All different is a Venus and beats anything. Two or more ones is the Dogs and loses.",
+    "stake": "Stake: %s",
+    "walnuts": "walnuts",
+    "asses": "%d asses",
+    "throw": "E  throw",
+    "change": "Left / Right  stake",
+    "leave": "Esc  leave",
+    "again": "E  again     Esc  leave",
+    "you": "You",
+    "her": "Tertulla",
+    "venus": "Venus!",
+    "dogs": "The Dogs",
+    "score": "%d",
+    "win": "You win %s.",
+    "lose": "You lose %s.",
+    "draw": "A draw. Nobody's happy.",
+    "broke": "You're out of money. Walnuts it is.",
+    "say_win": [
+      "Lucky. I'll be watching your sleeves.",
+      "Fine. Take it. I was letting you win. Obviously.",
+      "Venus smiles on you. She's never smiled on me. Not once.",
+      "Hm. Again. Right now. Before you go cold."
+    ],
+    "say_lose": [
+      "Thank you. My son needs shoes. And wine.",
+      "Bad luck. Or no luck. Hard to tell with barbarians.",
+      "Don't look so sad. You've funded a very good dinner.",
+      "The bones like me. We've been together for years."
+    ],
+    "say_venus": [
+      "A Venus! On my steps! Who taught you to throw like that?",
+      "Venus? You? Let me see your hands. Both of them."
+    ],
+    "say_dogs": [
+      "The Dogs! Woof. That's mine.",
+      "Dogs. Even the bones think you're a barbarian."
+    ],
+    "say_cheat": [
+      "Ah, that one slipped. Doesn't count. Watch again.",
+      "Wait. A pigeon moved. I'll throw again.",
+      "Wind. Definitely wind. Again."
+    ]
+  },
+  "clap": {
+    "title": "The Basilica Julia. Clap when the lawyer wants it.",
+    "help": "E  clap     wait  stay quiet",
+    "lawyer": "The Lawyer",
+    "speech": [
+      {
+        "text": "Judges! My client is an honest man!",
+        "clap": true
+      },
+      {
+        "text": "My client's mother passed away last spring.",
+        "clap": false
+      },
+      {
+        "text": "Would an honest man steal a goat? Never!",
+        "clap": true
+      },
+      {
+        "text": "Exhibit one: the goat.",
+        "clap": false
+      },
+      {
+        "text": "Rome was not built in a day, and neither was this alibi!",
+        "clap": true
+      },
+      {
+        "text": "Excuse me. I have something in my throat.",
+        "clap": false
+      },
+      {
+        "text": "My opponent's beard is fake, and so is his case!",
+        "clap": true
+      },
+      {
+        "text": "The witness is dead. Let us have a moment.",
+        "clap": false
+      },
+      {
+        "text": "Cicero himself would weep at this injustice!",
+        "clap": true
+      },
+      {
+        "text": "Where was I? Ah. The goat.",
+        "clap": false
+      },
+      {
+        "text": "If the sandal does not fit, you must acquit!",
+        "clap": true
+      },
+      {
+        "text": "Who keeps clapping? Stop that.",
+        "clap": false
+      },
+      {
+        "text": "Look at my client's face! Is that a thief's face?",
+        "clap": true
+      },
+      {
+        "text": "Please don't look at my client's face for too long.",
+        "clap": false
+      },
+      {
+        "text": "I rest my case! And my voice! And my client!",
+        "clap": true
+      },
+      {
+        "text": "Could someone open a window? A judge has fainted.",
+        "clap": false
+      }
+    ],
+    "good": [
+      "BRAVO!",
+      "Yes! YES!",
+      "Sophos!",
+      "Encore!"
+    ],
+    "bad": "Wrong moment. Gallus stamps on your foot.",
+    "missed": "Silence. Gallus glares at you.",
+    "quiet": "Good. Quiet.",
+    "paid": "Gallus pays you %d asses.",
+    "result_lines": {
+      "great": [
+        {
+          "speaker": "gallus",
+          "mood": "amused",
+          "text": "You! A natural. You clapped like a man who's owed money. Come back any day."
+        }
+      ],
+      "fine": [
+        {
+          "speaker": "gallus",
+          "mood": "neutral",
+          "text": "Not bad. You clapped at the dead witness, but so did the judge."
+        }
+      ],
+      "awful": [
+        {
+          "speaker": "gallus",
+          "mood": "alarmed",
+          "text": "You applauded a funeral. Twice. Here, take something. Take it far away."
+        }
+      ]
+    }
+  },
+  "offers": {
+    "tertulla": [
+      {
+        "speaker": "tertulla",
+        "mood": "neutral",
+        "text": "Bones? Quick throw before the court lets out?"
+      },
+      {
+        "choices": [
+          {
+            "text": "Throw the bones.",
+            "game": "tali",
+            "lines": [
+              {
+                "speaker": "tertulla",
+                "mood": "amused",
+                "text": "Sit. Not there, that's my husband's spot. He's in prison."
+              }
+            ]
+          },
+          {
+            "text": "Not now.",
+            "lines": [
+              {
+                "speaker": "tertulla",
+                "mood": "neutral",
+                "text": "Coward. I'll be here. I'm always here."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gallus": [
+      {
+        "speaker": "gallus",
+        "mood": "neutral",
+        "text": "A speech is starting. Three denarii if you clap in the right places."
+      },
+      {
+        "choices": [
+          {
+            "text": "I'll clap.",
+            "game": "clap",
+            "lines": [
+              {
+                "speaker": "gallus",
+                "mood": "neutral",
+                "text": "Clap on the big lines. Never on the sad ones. Never on the goat."
+              }
+            ]
+          },
+          {
+            "text": "My hands are tired.",
+            "lines": [
+              {
+                "speaker": "gallus",
+                "mood": "neutral",
+                "text": "Mine too. That's why I hire people."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "thief": {
+    "bump": "Oi! My purse! After him!",
+    "taunts": [
+      "Catch me, trousers!",
+      "Too slow!",
+      "Thanks for the money!",
+      "Barbarians can't run!"
+    ],
+    "caught": [
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "You grab him by the tunic. Your purse falls out of it, plus a little extra."
+      },
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "\"I was taking it to the lost and found,\" he says. Rome has no lost and found."
+      }
+    ],
+    "escaped": [
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "He's gone, into the crowd and around a corner. Your money is having a lovely day out without you."
+      }
+    ]
+  },
+  "journal": {
+    "title": "Your Journal",
+    "help": "J or Tab  close",
+    "doing": "Doing now",
+    "nothing": "Nothing. Enjoy Rome while it lasts.",
+    "people": "People",
+    "nobody": "You haven't met anyone yet.",
+    "found": "Found in Rome",
+    "walls": "Walls read: %d of %d",
+    "places": "Places seen: %d of %d",
+    "people_met": "People met: %d of %d",
+    "feats": "Feats",
+    "pots": "Pots dodged: %d    Pots worn: %d",
+    "tali": "Knucklebones: won %d, lost %d",
+    "clap": "Best clapping: %d asses",
+    "thieves": "Thieves caught: %d of %d",
+    "rank": "Rome thinks you are: %s",
+    "ranks": [
+      "A lost barbarian",
+      "A tourist in trousers",
+      "A local nuisance",
+      "Nearly a Roman",
+      "More Roman than the Romans"
+    ],
+    "toast": "Journal: %s",
+    "new_rank": "New rank: %s"
+  }
+}
