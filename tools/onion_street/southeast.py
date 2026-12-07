@@ -168,6 +168,7 @@ AMPHITHEATRE = {
 	],
 	"people": [
 		("Dexter", "npc", "dexter", "dexter", 52 * TS, NF + 24),
+		("Crassipes", "npc", "crassipes", "crassipes", 42 * TS, 31 * TS),
 		("Gate", "npc", "amph_gate", "readable_spot", (AMPH_GATE[0] + AMPH_GATE[1]) // 2, NF + 6),
 		("Colossus", "npc", "amph_colossus", "readable_spot", 31 * TS, NF + 10),
 		("MetaSudans", "npc", "amph_meta_sudans", "readable_spot", 30 * TS, 27 * TS + 8),

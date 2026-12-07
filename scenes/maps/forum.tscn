@@ -32,15 +32,16 @@
 [ext_resource type="PackedScene" path="res://scenes/maps/map_exit.tscn" id="30_exit"]
 [ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="31_npc"]
 [ext_resource type="PackedScene" path="res://scenes/npc/walker.tscn" id="32_walker"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_a.png" id="33_tex_extra_a"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_b.png" id="34_tex_extra_b"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_c.png" id="35_tex_extra_c"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_d.png" id="36_tex_extra_d"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npc/felix.png" id="37_tex_felix"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npc/gallus.png" id="38_tex_gallus"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npc/myrtale.png" id="39_tex_myrtale"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npc/readable_spot.png" id="40_tex_readable_spot"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npc/tertulla.png" id="41_tex_tertulla"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/bibulus.png" id="33_tex_bibulus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_a.png" id="34_tex_extra_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_b.png" id="35_tex_extra_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_c.png" id="36_tex_extra_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/extra_d.png" id="37_tex_extra_d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/felix.png" id="38_tex_felix"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/gallus.png" id="39_tex_gallus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/myrtale.png" id="40_tex_myrtale"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/readable_spot.png" id="41_tex_readable_spot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/tertulla.png" id="42_tex_tertulla"]
 
 [sub_resource type="RectangleShape2D" id="Shape_876x168"]
 size = Vector2(876, 168)
@@ -779,125 +780,148 @@ texture = ExtResource("8_crates")
 centered = false
 offset = Vector2(-10, -22)
 
+[node name="Crates3" type="StaticBody2D" parent="Entities"]
+position = Vector2(560, 500)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/Crates3"]
+position = Vector2(0, -2.0)
+shape = SubResource("Shape_18x6")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/Crates3"]
+texture = ExtResource("8_crates")
+centered = false
+offset = Vector2(-10, -22)
+
 [node name="Gallus" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(330, 506)
 npc_id = "gallus"
-texture = ExtResource("38_tex_gallus")
+texture = ExtResource("39_tex_gallus")
 
 [node name="Felix" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(914, 370)
 npc_id = "felix"
-texture = ExtResource("37_tex_felix")
+texture = ExtResource("38_tex_felix")
 
 [node name="Myrtale" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(1024, 452)
 npc_id = "myrtale"
-texture = ExtResource("39_tex_myrtale")
+texture = ExtResource("40_tex_myrtale")
 
 [node name="Tertulla" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(408, 1050)
 npc_id = "tertulla"
-texture = ExtResource("41_tex_tertulla")
+texture = ExtResource("42_tex_tertulla")
 
 [node name="CuriaDoor" parent="Entities" instance=ExtResource("31_npc")]
-position = Vector2(416, 358)
+position = Vector2(380, 358)
 npc_id = "forum_curia"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
+
+[node name="Bibulus" parent="Entities" instance=ExtResource("31_npc")]
+position = Vector2(190, 500)
+npc_id = "bibulus"
+texture = ExtResource("33_tex_bibulus")
+
+[node name="Soapbox" parent="Entities" instance=ExtResource("31_npc")]
+position = Vector2(560, 508)
+npc_id = "forum_soapbox"
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="SaturnSteps" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(208, 358)
 npc_id = "forum_saturn"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="AntoninusSteps" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(1472, 358)
 npc_id = "forum_antoninus"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="LapisNiger" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(456, 444)
 npc_id = "forum_lapis_niger"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="Milestone" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(436, 510)
 npc_id = "forum_milestone"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="Rider" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(816, 572)
 npc_id = "forum_rider"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="Curtius" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(944, 672)
 npc_id = "forum_curtius"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="GameBoard" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(216, 1046)
 npc_id = "forum_game_board"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="CaesarAltar" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(1600, 728)
 npc_id = "forum_caesar_altar"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="Vesta" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(1664, 1002)
 npc_id = "forum_vesta"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="Signpost" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(1990, 434)
 npc_id = "forum_signpost"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="Juturna" parent="Entities" instance=ExtResource("31_npc")]
 position = Vector2(1392, 1012)
 npc_id = "forum_juturna"
-texture = ExtResource("40_tex_readable_spot")
+texture = ExtResource("41_tex_readable_spot")
 
 [node name="Walker1" parent="Entities" instance=ExtResource("32_walker")]
 position = Vector2(620, 600)
-texture = ExtResource("33_tex_extra_a")
+texture = ExtResource("34_tex_extra_a")
 
 [node name="Walker2" parent="Entities" instance=ExtResource("32_walker")]
 position = Vector2(1120, 520)
-texture = ExtResource("34_tex_extra_b")
+texture = ExtResource("35_tex_extra_b")
 
 [node name="Walker3" parent="Entities" instance=ExtResource("32_walker")]
 position = Vector2(1300, 740)
-texture = ExtResource("35_tex_extra_c")
+texture = ExtResource("36_tex_extra_c")
 
 [node name="Walker4" parent="Entities" instance=ExtResource("32_walker")]
 position = Vector2(700, 1110)
-texture = ExtResource("36_tex_extra_d")
+texture = ExtResource("37_tex_extra_d")
 
 [node name="Walker5" parent="Entities" instance=ExtResource("32_walker")]
 position = Vector2(1520, 1110)
-texture = ExtResource("33_tex_extra_a")
+texture = ExtResource("34_tex_extra_a")
 
 [node name="Walker6" parent="Entities" instance=ExtResource("32_walker")]
 position = Vector2(1800, 440)
-texture = ExtResource("35_tex_extra_c")
+texture = ExtResource("36_tex_extra_c")
 
 [node name="Walker7" parent="Entities" instance=ExtResource("32_walker")]
 position = Vector2(1820, 860)
-texture = ExtResource("34_tex_extra_b")
+texture = ExtResource("35_tex_extra_b")
 
 [node name="Walker8" parent="Entities" instance=ExtResource("32_walker")]
 position = Vector2(440, 760)
-texture = ExtResource("36_tex_extra_d")
+texture = ExtResource("37_tex_extra_d")
 
 [node name="Walker9" parent="Entities" instance=ExtResource("32_walker")]
 position = Vector2(1240, 390)
-texture = ExtResource("33_tex_extra_a")
+texture = ExtResource("34_tex_extra_a")
 
 [node name="Walker10" parent="Entities" instance=ExtResource("32_walker")]
 position = Vector2(160, 620)
-texture = ExtResource("35_tex_extra_c")
+texture = ExtResource("36_tex_extra_c")
 
 [node name="Overhead" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAAgAAAAAAAAABsBAAAhAAAAAAABABsBAAAiAAAAAAACABsBAAAjAAAAAAADABsBAAAkAAAAAAAEABsBAAAlAAAAAAAFABsBAAAmAAAAAAAGABsBAAAnAAAAAAAHABsBAAAgAAEAAAAIABsBAAAhAAEAAAAJABsBAAAiAAEAAAAKABsBAAAlAAEAAAALABsBAAAmAAEAAAAMABsBAAAnAAEAAAANABsBAAAgAAIAAAAOABsBAAAhAAIAAAAPABsBAAAiAAIAAAAQABsBAAAjAAIAAAAQABsBAAAkAAIAAAAQABsBAAAlAAIAAAAQABsBAAAmAAIAAAARABsBAAAnAAIAAAASABsBAAA=")
@@ -916,6 +940,9 @@ position = Vector2(2024, 384)
 
 [node name="FromRiver" type="Marker2D" parent="Spots"]
 position = Vector2(2024, 1112)
+
+[node name="FromCuria" type="Marker2D" parent="Spots"]
+position = Vector2(416, 372)
 
 [node name="Exits" type="Node2D" parent="."]
 
@@ -939,6 +966,14 @@ size = Vector2(12, 80)
 direction = Vector2(1, 0)
 target_map = "riverbank"
 target_spot = "FromForum"
+
+[node name="ToCuria" parent="Exits" instance=ExtResource("30_exit")]
+position = Vector2(416.0, 345.0)
+size = Vector2(32, 14)
+direction = Vector2(0, -1)
+target_map = "curia"
+target_spot = "FromForum"
+needs_flag = "politics_curia_open"
 
 [node name="Bounds" type="StaticBody2D" parent="."]
 collision_mask = 0
