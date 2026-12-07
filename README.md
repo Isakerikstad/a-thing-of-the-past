@@ -2,7 +2,7 @@
 
 Last ned spillet da bro!
 
-Hæ, Amadeus! Dette her er et spill om Roma i år 175. Du kommer dit med noe rart i lomma, og så går'e fælt gæli. Itte sånn kjedelig historietime, nei. Mer sånn fyll, gjess og senatorer.
+Hæ, Amadeus! Du reiser tilbake i tid med noe rart i lomma, og så går'e fælt gæli.
 
 ## 1. Få tak i'n
 
