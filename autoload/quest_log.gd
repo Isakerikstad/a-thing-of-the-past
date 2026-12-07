@@ -70,8 +70,8 @@ func advance() -> void:
 	changed.emit(state)
 
 
-## What an NPC says now. The rent quest wins, then favours, then a cold
-## shoulder (trust 0), then their own chat.
+## What an NPC says now. The rent quest wins, then a quarrel (once, from
+## the second talk), then favours, then a cold shoulder (trust 0), then chat.
 func lines_for(npc_id: String) -> Array:
 	GameState.talking_to = "" if DataStore.is_readable(npc_id) else npc_id
 	JournalBook.note("read" if DataStore.is_readable(npc_id) else "people", npc_id)
@@ -94,6 +94,10 @@ func lines_for(npc_id: String) -> Array:
 	var rent: Array = _rent_quest_lines(npc_id)
 	if not rent.is_empty():
 		return rent
+	# Touchy people pick a quarrel; the wrong answer starts a brawl.
+	var quarrel: Array = Justice.quarrel_lines(npc_id)
+	if not quarrel.is_empty():
+		return quarrel
 	var favour: Array = _favour_lines(npc_id)
 	if not favour.is_empty():
 		return favour

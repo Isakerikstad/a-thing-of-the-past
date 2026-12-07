@@ -256,6 +256,27 @@ POLITICS (data/dialogue/politics.json, scripts/politics.gd), after the
   Testing    key 8 starts at the crate, Shift+8 ready for Bibulus,
              Ctrl+8 the Senate House is open.
 
+FIGHTS, COURT, ARENA (data/dialogue/justice.json, scripts/justice.gd)
+  Quarrel   10 touchy people (Scaurus, Hermeros, Fannius, Ursus, Felix,
+            Galla, Nauta, Dexter, the Fuller, Asellina) pick one quarrel
+            from the 2nd talk if trust is 2 or less. Three answers; the
+            rude one (trust -2) starts a brawl. Each quarrel happens once.
+  Brawl     You 5 pips. They wait 0.7-1.5 s, wind up ("!", 0.45-0.9 s),
+            swing 0.15 s. Duck (S, 0.4 s) through the swing: they're open
+            0.9 s and your punch does 2. Punch (E, every 0.35 s) does 1;
+            a waiting foe blocks 10-45%. Ursus, Galla, Asellina hit for 2.
+  Arrest    Win or lose, the watch (vigiles) takes you. 1st time: wake in
+            the Carcer -> jailer -> the praetor's court in the Basilica
+            Julia (door on its steps in the Forum) -> trial -> Sabinus.
+            Later times: a night in the cell, fine 20 (Sabinus pays once
+            you're his), out on the Forum.
+  Trial     3 rounds (charge, witness, speech), 2-3 answers each; round 2
+            has one for your item. 15 jurors, 6 start for you; answers
+            move -3 to +3. 8 or more A tablets: free but owing costs;
+            else ad ludum. Either way Sabinus sponsors you (+32, flag
+            sponsored), Pugnax gives a practice bout with Ferox (6 pips),
+            then +64 and flag gladiator_sponsored.
+  The minus key in Rome starts a brawl with Scaurus (testing).
 CUTAWAYS START WHEN
   cut_01 talk to Stranger. cut_02 after cut_01. cut_03 2 s after reaching
   Rome. cut_04 talk to target, press "<Show/Give/Use> <item>". cut_05
@@ -321,6 +342,11 @@ scrolls. Doctors range from Galen, the Emperor's own, to fox parts tied to
 the head. Folding multi-tools exist or soon will. Christians are few and
 distrusted.
 
+COURTS: brawls went to the prefect of the watch; ours goes to a praetor
+in the Basilica Julia, where courts sat behind curtains and lawyers spoke
+by the water clock. Jurors voted with wax tablets: A absolvo, C condemno.
+"Ad ludum" (to the gladiator school) was a real sentence; free men also
+signed on, swearing to be burned, chained, beaten and killed by the sword.
 NEVER: tomatoes, potatoes, coffee, stirrups, paper, "Colosseum", bare
 white statues, everyone in togas, thumbs-down, "we who are about to die",
 Christians and lions.

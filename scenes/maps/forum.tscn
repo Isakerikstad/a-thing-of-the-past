@@ -944,6 +944,9 @@ position = Vector2(2024, 1112)
 [node name="FromCuria" type="Marker2D" parent="Spots"]
 position = Vector2(416, 372)
 
+[node name="FromBasilica" type="Marker2D" parent="Spots"]
+position = Vector2(544, 1052)
+
 [node name="Exits" type="Node2D" parent="."]
 
 [node name="ToArgiletum" parent="Exits" instance=ExtResource("30_exit")]
@@ -974,6 +977,13 @@ direction = Vector2(0, -1)
 target_map = "curia"
 target_spot = "FromForum"
 needs_flag = "politics_curia_open"
+
+[node name="ToBasilica" parent="Exits" instance=ExtResource("30_exit")]
+position = Vector2(544.0, 1028.0)
+size = Vector2(48, 16)
+direction = Vector2(0, -1)
+target_map = "basilica"
+target_spot = "FromForum"
 
 [node name="Bounds" type="StaticBody2D" parent="."]
 collision_mask = 0

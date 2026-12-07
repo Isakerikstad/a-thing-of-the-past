@@ -3,7 +3,7 @@ extends Node
 ## Never unloaded. Runs the opening (title, station, cut_01, cut_02), then
 ## loads the Roman street and starts the quest. Maps and the player go into
 ## WorldHolder. Doors and district edges fade to black and swap the map
-## (one map at a time, so big Rome stays light). Number keys 1-5 (outside cutaways) jump straight to Rome with that
+## (one map at a time, so big Rome stays light). Number keys 1-6 (outside cutaways) jump straight to Rome with that
 ## item, for testing. Key 9 skips to the garret quest, key 0 to the vineyard.
 ## In Rome, J or Tab opens the journal. Mini-games (knucklebones, clapping)
 ## open over the street when a choice asks for one. Pots fall in streets
@@ -11,7 +11,8 @@ extends Node
 ## with a knife robs you in the street (key 7 brings him now, Shift+7 wakes
 ## you in the sick ward he sends you to). Your followers (the politics path)
 ## walk behind you outdoors. Key 8 skips to the politics path (Shift+8:
-## ready for Bibulus, Ctrl+8: the Senate is open).
+## ready for Bibulus, Ctrl+8: the Senate is open). Brawls end in the cell
+## and the court (scripts/justice.gd). The minus key in Rome starts a brawl.
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
 const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
@@ -38,6 +39,8 @@ const MAP_PATHS: Dictionary = {
 	"hospital": "res://scenes/maps/hospital.tscn",
 	"castra": "res://scenes/maps/castra.tscn",
 	"curia": "res://scenes/maps/curia.tscn",
+	"carcer": "res://scenes/maps/carcer.tscn",
+	"basilica": "res://scenes/maps/basilica.tscn",
 }
 ## Mini-games a dialogue choice can start ("game" in the choice).
 const MINIGAMES: Dictionary = {
@@ -46,6 +49,9 @@ const MINIGAMES: Dictionary = {
 	"knife_fight": preload("res://scenes/minigames/knife_fight.tscn"),
 	"range": preload("res://scenes/minigames/range_game.tscn"),
 	"debate": preload("res://scenes/minigames/debate_game.tscn"),
+	"brawl": preload("res://scenes/minigames/brawl_game.tscn"),
+	"arena": preload("res://scenes/minigames/arena_game.tscn"),
+	"trial": preload("res://scenes/minigames/trial_game.tscn"),
 }
 const JOURNAL_SCENE: PackedScene = preload("res://scenes/minigames/journal.tscn")
 ## Maps with windows above (chamber pots) and crowds (pickpockets).
@@ -77,6 +83,7 @@ var _robbers: RobberSpawner = RobberSpawner.new()
 var _visitors: StoryVisitors = StoryVisitors.new()
 var _gun: Gun = Gun.new()
 var _followers: FollowerTrain = FollowerTrain.new()
+var _justice: Justice = Justice.new()
 var _in_rome: bool = false
 
 
@@ -90,6 +97,7 @@ func _ready() -> void:
 	add_child(_visitors)
 	add_child(_gun)
 	add_child(_followers)
+	add_child(_justice)
 	_title = TITLE_SCENE.instantiate()
 	_title_layer.add_child(_title)
 	_title.start_pressed.connect(_on_start_pressed)
@@ -122,6 +130,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key.keycode == KEY_8:
 		get_viewport().set_input_as_handled()
 		_jump_to_politics(3 if key.ctrl_pressed else (2 if key.shift_pressed else 1))
+		return
+	if _in_rome and key.keycode == KEY_MINUS:
+		get_viewport().set_input_as_handled()
+		_justice.test_fight()
 		return
 	if HOME_QUEST_KEYS.has(key.keycode):
 		get_viewport().set_input_as_handled()

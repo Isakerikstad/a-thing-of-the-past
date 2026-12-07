@@ -14,6 +14,7 @@ Writes:
   scenes/maps/hospital.tscn                   (the sick ward on the Tiber Island, hospital.py)
   scenes/maps/castra                          (the army camp, castra.py)
   scenes/maps/curia.tscn + politicians' sprites (the politics path, curia.py)
+  scenes/maps/carcer, basilica               (the cell and the court, court.py)
   tools/onion_street/preview*.png             (pictures of the whole maps)
 Needs Python 3 and Pillow. Everything is seeded, so a rerun gives the same map.
 """
@@ -39,6 +40,7 @@ import southeast
 import hospital
 import castra
 import curia
+import court
 
 SCRIPT_UID = "uid://dn4winmvo7dvn"
 
@@ -92,6 +94,7 @@ def main() -> None:
 	hospital.build()
 	castra.build()
 	curia.build()
+	court.build()
 	print("done")
 
 

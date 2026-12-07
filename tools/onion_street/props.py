@@ -336,6 +336,8 @@ from castra_props import CASTRA_PROPS
 PROPS.update(CASTRA_PROPS)
 from curia_props import CURIA_PROPS
 PROPS.update(CURIA_PROPS)
+from justice_props import JUSTICE_PROPS
+PROPS.update(JUSTICE_PROPS)
 
 
 def ground_shadow(c: Canvas, name: str, x: int, y: int, w: int) -> None:

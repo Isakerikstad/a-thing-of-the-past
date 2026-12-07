@@ -96,6 +96,7 @@ SPOTS = {
 	"FromAmphitheatre": (MAP_W - 24, (SACRA_Y0 + SACRA_Y1) // 2),
 	"FromRiver": (MAP_W - 24, (LANE_Y0 + LANE_Y1) // 2),
 	"FromCuria": ((CURIA_DOOR[0] + CURIA_DOOR[1]) // 2, NF + 20),
+	"FromBasilica": (BJ_FEET[0], BJ_FEET[1] + 28),
 }
 SPAWN = SPOTS["FromArgiletum"]
 EXITS = [
@@ -106,6 +107,8 @@ EXITS = [
 	# the Senate House: locked until the Emperor's letter (politics.json)
 	("ToCuria", (CURIA_DOOR[0], NF - 14, CURIA_DOOR[1] - CURIA_DOOR[0], 14), "curia", "FromForum", (0, -1),
 		"politics_curia_open"),
+	# the middle arch of the Basilica Julia: the courts
+	("ToBasilica", (BJ_FEET[0] - 24, BJ_FEET[1] - 4, 48, 16), "basilica", "FromForum", (0, -1)),
 ]
 # People: (node, "npc" or "walker", readable or npc id, texture, x, y)
 PEOPLE = [
