@@ -11,6 +11,7 @@ const RELATIONSHIPS_PATH: String = "res://data/dialogue/relationships.json"
 const MAX_CHOICES: int = 3
 const MAX_CHOICE_LETTERS: int = 40
 const FUN_PATH: String = "res://data/dialogue/fun.json"
+const BANTER_PATH: String = "res://data/dialogue/banter.json"
 const ITEMS_DIR: String = "res://data/items/"
 const FALLBACK_ITEM_ID: String = "pocket_knife"
 const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
@@ -27,16 +28,20 @@ var _new_chat_asses: int = 0
 
 
 func _ready() -> void:
+	var banter: Dictionary = read_json(BANTER_PATH)
 	_backbone = read_json(BACKBONE_PATH)
+	add_banter(_backbone, banter.get("backbone", {}))
 	for problem: String in check_backbone():
 		push_error("backbone.json: " + problem)
 	_homes = read_json(HOMES_PATH)
 	for problem: String in check_homes():
 		push_error("homes.json: " + problem)
 	_relations = read_json(RELATIONSHIPS_PATH)
+	add_banter(_relations, banter.get("relationships", {}))
 	for problem: String in check_relationships():
 		push_error("relationships.json: " + problem)
 	_fun = read_json(FUN_PATH)
+	add_banter(_fun, banter.get("fun", {}))
 	for problem: String in check_fun():
 		push_error("fun.json: " + problem)
 	_stories = read_json(STORIES_PATH)
@@ -52,6 +57,36 @@ func read_json(path: String) -> Dictionary:
 		return parsed
 	push_error("DataStore: could not read " + path)
 	return {}
+
+
+## Adds the joke bank (banter.json) to a loaded file: lists get longer
+## (new and old take turns, new first), new people are added, a single line
+## becomes a list. Nothing is replaced.
+func add_banter(into: Dictionary, extra: Variant) -> void:
+	if not extra is Dictionary:
+		return
+	for key: Variant in extra.keys():
+		var more: Variant = extra[key]
+		var have: Variant = into.get(key)
+		if have == null:
+			into[key] = more
+		elif have is Dictionary and more is Dictionary:
+			add_banter(have, more)
+		elif have is Array and more is Array:
+			into[key] = _take_turns(more, have)
+		elif have is String and more is Array:
+			into[key] = _take_turns(more, [have])
+
+
+## One from a, one from b, until both run out.
+func _take_turns(a: Array, b: Array) -> Array:
+	var mixed: Array = []
+	for index: int in maxi(a.size(), b.size()):
+		if index < a.size():
+			mixed.append(a[index])
+		if index < b.size():
+			mixed.append(b[index])
+	return mixed
 
 
 ## Every line in backbone.json has a known speaker, a mood and clean text.
@@ -368,7 +403,10 @@ func get_bark() -> String:
 	if not street.is_empty() and randf() < 0.5:
 		return str(street.pick_random())
 	var barks: Dictionary = _section("barks_by_tag")
-	return str(barks.get(_item_first_tag(), barks.get("default", "")))
+	var bark: Variant = barks.get(_item_first_tag(), barks.get("default", ""))
+	if bark is Array:
+		return str(bark.pick_random()) if not bark.is_empty() else ""
+	return str(bark)
 
 
 ## A chat is a list of lines, or {"lines": [...]} with optional gates:

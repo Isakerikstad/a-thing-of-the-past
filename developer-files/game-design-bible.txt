@@ -76,6 +76,10 @@ a comedy. A Roman watching the impossible worries about rent.
 - The player is dry and tired. A third of the time the player is the fool.
 - One absurd idea per scene. End on the laugh.
 - Jokes hit the powerful and pompous, never victims or faith.
+- Romans are rude to strangers. Most are mean or sceptical, some moan
+  about everything. Nobody is pleased to see you until trust 3 or more.
+- Vulgar is good: piss, shit, farts, bowels, bad sex lives. Swearing yes,
+  explicit no. The rude joke bank is data/dialogue/banter.json.
 - No magic in Rome, memes or pop culture. The Stranger is never explained.
 - Everyone understands each other; nobody mentions it.
 Banned phrases: ai-guide.txt part 6.

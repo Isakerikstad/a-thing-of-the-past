@@ -3,8 +3,9 @@ SKITS - funny bits for the dialogue
 Source text. Most of these are now in data/dialogue/backbone.json
 (npc_chat, readables). Not in yet: S06, S11, S15, S23, L01 (need the
 baths, latrine or Games), R8 (Stranger). Edit the JSON, not this file.
-Rules from game-design-bible.txt part 2 apply. Rude is fine; explicit is
-not. Everyone in a saucy skit is clearly an adult. Never jokes about
+More rude jokes, meaner chat and moaning live in data/dialogue/banter.json.
+Rules from game-design-bible.txt part 2 apply. Vulgar is good; explicit
+is not. Everyone in a saucy skit is clearly an adult. Never jokes about
 enslaved people as victims. The player is any gender: never "sir"/"madam".
 
 FORMAT

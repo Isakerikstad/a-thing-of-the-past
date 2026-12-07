@@ -19,8 +19,8 @@ Godot must be closed while project.godot is edited. Ask first.
   autoload/        events, game_state, data_store, quest_log
   scenes/          main/ maps/ player/ npc/ ui/ cutaways/
   scripts/         code not attached to a node
-  data/            items/*.json, dialogue/backbone.json and
-                   relationships.json, schema
+  data/            items/*.json, dialogue/*.json (banter.json adds
+                   extra jokes to the others), schema
   shaders/
   assets/          sprites tilesets icons cutaways portraits
 				   fonts music sfx
