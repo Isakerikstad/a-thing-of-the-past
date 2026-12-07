@@ -3,6 +3,9 @@ extends PanelContainer
 ## World text box. Types each line at 45 letters/s, with a short breath at
 ## commas and full stops and a voice blip per letter (each person has their
 ## own pitch). Interact finishes the line, then moves to the next.
+## A {"choices": [...]} entry shows up to three answers: up and down pick,
+## interact chooses. The chosen answer's lines play next. Beside the name,
+## five pips show how much that person trusts you.
 
 const LETTERS_PER_SECOND: float = 45.0
 const STOP_PAUSE: float = 0.22        # after . ! ?
@@ -10,6 +13,13 @@ const COMMA_PAUSE: float = 0.09
 const BLIP_EVERY: int = 2             # letters per blip
 const ALARM_SHAKE_PX: float = 3.0
 const OPEN_SECONDS: float = 0.15
+const CHOICE_FONT_SIZE: int = 14
+const PIP_SIZE: Vector2 = Vector2(5.0, 5.0)
+const GOLD: Color = Color("#EBC873")
+const CREAM_DIM: Color = Color("#A89F8C")
+const PIP_EMPTY: Color = Color("#3D2A2E")
+## Speakers without trust pips.
+const NO_PIPS: Array[String] = ["player", "narrator", "stranger"]
 ## Voice pitch per speaker. Others use 1.0.
 const VOICE_PITCH: Dictionary = {
 	"player": 1.0, "crispus": 0.8, "asellina": 1.15, "scaurus": 0.9,
@@ -34,9 +44,14 @@ var _pause_left: float = 0.0
 var _speaker: String = ""
 var _rest_position: Vector2
 var _previous_mode: GameState.Mode = GameState.Mode.EXPLORE
+var _choices: Array = []
+var _choice_index: int = 0
 
-@onready var _name_label: Label = $Margin/Rows/NameLabel
+@onready var _name_label: Label = $Margin/Rows/NameRow/NameLabel
+@onready var _trust_pips: HBoxContainer = $Margin/Rows/NameRow/TrustPips
+@onready var _trust_level: Label = $Margin/Rows/NameRow/TrustLevel
 @onready var _text_label: Label = $Margin/Rows/TextLabel
+@onready var _choice_list: VBoxContainer = $Margin/Rows/Choices
 @onready var _arrow: Polygon2D = $Arrow
 
 
@@ -45,12 +60,16 @@ func _ready() -> void:
 	_rest_position = position
 	pivot_offset = size / 2.0
 	Events.dialogue_requested.connect(_on_dialogue_requested)
+	for i: int in GameState.TRUST_MAX:
+		var pip: ColorRect = ColorRect.new()
+		pip.custom_minimum_size = PIP_SIZE
+		_trust_pips.add_child(pip)
 
 
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	_arrow.visible = _is_line_done()
+	_arrow.visible = _is_line_done() and _choices.is_empty()
 	_arrow.position.y = size.y - 10.0 + absf(sin(Time.get_ticks_msec() / 180.0)) * 3.0
 	if _is_line_done():
 		return
@@ -66,6 +85,9 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if visible and not _choices.is_empty():
+		_choice_input(event)
+		return
 	if not visible or not event.is_action_pressed("interact"):
 		return
 	get_viewport().set_input_as_handled()
@@ -92,10 +114,15 @@ func _show_line(index: int) -> void:
 		return
 	_index = index
 	var line: Dictionary = _lines[index]
+	if line.has("choices"):
+		_show_choices(line)
+		return
+	_set_choosing(false)
 	_speaker = str(line.get("speaker", ""))
 	var mood: String = str(line.get("mood", "neutral"))
 	_name_label.text = DataStore.get_speaker_name(_speaker)
-	_name_label.add_theme_color_override("font_color", NAME_COLOR.get(_speaker, Color("#EBC873")))
+	_name_label.add_theme_color_override("font_color", NAME_COLOR.get(_speaker, GOLD))
+	_show_trust(_speaker)
 	_text_label.text = str(line.get("text", ""))
 	_shown = 0.0
 	_pause_left = 0.0
@@ -144,5 +171,91 @@ func _close() -> void:
 	hide()
 	position = _rest_position
 	_lines = []
+	_set_choosing(false)
 	GameState.mode = _previous_mode
 	Events.dialogue_finished.emit()
+
+
+## Shows the answers the player may pick now. None open: skip ahead.
+func _show_choices(line: Dictionary) -> void:
+	var all: Variant = line.get("choices", [])
+	_choices = DataStore.open_choices(all if all is Array else [])
+	if _choices.is_empty():
+		_show_line(_index + 1)
+		return
+	_set_choosing(true)
+	_choice_index = 0
+	for child: Node in _choice_list.get_children():
+		child.queue_free()
+	for choice: Dictionary in _choices:
+		var label: Label = Label.new()
+		label.add_theme_font_size_override("font_size", CHOICE_FONT_SIZE)
+		_choice_list.add_child(label)
+	_draw_choices()
+
+
+func _choice_input(event: InputEvent) -> void:
+	var step: int = 0
+	if event.is_action_pressed("move_up"):
+		step = -1
+	elif event.is_action_pressed("move_down"):
+		step = 1
+	elif event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		_pick_choice()
+		return
+	if step != 0:
+		get_viewport().set_input_as_handled()
+		_choice_index = wrapi(_choice_index + step, 0, _choices.size())
+		Sfx.play_ui(self, Sfx.TICK, -14.0, 1.3)
+		_draw_choices()
+
+
+func _draw_choices() -> void:
+	for i: int in _choice_list.get_child_count():
+		var label: Label = _choice_list.get_child(i) as Label
+		if label == null or i >= _choices.size():
+			continue
+		var chosen: bool = i == _choice_index
+		label.text = ("> " if chosen else "  ") + str(_choices[i].get("text", ""))
+		label.add_theme_color_override("font_color", GOLD if chosen else CREAM_DIM)
+
+
+## Plays the chosen answer's lines next and tells QuestLog what changed.
+func _pick_choice() -> void:
+	var choice: Dictionary = _choices[_choice_index]
+	_set_choosing(false)
+	Sfx.play_ui(self, Sfx.TICK, -8.0)
+	var follow: Variant = choice.get("lines", [])
+	var rest: Array = _lines.slice(_index + 1)
+	_lines = _lines.slice(0, _index + 1)
+	if follow is Array:
+		_lines.append_array(follow)
+	_lines.append_array(rest)
+	Events.choice_made.emit(choice)
+	_show_line(_index + 1)
+
+
+func _set_choosing(on: bool) -> void:
+	if not on:
+		_choices = []
+	_choice_list.visible = on
+	_text_label.visible = not on
+	if on:
+		_name_label.text = DataStore.get_speaker_name("player")
+		_name_label.add_theme_color_override("font_color", NAME_COLOR.get("player", GOLD))
+		_trust_pips.hide()
+		_trust_level.hide()
+
+
+## Five pips: filled up to the speaker's trust. Hidden for non-people.
+func _show_trust(speaker: String) -> void:
+	_trust_pips.visible = not speaker in NO_PIPS and NAME_COLOR.has(speaker)
+	_trust_level.visible = _trust_pips.visible
+	if not _trust_pips.visible:
+		return
+	var trust: int = GameState.get_trust(speaker)
+	for i: int in _trust_pips.get_child_count():
+		var pip: ColorRect = _trust_pips.get_child(i) as ColorRect
+		pip.color = GOLD if i < trust else PIP_EMPTY
+	_trust_level.text = DataStore.get_trust_level_name(trust)

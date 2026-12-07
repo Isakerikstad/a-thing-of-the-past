@@ -2,9 +2,14 @@
 extends Control
 ## Quest objective (top left) and purse (top right). Shown only in Rome.
 ## A new objective slides in with a lyre chime; money makes the purse jump.
+## When someone's trust changes, a line ("Fannius likes you more") floats up.
 
 const SLIDE_PX: float = 24.0
 const SLIDE_SECONDS: float = 0.3
+const TOAST_RISE_PX: float = 10.0
+const TOAST_HOLD_SECONDS: float = 1.8
+const TRUST_UP_COLOR: Color = Color("#EBC873")
+const TRUST_DOWN_COLOR: Color = Color("#D98656")
 
 var _shown_objective: String = ""
 var _shown_purse: int = 0
@@ -13,10 +18,16 @@ var _shown_purse: int = 0
 @onready var _objective_label: Label = $Objective/Label
 @onready var _purse: PanelContainer = $Purse
 @onready var _purse_label: Label = $Purse/Label
+@onready var _toast: Label = $TrustToast
+
+var _toast_tween: Tween = null
+var _toast_rest_y: float = 0.0
 
 
 func _ready() -> void:
 	QuestLog.changed.connect(_on_quest_changed)
+	Events.trust_changed.connect(_on_trust_changed)
+	_toast_rest_y = _toast.position.y
 	hide()
 
 
@@ -37,7 +48,7 @@ func _refresh() -> void:
 	_purse_label.text = DataStore.get_ui_text("purse") % QuestLog.purse_asses
 	if visible and objective != _shown_objective and not objective.is_empty():
 		_announce_objective()
-	if visible and QuestLog.purse_asses > _shown_purse:
+	if visible and QuestLog.purse_asses != _shown_purse:
 		_jingle_purse()
 	_shown_objective = objective
 	_shown_purse = QuestLog.purse_asses
@@ -59,3 +70,20 @@ func _jingle_purse() -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(_purse, "scale", Vector2(1.3, 1.3), 0.08)
 	tween.tween_property(_purse, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
+
+func _on_trust_changed(npc_id: String, _trust: int, amount: int) -> void:
+	var key: String = "up" if amount > 0 else "down"
+	var text: String = DataStore.get_relation_text(key) % DataStore.get_speaker_name(npc_id)
+	_toast.text = text
+	_toast.add_theme_color_override("font_color", TRUST_UP_COLOR if amount > 0 else TRUST_DOWN_COLOR)
+	Sfx.play_ui(self, Sfx.CHIME if amount > 0 else Sfx.POP, -10.0, 1.4 if amount > 0 else 0.7)
+	if _toast_tween != null:
+		_toast_tween.kill()
+	_toast.position.y = _toast_rest_y + TOAST_RISE_PX
+	_toast.modulate.a = 0.0
+	_toast_tween = create_tween()
+	_toast_tween.tween_property(_toast, "position:y", _toast_rest_y, 0.25)
+	_toast_tween.parallel().tween_property(_toast, "modulate:a", 1.0, 0.25)
+	_toast_tween.tween_interval(TOAST_HOLD_SECONDS)
+	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.5)
