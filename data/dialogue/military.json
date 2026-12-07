@@ -1,0 +1,495 @@
+{
+  "backbone": {
+    "speakers": {
+      "sextus": "Sextus",
+      "crassipes": "Crassipes",
+      "avarus": "Avarus",
+      "glyco": "Glyco",
+      "mus": "Mus",
+      "durus": "General Durus",
+      "barsemis": "Barsemis"
+    },
+    "voices": {
+      "sextus": { "pitch": 0.9, "color": "#D98656" },
+      "crassipes": { "pitch": 0.6, "color": "#A32E2B" },
+      "avarus": { "pitch": 1.1, "color": "#868892" },
+      "glyco": { "pitch": 1.0, "color": "#A3A557" },
+      "mus": { "pitch": 0.5, "color": "#B9573A" },
+      "durus": { "pitch": 0.7, "color": "#F4E9D0" },
+      "barsemis": { "pitch": 1.05, "color": "#8FBCC4" }
+    },
+    "npc_default": {
+      "sextus": { "speaker": "sextus", "mood": "neutral", "text": "Sextus, recruiting. Stand still while I count your teeth." },
+      "crassipes": { "speaker": "crassipes", "mood": "alarmed", "text": "CENTURION Crassipes. Say it louder. Louder. Now go away at that volume." },
+      "avarus": { "speaker": "avarus", "mood": "neutral", "text": "Avarus, quartermaster. Whatever you want, it's signed for, and not by you." },
+      "glyco": { "speaker": "glyco", "mood": "neutral", "text": "Glyco, camp doctor. Show me your tongue. No, put it away. I've seen enough tongues today." },
+      "mus": { "speaker": "mus", "mood": "neutral", "text": "Mus. It means mouse. People laugh once." },
+      "durus": { "speaker": "durus", "mood": "neutral", "text": "Go away. I'm pruning. If you're the enemy, come back after lunch." },
+      "barsemis": { "speaker": "barsemis", "mood": "neutral", "text": "Wine? Syrian. The best. Ask anyone from Syria. Not here, obviously." }
+    },
+    "npc_chat": {
+      "sextus": [
+        [
+          { "speaker": "sextus", "mood": "neutral", "text": "Twenty years' service, then a bit of land and a pension. If you live. Most don't. More land for the rest." },
+          { "speaker": "player", "mood": "neutral", "text": "That's not a great pitch." },
+          { "speaker": "sextus", "mood": "neutral", "text": "You're still standing here, so it's better than yours." }
+        ],
+        [
+          { "speaker": "sextus", "mood": "neutral", "text": "Yesterday I signed up a baker and a man who thought this was the queue for bread." },
+          { "speaker": "sextus", "mood": "amused", "text": "The man who wanted bread is doing best. He's very motivated." }
+        ]
+      ],
+      "crassipes": [
+        [
+          { "speaker": "crassipes", "mood": "alarmed", "text": "WHAT. Oh. You. I thought you were someone useful." },
+          { "speaker": "player", "mood": "neutral", "text": "Do you ever talk quietly?" },
+          { "speaker": "crassipes", "mood": "neutral", "text": "Once. At my wedding. She's still not sure I said yes." }
+        ],
+        {
+          "needs": "army_kit",
+          "lines": [
+            { "speaker": "crassipes", "mood": "neutral", "text": "Helmet straight. Chin up. Stomach in. Further. That's your spine, recruit, it doesn't go in." },
+            { "speaker": "crassipes", "mood": "neutral", "text": "And stop looking at your feet. They're not going anywhere without you." }
+          ]
+        },
+        {
+          "needs": "army_friend",
+          "lines": [
+            { "speaker": "crassipes", "mood": "neutral", "text": "The General calls you friend. I call you recruit. One of us is right, and he's not here." },
+            { "speaker": "crassipes", "mood": "amused", "text": "Your thunder's been good for discipline. The men stand very still when you're near." }
+          ]
+        }
+      ],
+      "avarus": [
+        [
+          { "speaker": "avarus", "mood": "neutral", "text": "Another tent's lost a pot. Every tent loses a pot. Where do they go? Somebody in Rome has eight hundred pots." },
+          { "speaker": "player", "mood": "neutral", "text": "Maybe they sell them." },
+          { "speaker": "avarus", "mood": "neutral", "text": "To who? Me? I've bought three of my own pots back this month." }
+        ],
+        {
+          "needs": "army_kit",
+          "lines": [
+            { "speaker": "avarus", "mood": "neutral", "text": "You owe the army for the helmet. And the sandals. And the nails in the sandals." },
+            { "speaker": "player", "mood": "neutral", "text": "The nails are extra?" },
+            { "speaker": "avarus", "mood": "amused", "text": "Everything is extra. That's the army. You're extra, if we're honest." }
+          ]
+        }
+      ],
+      "glyco": [
+        [
+          { "speaker": "glyco", "mood": "neutral", "text": "Half my patients have the runs, the other half have splinters from the latrine bench." },
+          { "speaker": "glyco", "mood": "neutral", "text": "The worst ones have both. I don't sit near them." }
+        ],
+        {
+          "needs": "army_super",
+          "lines": [
+            { "speaker": "glyco", "mood": "neutral", "text": "How's the garlic? Still with you?" },
+            { "speaker": "player", "mood": "neutral", "text": "Everyone keeps backing away." },
+            { "speaker": "glyco", "mood": "amused", "text": "Then it's working. Nobody stabs a man they can't stand next to." }
+          ]
+        }
+      ],
+      "mus": [
+        [
+          { "speaker": "mus", "mood": "neutral", "text": "I'm sorry about the sparring. I said I'd go easy. I did. That was easy." },
+          { "speaker": "player", "mood": "neutral", "text": "What's hard?" },
+          { "speaker": "mus", "mood": "neutral", "text": "Nobody's found out. Nobody's stayed awake long enough." }
+        ],
+        [
+          { "speaker": "mus", "mood": "neutral", "text": "I'm on latrine duty again. It's always me. I think it's because I'm big enough to unblock it." },
+          { "speaker": "mus", "mood": "neutral", "text": "Don't ask how. You'd never sit down again." }
+        ]
+      ],
+      "durus": [
+        {
+          "needs": "army_friend",
+          "lines": [
+            { "speaker": "durus", "mood": "amused", "text": "My friend! Dinner tonight. Barley, then a speech about barley. By me." },
+            { "speaker": "player", "mood": "neutral", "text": "I'll be there." },
+            { "speaker": "durus", "mood": "neutral", "text": "You will. It's an order. I've stopped telling the difference with you." }
+          ]
+        },
+        {
+          "needs": "army_friend",
+          "lines": [
+            { "speaker": "durus", "mood": "neutral", "text": "My wife's cousin wants to see the thunder. Do it for him at dinner." },
+            { "speaker": "player", "mood": "neutral", "text": "I'm out of bullets, sir." },
+            { "speaker": "durus", "mood": "neutral", "text": "Then shout it. He's deaf, and he's never seen it before. He won't know." },
+            { "speaker": "player", "mood": "neutral", "text": "Bang." },
+            { "speaker": "durus", "mood": "amused", "text": "Louder, and with more garlic. That's my super soldier." }
+          ]
+        },
+        {
+          "needs": "army_friend",
+          "lines": [
+            { "speaker": "durus", "mood": "neutral", "text": "I wrote to the Emperor about you. A soldier from the future with a thunderbolt in his hand." },
+            { "speaker": "durus", "mood": "neutral", "text": "He wrote back that everything is opinion, and that I should get some sleep." },
+            { "speaker": "durus", "mood": "amused", "text": "He's a philosopher. They're no help with anything." }
+          ]
+        }
+      ],
+      "barsemis": [
+        [
+          { "speaker": "barsemis", "mood": "neutral", "text": "Rome is lovely. Wet, loud, full of people who think the world ends at Ostia." },
+          { "speaker": "barsemis", "mood": "neutral", "text": "In Antioch we have street lamps. Here you have Crispus." }
+        ]
+      ]
+    },
+    "overheard": {
+      "sextus": ["Join the army, see the Danube, lose a toe!", "Fit young men wanted! Unfit ones too!", "No experience needed. No questions answered."],
+      "crassipes": ["LEFT. The other left. Your OTHER left.", "That's not a march, that's a shuffle with ambition.", "Who's eating in the ranks? Spit it out. Into your helmet."],
+      "avarus": ["One pot, two pots. Where's the third pot?", "Sign here. And here. Why are you still here?", "Lost or stolen? Stolen is a different form."],
+      "glyco": ["Vinegar on everything. Cuts. Dinner.", "Stop picking that. Stop. You're making it worse and I'm making a note.", "Who's had the fox fat? That's for my knees."],
+      "mus": ["Sorry. Sorry. Was that your arm?", "I like the quiet days. Nobody gets hit on a quiet day.", "Latrine again. Always me. Always."],
+      "durus": ["Too many shoots. Cut, cut, cut.", "Sour again. Every year sour.", "The war's going badly. The vines are worse."],
+      "barsemis": ["Long live the Emperor. Whichever.", "This wine is from Gaul? Poor Gaul.", "Back to the wall. Always back to the wall."]
+    },
+    "readables": {
+      "castra_eagle": "The eagle and its banner. A legion that loses its eagle is shamed for good, so a man sleeps beside it. He has not slept well in years.",
+      "castra_roster": "The duty roster, painted by the door: \"Latrine: Mus. Latrine: Mus. Latrine: Mus.\" Underneath: \"Why always Mus?\" Under that: \"Ask the latrine.\"",
+      "castra_latrine": "The latrine. Twenty holes side by side, no walls. A sponge on a stick soaks in the channel. It is shared. Don't think about it. You are thinking about it.",
+      "castra_tent": "A leather tent for eight men. Eight men, one tent, beans for dinner. The tent has the look of something that has seen too much.",
+      "castra_quern": "A hand mill. Each tent grinds its own grain. A wax tablet says whose turn it is. The name has been rubbed out eleven times.",
+      "castra_gaul": "A straw Gaul in blue trousers. Someone painted a moustache on him, then a better moustache, then a sad face.",
+      "castra_vines": "The General's vines. Every vine stick a centurion carries comes from here. The grapes are small and sour. So are the centurions.",
+      "river_castra_sign": "A signpost: \"Field of Mars, army camp\" with an arrow upriver. Smaller: \"Recruits welcome. Deserters also welcome, briefly.\""
+    },
+    "places": {
+      "castra": "The Army Camp, Field of Mars"
+    },
+    "barks_by_tag": {
+      "noisy": [
+        "Mind that one. His hand went off and a pigeon died.",
+        "That's the one with the iron door handle. Don't knock.",
+        "My cousin heard thunder on Onion Street. Indoors. On a sunny day."
+      ]
+    },
+    "flag_barks": {
+      "army_kit": [
+        "Morning, soldier. I've done nothing. Today.",
+        "A soldier in trousers. Things must be bad on the Danube.",
+        "Don't look at the helmet, Gaius. Walk normally. NORMALLY.",
+        "Soldier! Someone's stolen my goat. Not you. Probably."
+      ],
+      "army_super": [
+        "Is that garlic, or is the army here?",
+        "Smells like a salad that went to war."
+      ]
+    },
+    "visitors": {
+      "sextus": { "map": "forum", "spot": "FromArgiletum", "offset": [44, 336], "texture": "sextus", "item": "gun", "until": "army_signed" },
+      "barsemis": { "map": "tavern", "spot": "FromStreet", "offset": [144, -40], "texture": "barsemis", "needs": "army_spy_hunt", "until": "army_spy_caught" }
+    }
+  },
+  "fun": {
+    "journal": {
+      "bullets": "Bullets left: %d of %d"
+    },
+    "gun": {
+      "left": "Bullets left: %d of %d",
+      "empty": "Click. No bullets. It's a door handle now."
+    },
+    "range": {
+      "title": "The Drill Ground",
+      "centurion": "Crassipes: \"Forty paces. In your own time. Which is now.\"",
+      "hurry": "Crassipes: \"SHOOT, RECRUIT!\"",
+      "help": "Arrows aim. Your hand shakes more the longer you wait. E fires. One bullet.",
+      "head": "Straight through the head!",
+      "body": "Through the middle!",
+      "miss": "Not the Gaul.",
+      "result_lines": {
+        "head": [
+          { "speaker": "crassipes", "mood": "alarmed", "text": "His head's gone. His HEAD'S GONE. There's straw in my mouth." },
+          { "speaker": "crassipes", "mood": "neutral", "text": "Nobody tell the Gauls about this. They'll want one." },
+          { "speaker": "crassipes", "mood": "neutral", "text": "You're in. Don't smile. Soldiers don't smile until they're dead or drunk." }
+        ],
+        "body": [
+          { "speaker": "crassipes", "mood": "neutral", "text": "Through the middle. A pilum does that too, but then you have to go and get it back." },
+          { "speaker": "crassipes", "mood": "amused", "text": "Fine. You're in. Don't look pleased, it wasn't a compliment." }
+        ],
+        "miss": [
+          { "speaker": "crassipes", "mood": "alarmed", "text": "You've shot the cook's pot. THE BEANS. Eight hundred men, and no beans." },
+          { "speaker": "crassipes", "mood": "neutral", "text": "You're in. Nobody else will have you near their tent tonight, and it's because of the beans." }
+        ]
+      }
+    }
+  },
+  "stories": {
+    "stories": {
+      "army": {
+        "title": "The Thunder Legion",
+        "item": "gun",
+        "steps": [
+          {
+            "talk": "sextus",
+            "objective": "Find the army camp. From the Tiber quay, keep going east.",
+            "sets": "army_signed",
+            "lines": [
+              { "speaker": "sextus", "mood": "alarmed", "text": "You. Trousers. Stand up straight. No, that's worse. Go back to how you were." },
+              { "speaker": "player", "mood": "neutral", "text": "I'm just walking through." },
+              { "speaker": "sextus", "mood": "neutral", "text": "Everyone's just walking through. Then the Marcomanni walk through, and it's my fault." },
+              { "speaker": "sextus", "mood": "neutral", "text": "There's talk of a barbarian with a noise in his hand. Show me." },
+              { "speaker": "player", "mood": "neutral", "text": "It's a gun. It throws small bits of metal very fast." },
+              { "speaker": "sextus", "mood": "amused", "text": "So it's a sling. For people who can't swing." },
+              {
+                "choices": [
+                  {
+                    "text": "It's better than a sling.",
+                    "lines": [
+                      { "speaker": "sextus", "mood": "neutral", "text": "Everybody's thing is better than a sling. Then they meet a slinger." }
+                    ]
+                  },
+                  {
+                    "text": "Are you hiring?",
+                    "trust": 1,
+                    "lines": [
+                      { "speaker": "sextus", "mood": "neutral", "text": "The Emperor's on the Danube, and a general in Syria says he's Emperor too. We're hiring anyone who can stand." },
+                      { "speaker": "sextus", "mood": "neutral", "text": "We've taken the gladiators, then the bandits. You'd be a step down." }
+                    ]
+                  },
+                  {
+                    "text": "Piss off.",
+                    "trust": -1,
+                    "lines": [
+                      { "speaker": "sextus", "mood": "alarmed", "text": "Say that again, slowly, to the centurion. I'll sell tickets." }
+                    ]
+                  }
+                ]
+              },
+              { "speaker": "sextus", "mood": "neutral", "text": "Go and show Centurion Crassipes. If he laughs, you're in. If he doesn't, run." },
+              { "speaker": "sextus", "mood": "neutral", "text": "The camp's on the Field of Mars. Down the lane to the quay, then east along the river. Follow the smell of beans." }
+            ]
+          },
+          {
+            "enter": "castra",
+            "objective": "Report to Centurion Crassipes on the drill ground.",
+            "lines": [
+              { "speaker": "narrator", "mood": "neutral", "text": "The army camp. Eight hundred men, one latrine, and the wind is coming this way." },
+              { "speaker": "player", "mood": "neutral", "text": "Lovely." },
+              { "speaker": "narrator", "mood": "neutral", "text": "On the drill ground a centurion is shouting at a straw man. The straw man is winning." }
+            ]
+          },
+          {
+            "talk": "crassipes",
+            "objective": "Get your kit from Avarus the quartermaster, by the stores.",
+            "lines": [
+              { "speaker": "crassipes", "mood": "alarmed", "text": "WHO SENT YOU? Don't answer. Sextus. He sends me all the strays." },
+              { "speaker": "crassipes", "mood": "neutral", "text": "Look at your feet. Bare. Toenails painted. Are you a soldier or a dancer?" },
+              { "speaker": "player", "mood": "neutral", "text": "Neither yet." },
+              { "speaker": "crassipes", "mood": "neutral", "text": "Lucky for you, the Emperor took all the gladiators. Then the bandits. Now we're down to whatever you are." },
+              { "speaker": "crassipes", "mood": "neutral", "text": "My lads throw a pilum at that straw Gaul from forty paces. Show me your noise does better." },
+              {
+                "choices": [
+                  {
+                    "text": "Stand back.",
+                    "game": "range",
+                    "lines": [
+                      { "speaker": "crassipes", "mood": "neutral", "text": "I'll stand where I like. I'm a centurion. Shoot." }
+                    ]
+                  },
+                  {
+                    "text": "What did the Gaul do?",
+                    "game": "range",
+                    "lines": [
+                      { "speaker": "crassipes", "mood": "neutral", "text": "He wore trousers in front of a centurion. Like someone else I could name. Shoot him." }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "talk": "avarus",
+            "objective": "Run to the amphitheatre and back. In full kit.",
+            "sets": "army_kit",
+            "lines": [
+              { "speaker": "avarus", "mood": "neutral", "text": "Recruit? Sign here. And here. And here, that one's for the signing." },
+              { "speaker": "avarus", "mood": "neutral", "text": "Helmet, one, used. Sandals with nails, one pair. Your pay starts next year. Your deductions start today." },
+              { "speaker": "player", "mood": "neutral", "text": "Deductions for what?" },
+              { "speaker": "avarus", "mood": "amused", "text": "Kit, food, the tent, and the burial club. If you're dead by spring, the club buries you. Cheap." },
+              { "speaker": "player", "mood": "neutral", "text": "And if I'm not dead by spring?" },
+              { "speaker": "avarus", "mood": "neutral", "text": "Then you've wasted your money. Most people do." },
+              { "speaker": "avarus", "mood": "neutral", "text": "Socks are extra. Get your mother to send some. Everyone's mother sends socks, and two pairs of underpants." },
+              { "speaker": "narrator", "mood": "neutral", "text": "You put on the helmet and the hobnailed sandals. The helmet is warm inside. It's not your warmth." }
+            ]
+          },
+          {
+            "enter": "amphitheatre",
+            "objective": "Run back to the camp. Crassipes is timing you with a sundial.",
+            "lines": [
+              { "speaker": "narrator", "mood": "neutral", "text": "You reach the amphitheatre in full kit. Your helmet is full of sweat. Some of it is yours." },
+              { "speaker": "player", "mood": "alarmed", "text": "Water. Water. Anybody." },
+              { "speaker": "narrator", "mood": "neutral", "text": "A boy offers you a cup from the Meta Sudans for one as. You pay two." }
+            ]
+          },
+          {
+            "talk": "crassipes",
+            "objective": "Spar with Mus. He's the big one by the straw Gauls.",
+            "lines": [
+              { "speaker": "crassipes", "mood": "neutral", "text": "A legionary marches twenty miles in five hours. In kit. Carrying a stake for the wall." },
+              { "speaker": "player", "mood": "neutral", "text": "How long did I take?" },
+              { "speaker": "crassipes", "mood": "neutral", "text": "The sundial says you were faster than the sundial. Just." },
+              { "speaker": "crassipes", "mood": "neutral", "text": "Now, sparring. Wooden swords, no thunder. You're with Mus. He's our gentlest man." },
+              { "speaker": "player", "mood": "neutral", "text": "Why's he called Mouse?" },
+              { "speaker": "crassipes", "mood": "amused", "text": "Same reason you're called recruit. Somebody thought it was funny." }
+            ]
+          },
+          {
+            "talk": "mus",
+            "objective": "Let Glyco the camp doctor look at you. Hospital tent.",
+            "lines": [
+              { "speaker": "mus", "mood": "neutral", "text": "Hello. Are you the thunder man? I'm Mus. I'll go easy." },
+              { "speaker": "player", "mood": "neutral", "text": "How easy?" },
+              { "speaker": "mus", "mood": "amused", "text": "Most of them wake up the same day." },
+              { "speaker": "mus", "mood": "neutral", "text": "Ready?" },
+              {
+                "choices": [
+                  {
+                    "text": "Ready.",
+                    "lines": [
+                      { "speaker": "narrator", "mood": "alarmed", "text": "You were not ready." }
+                    ]
+                  },
+                  {
+                    "text": "Look, a pigeon!",
+                    "lines": [
+                      { "speaker": "mus", "mood": "neutral", "text": "Where? I like pigeons." },
+                      { "speaker": "narrator", "mood": "alarmed", "text": "He looks. You swing. He turns round to tell you he can't see it." }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "beaten": {
+              "map": "castra",
+              "spot": "WakeUp",
+              "cost": 0,
+              "lines": [
+                { "speaker": "glyco", "mood": "neutral", "text": "Lie still. You've been out for an hour. Mus has been crying for most of it." },
+                { "speaker": "player", "mood": "neutral", "text": "Did I win?" },
+                { "speaker": "glyco", "mood": "amused", "text": "You lost to a man called Mouse. I've put it in the medical notes, twice." }
+              ]
+            }
+          },
+          {
+            "talk": "glyco",
+            "objective": "The General wants to see the thunder. He's up a ladder in his vines.",
+            "sets": "army_super",
+            "lines": [
+              { "speaker": "glyco", "mood": "neutral", "text": "Crassipes wants you turned into a proper soldier by tonight. I have a method." },
+              { "speaker": "glyco", "mood": "neutral", "text": "Posca first. Sour wine, water, a splash of vinegar. The whole army runs on it." },
+              { "speaker": "player", "mood": "neutral", "text": "That's just vinegar." },
+              { "speaker": "glyco", "mood": "neutral", "text": "So is the army. Drink. Then barley porridge. Wheat's for good soldiers. Barley's for punished ones and horses." },
+              { "speaker": "glyco", "mood": "neutral", "text": "And a whole head of garlic. It keeps away fevers, and your tent-mates." },
+              { "speaker": "narrator", "mood": "neutral", "text": "You feel stronger. You also smell like a salad that lost a fight." },
+              { "speaker": "glyco", "mood": "amused", "text": "There. A super soldier. Breathe away from the General." }
+            ]
+          },
+          {
+            "talk": "durus",
+            "objective": "Find who's paying for cheers for Cassius. Gallus claps for money.",
+            "sets": "army_soldier",
+            "trust": { "durus": 1 },
+            "lines": [
+              { "speaker": "durus", "mood": "neutral", "text": "Don't shake the ladder. I'm pruning. Every centurion's stick in this camp came off this vine." },
+              { "speaker": "durus", "mood": "neutral", "text": "You're the barbarian with the noise. I've heard about you. Mostly from Mus, crying." },
+              { "speaker": "durus", "mood": "neutral", "text": "The gods once sent rain and saved a legion. Now every recruit wants credit for the weather." },
+              { "speaker": "durus", "mood": "neutral", "text": "Shoot that grape. The sour one on the end." },
+              {
+                "choices": [
+                  {
+                    "text": "With pleasure, sir.",
+                    "trust": 1,
+                    "lines": [
+                      { "speaker": "narrator", "mood": "alarmed", "text": "BANG. The grape is gone. So is the General's hat." }
+                    ]
+                  },
+                  {
+                    "text": "Say please.",
+                    "trust": -1,
+                    "lines": [
+                      { "speaker": "durus", "mood": "alarmed", "text": "Please? I'm a general. I've never said please. Not even on my wedding night." },
+                      { "speaker": "durus", "mood": "neutral", "text": "Shoot it, or I'll have you flogged. Nicely." },
+                      { "speaker": "narrator", "mood": "alarmed", "text": "BANG. The grape is gone. So is the General's hat." }
+                    ]
+                  }
+                ]
+              },
+              { "speaker": "durus", "mood": "amused", "text": "AGAIN." },
+              { "speaker": "narrator", "mood": "alarmed", "text": "BANG. A second grape. In the next field, a crow changes its plans." },
+              { "speaker": "durus", "mood": "amused", "text": "AGAIN!" },
+              { "speaker": "narrator", "mood": "alarmed", "text": "BANG. You hit the ladder. The General comes down faster than he planned." },
+              { "speaker": "durus", "mood": "neutral", "text": "I like you. I don't like anyone. Ask my wife." },
+              { "speaker": "durus", "mood": "neutral", "text": "There's a legion called the Thunderbolt. The Twelfth. They've never had a thunderbolt. Just the name and the itch." },
+              { "speaker": "player", "mood": "neutral", "text": "It hasn't got many shots left, sir." },
+              { "speaker": "durus", "mood": "neutral", "text": "Then stop wasting them on grapes. Who told you to shoot grapes?" },
+              { "speaker": "durus", "mood": "neutral", "text": "Business. There's a rumour the Emperor is dead. He isn't. Avidius Cassius in Syria says he's Emperor anyway." },
+              { "speaker": "durus", "mood": "neutral", "text": "Somebody is paying people in the Forum to cheer for Cassius. Find him. Quietly. You can't do quietly, can you." }
+            ]
+          },
+          {
+            "talk": "gallus",
+            "objective": "Find the Syrian in Asellina's tavern on Onion Street.",
+            "sets": "army_spy_hunt",
+            "lines": [
+              { "speaker": "gallus", "mood": "neutral", "text": "Cheering for Cassius? I cheer for whoever pays. Politics is for people with patrons." },
+              { "speaker": "player", "mood": "neutral", "text": "Who paid you?" },
+              { "speaker": "gallus", "mood": "neutral", "text": "A Syrian. Nice cloak. He wanted me to weep at the word Emperor and then whisper Cassius." },
+              { "speaker": "gallus", "mood": "amused", "text": "I wept beautifully. A widow joined in. She'd have wept anyway, her husband's in the Senate." },
+              { "speaker": "gallus", "mood": "neutral", "text": "He drinks at Asellina's on Onion Street. Corner table, back to the wall, like he's in a play." }
+            ]
+          },
+          {
+            "talk": "barsemis",
+            "objective": "Take Barsemis to General Durus at the camp. He's dripping.",
+            "sets": "army_spy_caught",
+            "lines": [
+              { "speaker": "barsemis", "mood": "neutral", "text": "Barsemis, wine merchant, from Antioch. I sell wine. That is all I do. Wine." },
+              { "speaker": "player", "mood": "neutral", "text": "You paid Gallus to cheer for Cassius." },
+              { "speaker": "barsemis", "mood": "neutral", "text": "I paid him to cheer. He chose the words. Artists." },
+              { "speaker": "barsemis", "mood": "alarmed", "text": "What is that in your hand? It looks like a door handle." },
+              { "speaker": "player", "mood": "neutral", "text": "Everybody says that." },
+              {
+                "choices": [
+                  {
+                    "text": "Come quietly.",
+                    "lines": [
+                      { "speaker": "barsemis", "mood": "neutral", "text": "Of course. After I finish this jar." },
+                      { "speaker": "narrator", "mood": "alarmed", "text": "BANG. You shoot the jar instead. Wine everywhere. Barsemis comes very quietly." }
+                    ]
+                  },
+                  {
+                    "text": "Shoot the ceiling.",
+                    "lines": [
+                      { "speaker": "narrator", "mood": "alarmed", "text": "BANG. Plaster rains on everyone. Barsemis puts his hands up. So does the cat." }
+                    ]
+                  }
+                ]
+              },
+              { "speaker": "asellina", "mood": "alarmed", "text": "Who's making holes in my tavern? Lollia lives up there. She'll use that hole, you know she will." },
+              { "speaker": "barsemis", "mood": "neutral", "text": "I'll come. Can we go before the woman upstairs finds the hole?" }
+            ]
+          },
+          {
+            "talk": "durus",
+            "objective": "Dinner with the General. Bring the thunder.",
+            "sets": "army_friend",
+            "asses": 64,
+            "trust": { "durus": 2, "crassipes": 1 },
+            "lines": [
+              { "speaker": "durus", "mood": "amused", "text": "A spy! A wet one! Crassipes, look, the barbarian's brought me a spy." },
+              { "speaker": "durus", "mood": "neutral", "text": "He says he only sells wine. I've tasted his wine. That's a crime by itself." },
+              { "speaker": "durus", "mood": "neutral", "text": "Glyco says you're a super soldier now, and Glyco's never wrong. Except about the fox." },
+              { "speaker": "durus", "mood": "neutral", "text": "From today you're my friend. Amicus. It's a title. It means I invite you to dinner and you can't say no." },
+              { "speaker": "player", "mood": "neutral", "text": "What's for dinner?" },
+              { "speaker": "durus", "mood": "amused", "text": "Barley. Glyco says you love it." },
+              { "speaker": "durus", "mood": "neutral", "text": "Here. Your own vine stick, off my own vine, and a bonus from the war chest. Don't tell Avarus." },
+              { "speaker": "player", "mood": "neutral", "text": "I'm nearly out of bullets, sir." },
+              { "speaker": "durus", "mood": "neutral", "text": "Then shout bang. With that garlic, they'll run anyway." }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

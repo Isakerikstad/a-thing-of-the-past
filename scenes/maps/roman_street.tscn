@@ -766,6 +766,9 @@ position = Vector2(848, 728)
 [node name="FromGarret" type="Marker2D" parent="Spots"]
 position = Vector2(296, 226)
 
+[node name="FromBakery" type="Marker2D" parent="Spots"]
+position = Vector2(610, 226)
+
 [node name="FromNomentana" type="Marker2D" parent="Spots"]
 position = Vector2(1568, 288)
 
@@ -799,6 +802,13 @@ direction = Vector2(0, -1)
 target_map = "garret"
 target_spot = "FromStreet"
 needs_flag = "house_key"
+
+[node name="ToBakery" parent="Exits" instance=ExtResource("21_exit")]
+position = Vector2(610.0, 208.0)
+size = Vector2(24, 8)
+direction = Vector2(0, -1)
+target_map = "bakery"
+target_spot = "FromStreet"
 
 [node name="ToNomentana" parent="Exits" instance=ExtResource("21_exit")]
 position = Vector2(1593.0, 288.0)

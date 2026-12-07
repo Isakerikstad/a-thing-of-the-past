@@ -29,6 +29,8 @@ var _pending: String = ""
 var _home: HomeQuest = HomeQuest.new()
 ## Side stories all over Rome (scripts/story_quests.gd).
 var stories: StoryQuests = StoryQuests.new(self)
+## The later game: prophet, followers, debates, Senate (scripts/politics.gd).
+var politics: Politics = Politics.new()
 var _pending_favour: String = ""
 var _pending_asses: int = 0
 var _pending_game: String = ""
@@ -39,7 +41,9 @@ func _ready() -> void:
 	Events.map_entered.connect(_on_map_entered)
 	_home.changed.connect(func() -> void: changed.emit(state))
 	stories.changed.connect(func() -> void: changed.emit(state))
+	politics.changed.connect(func() -> void: changed.emit(state))
 	Events.choice_made.connect(_on_choice_made)
+	Events.choice_made.connect(politics.on_choice_made)
 
 
 func reset() -> void:
@@ -48,6 +52,7 @@ func reset() -> void:
 	_pending = ""
 	_home.reset()
 	stories.reset()
+	politics.reset()
 	_pending_favour = ""
 	_pending_asses = 0
 	_pending_game = ""
@@ -65,8 +70,8 @@ func advance() -> void:
 	changed.emit(state)
 
 
-## What an NPC says now. The rent quest wins, then favours, then a cold
-## shoulder (trust 0), then their own chat.
+## What an NPC says now. The rent quest wins, then a quarrel (once, from
+## the second talk), then favours, then a cold shoulder (trust 0), then chat.
 func lines_for(npc_id: String) -> Array:
 	GameState.talking_to = "" if DataStore.is_readable(npc_id) else npc_id
 	JournalBook.note("read" if DataStore.is_readable(npc_id) else "people", npc_id)
@@ -74,7 +79,14 @@ func lines_for(npc_id: String) -> Array:
 		var home_lines: Array = _home.lines_for(npc_id)
 		if not home_lines.is_empty():
 			return home_lines
-	# A side story goes first, unless the rent quest needs this person now.
+	# The politics path goes first (it only starts after the rent quest).
+	# Someone it needs later says why, once (politicians every time).
+	var politics_lines: Array = politics.lines_for(npc_id)
+	if politics_lines.is_empty():
+		politics_lines = politics.waiting_for(npc_id)
+	if not politics_lines.is_empty():
+		return politics_lines
+	# A side story goes next, unless the rent quest needs this person now.
 	if npc_id != "crispus" and not (npc_id == target_npc_id() and state == State.GO):
 		var story: Array = stories.lines_for(npc_id)
 		if not story.is_empty():
@@ -82,6 +94,10 @@ func lines_for(npc_id: String) -> Array:
 	var rent: Array = _rent_quest_lines(npc_id)
 	if not rent.is_empty():
 		return rent
+	# Touchy people pick a quarrel; the wrong answer starts a brawl.
+	var quarrel: Array = Justice.quarrel_lines(npc_id)
+	if not quarrel.is_empty():
+		return quarrel
 	var favour: Array = _favour_lines(npc_id)
 	if not favour.is_empty():
 		return favour
@@ -93,9 +109,15 @@ func lines_for(npc_id: String) -> Array:
 	return talk + _game_offer(npc_id) if talked_before else talk
 
 
-## From the second talk on, Tertulla and Gallus offer their games.
+## From the second talk on, Tertulla and Gallus offer their games. An offer
+## may be {"needs": flag, "lines": [...]}: then only once that flag is set.
 func _game_offer(npc_id: String) -> Array:
 	var offer: Variant = DataStore.get_fun("offers").get(npc_id, [])
+	if offer is Dictionary:
+		var needs: String = str(offer.get("needs", ""))
+		if not needs.is_empty() and not GameState.flags.has(needs):
+			return []
+		offer = offer.get("lines", [])
 	return offer if offer is Array else []
 
 
@@ -217,12 +239,15 @@ func _on_choice_made(choice: Dictionary) -> void:
 		GameState.flags[sets] = true
 	purse_asses += int(choice.get("asses", 0)) - int(choice.get("cost", 0))
 	_pending_game = str(choice.get("game", ""))
+	if choice.get("beaten") is Dictionary:
+		stories.beat_after_talk(choice["beaten"])
 	changed.emit(state)
 
 
 func _on_dialogue_finished() -> void:
 	_home.on_dialogue_finished()
 	stories.on_dialogue_finished()
+	politics.on_dialogue_finished()
 	_finish_favour_talk()
 	if not _pending_game.is_empty():
 		Events.minigame_requested.emit.call_deferred(_pending_game)
@@ -266,6 +291,7 @@ func objective() -> String:
 			var home: String = _home.objective()
 			if not home.is_empty():
 				parts.append(home)
+	parts.append_array(politics.objectives())
 	parts.append_array(stories.objectives())
 	for giver: Variant in DataStore.get_favour_givers():
 		var step: String = favour_step(str(giver))
@@ -277,7 +303,10 @@ func objective() -> String:
 ## Walking into your garret (and other places) can be a home quest step.
 func _on_map_entered(map_id: String) -> void:
 	JournalBook.note("places", map_id)
+	politics.on_map_entered()
 	var lines: Array = stories.lines_on_enter(map_id)
+	if lines.is_empty():
+		lines = politics.lines_on_enter(map_id)
 	if lines.is_empty() and state == State.COMPLETE:
 		lines = _home.lines_on_enter(map_id)
 	if not lines.is_empty():
@@ -290,6 +319,15 @@ func skip_to_home_quest(quest: String) -> void:
 	state = State.COMPLETE
 	purse_asses = REWARD_ASSES
 	_home.skip_to(quest)
+
+
+## Testing: the rent quest is done, and the politics path starts at a stage
+## (1 = the crate, 2 = ready for Bibulus, 3 = the Senate is open).
+func skip_to_politics(stage: int) -> void:
+	state = State.COMPLETE
+	purse_asses = REWARD_ASSES
+	politics.skip_to(stage)
+	changed.emit(state)
 
 
 ## Adds the finished item to user://save.json.

@@ -11,6 +11,11 @@ Writes:
   assets/sprites/npc/<forum people>.png       (forum_people.py)
   scenes/maps/garret, via_nomentana, villa    (the home quests, homes.py)
   scenes/maps/amphitheatre, baths, ludus, riverbank (side stories, southeast.py)
+  scenes/maps/hospital.tscn                   (the sick ward on the Tiber Island, hospital.py)
+  scenes/maps/castra                          (the army camp, castra.py)
+  scenes/maps/curia.tscn + politicians' sprites (the politics path, curia.py)
+  scenes/maps/carcer, basilica               (the cell and the court, court.py)
+  scenes/maps/bakery.tscn + its people         (the bakery path, bakery.py)
   tools/onion_street/preview*.png             (pictures of the whole maps)
 Needs Python 3 and Pillow. Everything is seeded, so a rerun gives the same map.
 """
@@ -33,6 +38,11 @@ import forum
 import forum_people
 import homes
 import southeast
+import hospital
+import castra
+import curia
+import court
+import bakery
 
 SCRIPT_UID = "uid://dn4winmvo7dvn"
 
@@ -79,9 +89,15 @@ def main() -> None:
 	argiletum.build()
 	interiors.build()
 	forum_people.build()
+	curia.build_people()
 	forum.build()
 	homes.build()
 	southeast.build()
+	hospital.build()
+	castra.build()
+	curia.build()
+	court.build()
+	bakery.build()
 	print("done")
 
 

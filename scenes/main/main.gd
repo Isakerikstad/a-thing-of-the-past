@@ -3,11 +3,16 @@ extends Node
 ## Never unloaded. Runs the opening (title, station, cut_01, cut_02), then
 ## loads the Roman street and starts the quest. Maps and the player go into
 ## WorldHolder. Doors and district edges fade to black and swap the map
-## (one map at a time, so big Rome stays light). Keys 1-4 (outside cutaways) jump straight to Rome with that
+## (one map at a time, so big Rome stays light). Number keys 1-6 (outside cutaways) jump straight to Rome with that
 ## item, for testing. Key 9 skips to the garret quest, key 0 to the vineyard.
 ## In Rome, J or Tab opens the journal. Mini-games (knucklebones, clapping)
 ## open over the street when a choice asks for one. Pots fall in streets
-## with flats, and pickpockets work the crowded places.
+## with flats, and pickpockets work the crowded places. Once an hour a man
+## with a knife robs you in the street (key 7 brings him now, Shift+7 wakes
+## you in the sick ward he sends you to). Your followers (the politics path)
+## walk behind you outdoors. Key 8 skips to the politics path (Shift+8:
+## ready for Bibulus, Ctrl+8: the Senate is open). Brawls end in the cell
+## and the court (scripts/justice.gd). The minus key in Rome starts a brawl.
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
 const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
@@ -31,16 +36,31 @@ const MAP_PATHS: Dictionary = {
 	"baths": "res://scenes/maps/baths.tscn",
 	"ludus": "res://scenes/maps/ludus.tscn",
 	"riverbank": "res://scenes/maps/riverbank.tscn",
+	"hospital": "res://scenes/maps/hospital.tscn",
+	"castra": "res://scenes/maps/castra.tscn",
+	"curia": "res://scenes/maps/curia.tscn",
+	"carcer": "res://scenes/maps/carcer.tscn",
+	"basilica": "res://scenes/maps/basilica.tscn",
+	"bakery": "res://scenes/maps/bakery.tscn",
 }
 ## Mini-games a dialogue choice can start ("game" in the choice).
 const MINIGAMES: Dictionary = {
 	"tali": preload("res://scenes/minigames/tali_game.tscn"),
 	"clap": preload("res://scenes/minigames/clap_game.tscn"),
+	"knife_fight": preload("res://scenes/minigames/knife_fight.tscn"),
+	"range": preload("res://scenes/minigames/range_game.tscn"),
+	"debate": preload("res://scenes/minigames/debate_game.tscn"),
+	"brawl": preload("res://scenes/minigames/brawl_game.tscn"),
+	"arena": preload("res://scenes/minigames/arena_game.tscn"),
+	"trial": preload("res://scenes/minigames/trial_game.tscn"),
+	"bake": preload("res://scenes/minigames/bake_game.tscn"),
 }
 const JOURNAL_SCENE: PackedScene = preload("res://scenes/minigames/journal.tscn")
 ## Maps with windows above (chamber pots) and crowds (pickpockets).
 const POT_MAPS: Array[String] = ["onion_street", "argiletum"]
 const THIEF_MAPS: Array[String] = ["argiletum", "forum", "amphitheatre", "riverbank"]
+## Out in the street, where the man with the knife works.
+const ROBBER_MAPS: Array[String] = ["onion_street", "argiletum", "forum", "via_nomentana", "amphitheatre", "riverbank"]
 ## Testing keys: skip the rent quest and start a home quest.
 const HOME_QUEST_KEYS: Dictionary = {KEY_9: "house", KEY_0: "villa"}
 const OPENING_PATH: String = "res://data/opening.json"
@@ -61,6 +81,11 @@ const FADE_SECONDS: float = 0.3
 var _title: Control = null
 var _pots: PotDropper = PotDropper.new()
 var _thieves: ThiefSpawner = ThiefSpawner.new()
+var _robbers: RobberSpawner = RobberSpawner.new()
+var _visitors: StoryVisitors = StoryVisitors.new()
+var _gun: Gun = Gun.new()
+var _followers: FollowerTrain = FollowerTrain.new()
+var _justice: Justice = Justice.new()
 var _in_rome: bool = false
 
 
@@ -70,6 +95,11 @@ func _ready() -> void:
 	Events.minigame_requested.connect(_on_minigame_requested)
 	add_child(_pots)
 	add_child(_thieves)
+	add_child(_robbers)
+	add_child(_visitors)
+	add_child(_gun)
+	add_child(_followers)
+	add_child(_justice)
 	_title = TITLE_SCENE.instantiate()
 	_title_layer.add_child(_title)
 	_title.start_pressed.connect(_on_start_pressed)
@@ -91,6 +121,21 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _in_rome and key.keycode in [KEY_J, KEY_TAB]:
 		get_viewport().set_input_as_handled()
 		_open_panel(JOURNAL_SCENE)
+		return
+	if _in_rome and key.keycode == KEY_7:
+		get_viewport().set_input_as_handled()
+		if key.shift_pressed:
+			_robbers.wake_in_hospital()
+		else:
+			_robbers.start()
+		return
+	if key.keycode == KEY_8:
+		get_viewport().set_input_as_handled()
+		_jump_to_politics(3 if key.ctrl_pressed else (2 if key.shift_pressed else 1))
+		return
+	if _in_rome and key.keycode == KEY_MINUS:
+		get_viewport().set_input_as_handled()
+		_justice.test_fight()
 		return
 	if HOME_QUEST_KEYS.has(key.keycode):
 		get_viewport().set_input_as_handled()
@@ -130,6 +175,21 @@ func _jump_to_home_quest(quest: String) -> void:
 	_arrive_on_street()
 
 
+## Testing shortcut: rent quest done, the politics path at this stage, in
+## the Forum (the Senate House door is on the north side).
+func _jump_to_politics(stage: int) -> void:
+	if GameState.item_id.is_empty():
+		GameState.item_id = DataStore.FALLBACK_ITEM_ID
+	QuestLog.reset()
+	QuestLog.skip_to_politics(stage)
+	var to_forum: Callable = func() -> void:
+		if is_instance_valid(_title):
+			_title.queue_free()
+		_load_map(load(str(MAP_PATHS["forum"])) as PackedScene, "FromArgiletum", "forum")
+	await _transition(to_forum, GameState.Mode.EXPLORE)
+	_place_card.show_place(DataStore.get_place_name("forum"))
+
+
 func _arrive_on_street() -> void:
 	_place_card.show_place(DataStore.get_place_name("onion_street"))
 	JournalBook.note("places", "onion_street")
@@ -160,6 +220,9 @@ func _load_map(map_scene: PackedScene, spot_name: String = "", map_id: String = 
 	_hud.set_active(_in_rome)
 	_pots.set_map(map, _in_rome and map_id in POT_MAPS)
 	_thieves.set_map(map, _in_rome and map_id in THIEF_MAPS)
+	_robbers.set_map(map, _in_rome, map_id in ROBBER_MAPS)
+	_visitors.set_map(map, map_id)
+	_followers.set_map(map, _in_rome and map_id in FollowerTrain.OUTDOOR_MAPS)
 
 
 ## A door or district edge: fade to black, load the new map, fade back in.

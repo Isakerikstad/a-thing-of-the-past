@@ -19,7 +19,7 @@ const GOLD: Color = Color("#EBC873")
 const CREAM_DIM: Color = Color("#A89F8C")
 const PIP_EMPTY: Color = Color("#3D2A2E")
 ## Speakers without trust pips.
-const NO_PIPS: Array[String] = ["player", "narrator", "stranger"]
+const NO_PIPS: Array[String] = ["player", "narrator", "stranger", "robber", "crowd", "herald"]
 ## Voice pitch per speaker. Others use 1.0.
 const VOICE_PITCH: Dictionary = {
 	"player": 1.0, "crispus": 0.8, "asellina": 1.15, "scaurus": 0.9,
@@ -28,6 +28,10 @@ const VOICE_PITCH: Dictionary = {
 	"gallus": 0.95, "felix": 0.75, "myrtale": 1.2, "tertulla": 1.1,
 	"lucilla": 1.2, "vettius": 0.7, "ferox": 0.55, "vibia": 1.1, "galla": 1.0,
 	"nauta": 0.8, "amazonia": 1.05, "pugnax": 0.65, "dexter": 1.15,
+	"robber": 0.7, "diocles": 1.05, "syrus": 1.2, "pansa": 0.6, "opimia": 1.35, "celadus": 0.75,
+	"bibulus": 0.85, "lentulus": 0.9, "strabo": 0.6, "consul": 0.8, "herald": 1.25, "crowd": 1.0,
+	"praetor": 0.75, "sabinus": 0.9, "custos": 0.6, "gavius": 1.1, "rufio": 1.2, "vigiles": 0.85,
+	"modestus": 0.68, "huvishka": 0.78, "nanaivandak": 0.92, "galen": 1.08,
 }
 ## Name colours from the palette, so each voice looks different.
 const NAME_COLOR: Dictionary = {
@@ -39,6 +43,14 @@ const NAME_COLOR: Dictionary = {
 	"lucilla": Color("#8FBCC4"), "vettius": Color("#F4E9D0"), "ferox": Color("#868892"),
 	"vibia": Color("#D98656"), "galla": Color("#868892"), "nauta": Color("#A86F48"),
 	"amazonia": Color("#A32E2B"), "pugnax": Color("#B89F7E"), "dexter": Color("#A3A557"),
+	"robber": Color("#868892"), "diocles": Color("#DCC7A0"), "syrus": Color("#8FBCC4"),
+	"pansa": Color("#3C7391"), "opimia": Color("#A32E2B"), "celadus": Color("#D98656"),
+	"bibulus": Color("#D98656"), "lentulus": Color("#CF9A3B"), "strabo": Color("#DCC7A0"),
+	"consul": Color("#A32E2B"), "herald": Color("#8FBCC4"), "crowd": Color("#B89F7E"),
+	"praetor": Color("#F4E9D0"), "sabinus": Color("#EBC873"), "custos": Color("#868892"),
+	"gavius": Color("#DCC7A0"), "rufio": Color("#3C7391"),
+	"modestus": Color("#F4E9D0"), "huvishka": Color("#3C7391"), "nanaivandak": Color("#B9573A"),
+	"galen": Color("#868892"),
 }
 
 var _lines: Array = []
@@ -125,15 +137,23 @@ func _show_line(index: int) -> void:
 	_speaker = str(line.get("speaker", ""))
 	var mood: String = str(line.get("mood", "neutral"))
 	_name_label.text = DataStore.get_speaker_name(_speaker)
-	_name_label.add_theme_color_override("font_color", NAME_COLOR.get(_speaker, GOLD))
+	_name_label.add_theme_color_override("font_color", _name_color(_speaker))
 	_show_trust(_speaker)
 	_text_label.text = str(line.get("text", ""))
 	_shown = 0.0
 	_pause_left = 0.0
 	_text_label.visible_characters = 0
 	Events.line_started.emit(_speaker, mood)
+	Events.line_shown.emit(line)
 	if mood == "alarmed":
 		_shake()
+
+
+## The name colour from NAME_COLOR, else from the data ("voices"), else gold.
+func _name_color(speaker: String) -> Color:
+	if NAME_COLOR.has(speaker):
+		return NAME_COLOR[speaker]
+	return Color(str(DataStore.get_voice(speaker).get("color", GOLD.to_html())))
 
 
 ## Voice blips and little breaths at punctuation.
@@ -144,7 +164,7 @@ func _on_letters_shown(before: int, now: int) -> void:
 		_pause_left = STOP_PAUSE
 	elif last == ",":
 		_pause_left = COMMA_PAUSE
-	var pitch: float = float(VOICE_PITCH.get(_speaker, 1.0))
+	var pitch: float = float(VOICE_PITCH.get(_speaker, DataStore.get_voice(_speaker).get("pitch", 1.0)))
 	if pitch > 0.0 and last != " " and now / BLIP_EVERY != before / BLIP_EVERY:
 		Sfx.play_ui(self, Sfx.TALK_BLIP, -12.0, pitch * randf_range(0.94, 1.06))
 
@@ -254,7 +274,7 @@ func _set_choosing(on: bool) -> void:
 
 ## Five pips: filled up to the speaker's trust. Hidden for non-people.
 func _show_trust(speaker: String) -> void:
-	_trust_pips.visible = not speaker in NO_PIPS and NAME_COLOR.has(speaker)
+	_trust_pips.visible = not speaker in NO_PIPS and (NAME_COLOR.has(speaker) or DataStore.has_voice(speaker))
 	_trust_level.visible = _trust_pips.visible
 	if not _trust_pips.visible:
 		return

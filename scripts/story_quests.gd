@@ -16,6 +16,8 @@ extends RefCounted
 ## the story after that step unless a choice set the flag (you stayed
 ## friends). "night": {"map", "spot", "lines"} fades to black with no shakes
 ## and you wake up there: the love scene happens off screen.
+## "moved": {"map", "spot", "lines"} is the same walk without the beating
+## (someone takes you there). "game": "trial" opens that mini-game after.
 
 signal changed
 
@@ -33,6 +35,8 @@ var beatings: int = 0
 var _started: Array[String] = []
 var _pending: String = ""
 var _wake_lines: Array = []
+## A beating earned by a choice (saying the wrong thing). Lands after the talk.
+var _choice_beating: Dictionary = {}
 var _owner: Node
 
 
@@ -46,6 +50,12 @@ func reset() -> void:
 	beatings = 0
 	_pending = ""
 	_wake_lines = []
+	_choice_beating = {}
+
+
+## A choice with "beaten": {map, spot, cost, lines}. You get it once the talk ends.
+func beat_after_talk(beaten: Dictionary) -> void:
+	_choice_beating = beaten
 
 
 func is_done(story_id: String) -> bool:
@@ -82,8 +92,15 @@ func _lines_if(kind: String, id: String) -> Array:
 
 
 ## A story's first step waits for its "needs" flag; any step may have one too.
+## A story may also need an item ("item") or the rent quest done ("after_quest").
 func _is_open(story_id: String, step: Dictionary) -> bool:
-	for gate: Variant in [DataStore.get_story(story_id).get("needs", ""), step.get("needs", "")]:
+	var story: Dictionary = DataStore.get_story(story_id)
+	var item: String = str(story.get("item", ""))
+	if not item.is_empty() and item != GameState.item_id:
+		return false
+	if story.get("after_quest", false) and not QuestLog.is_complete():
+		return false
+	for gate: Variant in [story.get("needs", ""), step.get("needs", "")]:
 		if not str(gate).is_empty() and not GameState.flags.has(str(gate)):
 			return false
 	return GameState.get_trust(str(step.get("talk", ""))) >= int(step.get("min_trust", 0))
@@ -93,6 +110,10 @@ func _is_open(story_id: String, step: Dictionary) -> bool:
 func on_dialogue_finished() -> void:
 	var story_id: String = _pending
 	_pending = ""
+	var choice_beating: Dictionary = _choice_beating
+	_choice_beating = {}
+	if not choice_beating.is_empty() and not _current(story_id).get("beaten") is Dictionary:
+		_beat_up(choice_beating)
 	if story_id.is_empty() or is_done(story_id):
 		return
 	var done: Dictionary = _current(story_id)
@@ -110,6 +131,11 @@ func on_dialogue_finished() -> void:
 		_beat_up(done["beaten"])
 	elif done.get("night") is Dictionary:
 		_spend_night(done["night"])
+	elif done.get("moved") is Dictionary:
+		_move(done["moved"])
+	var game: String = str(done.get("game", ""))
+	if not game.is_empty():
+		Events.minigame_requested.emit.call_deferred(game)
 
 
 func _reward(done: Dictionary) -> void:
@@ -153,6 +179,13 @@ func _spend_night(night: Dictionary) -> void:
 	Events.map_exit_entered.emit(str(night.get("map", "")), str(night.get("spot", "")))
 	if not toast.is_empty():
 		Events.toast_requested.emit(toast, LOVE_COLOR)
+## Fade out and in somewhere else, with lines to play on arrival.
+func _move(moved: Dictionary) -> void:
+	var lines: Variant = moved.get("lines", [])
+	_wake_lines = lines.duplicate() if lines is Array else []
+	while GameState.mode != GameState.Mode.EXPLORE:
+		await _owner.get_tree().process_frame
+	Events.map_exit_entered.emit(str(moved.get("map", "")), str(moved.get("spot", "")))
 
 
 ## A narrator line that counts your beatings, from stories.json "bruises".

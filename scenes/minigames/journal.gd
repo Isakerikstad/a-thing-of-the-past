@@ -63,6 +63,16 @@ func _draw_feats(at: Vector2, text: Dictionary) -> void:
 		str(text.get("clap", "")) % GameState.get_stat("clap_best"),
 		str(text.get("thieves", "")) % [GameState.get_stat("thieves_caught"), GameState.get_stat("thieves_met")],
 		str(text.get("nights", "")) % GameState.get_stat("nights"),
+		DataStore.robbery_text("robber", "stats") % [GameState.get_stat("robbers_beaten"), GameState.get_stat("robbers_lost")],
+		DataStore.robbery_text("hospital", "stats") % GameState.get_stat("hospital_nights"),
+		str(DataStore.get_justice("brawl").get("journal", "%d %d %d")) % [
+			GameState.get_stat("brawls_won"), GameState.get_stat("brawls_lost"), GameState.get_stat("arrests")],
 	]
+	if GameState.item_id == Gun.ITEM_ID:
+		lines.append(str(text.get("bullets", "%d / %d")) % [Gun.bullets_left(), Gun.MAGAZINE])
+	if QuestLog.politics.is_started():
+		lines.append(QuestLog.politics.journal_line())
+	if GameState.get_stat("buns_sold") > 0:
+		lines.append(str(text.get("buns", "%d")) % GameState.get_stat("buns_sold"))
 	for i: int in lines.size():
 		write(at + Vector2(0.0, 16.0 + i * LINE_PX), lines[i], 11, CREAM)

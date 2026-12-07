@@ -5,7 +5,8 @@ extends Node
 ## one and points it at streets lined with flats (Onion Street, the
 ## Argiletum). Indoors it only counts down the smell.
 ## Hit: the screen jolts, you smell for a while and people say so.
-## Dodged: a cheer and a point in the journal.
+## Dodged: a cheer and a point in the journal. Others can make you smell
+## too (Events.stink_requested): the sick ward does.
 
 const FIRST_WAIT: Vector2 = Vector2(8.0, 14.0)
 const WAIT: Vector2 = Vector2(14.0, 26.0)
@@ -19,6 +20,10 @@ const DODGE_COLOR: Color = Color("#A3A557")
 var _map: Node2D = null
 var _wait: float = 0.0
 var _smelly_left: float = 0.0
+
+
+func _ready() -> void:
+	Events.stink_requested.connect(stink)
 
 
 ## A new map was loaded. Pots fall only if it has windows above.
@@ -59,12 +64,17 @@ func _on_landed(hit: bool) -> void:
 		return
 	GameState.add_stat("pots_hit")
 	Events.shake_requested.emit(HIT_SHAKE_PX)
-	_smelly_left = SMELLY_SECONDS
-	GameState.flags[GameState.SMELLY_FLAG] = true
-	_tint_player(MUCK_TINT)
+	stink(SMELLY_SECONDS)
 	var lines: Array = DataStore.fun_lines("pots", "hit")
 	if not lines.is_empty():
 		Events.dialogue_requested.emit([lines.pick_random()])
+
+
+## You smell for this long (or longer, if you already did). People notice.
+func stink(seconds: float) -> void:
+	_smelly_left = maxf(_smelly_left, seconds)
+	GameState.flags[GameState.SMELLY_FLAG] = true
+	_tint_player.call_deferred(MUCK_TINT)
 
 
 func _update_smell(delta: float) -> void:

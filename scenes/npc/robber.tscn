@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/npc/robber.gd" id="1_robber"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/robber.png" id="2_tex"]
+[ext_resource type="Script" path="res://scenes/npc/body_motion.gd" id="3_motion"]
+[ext_resource type="PackedScene" path="res://scenes/ui/speech_bubble.tscn" id="4_bubble"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(8, 4)
+
+[node name="Robber" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_robber")
+
+[node name="Motion" type="Node2D" parent="."]
+script = ExtResource("3_motion")
+run_dust = true
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+offset = Vector2(0, -12)
+
+[node name="BodyShape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="Bubble" parent="." instance=ExtResource("4_bubble")]

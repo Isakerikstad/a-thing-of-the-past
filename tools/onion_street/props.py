@@ -330,6 +330,16 @@ from home_props import HOME_PROPS
 PROPS.update(HOME_PROPS)
 from southeast_props import SOUTHEAST_PROPS
 PROPS.update(SOUTHEAST_PROPS)
+from hospital_props import HOSPITAL_PROPS
+PROPS.update(HOSPITAL_PROPS)
+from castra_props import CASTRA_PROPS
+PROPS.update(CASTRA_PROPS)
+from curia_props import CURIA_PROPS
+PROPS.update(CURIA_PROPS)
+from justice_props import JUSTICE_PROPS
+PROPS.update(JUSTICE_PROPS)
+from bakery_props import BAKERY_PROPS
+PROPS.update(BAKERY_PROPS)
 
 
 def ground_shadow(c: Canvas, name: str, x: int, y: int, w: int) -> None:

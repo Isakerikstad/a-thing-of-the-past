@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/maps/city_map.gd" id="1_script"]
+[ext_resource type="TileSet" path="res://assets/tilesets/carcer.tres" id="2_tiles"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/jailer_table.png" id="3_jailer_table"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/slop_bucket.png" id="4_slop_bucket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/straw_heap.png" id="5_straw_heap"]
+[ext_resource type="PackedScene" path="res://scenes/maps/map_exit.tscn" id="6_exit"]
+[ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="7_npc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/custos.png" id="8_tex_custos"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/gavius.png" id="9_tex_gavius"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/graffiti.png" id="10_tex_graffiti"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/readable_spot.png" id="11_tex_readable_spot"]
+
+[sub_resource type="RectangleShape2D" id="Shape_10x4"]
+size = Vector2(10, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_26x4"]
+size = Vector2(26, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_bound_h"]
+size = Vector2(320, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_bound_v"]
+size = Vector2(32, 240)
+
+[node name="Carcer" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAAUAAAAJAAMAAAACAAUAAAAKAAMAAAADAAUAAAALAAMAAAAEAAUAAAAMAAMAAAAFAAUAAAANAAMAAAAGAAUAAAAOAAMAAAAHAAUAAAAPAAMAAAAIAAUAAAAQAAMAAAAJAAUAAAARAAMAAAAKAAUAAAASAAMAAAALAAUAAAATAAMAAAAMAAUAAAAUAAMAAAANAAUAAAAVAAMAAAAOAAUAAAAWAAMAAAABAAYAAAAXAAMAAAACAAYAAAAYAAMAAAADAAYAAAAZAAMAAAAEAAYAAAAaAAMAAAAFAAYAAAAbAAMAAAAGAAYAAAAcAAMAAAAHAAYAAAAdAAMAAAAIAAYAAAAeAAMAAAAJAAYAAAAfAAMAAAAKAAYAAAAAAAQAAAALAAYAAAABAAQAAAAMAAYAAAACAAQAAAANAAYAAAADAAQAAAAOAAYAAAAEAAQAAAABAAcAAAAFAAQAAAACAAcAAAAGAAQAAAADAAcAAAAHAAQAAAAEAAcAAAAIAAQAAAAFAAcAAAAJAAQAAAAGAAcAAAAKAAQAAAAHAAcAAAALAAQAAAAIAAcAAAAMAAQAAAAJAAcAAAANAAQAAAAKAAcAAAAOAAQAAAALAAcAAAAPAAQAAAAMAAcAAAAQAAQAAAANAAcAAAARAAQAAAAOAAcAAAASAAQAAAABAAgAAAATAAQAAAACAAgAAAAUAAQAAAADAAgAAAAVAAQAAAAEAAgAAAAWAAQAAAAFAAgAAAAXAAQAAAAGAAgAAAAYAAQAAAAHAAgAAAAZAAQAAAAIAAgAAAAaAAQAAAAJAAgAAAAbAAQAAAAKAAgAAAAcAAQAAAALAAgAAAAdAAQAAAAMAAgAAAAeAAQAAAANAAgAAAAfAAQAAAAOAAgAAAAAAAUAAAABAAkAAAABAAUAAAACAAkAAAACAAUAAAADAAkAAAADAAUAAAAEAAkAAAAEAAUAAAAFAAkAAAAFAAUAAAAGAAkAAAAGAAUAAAAHAAkAAAAHAAUAAAAIAAkAAAAIAAUAAAAJAAkAAAAJAAUAAAAKAAkAAAAKAAUAAAALAAkAAAALAAUAAAAMAAkAAAAMAAUAAAANAAkAAAANAAUAAAAOAAkAAAAOAAUAAAAHAAoAAAAPAAUAAAAIAAoAAAAPAAUAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="Walls" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAAAAAADAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAGAAAAAAAHAAAAAAAHAAAAAAAIAAAAAAAIAAAAAAAJAAAAAAAJAAAAAAAKAAAAAAAKAAAAAAALAAAAAAALAAAAAAAMAAAAAAAMAAAAAAANAAAAAAANAAAAAAAOAAAAAAAOAAAAAAAPAAAAAAAPAAAAAAAAAAEAAAAQAAAAAAABAAEAAAARAAAAAAACAAEAAAASAAAAAAADAAEAAAATAAAAAAAEAAEAAAAUAAAAAAAFAAEAAAAVAAAAAAAGAAEAAAAWAAAAAAAHAAEAAAAXAAAAAAAIAAEAAAAYAAAAAAAJAAEAAAAZAAAAAAAKAAEAAAAaAAAAAAALAAEAAAAbAAAAAAAMAAEAAAAcAAAAAAANAAEAAAAdAAAAAAAOAAEAAAAeAAAAAAAPAAEAAAAfAAAAAAAAAAIAAAAAAAEAAAABAAIAAAABAAEAAAACAAIAAAACAAEAAAADAAIAAAADAAEAAAAEAAIAAAAEAAEAAAAFAAIAAAAFAAEAAAAGAAIAAAAGAAEAAAAHAAIAAAAHAAEAAAAIAAIAAAAIAAEAAAAJAAIAAAAJAAEAAAAKAAIAAAAKAAEAAAALAAIAAAALAAEAAAAMAAIAAAAMAAEAAAANAAIAAAANAAEAAAAOAAIAAAAOAAEAAAAPAAIAAAAPAAEAAAAAAAMAAAAQAAEAAAABAAMAAAARAAEAAAACAAMAAAASAAEAAAADAAMAAAATAAEAAAAEAAMAAAAUAAEAAAAFAAMAAAAVAAEAAAAGAAMAAAAWAAEAAAAHAAMAAAAXAAEAAAAIAAMAAAAYAAEAAAAJAAMAAAAZAAEAAAAKAAMAAAAaAAEAAAALAAMAAAAbAAEAAAAMAAMAAAAcAAEAAAANAAMAAAAdAAEAAAAOAAMAAAAeAAEAAAAPAAMAAAAfAAEAAAAAAAQAAAAAAAIAAAABAAQAAAABAAIAAAACAAQAAAACAAIAAAADAAQAAAADAAIAAAAEAAQAAAAEAAIAAAAFAAQAAAAFAAIAAAAGAAQAAAAGAAIAAAAHAAQAAAAHAAIAAAAIAAQAAAAIAAIAAAAJAAQAAAAJAAIAAAAKAAQAAAAKAAIAAAALAAQAAAALAAIAAAAMAAQAAAAMAAIAAAANAAQAAAANAAIAAAAOAAQAAAAOAAIAAAAPAAQAAAAPAAIAAAAAAAUAAAAQAAIAAAABAAUAAAARAAIAAAACAAUAAAARAAIAAAADAAUAAAARAAIAAAAEAAUAAAARAAIAAAAFAAUAAAARAAIAAAAGAAUAAAARAAIAAAAHAAUAAAARAAIAAAAIAAUAAAARAAIAAAAJAAUAAAARAAIAAAAKAAUAAAARAAIAAAALAAUAAAARAAIAAAAMAAUAAAARAAIAAAANAAUAAAARAAIAAAAOAAUAAAARAAIAAAAPAAUAAAASAAIAAAAAAAYAAAATAAIAAAAPAAYAAAAUAAIAAAAAAAcAAAAVAAIAAAAPAAcAAAAWAAIAAAAAAAgAAAAXAAIAAAAPAAgAAAAYAAIAAAAAAAkAAAAZAAIAAAAPAAkAAAAaAAIAAAAAAAoAAAAbAAIAAAABAAoAAAAcAAIAAAACAAoAAAAdAAIAAAADAAoAAAAeAAIAAAAEAAoAAAAfAAIAAAAFAAoAAAAAAAMAAAAGAAoAAAABAAMAAAAJAAoAAAACAAMAAAAKAAoAAAADAAMAAAALAAoAAAAEAAMAAAAMAAoAAAAFAAMAAAANAAoAAAAGAAMAAAAOAAoAAAAHAAMAAAAPAAoAAAAIAAMAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="StrawHeap" type="Sprite2D" parent="Entities"]
+position = Vector2(52, 112)
+texture = ExtResource("5_straw_heap")
+centered = false
+offset = Vector2(-18, -11)
+
+[node name="StrawHeap2" type="Sprite2D" parent="Entities"]
+position = Vector2(192, 104)
+texture = ExtResource("5_straw_heap")
+centered = false
+offset = Vector2(-18, -11)
+
+[node name="StrawHeap3" type="Sprite2D" parent="Entities"]
+position = Vector2(176, 144)
+texture = ExtResource("5_straw_heap")
+centered = false
+offset = Vector2(-18, -11)
+
+[node name="SlopBucket" type="StaticBody2D" parent="Entities"]
+position = Vector2(224, 136)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/SlopBucket"]
+position = Vector2(0, -1.0)
+shape = SubResource("Shape_10x4")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/SlopBucket"]
+texture = ExtResource("4_slop_bucket")
+centered = false
+offset = Vector2(-7, -13)
+
+[node name="JailerTable" type="StaticBody2D" parent="Entities"]
+position = Vector2(64, 152)
+collision_mask = 0
+
+[node name="Body" type="CollisionShape2D" parent="Entities/JailerTable"]
+position = Vector2(0, -1.0)
+shape = SubResource("Shape_26x4")
+
+[node name="Sprite" type="Sprite2D" parent="Entities/JailerTable"]
+texture = ExtResource("3_jailer_table")
+centered = false
+offset = Vector2(-15, -19)
+
+[node name="Custos" parent="Entities" instance=ExtResource("7_npc")]
+position = Vector2(96, 148)
+npc_id = "custos"
+texture = ExtResource("8_tex_custos")
+
+[node name="Gavius" parent="Entities" instance=ExtResource("7_npc")]
+position = Vector2(196, 100)
+npc_id = "gavius"
+texture = ExtResource("9_tex_gavius")
+
+[node name="Tally" parent="Entities" instance=ExtResource("7_npc")]
+position = Vector2(160, 84)
+npc_id = "carcer_tally"
+texture = ExtResource("10_tex_graffiti")
+
+[node name="Bucket" parent="Entities" instance=ExtResource("7_npc")]
+position = Vector2(224, 142)
+npc_id = "carcer_bucket"
+texture = ExtResource("11_tex_readable_spot")
+
+[node name="Overhead" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(128, 112)
+
+[node name="Spots" type="Node2D" parent="."]
+
+[node name="Cell" type="Marker2D" parent="Spots"]
+position = Vector2(128, 112)
+
+[node name="FromForum" type="Marker2D" parent="Spots"]
+position = Vector2(128, 142)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="ToForum" parent="Exits" instance=ExtResource("6_exit")]
+position = Vector2(128.0, 170.0)
+size = Vector2(32, 12)
+direction = Vector2(0, 1)
+target_map = "forum"
+target_spot = "FromBasilica"
+needs_flag = "carcer_door_open"
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="North" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(128.0, -16)
+shape = SubResource("Shape_bound_h")
+
+[node name="South" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(128.0, 192)
+shape = SubResource("Shape_bound_h")
+
+[node name="West" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-16, 88.0)
+shape = SubResource("Shape_bound_v")
+
+[node name="East" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(272, 88.0)
+shape = SubResource("Shape_bound_v")

@@ -1,0 +1,1651 @@
+{
+  "about": "The politics path (scripts/politics.gd): prophet, followers, debates, Senate. Bible part 3 POLITICS.",
+  "speakers": {
+    "bibulus": "Bibulus",
+    "lentulus": "Lentulus",
+    "strabo": "Senator Strabo",
+    "consul": "The Consul",
+    "herald": "A Herald",
+    "crowd": "The Crowd"
+  },
+  "places": {
+    "curia": "The Senate House"
+  },
+  "npc_default": {
+    "bibulus": {
+      "speaker": "bibulus",
+      "mood": "neutral",
+      "text": "Lucius Bibulus, candidate for aedile. Ninth year running. Vote for me or move, you're in my light."
+    },
+    "lentulus": {
+      "speaker": "lentulus",
+      "mood": "neutral",
+      "text": "Titus Lentulus. I own every latrine from here to the river. Every bottom in Rome sits on me."
+    },
+    "strabo": {
+      "speaker": "strabo",
+      "mood": "neutral",
+      "text": "What? Who let a barbarian in? Is it Tuesday? I object to Tuesday."
+    },
+    "consul": {
+      "speaker": "consul",
+      "mood": "neutral",
+      "text": "I'm the consul. It's an honour. It's a year of meetings."
+    }
+  },
+  "overheard": {
+    "bibulus": [
+      "Vote Bibulus! Free wine! Wine not included!",
+      "Who moved the Rostra? It was here this morning. So was I.",
+      "My grandfather fought Hannibal. Lost, but fought.",
+      "Nine years a candidate. That's not losing, that's a career."
+    ],
+    "lentulus": [
+      "One as a sit. Two if you stay to read.",
+      "Sponge on a stick! Rinse it yourself, I'm not your mother!",
+      "Who left that? Who LEFT that? In the HAND basin?",
+      "Senate next year. Latrines are a ladder, if you climb them right."
+    ],
+    "strabo": [
+      "In my day the Senate sat on stone. And we liked it.",
+      "Hadrian said I'd go far. Then he left.",
+      "I object. To what? I'll think of something."
+    ],
+    "consul": [
+      "Next item: drains. Again.",
+      "Who is snoring? It's always Strabo."
+    ]
+  },
+  "readables": {
+    "forum_soapbox": "An upturned fish crate below the Rostra. Anyone may stand on it and shout. Anyone may throw things at them.",
+    "curia_victory": "The Altar of Victory, and her gilded statue. Senators burn incense to her before every meeting. Then they argue about drains.",
+    "curia_benches": "The lowest bench, for the former quaestors. The splinters are traditional.",
+    "curia_sleeper": "A senator, asleep. He has been asleep since the Parthian war. Nobody has the heart to tell him we won.",
+    "curia_figs": "A senator eating figs under his toga. He thinks nobody knows. Everybody knows. The stains know.",
+    "curia_whisper": "Two senators in a whispered fight about whose grandfather was more of a consul.",
+    "curia_doors": "The bronze doors. Behind them, Rome. In front of them, three hundred old men pretending to run it."
+  },
+  "locked": {
+    "curia": [
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "A doorkeeper the size of a horse fills the bronze doors."
+      },
+      {
+        "speaker": "crowd",
+        "mood": "neutral",
+        "text": "Senators only. And people with shoes. You're neither. Piss off."
+      }
+    ]
+  },
+  "ui": {
+    "hud_dog": "The Tomorrowers: you and a dog",
+    "hud": "The Tomorrowers: %d followers",
+    "hud_senator": "Senator of Rome. %d followers",
+    "toast_up": "+%d followers",
+    "toast_down": "%d followers left you",
+    "journal": "Followers: %d    Debates won: %d",
+    "journal_rank": "Senator of Rome"
+  },
+  "milestones": [
+    {
+      "at": 10,
+      "text": "People argue about you in taverns"
+    },
+    {
+      "at": 25,
+      "text": "Your followers call themselves the Tomorrowers"
+    },
+    {
+      "at": 50,
+      "text": "Graffiti: TOMORROW IS COMING. Below: SO IS BIBULUS"
+    },
+    {
+      "at": 80,
+      "text": "Mothers threaten children with you"
+    }
+  ],
+  "rise": [
+    {
+      "enter": "forum",
+      "after_quest": true,
+      "objective": "Climb on the fish crate below the Rostra. Tell Rome about the future.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Below the Rostra, a man stands on a fish crate shouting that the gods are bees."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "A crowd throws turnips at him until he falls off. They cheer more for the fall than for anything he said."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "The crate is free now. It still smells of fish. And a bit of him."
+        },
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "I know things nobody here knows. I could stand on that."
+        }
+      ]
+    },
+    {
+      "talk": "forum_soapbox",
+      "objective": "Prove you know the future: predict something at the crate, do Felix's sums, or fix the doctor's dirty hands.",
+      "sets": "politics_started",
+      "followers": 1,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "You climb on the crate. It creaks. People slow down, the way people slow down for a cart crash."
+        },
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Romans! Listen! I come from the future!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "So does everyone, you barbarian. We all go there. One day at a time. Some of us with a hangover."
+        },
+        {
+          "choices": [
+            {
+              "text": "Your empire will fall.",
+              "lines": [
+                {
+                  "speaker": "crowd",
+                  "mood": "alarmed",
+                  "text": "BOOOO!"
+                },
+                {
+                  "speaker": "narrator",
+                  "mood": "neutral",
+                  "text": "An onion hits you in the ear. A good one, too. Firm."
+                },
+                {
+                  "speaker": "crowd",
+                  "mood": "neutral",
+                  "text": "Fall? Rome? Fall on your own arse, trouser boy!"
+                }
+              ]
+            },
+            {
+              "text": "One day men walk on the moon.",
+              "lines": [
+                {
+                  "speaker": "crowd",
+                  "mood": "neutral",
+                  "text": "Which moon?"
+                },
+                {
+                  "speaker": "player",
+                  "mood": "neutral",
+                  "text": "There's only one moon."
+                },
+                {
+                  "speaker": "crowd",
+                  "mood": "neutral",
+                  "text": "Not where I drink there isn't. Get off the crate, you've been at the strong stuff."
+                },
+                {
+                  "speaker": "narrator",
+                  "mood": "neutral",
+                  "text": "Someone throws half a sausage. You've been fed worse."
+                }
+              ]
+            },
+            {
+              "text": "I know who wins the races.",
+              "lines": [
+                {
+                  "speaker": "crowd",
+                  "mood": "neutral",
+                  "text": "Everyone knows who wins. The Greens. The Greens always win. It's fixed."
+                },
+                {
+                  "speaker": "crowd",
+                  "mood": "neutral",
+                  "text": "It's not fixed! I'm a Blue! Hit him!"
+                },
+                {
+                  "speaker": "narrator",
+                  "mood": "neutral",
+                  "text": "They hit each other. Then, together, they hit you."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "The crowd drifts off. Somebody spits on your crate on the way past."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "One dog stays. It is eating the onion. It looks up at you with total, stupid love."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "You have one follower."
+        },
+        {
+          "speaker": "gallus",
+          "mood": "neutral",
+          "text": "Want them clapping? Three denarii. Want them believing? That costs more. Be right about something. Then be loud about it."
+        }
+      ]
+    },
+    {
+      "talk": "bibulus",
+      "followers_min": 25,
+      "objective": "Beat Lentulus in a debate at the amphitheatre square. You need 45 followers to be worth his time.",
+      "debate": "bibulus",
+      "waiting": [
+        {
+          "speaker": "bibulus",
+          "mood": "neutral",
+          "text": "Go away. I debate people with followers. You have a dog."
+        },
+        {
+          "speaker": "bibulus",
+          "mood": "neutral",
+          "text": "The dog has fleas. The fleas have more followers than you. Come back with twenty-five people. Real ones."
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bibulus",
+          "mood": "neutral",
+          "text": "So. The barbarian prophet. Half the Subura says you're a seer, half says you're a fraud, and the other half is drunk."
+        },
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "That's three halves."
+        },
+        {
+          "speaker": "bibulus",
+          "mood": "neutral",
+          "text": "I'm the other half. You've been stealing my crowd. Debate me. Here. Now. Loser eats a sock."
+        },
+        {
+          "speaker": "bibulus",
+          "mood": "amused",
+          "text": "My sock. I've had it since the Kalends."
+        }
+      ],
+      "rematch": [
+        {
+          "speaker": "bibulus",
+          "mood": "neutral",
+          "text": "Back for more? I've still got the sock. It's got worse."
+        }
+      ]
+    },
+    {
+      "talk": "lentulus",
+      "followers_min": 45,
+      "objective": "Ask Senator Vettius in the baths how a person gets into the Senate.",
+      "debate": "lentulus",
+      "waiting": [
+        {
+          "speaker": "lentulus",
+          "mood": "neutral",
+          "text": "Forty-five followers, prophet. Less than that and you can wipe yourself with my sponge. It's the communal one."
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lentulus",
+          "mood": "neutral",
+          "text": "You beat Bibulus? Bibulus loses to stairs. Doesn't count."
+        },
+        {
+          "speaker": "lentulus",
+          "mood": "neutral",
+          "text": "Now I'm going into the Senate next year. A rich man who isn't a senator yet is a waste of money. Mine."
+        },
+        {
+          "speaker": "lentulus",
+          "mood": "neutral",
+          "text": "And your lot keep telling my customers that in the future they'll shit at home. For free."
+        },
+        {
+          "speaker": "lentulus",
+          "mood": "alarmed",
+          "text": "That's my living, you barbarian. Get on the step. Let's see who the people trust with their bottoms."
+        }
+      ],
+      "rematch": [
+        {
+          "speaker": "lentulus",
+          "mood": "neutral",
+          "text": "Again? Fine. Every minute you talk, someone pays me an as. I'm getting richer just standing here."
+        }
+      ]
+    },
+    {
+      "talk": "vettius",
+      "followers_min": 60,
+      "objective": "Get the Emperor to notice you. He notices people who are right about Cassius. Then see Vettius.",
+      "waiting": [
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "You want politics? Get a following first. Sixty people at least, or the doorkeeper laughs."
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "And don't bring them in here. The last crowd that came in here, the cold pool went warm."
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "You again. The barbarian with the crowd. They're outside, chanting. It's ruining my soak."
+        },
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "I want to join the Senate."
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "Of course you do. First you need a fortune of a million sestertii. That's the rule."
+        },
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "How much is that in asses?"
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "Four million. Do you have four million asses?"
+        },
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "I have a crowd and a dog."
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "Then you have a crowd and a dog. Congratulations."
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "Only the Emperor can skip the money. He enrols whoever he likes. He's enrolled worse. He enrolled me."
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "But he's on the Danube, fighting Germans and writing diaries. He only notices people who are useful about the war."
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "Be right about Cassius. Loudly. Then come back and drip on me again."
+        }
+      ]
+    },
+    {
+      "talk": "vettius",
+      "needs": "prophecy_cassius_true",
+      "objective": "Go into the Senate House, on the north side of the Forum. Win the vote.",
+      "sets": "politics_curia_open",
+      "waiting": [
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "No letter yet. Post from the Danube is slow. So is the Emperor. He reads everything twice and then writes about it."
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "Did you predict anything about Cassius? Loudly? From your little crate? No? Then why would he write to you?"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "vettius",
+          "mood": "alarmed",
+          "text": "Ah. Barbarian. Sit. No, don't. A letter came for the Senate. About you."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Vettius unrolls it with wet fingers. The ink runs. He reads it anyway."
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "To the Senate. The one who called Cassius's head before it fell, enrol among the former quaestors. Do not send this person to me. Marcus."
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "Among the former quaestors. Lowest bench. Next to me. The splinters are traditional."
+        },
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "So I'm a senator?"
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "Not until the Senate agrees. They always agree with the Emperor. But first they complain. Strabo will object. Strabo objects to the sea."
+        },
+        {
+          "speaker": "vettius",
+          "mood": "neutral",
+          "text": "Go to the Senate House. Bring your toes. Leave the dog."
+        }
+      ]
+    },
+    {
+      "enter": "curia",
+      "objective": "Talk to Senator Strabo. Win the debate, win the Senate.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Inside, three hundred old men turn round and look at your feet."
+        },
+        {
+          "speaker": "consul",
+          "mood": "neutral",
+          "text": "The Emperor's letter is read. The barbarian is enrolled. Unless anyone objects."
+        },
+        {
+          "speaker": "strabo",
+          "mood": "alarmed",
+          "text": "I OBJECT."
+        },
+        {
+          "speaker": "consul",
+          "mood": "neutral",
+          "text": "Senator Strabo objects. He objects to everything. Last month he objected to Tuesday."
+        },
+        {
+          "speaker": "strabo",
+          "mood": "neutral",
+          "text": "A barbarian! No ancestors! No patron! No shoes! Come here and debate me, you child, before I die of it."
+        }
+      ]
+    },
+    {
+      "talk": "strabo",
+      "objective": "",
+      "debate": "strabo",
+      "sets": "politics_senator",
+      "lines": [
+        {
+          "speaker": "strabo",
+          "mood": "neutral",
+          "text": "I have sat in this chamber since Hadrian. I have outlived four emperors and two of my own teeth."
+        },
+        {
+          "speaker": "strabo",
+          "mood": "neutral",
+          "text": "I'll outlive you too. Stand there. Speak. The Senate will decide whose feet stay in this room."
+        }
+      ],
+      "rematch": [
+        {
+          "speaker": "strabo",
+          "mood": "neutral",
+          "text": "Back? I thought you'd died. I was going to object to your funeral."
+        }
+      ]
+    }
+  ],
+  "chains": {
+    "zero": {
+      "title": "Felix's Sums",
+      "needs": "politics_started",
+      "steps": [
+        {
+          "talk": "felix",
+          "until": "zero_right",
+          "objective": "",
+          "followers": 6,
+          "sets": "proof_zero",
+          "lines": [
+            {
+              "speaker": "felix",
+              "mood": "neutral",
+              "text": "You're the crate barbarian. You know the future? Lovely. Know my sums."
+            },
+            {
+              "speaker": "felix",
+              "mood": "neutral",
+              "text": "Eight hundred and eighty-eight, plus one hundred and twelve. No abacus. No fingers. Quick."
+            },
+            {
+              "choices": [
+                {
+                  "text": "A thousand. M.",
+                  "sets": "zero_right",
+                  "lines": [
+                    {
+                      "speaker": "felix",
+                      "mood": "alarmed",
+                      "text": "How? You didn't even move your lips. You didn't count on your toes. Your toes are painted, I'd have noticed."
+                    },
+                    {
+                      "speaker": "player",
+                      "mood": "neutral",
+                      "text": "I used a zero."
+                    },
+                    {
+                      "speaker": "felix",
+                      "mood": "neutral",
+                      "text": "A zero what?"
+                    },
+                    {
+                      "speaker": "player",
+                      "mood": "neutral",
+                      "text": "Just zero. A number for nothing."
+                    },
+                    {
+                      "speaker": "felix",
+                      "mood": "neutral",
+                      "text": "A number for nothing. The tax office will love you. They've been paying people for nothing for years."
+                    },
+                    {
+                      "speaker": "felix",
+                      "mood": "amused",
+                      "text": "Show my clerks. No, show them slower. No, don't show them. They'll want a raise."
+                    },
+                    {
+                      "speaker": "narrator",
+                      "mood": "neutral",
+                      "text": "Six of Felix's clerks follow you out of the Basilica. They write everything you say on wax. Badly."
+                    }
+                  ]
+                },
+                {
+                  "text": "Nine hundred and ninety-nine.",
+                  "lines": [
+                    {
+                      "speaker": "felix",
+                      "mood": "neutral",
+                      "text": "Wrong. One short. Like your tunic."
+                    },
+                    {
+                      "speaker": "felix",
+                      "mood": "neutral",
+                      "text": "The future can't add? Come back when it can."
+                    }
+                  ]
+                },
+                {
+                  "text": "About twelve goats.",
+                  "lines": [
+                    {
+                      "speaker": "felix",
+                      "mood": "neutral",
+                      "text": "Twelve goats. Of course. That's what the Germans would say."
+                    },
+                    {
+                      "speaker": "felix",
+                      "mood": "neutral",
+                      "text": "Get out of my light, prophet. Come back when you can count past livestock."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "washing": {
+      "title": "The Doctor's Hands",
+      "needs": "politics_started",
+      "steps": [
+        {
+          "talk": "doctor",
+          "objective": "Get something to wash with from the fuller on Onion Street.",
+          "lines": [
+            {
+              "speaker": "player",
+              "mood": "neutral",
+              "text": "Doctor. Wash your hands before you cut people."
+            },
+            {
+              "speaker": "doctor",
+              "mood": "neutral",
+              "text": "Wash? Before? The blood washes them for me. Free of charge."
+            },
+            {
+              "speaker": "player",
+              "mood": "neutral",
+              "text": "Dirt on your hands gets in the cut. That's what kills them."
+            },
+            {
+              "speaker": "doctor",
+              "mood": "neutral",
+              "text": "My patients die because they're ill. And because they don't pay. One is the gods, one is me."
+            },
+            {
+              "speaker": "doctor",
+              "mood": "neutral",
+              "text": "Fine. Prove it. Bring me something that cleans. If my next patient lives, I'll say your name in public."
+            },
+            {
+              "speaker": "doctor",
+              "mood": "neutral",
+              "text": "Once. Quietly. With my mouth full, so nobody hears."
+            }
+          ]
+        },
+        {
+          "talk": "fuller",
+          "objective": "Take the fuller's jar to the doctor.",
+          "lines": [
+            {
+              "speaker": "player",
+              "mood": "neutral",
+              "text": "I need something to wash with. Soap?"
+            },
+            {
+              "speaker": "fuller",
+              "mood": "neutral",
+              "text": "Soap. That's what the Gauls put in their hair to go red. Filthy people. Very clean hair."
+            },
+            {
+              "speaker": "fuller",
+              "mood": "neutral",
+              "text": "No. You want my stuff. Fuller's earth and a month of the neighbourhood's piss. Takes the blood out of anything."
+            },
+            {
+              "speaker": "fuller",
+              "mood": "neutral",
+              "text": "Here. Don't drink it. People do. Once."
+            },
+            {
+              "speaker": "narrator",
+              "mood": "neutral",
+              "text": "You get a warm jar. It's warm for a reason you'd rather not think about."
+            }
+          ]
+        },
+        {
+          "talk": "doctor",
+          "objective": "",
+          "followers": 10,
+          "sets": "proof_washing",
+          "lines": [
+            {
+              "speaker": "doctor",
+              "mood": "neutral",
+              "text": "You again. With a jar of piss. Lovely."
+            },
+            {
+              "speaker": "narrator",
+              "mood": "neutral",
+              "text": "He washes. He grumbles. He cuts a boil off a baker's neck. The baker does not die."
+            },
+            {
+              "speaker": "narrator",
+              "mood": "neutral",
+              "text": "Three days later, the baker still does not die. Nor do the next four."
+            },
+            {
+              "speaker": "doctor",
+              "mood": "alarmed",
+              "text": "Seven patients. Seven alive. I've never been so angry in my life."
+            },
+            {
+              "speaker": "doctor",
+              "mood": "neutral",
+              "text": "They're telling everyone it was you. Not me. You. I did the cutting!"
+            },
+            {
+              "speaker": "narrator",
+              "mood": "neutral",
+              "text": "Ten of his patients join you. Two of them have a cough you can see."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "soapbox": {
+    "climb": [
+      "You climb on the crate. A few people slow down to see if you'll fall off.",
+      "You climb on the crate. A crowd gathers. Some came to listen. Most came to throw things.",
+      "You climb on the crate. Your Tomorrowers push to the front and shush everyone. Loudly. With elbows."
+    ],
+    "climb_steps": [
+      0,
+      10,
+      40
+    ],
+    "menu": {
+      "predict": "Predict something.",
+      "speech": "Give a speech.",
+      "leave": "Get down."
+    },
+    "leave": [
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "You get down. Somebody takes the crate for a man selling eels."
+      }
+    ],
+    "smelly": [
+      {
+        "speaker": "crowd",
+        "mood": "alarmed",
+        "text": "Urgh! The prophet smells of chamber pot!"
+      },
+      {
+        "speaker": "crowd",
+        "mood": "neutral",
+        "text": "The prophet IS a chamber pot! Look at that head!"
+      },
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Two of your followers remember an urgent appointment. Anywhere else."
+      }
+    ],
+    "smelly_loss": 2,
+    "waiting": [
+      {
+        "speaker": "crowd",
+        "mood": "neutral",
+        "text": "Well? Has it happened yet?"
+      },
+      {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Give it a few days."
+      },
+      {
+        "speaker": "crowd",
+        "mood": "neutral",
+        "text": "That's what my husband says. About everything. Get down."
+      }
+    ],
+    "nothing_left": [
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "You're out of prophecies you can prove. You've got plenty you can't, but those get you onions."
+      }
+    ],
+    "said_it_all": [
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "You've said everything. Some of it twice. The crowd clapped the second time, out of pity."
+      }
+    ],
+    "encore": {
+      "choice": "Say it all again, louder.",
+      "followers": 2,
+      "lines": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Wash your hands! The earth is a ball! Latrines indoors! Tax forever!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "We've heard it. It's still good. It's like the Games, but with fewer lions."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Two latecomers join. They missed the first time and want to feel included."
+        }
+      ]
+    }
+  },
+  "prophecies": {
+    "commodus": {
+      "choice": "Commodus gets his man's toga.",
+      "doors": 3,
+      "followers": 10,
+      "made": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "On the Nones of July, the Emperor's boy Commodus will put on the toga of a man."
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "Oh, very clever. Everybody's boy grows up. Mine did. Now he steals from me."
+        },
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "On the Nones. Exactly. Remember I said it."
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "If you're wrong you eat a raw onion. A whole one. Up there. With your mouth open."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "They will remember. They've got nothing else to do."
+        }
+      ],
+      "news": [
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "A herald climbs on a barrel by the fountain. He coughs until people look."
+        },
+        {
+          "speaker": "herald",
+          "mood": "neutral",
+          "text": "News from the Danube! On the Nones of July, Commodus, son of our Emperor, put on the toga of manhood!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "alarmed",
+          "text": "The Nones! The barbarian said the NONES!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "I said the barbarian would say it. Didn't I say so? Everyone heard me say it."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Ten people decide they always believed you."
+        }
+      ]
+    },
+    "cassius": {
+      "choice": "Cassius's head comes in a sack.",
+      "doors": 5,
+      "followers": 15,
+      "made": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Avidius Cassius calls himself Emperor in the East. He won't last."
+        },
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "One of his own centurions will cut his head off and post it to Marcus. In a sack."
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "Is that treason? I think it's the opposite of treason. Which side are we booing?"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "Cassius has seven legions, you barbarian. The only head in a sack round here is going to be yours."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "A man in a good cloak writes something down and walks away fast. Spies. Or a fan."
+        }
+      ],
+      "news": [
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "A herald runs into the street, out of breath, nearly crying with the joy of having news."
+        },
+        {
+          "speaker": "herald",
+          "mood": "neutral",
+          "text": "Avidius Cassius is dead! Killed by one of his own centurions, three months and six days into his so-called reign!"
+        },
+        {
+          "speaker": "herald",
+          "mood": "neutral",
+          "text": "His head was sent to the Emperor. The Emperor would not look at it. He had it buried."
+        },
+        {
+          "speaker": "crowd",
+          "mood": "alarmed",
+          "text": "A centurion! The barbarian said a centurion!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "He said a sack. Was there a sack? I want to know about the sack."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Fifteen people join you on the spot. One brings a sack, as a sort of tribute."
+        }
+      ]
+    }
+  },
+  "speeches": {
+    "washing": {
+      "choice": "Wash your hands. It stops plague.",
+      "followers": 4,
+      "jeer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Wash your hands with soap, and half the plague goes away!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "Wash them? With what? My other hands?"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "My grandad never washed and he lived to forty. FORTY!"
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "A cabbage. Then another. They've brought cabbages specially."
+        }
+      ],
+      "cheer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Wash your hands, Romans! The doctor on Onion Street did, and nobody died!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "It's true! I was there! I didn't die! Look at me, not dying!"
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Four people go home to wash their hands. One of them washes the wrong hand, but it's a start."
+        }
+      ]
+    },
+    "sun": {
+      "choice": "The earth goes round the sun.",
+      "followers": 3,
+      "jeer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "The earth goes round the sun, not the other way!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "Then why aren't I dizzy?"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "You are dizzy, Marcus. You're drunk. Sit down."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Marcus throws his cup at you. He's surprisingly accurate for a dizzy man."
+        }
+      ],
+      "cheer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "The earth goes round the sun! You're on a ball, flying!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "A ball! Flying! That's why my back hurts!"
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Three people join, mostly because it explains their backs."
+        }
+      ]
+    },
+    "latrines": {
+      "choice": "One day every home has a latrine.",
+      "followers": 4,
+      "jeer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "One day every home will have its own latrine. Inside."
+        },
+        {
+          "speaker": "crowd",
+          "mood": "alarmed",
+          "text": "INSIDE? Where you EAT?"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "Disgusting! What's next? Sleeping where you shit? Oh. Hang on. I do that already."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "They throw things at you, but their hearts aren't in it. They're thinking about it."
+        }
+      ],
+      "cheer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "A latrine in every home! Water to carry it all away! No queue! No shared sponge!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "alarmed",
+          "text": "No shared sponge..."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "A grown man weeps. Four people join. Lentulus, somewhere across Rome, feels a chill."
+        }
+      ]
+    },
+    "glass": {
+      "choice": "You'll all carry a glass brick.",
+      "followers": 3,
+      "jeer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "In the future everyone carries a little glass brick and stares at it all day."
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "Why?"
+        },
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "To see what everyone else is doing."
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "I can see what everyone else is doing. They're throwing eggs at you."
+        }
+      ],
+      "cheer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Everyone will carry a glass brick, and stare at it, and never look at each other again!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "I already don't look at my wife. I'm ahead of my time!"
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Three husbands join, holding stones up to their faces for practice."
+        }
+      ]
+    },
+    "women": {
+      "choice": "One day women will vote.",
+      "followers": 2,
+      "jeer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "One day women will vote!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "Women can't vote. Women can't even... hold on, my wife runs the bakery. And the bank. And me."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "The women laugh at you. The men laugh at you. For once, Rome is united."
+        }
+      ],
+      "cheer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "One day women will vote! And run cities! And still be blamed for everything!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "amused",
+          "text": "That last bit's true already."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Five women join. Three men leave in a sulk. You're two up, and the women are better at shouting."
+        }
+      ]
+    },
+    "fly": {
+      "choice": "Men will fly in metal birds.",
+      "followers": 3,
+      "jeer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "One day people will fly in great metal birds!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "And what, shit on us from above? We've got the flats for that."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Right on cue, a chamber pot is emptied from a window on the Sacra Via. Everyone agrees it's a sign."
+        }
+      ],
+      "cheer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "People will fly in metal birds, over the sea, in an afternoon!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "An afternoon to Alexandria! I could finally leave my mother!"
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Three people join. They all have mothers."
+        }
+      ]
+    },
+    "taxes": {
+      "choice": "In the future you still pay tax.",
+      "followers": 5,
+      "jeer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Two thousand years from now, you'll all still be paying tax."
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "Now that I believe. Get down, you're depressing."
+        }
+      ],
+      "cheer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "In two thousand years, they'll still tax you. More. On everything. Even on dying."
+        },
+        {
+          "speaker": "crowd",
+          "mood": "alarmed",
+          "text": "Finally! An honest one!"
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Five people join, grimly. Nothing unites Rome like a bad future it already knows."
+        }
+      ]
+    },
+    "goths": {
+      "choice": "The Goths will sack Rome.",
+      "followers": -4,
+      "jeer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "In two hundred and thirty-five years, the Goths sack Rome."
+        },
+        {
+          "speaker": "crowd",
+          "mood": "neutral",
+          "text": "Goths? What's a Goth? Get down before I sack you!"
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "A whole fish this time. Fresh. Somebody paid good money to throw that."
+        }
+      ],
+      "cheer": [
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "In two hundred and thirty-five years, the Goths will sack Rome!"
+        },
+        {
+          "speaker": "crowd",
+          "mood": "alarmed",
+          "text": "BOO! Prophet of doom! We came for the nice future!"
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Four of your own followers leave. True things are not always popular things."
+        }
+      ]
+    }
+  },
+  "debate_ui": {
+    "title": "Debate: %s",
+    "round": "Round %d of %d",
+    "kinds": {
+      "future": "FUTURE",
+      "filth": "FILTH",
+      "flattery": "FLATTERY"
+    },
+    "good": [
+      "The crowd roars!",
+      "Ooh! That landed!",
+      "Someone faints. In a good way."
+    ],
+    "meh": [
+      "Polite muttering.",
+      "A cough. A shrug.",
+      "Someone laughs, then stops."
+    ],
+    "bad": [
+      "BOOO!",
+      "An onion flies past your head.",
+      "That went down like a dead dog."
+    ],
+    "help": "Up and down  choose     E  say it",
+    "you": "You",
+    "won": "The crowd is yours.",
+    "lost": "The crowd is his.",
+    "lose_loss": 3,
+    "lose_lines": [
+      {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Three of your followers leave. One tries to take the dog. The dog bites him and stays."
+      }
+    ],
+    "retorts": {
+      "future": [
+        "In two thousand years nobody remembers your name.",
+        "One day doctors will wash. Some day even you will.",
+        "I called Commodus's toga to the day. Who are you?",
+        "In the future people like you are called ex-politicians."
+      ],
+      "filth": [
+        "Your breath could strip the paint off a statue.",
+        "You smell like a wine jar somebody was sick in.",
+        "Your mother had a better beard than you.",
+        "I've seen more brains in a chamber pot. Recently."
+      ],
+      "flattery": [
+        "The people of Rome are smarter than any candidate!",
+        "These hands built Rome! Those hands! Not his!",
+        "I'd rather lose with this crowd than win with him.",
+        "Romans! You deserve better! You deserve me, a bit!"
+      ]
+    }
+  },
+  "debates": {
+    "bibulus": {
+      "opponent": "bibulus",
+      "rounds": 5,
+      "followers": 15,
+      "win_meter": 4,
+      "jabs": [
+        {
+          "text": "My ancestors fought Hannibal! Whose ancestors are yours? Nobody knows!",
+          "hint": "An old man: 'Ancestors, eh? Very posh, Bibulus.'",
+          "weak": "filth",
+          "strong": "future"
+        },
+        {
+          "text": "This barbarian knows the future, apparently. Then tell us! Who's next consul?",
+          "hint": "The crowd: 'Go on then! Prove it!'",
+          "weak": "future",
+          "strong": "filth"
+        },
+        {
+          "text": "I give free wine every year! What does the barbarian give? Ideas? You can't drink ideas!",
+          "hint": "The crowd licks its lips and looks at itself.",
+          "weak": "flattery",
+          "strong": "future"
+        },
+        {
+          "text": "Look at those feet! Bare! Painted nails! Is this a prophet or a dancer?",
+          "hint": "Somebody giggles. Bibulus's own feet are famously bad.",
+          "weak": "filth",
+          "strong": "flattery"
+        },
+        {
+          "text": "The future is a lie made up by Greeks!",
+          "hint": "Even the people who hate Greeks want to know what happens next.",
+          "weak": "future",
+          "strong": "filth"
+        },
+        {
+          "text": "I have been a candidate for nine years! Nine! That's loyalty!",
+          "hint": "A woman: 'That's losing, Bibulus. Nine times.'",
+          "weak": "filth",
+          "strong": "flattery"
+        },
+        {
+          "text": "The Subura stinks! I'll fix it! With speeches!",
+          "hint": "The crowd looks down. They live in the Subura.",
+          "weak": "flattery",
+          "strong": "filth"
+        }
+      ],
+      "retorts": {
+        "future": [
+          "Bibulus is never elected. Not once. I've checked.",
+          "In the future, a bibulus means a drunk. Oh wait, it does now."
+        ],
+        "filth": [
+          "You've got a face like a sat-on pie.",
+          "Your sock is the most honest thing about you."
+        ],
+        "flattery": [
+          "Free wine once a year? You deserve it every day!",
+          "I don't need wine. I've got the best crowd in Rome."
+        ]
+      },
+      "win_lines": [
+        {
+          "speaker": "bibulus",
+          "mood": "neutral",
+          "text": "This isn't over. It's just... finished. For now. Where's my sock?"
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Bibulus eats the sock. It's a point of honour. He chews for a long time."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Fifteen of his supporters change sides. They were mostly there for the wine anyway."
+        }
+      ],
+      "lose_lines": [
+        {
+          "speaker": "bibulus",
+          "mood": "amused",
+          "text": "HA! Nine years of losing, and I finally beat someone! Open the wine! It's not included!"
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "You eat the sock. It tastes of feet, and of nine years of losing."
+        }
+      ]
+    },
+    "lentulus": {
+      "opponent": "lentulus",
+      "rounds": 5,
+      "followers": 20,
+      "win_meter": 4,
+      "jabs": [
+        {
+          "text": "Without my latrines, where would you all go? The street! Like animals!",
+          "hint": "The crowd shifts. Most of them use the street.",
+          "weak": "flattery",
+          "strong": "filth"
+        },
+        {
+          "text": "The barbarian says one day you'll all shit indoors. INDOORS. Where you EAT.",
+          "hint": "The crowd: 'Is that true? Show us!'",
+          "weak": "future",
+          "strong": "flattery"
+        },
+        {
+          "text": "I'm rich because I'm clever! The prophet's poor because barbarians are thick!",
+          "hint": "A man waves a sponge on a stick: 'Rich off our bottoms!'",
+          "weak": "filth",
+          "strong": "future"
+        },
+        {
+          "text": "Who pays for the barbarian's precious future? Me! With a tax on sponges!",
+          "hint": "The crowd groans. They pay that tax.",
+          "weak": "flattery",
+          "strong": "filth"
+        },
+        {
+          "text": "My family has sat on the same seat for four generations!",
+          "hint": "Someone at the back: 'Explains the smell.'",
+          "weak": "filth",
+          "strong": "flattery"
+        },
+        {
+          "text": "Prophets are frauds! Name one thing this barbarian knew before it happened!",
+          "hint": "Somebody in the crowd starts telling the story of the Nones.",
+          "weak": "future",
+          "strong": "filth"
+        }
+      ],
+      "retorts": {
+        "future": [
+          "One day latrines flush themselves. For free.",
+          "In the future, nobody shares a sponge. Ever."
+        ],
+        "filth": [
+          "Your sponge has seen more of Rome than you have.",
+          "I wouldn't sit on you if you paid me an as."
+        ],
+        "flattery": [
+          "Rome's bottoms deserve better than Lentulus!",
+          "You pay one as a sit. You deserve a lid!"
+        ]
+      },
+      "win_lines": [
+        {
+          "speaker": "lentulus",
+          "mood": "neutral",
+          "text": "Fine. Have your future. I'll be in the latrines. Counting. Like always."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Twenty people cheer you. Then they go and use his latrines anyway. One as each. Lentulus smiles a horrible smile."
+        }
+      ],
+      "lose_lines": [
+        {
+          "speaker": "lentulus",
+          "mood": "amused",
+          "text": "There. The people have spoken. Mostly with their bottoms. One as, please, you've been standing on my step."
+        }
+      ]
+    },
+    "strabo": {
+      "opponent": "strabo",
+      "rounds": 6,
+      "followers": 25,
+      "win_meter": 5,
+      "jabs": [
+        {
+          "text": "I have sat in this chamber since Hadrian. I have never once stood up!",
+          "hint": "A senator snores, in agreement.",
+          "weak": "filth",
+          "strong": "flattery"
+        },
+        {
+          "text": "Name the consuls of this year! A real Roman knows!",
+          "hint": "The consul looks hopeful. He would love to be remembered.",
+          "weak": "flattery",
+          "strong": "future"
+        },
+        {
+          "text": "This prophet says Rome will fall. Treason!",
+          "hint": "The senators lean in. They want proof, not shouting.",
+          "weak": "future",
+          "strong": "filth"
+        },
+        {
+          "text": "No family! No patron! No shoes!",
+          "hint": "Old men look at your toes. Some of them smile.",
+          "weak": "filth",
+          "strong": "future"
+        },
+        {
+          "text": "The Emperor enrolled this person from a tent! He can't have been sober! I mean, he's a Stoic.",
+          "hint": "The senators glance nervously at the Emperor's letter.",
+          "weak": "flattery",
+          "strong": "filth"
+        },
+        {
+          "text": "And what will you even do in the Senate?",
+          "hint": "The senators would like to know too. They never have.",
+          "weak": "future",
+          "strong": "filth"
+        },
+        {
+          "text": "In my day we voted with our feet! Now it's all talk! Disgusting!",
+          "hint": "Someone mutters about drains.",
+          "weak": "flattery",
+          "strong": "future"
+        }
+      ],
+      "retorts": {
+        "future": [
+          "I called Cassius's head. The Emperor called me.",
+          "I'll fix the drains. I've seen what drains become."
+        ],
+        "filth": [
+          "Your toga has more holes than your arguments.",
+          "You've sat so long, the bench has your shape."
+        ],
+        "flattery": [
+          "Senators! Wise, handsome, almost awake!",
+          "The finest men in Rome! And the best drains debate!"
+        ]
+      },
+      "win_lines": [
+        {
+          "speaker": "consul",
+          "mood": "neutral",
+          "text": "Enough. The Senate will vote. By walking. Those in favour, cross the floor to the barbarian."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Slowly, old men get up and shuffle across. Knees crack like a fire."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Vettius crosses first, dripping. Then three men who think it's lunch. Then everyone else, because everyone else is."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Strabo stays. Alone. He falls asleep there, objecting."
+        },
+        {
+          "speaker": "consul",
+          "mood": "neutral",
+          "text": "Carried. Welcome to the Senate. Your shoes are by the door. Senators wear shoes."
+        },
+        {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Do I have to?"
+        },
+        {
+          "speaker": "consul",
+          "mood": "neutral",
+          "text": "Yes. Senators don't have toes. Officially."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Outside, your followers chant your name. They get it wrong. You don't correct them."
+        },
+        {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "You are a senator of Rome. You have no idea what senators do. Neither do the senators."
+        }
+      ],
+      "lose_lines": [
+        {
+          "speaker": "strabo",
+          "mood": "amused",
+          "text": "HA! Get out! Come back when you've got ancestors! Or at least sandals!"
+        },
+        {
+          "speaker": "consul",
+          "mood": "neutral",
+          "text": "The vote is put off. Like everything. Come back when Strabo's had his nap."
+        }
+      ]
+    }
+  },
+  "follower_barks": [
+    "Prophet says in the future everyone shits indoors. INDOORS.",
+    "The sun's a ball of fire. My wife's a ball of fire. Coincidence?",
+    "I joined for the free bread. Is there free bread?",
+    "Is it Tomorrowers or Tomorrowists? I'm not marching for the wrong one.",
+    "Prophet said wash your hands. I've done one. Let's not rush.",
+    "When is the future? I've got a thing on Thursday.",
+    "I told my mother. She threw a shoe.",
+    "Two thousand years and we still pay tax? Inspiring.",
+    "Stop treading on my heels. Nobody's treading on yours. That's the dog.",
+    "Who's got the dog? Somebody's got to have the dog.",
+    "Prophet! Will it rain? Prophet? Oi! Ignoring me now, are we?",
+    "I was a Tomorrower before it was popular. Last Tuesday."
+  ],
+  "senator_barks": [
+    "Make way! Senator coming! Barefoot!",
+    "We knew the senator when it was just a dog!",
+    "Senator! Fix the drains!",
+    "Does a senator still pay for bread? Asking for us all."
+  ],
+  "fame_barks": [
+    "That's the prophet. Predicted a rash before it came up, they say.",
+    "My cousin says the barbarian knows the future. My cousin married a goat.",
+    "Tomorrower! Tell me if my wife's coming back!",
+    "There goes the dog's owner. Famous dog, that.",
+    "A prophet? In trousers? Rome's gone to the crows."
+  ],
+  "fame_barks_from": 20
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "source": "preset",
+  "item": {
+    "id": "sourdough_starter",
+    "display_name": "Sourdough Starter",
+    "description": "A jar of live goo called Kevin. Feed him flour twice a day. He smells of feet.",
+    "icon_id": "custom",
+    "tags": ["food", "weird"]
+  },
+  "reactions": {
+    "stranger_reply": [
+      { "speaker": "stranger", "mood": "amused", "text": "You've brought a pet. Keep the lid on. The last one that got out became beer." },
+      { "speaker": "player", "mood": "neutral", "text": "He's called Kevin." }
+    ],
+    "merchant_first_sight": [
+      { "speaker": "crispus", "mood": "alarmed", "text": "What's in the jar? Why is it breathing?" },
+      { "speaker": "player", "mood": "neutral", "text": "It's a sourdough starter. For bread." },
+      { "speaker": "crispus", "mood": "neutral", "text": "We've got leaven. You keep back a bit of yesterday's dough. It's called yesterday." },
+      { "speaker": "player", "mood": "neutral", "text": "Kevin's eleven years old. I feed him twice a day." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "You FEED it? Does it bite? Does it know where I live?" },
+      { "speaker": "player", "mood": "neutral", "text": "He farts a bit. That's how you know he's happy." },
+      { "speaker": "crispus", "mood": "amused", "text": "Asellina's bread is so hard the drunks throw it. Bake her a salty one. Thirsty drunks pay rent." }
+    ],
+    "merchant_waiting": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Asellina's tavern, next door. Don't let her near Kevin. She boils anything that moves." }
+    ]
+  },
+  "quest_override": {
+    "quest_id": "rent_day",
+    "title": "Kevin Rises",
+    "target_npc_id": "asellina",
+    "item_action": "use",
+    "objective_go": "Bake salty bread in Asellina's oven. Tavern, next door.",
+    "objective_return": "Take Asellina's money to Crispus.",
+    "target_scene": [
+      { "speaker": "asellina", "mood": "neutral", "text": "Crispus says you've got a jar that makes bread. I've got a jar that makes vomit. Go on." },
+      { "speaker": "player", "mood": "neutral", "text": "I need your oven overnight. And all your salt." },
+      { "speaker": "asellina", "mood": "neutral", "text": "It needs somewhere warm to rise, does it? Join the queue, love." },
+      { "speaker": "narrator", "mood": "neutral", "text": "Morning. The tavern smells of hot crust. Three drunks are crying into it." },
+      { "speaker": "asellina", "mood": "alarmed", "text": "They're ordering wine. With money. Before breakfast." },
+      { "speaker": "player", "mood": "neutral", "text": "Salt makes them thirsty." },
+      { "speaker": "asellina", "mood": "amused", "text": "You evil little barbarian. Fifty-six sestertii. And I want Kevin's babies." }
+    ],
+    "merchant_return": [
+      { "speaker": "crispus", "mood": "neutral", "text": "Why have you got flour handprints on your arse?" },
+      { "speaker": "player", "mood": "neutral", "text": "Asellina's oven door is very low. Here's the rent." },
+      { "speaker": "crispus", "mood": "alarmed", "text": "Fifty-six! From BREAD! I've been selling lamps like an idiot." },
+      { "speaker": "crispus", "mood": "amused", "text": "Keep Kevin off my stall. He's looking at the fish." }
+    ]
+  },
+  "ending": {
+    "billing": "THE BARBARIAN WITH THE HOT BUNS",
+    "lines": [
+      { "speaker": "player", "mood": "neutral", "text": "I'm a baker. What am I doing in the arena?" },
+      { "speaker": "crispus", "mood": "neutral", "text": "Bread for the crowd. Someone wrote bread and games on a wall once. It caught on." },
+      { "speaker": "player", "mood": "neutral", "text": "So I throw buns at the people?" },
+      { "speaker": "crispus", "mood": "amused", "text": "At the bears. The people get what the bears won't eat." }
+    ]
+  }
+}

@@ -48,6 +48,8 @@ CASTOR_FEET = (75 * TS, 64 * TS)
 DJ_FEET = (100 * TS, 45 * TS)      # Temple of the Deified Julius
 VESTA_FEET = (104 * TS, 62 * TS)
 ROSTRA_FEET = (288, 30 * TS)
+CURIA_DOOR = (25 * TS, 27 * TS)    # the bronze doors (x0, x1), open once you're enrolled
+SOAPBOX = (560, 500)
 LAPIS = (424, 424, 64, 32)         # the black stone: x, y, w, h
 CURTIUS = (944, 664)               # centre of the Lacus Curtius
 
@@ -85,12 +87,16 @@ PLACEMENTS = [
 	# the Vicus Tuscus brings its shops to the corner of the square
 	("sacks", 1000, 830), ("amphora_stack", 1070, 836), ("scroll_stall", 560, 820),
 	("bench", 1300, 560), ("bench", 470, 640), ("crates", 1060, 1090),
+	# the fish crate anyone may shout from (the politics path)
+	("crates", SOAPBOX[0], SOAPBOX[1]),
 ]
 
 SPOTS = {
 	"FromArgiletum": ((ROAD_X0 + ROAD_X1) // 2, 48),
 	"FromAmphitheatre": (MAP_W - 24, (SACRA_Y0 + SACRA_Y1) // 2),
 	"FromRiver": (MAP_W - 24, (LANE_Y0 + LANE_Y1) // 2),
+	"FromCuria": ((CURIA_DOOR[0] + CURIA_DOOR[1]) // 2, NF + 20),
+	"FromBasilica": (BJ_FEET[0], BJ_FEET[1] + 28),
 }
 SPAWN = SPOTS["FromArgiletum"]
 EXITS = [
@@ -98,6 +104,11 @@ EXITS = [
 	# the Sacra Via goes on east to the amphitheatre; the lane goes down to the river
 	("ToAmphitheatre", (MAP_W - 12, SACRA_Y0, 12, SACRA_Y1 - SACRA_Y0), "amphitheatre", "FromForum", (1, 0)),
 	("ToRiver", (MAP_W - 12, LANE_Y0, 12, LANE_Y1 - LANE_Y0), "riverbank", "FromForum", (1, 0)),
+	# the Senate House: locked until the Emperor's letter (politics.json)
+	("ToCuria", (CURIA_DOOR[0], NF - 14, CURIA_DOOR[1] - CURIA_DOOR[0], 14), "curia", "FromForum", (0, -1),
+		"politics_curia_open"),
+	# the middle arch of the Basilica Julia: the courts
+	("ToBasilica", (BJ_FEET[0] - 24, BJ_FEET[1] - 4, 48, 16), "basilica", "FromForum", (0, -1)),
 ]
 # People: (node, "npc" or "walker", readable or npc id, texture, x, y)
 PEOPLE = [
@@ -105,7 +116,9 @@ PEOPLE = [
 	("Felix", "npc", "felix", "felix", 914, NF + 18),
 	("Myrtale", "npc", "myrtale", "myrtale", 1024, 452),
 	("Tertulla", "npc", "tertulla", "tertulla", 408, BJ_FEET[1] + 26),
-	("CuriaDoor", "npc", "forum_curia", "readable_spot", (CURIA[0] + CURIA[1]) // 2, NF + 6),
+	("CuriaDoor", "npc", "forum_curia", "readable_spot", CURIA_DOOR[0] - 20, NF + 6),
+	("Bibulus", "npc", "bibulus", "bibulus", 190, 500),
+	("Soapbox", "npc", "forum_soapbox", "readable_spot", SOAPBOX[0], SOAPBOX[1] + 8),
 	("SaturnSteps", "npc", "forum_saturn", "readable_spot", (SATURN[0] + SATURN[1]) // 2, NF + 6),
 	("AntoninusSteps", "npc", "forum_antoninus", "readable_spot", (ANTONINUS[0] + ANTONINUS[1]) // 2, NF + 6),
 	("LapisNiger", "npc", "forum_lapis_niger", "readable_spot", LAPIS[0] + 32, LAPIS[1] + 20),
@@ -134,6 +147,8 @@ def collides(tx: int, ty: int) -> bool:
 	if tx < CLIFF_X1 // TS or ty >= ROOFS_Y0 // TS:
 		return True
 	if ty < NF // TS:
+		if ty == NF // TS - 1 and CURIA_DOOR[0] // TS <= tx < CURIA_DOOR[1] // TS:
+			return False
 		if GATE_X0 // TS <= tx < GATE_X1 // TS:
 			return ty < 3 and tx in (GATE_X0 // TS, GATE_X1 // TS - 1)
 		return True

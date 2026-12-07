@@ -1,0 +1,1203 @@
+{
+ "backbone": {
+  "speakers": {
+   "modestus": "Modestus",
+   "huvishka": "Huvishka",
+   "nanaivandak": "Nanaivandak",
+   "galen": "Galen"
+  },
+  "places": {
+   "bakery": "Modestus's Bakery"
+  },
+  "readables": {
+   "bakery_oven": "The oven. Hot enough to bake bread, or to explain why Modestus has no eyebrows.",
+   "bakery_leaven": "A bowl of old dough under a cloth, chalked YESTERDAY. Under it, older chalk: THE DAY BEFORE.",
+   "bakery_donkey": "The mill donkey, blindfolded so it doesn't get dizzy. It has walked to Sicily without leaving the room.",
+   "bakery_prices": "Painted prices: \"Loaf, 2 asses. Big loaf, 3. Complaints, 1 as each, paid to Modestus.\"",
+   "bakery_camel": "A Bactrian camel, lying in a bakery. Two humps. It chews at you as if you owe it money."
+  },
+  "barks_by_tag": {
+   "food": "Something in that barbarian's bag is breathing."
+  },
+  "npc_default": {
+   "modestus": {
+    "speaker": "modestus",
+    "mood": "neutral",
+    "text": "We're shut. Well, we're open. But we're shut to you. Trousers."
+   },
+   "huvishka": {
+    "speaker": "huvishka",
+    "mood": "neutral",
+    "text": "Don't touch the camel. Don't touch the coat. Don't touch me. Buns, yes."
+   },
+   "nanaivandak": {
+    "speaker": "nanaivandak",
+    "mood": "neutral",
+    "text": "Six thousand miles, and the man charges extra for the warm ones. Rome."
+   },
+   "galen": {
+    "speaker": "galen",
+    "mood": "neutral",
+    "text": "Don't breathe on me. A senator has just breathed on me. I'm still recovering."
+   }
+  },
+  "npc_chat": {
+   "modestus": [
+    [
+     {
+      "speaker": "modestus",
+      "mood": "neutral",
+      "text": "Bread. Two asses. Don't squeeze it. Squeezing's extra."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I'm only looking."
+     },
+     {
+      "speaker": "modestus",
+      "mood": "neutral",
+      "text": "Looking's extra too. You've looked about a sestertius worth. Pay or blink."
+     }
+    ],
+    [
+     {
+      "speaker": "modestus",
+      "mood": "neutral",
+      "text": "I've complained to the aediles about the noise in this street."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "What noise?"
+     },
+     {
+      "speaker": "modestus",
+      "mood": "alarmed",
+      "text": "Me. Complaining. They never come."
+     }
+    ],
+    [
+     {
+      "speaker": "modestus",
+      "mood": "neutral",
+      "text": "I knead with my feet. It's faster."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Do you wash them?"
+     },
+     {
+      "speaker": "modestus",
+      "mood": "neutral",
+      "text": "On Thursdays. Buy on a Friday, you get the full flavour."
+     }
+    ],
+    {
+     "item": "sourdough_starter",
+     "lines": [
+      {
+       "speaker": "modestus",
+       "mood": "alarmed",
+       "text": "What's in that jar? It's bubbling at me."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "Leaven. A starter. His name's Kevin."
+      },
+      {
+       "speaker": "modestus",
+       "mood": "neutral",
+       "text": "Leaven with a name. Next you'll want the flour to vote."
+      }
+     ]
+    },
+    {
+     "needs": "bakery_partner",
+     "lines": [
+      {
+       "speaker": "modestus",
+       "mood": "neutral",
+       "text": "Night shift's yours. Don't touch the donkey. He's mine."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "Has the donkey got a name?"
+      },
+      {
+       "speaker": "modestus",
+       "mood": "neutral",
+       "text": "Yes. And he's not telling you either."
+      }
+     ]
+    },
+    {
+     "needs": "buns_legend",
+     "lines": [
+      {
+       "speaker": "modestus",
+       "mood": "alarmed",
+       "text": "There's still a camel in my shop. Did you know that? Nobody asked me."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "It's a paying camel."
+      },
+      {
+       "speaker": "modestus",
+       "mood": "neutral",
+       "text": "It's eaten two sacks of flour and it's looking at my donkey like it wants a wife."
+      }
+     ]
+    }
+   ],
+   "huvishka": [
+    [
+     {
+      "speaker": "huvishka",
+      "mood": "neutral",
+      "text": "In Bactra it's hot, then cold, then hot. Here it's wet. All the time. Like a dog's mouth."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "It's June."
+     },
+     {
+      "speaker": "huvishka",
+      "mood": "alarmed",
+      "text": "It's June? Why does everyone live here?"
+     }
+    ],
+    [
+     {
+      "speaker": "huvishka",
+      "mood": "neutral",
+      "text": "Your marble's all painted. Why paint marble? You've got marble. Leave it."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "They like colours."
+     },
+     {
+      "speaker": "huvishka",
+      "mood": "neutral",
+      "text": "They like showing off. I respect it. I don't like it."
+     }
+    ]
+   ],
+   "nanaivandak": [
+    [
+     {
+      "speaker": "nanaivandak",
+      "mood": "neutral",
+      "text": "Seven per cent. Fine. Six. Fine. Five, and you carry the camel."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Who are you talking to?"
+     },
+     {
+      "speaker": "nanaivandak",
+      "mood": "neutral",
+      "text": "Nobody. Practice. In Rome you haggle with the air or the air wins."
+     }
+    ],
+    [
+     {
+      "speaker": "nanaivandak",
+      "mood": "neutral",
+      "text": "In Maracanda this would be a palace. Here it's a bakery with a donkey in it."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Rome's very big."
+     },
+     {
+      "speaker": "nanaivandak",
+      "mood": "amused",
+      "text": "Rome is very loud. Big is different. Samarkand is big. Quietly."
+     }
+    ]
+   ],
+   "galen": [
+    [
+     {
+      "speaker": "galen",
+      "mood": "neutral",
+      "text": "I've written books on the pulse, the bones, the bowels and bread."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Which sold best?"
+     },
+     {
+      "speaker": "galen",
+      "mood": "neutral",
+      "text": "The bowels. People want to know what's coming."
+     }
+    ],
+    [
+     {
+      "speaker": "galen",
+      "mood": "neutral",
+      "text": "Chew forty times. Nobody chews. Rome is dying of not chewing."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "I chew."
+     },
+     {
+      "speaker": "galen",
+      "mood": "amused",
+      "text": "I've watched you. Eleven. You're dying too."
+     }
+    ]
+   ]
+  },
+  "overheard": {
+   "modestus": [
+    "Two asses. For bread. Robbery. I'm the robber and I'm still upset.",
+    "Who left the door open? The flies are eating my profit.",
+    "Bread's not to enjoy. It's to eat. Like a punishment.",
+    "Kevin. KEVIN. Who calls leaven Kevin?"
+   ],
+   "huvishka": [
+    "Rain. In June. Who lives here on purpose?",
+    "The camel's sulking. She hates marble."
+   ],
+   "nanaivandak": [
+    "Seven per cent. Fine. Six.",
+    "Wrap them in cloth. No, the good cloth."
+   ],
+   "galen": [
+    "I wrote a book on this. I wrote a book on everything.",
+    "Bread, warm. Bowels, happy. Emperor, grateful."
+   ]
+  }
+ },
+ "fun": {
+  "bake": {
+   "title": "Modestus's oven, after dark. Pull each bun out when it's golden.",
+   "help": "E  pull the bun out",
+   "raw_end": "Dough",
+   "burnt_end": "Coal",
+   "perfect": [
+    "Perfect. Even Modestus looks away.",
+    "Golden. Somewhere, a man just got hungry.",
+    "Perfect. Kevin farts with pride."
+   ],
+   "good": [
+    "Fine. It'll sell.",
+    "Good enough for a senator.",
+    "Sellable. Barely, says Modestus."
+   ],
+   "raw": [
+    "Raw. Modestus eats it anyway, to spite you.",
+    "Still dough. The donkey sniffs it and leaves."
+   ],
+   "burnt": [
+    "Burnt. That's a roof tile now.",
+    "Charcoal. Modestus says his father made them like that."
+   ],
+   "heckles": [
+    "Modestus, from his bed: \"I can smell you doing it wrong.\"",
+    "Modestus: \"Pull it! No! Yes! I don't know, I'm not your mother!\"",
+    "Modestus: \"Golden. Like the Emperor's beard in his good statues.\"",
+    "Modestus: \"If you burn one, you eat it. That's the law. My law.\"",
+    "Modestus: \"The donkey could do this. The donkey's blind.\"",
+    "Modestus: \"Your Kevin smells like a sailor's sandal.\""
+   ],
+   "paid": "%d buns sold. Your half comes to %d asses.",
+   "result_lines": {
+    "great": [
+     {
+      "speaker": "modestus",
+      "mood": "neutral",
+      "text": "Hm. Hm. That's not bad. No. I won't say it. Get out. Come back tomorrow."
+     }
+    ],
+    "fine": [
+     {
+      "speaker": "modestus",
+      "mood": "neutral",
+      "text": "Some sold. The rest will do to fix a wall."
+     }
+    ],
+    "awful": [
+     {
+      "speaker": "modestus",
+      "mood": "alarmed",
+      "text": "You've hurt my oven's feelings. Out. Take your roof tiles with you."
+     }
+    ]
+   },
+   "buns_talk": "Rome is talking about your buns.",
+   "buns_legend": "Word of your buns has gone east.",
+   "street_barks": [
+    "Had the barbarian's buns? Two. I'm not proud.",
+    "My husband queued for a bun at dawn. He's never queued for me.",
+    "Those buns are sour. On purpose. I'm confused.",
+    "Nice buns, that barbarian. The bread, I mean.",
+    "Kevin? Who names his leaven? Can I meet him?"
+   ]
+  },
+  "offers": {
+   "modestus": {
+    "needs": "bakery_partner",
+    "lines": [
+     {
+      "speaker": "modestus",
+      "mood": "neutral",
+      "text": "Oven's hot. Are you baking, or breathing on my bread?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Bake a batch.",
+        "game": "bake",
+        "lines": [
+         {
+          "speaker": "modestus",
+          "mood": "neutral",
+          "text": "Golden. Not pale, not black. If you burn one, you eat it."
+         }
+        ]
+       },
+       {
+        "text": "Not tonight.",
+        "lines": [
+         {
+          "speaker": "modestus",
+          "mood": "neutral",
+          "text": "Good. Fewer buns, more for me to moan about."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "journal": {
+   "buns": "Buns sold: %d"
+  }
+ },
+ "stories": {
+  "stories": {
+   "bakery": {
+    "title": "The Sourest Man in Rome",
+    "item": "sourdough_starter",
+    "after_quest": true,
+    "steps": [
+     {
+      "talk": "modestus",
+      "objective": "Get Scaurus, by the shrine, to judge a bake-off.",
+      "lines": [
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "Asellina says you baked bread in her tavern. With a jar. Called Kevin."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "He's a sourdough starter. Eleven years old."
+       },
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "My leaven's older. It's called yesterday. Its mother was the day before."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Has anyone ever finished one of your loaves?"
+       },
+       {
+        "speaker": "modestus",
+        "mood": "alarmed",
+        "text": "Finished? It's bread. You don't finish bread. You survive it."
+       },
+       {
+        "choices": [
+         {
+          "text": "Your bread could stop a door.",
+          "trust": -1,
+          "lines": [
+           {
+            "speaker": "modestus",
+            "mood": "alarmed",
+            "text": "It DOES stop a door. Mine. It's holding it open right now. Proudly."
+           },
+           {
+            "speaker": "modestus",
+            "mood": "alarmed",
+            "text": "You walk in here in trousers and insult my doorstop? Hold my peel."
+           }
+          ],
+          "beaten": {
+           "map": "onion_street",
+           "spot": "FromBakery",
+           "cost": 4,
+           "lines": [
+            {
+             "speaker": "narrator",
+             "mood": "neutral",
+             "text": "You wake on the pavement with a loaf-shaped dent in your head."
+            },
+            {
+             "speaker": "narrator",
+             "mood": "neutral",
+             "text": "From inside, Modestus shouts: \"Bake-off! You and me! Scaurus judges! Bring your Kevin!\""
+            },
+            {
+             "speaker": "player",
+             "mood": "neutral",
+             "text": "That's fair. That was fair."
+            }
+           ]
+          }
+         },
+         {
+          "text": "Let's have a bake-off.",
+          "lines": [
+           {
+            "speaker": "modestus",
+            "mood": "amused",
+            "text": "A bake-off. Against me. Fine. Scaurus judges, he's got scales. Loser eats the winner's crumbs."
+           }
+          ]
+         },
+         {
+          "text": "Lovely oven. Can I borrow it?",
+          "trust": 1,
+          "lines": [
+           {
+            "speaker": "modestus",
+            "mood": "neutral",
+            "text": "Flattery. Wrong shop. Bake-off, you and me. Scaurus judges. Then we'll see whose oven it is."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "scaurus",
+      "objective": "Bake tonight in Modestus's bakery, on Onion Street.",
+      "lines": [
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "I need a judge. A bake-off, me against Modestus."
+       },
+       {
+        "speaker": "scaurus",
+        "mood": "neutral",
+        "text": "A bread contest. I have a form for that. It's for wrestling, but I'll cross bits out."
+       },
+       {
+        "speaker": "scaurus",
+        "mood": "neutral",
+        "text": "Rules. Bread must be bread. No stones. Last year a man baked a stone and nearly won."
+       },
+       {
+        "speaker": "scaurus",
+        "mood": "alarmed",
+        "text": "And no body hair in the dough. One man used his own. We never asked from where."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "I'll keep my hair to myself."
+       },
+       {
+        "speaker": "scaurus",
+        "mood": "amused",
+        "text": "Bake tonight. Bring it at dawn. I'll weigh it, I'll eat it, then I'll weigh myself."
+       }
+      ]
+     },
+     {
+      "enter": "bakery",
+      "objective": "Take your best bun to Scaurus at the shrine.",
+      "lines": [
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Night. Modestus has left the oven hot and a note on the table: \"Don't touch the donkey.\""
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Right, Kevin. Big night."
+       },
+       {
+        "choices": [
+         {
+          "text": "Light the oven.",
+          "game": "bake",
+          "lines": [
+           {
+            "speaker": "narrator",
+            "mood": "neutral",
+            "text": "Kevin bubbles. Somewhere in the dark, the donkey sighs."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "scaurus",
+      "objective": "Gloat at Modestus in his bakery. Or don't.",
+      "asses": 16,
+      "trust": {
+       "scaurus": 1
+      },
+      "lines": [
+       {
+        "speaker": "scaurus",
+        "mood": "neutral",
+        "text": "Exhibit one. Modestus's loaf. Two pounds. It went through the scales."
+       },
+       {
+        "speaker": "scaurus",
+        "mood": "neutral",
+        "text": "Exhibit two. Your bun. Soft. Sour. It sighed when I squeezed it."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "That's the crust."
+       },
+       {
+        "speaker": "scaurus",
+        "mood": "amused",
+        "text": "I've eaten both. I had to sit down. Yours wins. Modestus has been told. He's broken a pot."
+       },
+       {
+        "speaker": "scaurus",
+        "mood": "neutral",
+        "text": "Here, sixteen asses. The prize fund. It was Modestus's entry fee. Don't tell him."
+       }
+      ]
+     },
+     {
+      "talk": "modestus",
+      "objective": "Bake and sell buns at night, from Modestus, till Rome notices.",
+      "sets": "bakery_partner",
+      "lines": [
+       {
+        "speaker": "modestus",
+        "mood": "alarmed",
+        "text": "Don't. Don't say it."
+       },
+       {
+        "choices": [
+         {
+          "text": "I won, though.",
+          "trust": -1,
+          "lines": [
+           {
+            "speaker": "modestus",
+            "mood": "alarmed",
+            "text": "Scaurus has a tongue like a sandal. He can't taste. He licks contracts. Fine. FINE."
+           }
+          ]
+         },
+         {
+          "text": "Your crust was good.",
+          "trust": 1,
+          "lines": [
+           {
+            "speaker": "modestus",
+            "mood": "neutral",
+            "text": "It was, wasn't it. Two hundred years in the family. The same crust, I think."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "Here's the deal. You bake nights. I sell days. Half each. The donkey gets nothing."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Why does the donkey get nothing?"
+       },
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "He bit a customer. Best day of my life. Now get out, I'm upset."
+       }
+      ]
+     },
+     {
+      "talk": "modestus",
+      "needs": "buns_talk",
+      "objective": "",
+      "asses": 24,
+      "lines": [
+       {
+        "speaker": "modestus",
+        "mood": "alarmed",
+        "text": "There's a queue. In MY street. For YOUR buns."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "That's good for both of us."
+       },
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "I know. I hate it. I've put the price up twice and they cheered."
+       },
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "Here, your cut of the extra. Don't spend it on a better personality."
+       }
+      ]
+     }
+    ]
+   },
+   "bun_fame": {
+    "title": "Nice Buns",
+    "item": "sourdough_starter",
+    "needs": "story_bakery_done",
+    "steps": [
+     {
+      "talk": "asellina",
+      "objective": "Check on Kevin at the bakery.",
+      "lines": [
+       {
+        "speaker": "asellina",
+        "mood": "amused",
+        "text": "Men keep coming in asking about your buns. I tell them, love, everyone's buns are their own business."
+       },
+       {
+        "speaker": "asellina",
+        "mood": "neutral",
+        "text": "Someone posh was asking about Kevin. Wanted to know where you keep him at night."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Kevin lives at the bakery."
+       },
+       {
+        "speaker": "asellina",
+        "mood": "alarmed",
+        "text": "Well, now everyone knows. You said it loud enough for the drunks to write it down."
+       }
+      ]
+     },
+     {
+      "enter": "bakery",
+      "objective": "Find the money-changer who dropped the coin. Try the Forum.",
+      "lines": [
+       {
+        "speaker": "modestus",
+        "mood": "alarmed",
+        "text": "Someone was in here last night. The jar's been opened. Kevin's a spoonful lighter."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Who'd steal a spoonful of leaven?"
+       },
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "Someone with feet like that. Small. Soft. Never walked anywhere in their life."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "In the flour by the jar: a tiny sandal print, and a dropped coin stamped with a money-changer's mark."
+       }
+      ]
+     },
+     {
+      "talk": "felix",
+      "objective": "Tell Modestus who took a bit of Kevin.",
+      "lines": [
+       {
+        "speaker": "felix",
+        "mood": "neutral",
+        "text": "Yes, I took a spoonful. I didn't steal it. I valued it."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "You broke into a bakery."
+       },
+       {
+        "speaker": "felix",
+        "mood": "neutral",
+        "text": "I entered an asset. Listen. Shares in Kevin. A hundred of them. You keep fifty-one."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Shares. In my yeast."
+       },
+       {
+        "speaker": "felix",
+        "mood": "amused",
+        "text": "Every bun sold in Rome pays out. In a year we buy a ship. In two, a small senator."
+       },
+       {
+        "choices": [
+         {
+          "text": "Sell shares in Kevin.",
+          "asses": 64,
+          "sets": "kevin_shares",
+          "trust": 1,
+          "lines": [
+           {
+            "speaker": "felix",
+            "mood": "amused",
+            "text": "Wise. Sixty-four asses. Congratulations, you're half a Kevin richer and none the wiser."
+           }
+          ]
+         },
+         {
+          "text": "Kevin isn't for sale.",
+          "lines": [
+           {
+            "speaker": "felix",
+            "mood": "neutral",
+            "text": "Pity. Then I'll just eat my spoonful. Raw. Out of spite. Watch me."
+           }
+          ]
+         },
+         {
+          "text": "Give my spoonful back. Now.",
+          "trust": -1,
+          "lines": [
+           {
+            "speaker": "felix",
+            "mood": "neutral",
+            "text": "You're threatening a money-changer. In the Forum. In front of the money."
+           },
+           {
+            "speaker": "felix",
+            "mood": "neutral",
+            "text": "Brutus? This customer would like to leave by the steps. All of them."
+           }
+          ],
+          "beaten": {
+           "map": "forum",
+           "spot": "FromArgiletum",
+           "cost": 8,
+           "lines": [
+            {
+             "speaker": "narrator",
+             "mood": "neutral",
+             "text": "You come round at the bottom of the Forum, counting steps you don't remember falling down."
+            },
+            {
+             "speaker": "player",
+             "mood": "neutral",
+             "text": "Who calls a bodyguard Brutus?"
+            },
+            {
+             "speaker": "narrator",
+             "mood": "neutral",
+             "text": "Felix does. You notice your purse is lighter. Brutus does that too."
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "modestus",
+      "objective": "Keep baking. Word of your buns is heading east.",
+      "asses": 24,
+      "lines": [
+       {
+        "speaker": "modestus",
+        "mood": "alarmed",
+        "text": "A MONEY-CHANGER? In my flour? Next it'll be lawyers in the dough."
+       },
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "Fine. A man came from Ostia yesterday for a bun. Walked. Fifteen miles. Ate it, walked back."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "That's good, isn't it?"
+       },
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "He complained it was too far. Keep baking. I'll keep moaning. Between us it's working."
+       }
+      ]
+     },
+     {
+      "talk": "modestus",
+      "needs": "buns_legend",
+      "objective": "Meet the merchants from the far east. They're by the oven.",
+      "lines": [
+       {
+        "speaker": "modestus",
+        "mood": "alarmed",
+        "text": "There's a camel in my bakery."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "A camel?"
+       },
+       {
+        "speaker": "modestus",
+        "mood": "alarmed",
+        "text": "Two humps. It walked in, lay down and ate a sack of flour. Its owners want you."
+       },
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "They say they came from Bactria. I don't know where that is. I don't think they do either."
+       }
+      ]
+     }
+    ]
+   },
+   "bun_road": {
+    "title": "The Bun Road",
+    "item": "sourdough_starter",
+    "needs": "story_bun_fame_done",
+    "steps": [
+     {
+      "talk": "huvishka",
+      "objective": "Win over Nanaivandak, the Sogdian. He's sulking by the mills.",
+      "lines": [
+       {
+        "speaker": "huvishka",
+        "mood": "neutral",
+        "text": "You. The barbarian with the buns. I'm Huvishka. Same name as our king. Everyone's called it this year."
+       },
+       {
+        "speaker": "huvishka",
+        "mood": "neutral",
+        "text": "In Palmyra a man had a bun from a man who'd had a bun from Rome. He wept. Over the bun."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "You came from Bactria for a bun?"
+       },
+       {
+        "speaker": "huvishka",
+        "mood": "alarmed",
+        "text": "Six months. Two deserts. One camel. She's been sick in every province you've got."
+       },
+       {
+        "speaker": "huvishka",
+        "mood": "neutral",
+        "text": "So. Is it worth it? I say no. Nanaivandak says yes. He's usually wrong. He's from Sogdiana."
+       }
+      ]
+     },
+     {
+      "talk": "nanaivandak",
+      "objective": "Fetch more flour from Asellina. Galen is on his way.",
+      "sets": "galen_called",
+      "lines": [
+       {
+        "speaker": "nanaivandak",
+        "mood": "neutral",
+        "text": "I've eaten bread in forty cities. All of it was bread."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Try this one."
+       },
+       {
+        "speaker": "nanaivandak",
+        "mood": "alarmed",
+        "text": "Hm."
+       },
+       {
+        "speaker": "nanaivandak",
+        "mood": "neutral",
+        "text": "It's sour. On purpose? Who does that on purpose?"
+       },
+       {
+        "choices": [
+         {
+          "text": "First one's free.",
+          "trust": -1,
+          "lines": [
+           {
+            "speaker": "nanaivandak",
+            "mood": "alarmed",
+            "text": "Free? Nothing's free. What's wrong with it? Is it a trap? Is it poisoned? Is it you?"
+           }
+          ]
+         },
+         {
+          "text": "Ten asses. It's worth twelve.",
+          "trust": 1,
+          "asses": 10,
+          "lines": [
+           {
+            "speaker": "nanaivandak",
+            "mood": "amused",
+            "text": "Ten! Robbery! Finally, a man in this city I can respect."
+           }
+          ]
+         },
+         {
+          "text": "They'll still want these in 2,000 years.",
+          "sets": "told_future_bread",
+          "lines": [
+           {
+            "speaker": "nanaivandak",
+            "mood": "neutral",
+            "text": "In two thousand years I'll be dead. So will you. So will the camel, eventually. Sell me one now."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "nanaivandak",
+        "mood": "neutral",
+        "text": "My problem. A bun is a bun. In Maracanda nobody pays for a bun."
+       },
+       {
+        "speaker": "nanaivandak",
+        "mood": "neutral",
+        "text": "But if the Emperor's own doctor eats one, it's medicine. Medicine sells for ten times."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Galen? He'll never come to a bakery."
+       },
+       {
+        "speaker": "nanaivandak",
+        "mood": "amused",
+        "text": "I've sent him a basket and a note saying it's good for the bowels. He'll come. They always come."
+       }
+      ]
+     },
+     {
+      "talk": "asellina",
+      "objective": "Back to the bakery. Galen should be there by now.",
+      "lines": [
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "I need flour. Lots. Galen's coming to the bakery."
+       },
+       {
+        "speaker": "asellina",
+        "mood": "alarmed",
+        "text": "Galen? The Emperor's doctor? He told my uncle to sit in a bath of oil for a week."
+       },
+       {
+        "speaker": "asellina",
+        "mood": "neutral",
+        "text": "My uncle's still sliding about. Here, take the flour. It's got a mouse in it, but he's no trouble."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "I'll take the mouse out."
+       },
+       {
+        "speaker": "asellina",
+        "mood": "amused",
+        "text": "Don't. He's the only one who's paid his tab."
+       }
+      ]
+     },
+     {
+      "talk": "galen",
+      "objective": "Show Galen's note to Huvishka.",
+      "trust": {
+       "galen": 1
+      },
+      "lines": [
+       {
+        "speaker": "galen",
+        "mood": "neutral",
+        "text": "I'm Galen. You'll have heard of me. I've written three books about bread alone."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Did anyone read them?"
+       },
+       {
+        "speaker": "galen",
+        "mood": "neutral",
+        "text": "Nobody reads. Everyone eats bread. That's the tragedy of my life."
+       },
+       {
+        "speaker": "galen",
+        "mood": "neutral",
+        "text": "Well leavened, well baked, salted, eaten warm. Good for the bowels. Bad for nothing. Let me see."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Galen eats a bun. Then another. He hides a third in his sleeve and thinks you didn't see."
+       },
+       {
+        "speaker": "galen",
+        "mood": "amused",
+        "text": "The best-leavened bread I've had. And I've had all of it. I'm taking a basket to the palace."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "For the Emperor?"
+       },
+       {
+        "speaker": "galen",
+        "mood": "neutral",
+        "text": "For the boy. Commodus. He's thirteen and only eats what he can throw. These throw well."
+       },
+       {
+        "speaker": "galen",
+        "mood": "neutral",
+        "text": "Here, a note with my seal. Merchants trust a doctor. They shouldn't. But they do."
+       }
+      ]
+     },
+     {
+      "talk": "huvishka",
+      "objective": "Tell Modestus. He'll hate it.",
+      "sets": "best_baker",
+      "lines": [
+       {
+        "speaker": "huvishka",
+        "mood": "neutral",
+        "text": "Galen's seal? The Emperor's doctor? Then we buy. All of them."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "They won't last. Six months to Bactria. They'll be bricks by Antioch."
+       },
+       {
+        "speaker": "huvishka",
+        "mood": "alarmed",
+        "text": "Then what's the point of you?"
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Don't take the buns. Take some of Kevin. Feed him every day and bake your own."
+       },
+       {
+        "speaker": "huvishka",
+        "mood": "alarmed",
+        "text": "You'd split your Kevin? For us?"
+       },
+       {
+        "choices": [
+         {
+          "text": "For three hundred asses, yes.",
+          "asses": 300,
+          "lines": [
+           {
+            "speaker": "huvishka",
+            "mood": "amused",
+            "text": "A man who sells his own leaven by the spoon. You'd have done very well in Bactria."
+           }
+          ]
+         },
+         {
+          "text": "Take him. Just feed him.",
+          "trust": 2,
+          "asses": 64,
+          "lines": [
+           {
+            "speaker": "huvishka",
+            "mood": "alarmed",
+            "text": "Free? Nanaivandak will think it's a trick. Take this, so I can tell him you charged us."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "nanaivandak",
+        "mood": "amused",
+        "text": "Kevin the Second. Off to Maracanda. In ten years every bakery to the Seres will have a Kevin."
+       },
+       {
+        "speaker": "huvishka",
+        "mood": "neutral",
+        "text": "And they'll all say he came from a barbarian in Rome. Nobody will believe them."
+       }
+      ]
+     },
+     {
+      "talk": "modestus",
+      "objective": "",
+      "trust": {
+       "modestus": 1
+      },
+      "lines": [
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "I heard. Galen. Bactria. Some people at the end of the world will eat your buns."
+       },
+       {
+        "speaker": "modestus",
+        "mood": "neutral",
+        "text": "The best baker in the known world, they're calling you. In my bakery."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Our bakery."
+       },
+       {
+        "speaker": "modestus",
+        "mood": "alarmed",
+        "text": "MY bakery. You're the best baker in the known world. I'm second. The donkey's third. Get to work."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Somewhere east of everywhere, on a camel, a jar called Kevin the Second farts happily."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

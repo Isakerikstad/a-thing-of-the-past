@@ -12,15 +12,40 @@ const MAX_CHOICES: int = 3
 const MAX_CHOICE_LETTERS: int = 40
 const FUN_PATH: String = "res://data/dialogue/fun.json"
 const BANTER_PATH: String = "res://data/dialogue/banter.json"
+## The knife robber, the knife fight and the sick ward. Its "backbone" part
+## (speakers, people, walls, places) joins backbone.json when loaded.
+const ROBBERY_PATH: String = "res://data/dialogue/robbery.json"
+## Extra files with their own story lines (the army's, the bakery's). Each one's
+## "backbone", "fun" and "stories" parts are added the same way as banter.
+const EXTRA_PATHS: Array[String] = [
+	"res://data/dialogue/military.json", "res://data/dialogue/bakery.json",
+]
+const POLITICS_PATH: String = "res://data/dialogue/politics.json"
+## Sections of politics.json that add to the ones in backbone.json.
+const POLITICS_MERGED: Array[String] = ["speakers", "npc_default", "overheard", "readables", "places"]
+## Speakers you can't meet (the journal doesn't count them as people).
+const NOT_PEOPLE: Array[String] = ["player", "narrator", "stranger", "crowd", "herald"]
+const DEBATE_KINDS: Array[String] = ["future", "filth", "flattery"]
+## Once you are known, passers-by talk about you this often.
+const FAME_BARK_CHANCE: float = 0.35
+## Brawls, the cell, the court and the sponsor. Its people, places and the
+## trial story are added to backbone.json's and stories.json's at load.
+const JUSTICE_PATH: String = "res://data/dialogue/justice.json"
 const ITEMS_DIR: String = "res://data/items/"
 const FALLBACK_ITEM_ID: String = "pocket_knife"
 const MOODS: Array[String] = ["neutral", "amused", "alarmed"]
+## Once Rome talks about your buns, passers-by mutter about them too.
+const BUN_FAME_FLAG: String = "buns_talk"
+const BUN_BARK_CHANCE: float = 0.3
 
 var _backbone: Dictionary = {}
 var _homes: Dictionary = {}
 var _relations: Dictionary = {}
 var _fun: Dictionary = {}
+var _robbery: Dictionary = {}
 var _stories: Dictionary = {}
+var _politics: Dictionary = {}
+var _justice: Dictionary = {}
 var _patches: Dictionary = {}
 var _talk_counts: Dictionary = {}
 var _heard: Dictionary = {}
@@ -29,8 +54,16 @@ var _new_chat_asses: int = 0
 
 func _ready() -> void:
 	var banter: Dictionary = read_json(BANTER_PATH)
+	var extras: Array[Dictionary] = []
+	for path: String in EXTRA_PATHS:
+		extras.append(read_json(path))
 	_backbone = read_json(BACKBONE_PATH)
 	add_banter(_backbone, banter.get("backbone", {}))
+	_robbery = read_json(ROBBERY_PATH)
+	add_banter(_backbone, _robbery.get("backbone", {}))
+	_add_extras(extras, "backbone", _backbone)
+	_politics = read_json(POLITICS_PATH)
+	_merge_politics()
 	for problem: String in check_backbone():
 		push_error("backbone.json: " + problem)
 	_homes = read_json(HOMES_PATH)
@@ -42,11 +75,27 @@ func _ready() -> void:
 		push_error("relationships.json: " + problem)
 	_fun = read_json(FUN_PATH)
 	add_banter(_fun, banter.get("fun", {}))
+	_add_extras(extras, "fun", _fun)
 	for problem: String in check_fun():
 		push_error("fun.json: " + problem)
 	_stories = read_json(STORIES_PATH)
+	_add_extras(extras, "stories", _stories)
+	_justice = read_json(JUSTICE_PATH)
+	_merge_justice()
 	for problem: String in check_stories():
 		push_error("stories.json: " + problem)
+	for problem: String in check_robbery():
+		push_error("robbery.json: " + problem)
+	for problem: String in check_politics():
+		push_error("politics.json: " + problem)
+	for problem: String in check_justice():
+		push_error("justice.json: " + problem)
+
+
+## Adds one part ("backbone", "fun" or "stories") of each extra file.
+func _add_extras(extras: Array[Dictionary], part: String, into: Dictionary) -> void:
+	for extra: Dictionary in extras:
+		add_banter(into, extra.get(part, {}))
 
 
 ## Reads one JSON object. Returns {} (and reports it) if it is broken.
@@ -130,7 +179,76 @@ func check_stories() -> PackedStringArray:
 				problems.append("%s: beaten in an unknown map" % story_id)
 			elif step.get("night") is Dictionary and not _section("places").has(str(step["night"].get("map", ""))):
 				problems.append("%s: night in an unknown map" % story_id)
+			elif step.get("moved") is Dictionary and not _section("places").has(str(step["moved"].get("map", ""))):
+				problems.append("%s: moved to an unknown map" % story_id)
 	return problems
+
+
+## politics.json brings its own people, walls and places (the Senate
+## House). They join backbone.json's lists, so the rest of the game finds them.
+func _merge_politics() -> void:
+	for key: String in POLITICS_MERGED:
+		var extra: Variant = _politics.get(key, {})
+		if not extra is Dictionary:
+			continue
+		var section: Dictionary = _section(key)
+		section.merge(extra)
+		_backbone[key] = section
+
+
+## Every line is clean; every rise and chain step talks or enters and has
+## lines; every debate jab names a kind of answer that beats it.
+func check_politics() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	if _politics.is_empty():
+		problems.append("missing or broken")
+	_check_lines_in(_politics, "politics", problems)
+	var steps: Array = (get_politics("rise") as Array).duplicate() if get_politics("rise") is Array else []
+	for chain_id: Variant in get_politics_section("chains").keys():
+		var chain_steps: Variant = get_politics_chain(str(chain_id)).get("steps", [])
+		steps.append_array(chain_steps if chain_steps is Array else [])
+	for step: Variant in steps:
+		var ok: bool = step is Dictionary and (step.has("talk") or step.has("enter"))
+		if not ok or not step.get("lines") is Array or step["lines"].is_empty():
+			problems.append("a step needs talk or enter, and lines")
+		elif step.has("debate") and get_debate(str(step["debate"])).is_empty():
+			problems.append("unknown debate " + str(step["debate"]))
+	for debate_id: Variant in get_politics_section("debates").keys():
+		for jab: Variant in get_debate(str(debate_id)).get("jabs", []):
+			if not jab is Dictionary or not str(jab.get("weak", "")) in DEBATE_KINDS or not str(jab.get("strong", "")) in DEBATE_KINDS:
+				problems.append("debate %s: a jab needs weak and strong kinds" % debate_id)
+	for key: String in ["prophecies", "speeches"]:
+		for id: Variant in get_politics_section(key).keys():
+			var choice: String = str(get_politics_section(key)[id].get("choice", "")) if get_politics_section(key)[id] is Dictionary else ""
+			if choice.is_empty() or choice.length() > MAX_CHOICE_LETTERS:
+				problems.append("%s %s: bad choice text" % [key, id])
+	return problems
+
+
+## Anything from politics.json by key ("rise", "milestones", ...), or null.
+func get_politics(key: String) -> Variant:
+	return _politics.get(key)
+
+
+## A part of politics.json that is a dictionary ("ui", "soapbox", ...), or {}.
+func get_politics_section(key: String) -> Dictionary:
+	var value: Variant = _politics.get(key, {})
+	return value if value is Dictionary else {}
+
+
+func get_politics_chain(chain_id: String) -> Dictionary:
+	var chain: Variant = get_politics_section("chains").get(chain_id, {})
+	return chain if chain is Dictionary else {}
+
+
+func get_prophecy(prophecy_id: String) -> Dictionary:
+	var prophecy: Variant = get_politics_section("prophecies").get(prophecy_id, {})
+	return prophecy if prophecy is Dictionary else {}
+
+
+func get_debate(debate_id: String) -> Dictionary:
+	var debate: Variant = get_politics_section("debates").get(debate_id, {})
+	return debate if debate is Dictionary else {}
 
 
 ## Same line checks as backbone.json, plus every favour can be accepted.
@@ -160,6 +278,86 @@ func check_fun() -> PackedStringArray:
 		if not "\"game\"" in JSON.stringify(get_fun("offers")[npc_id]):
 			problems.append("offer %s: no choice starts a game" % npc_id)
 	return problems
+
+
+## The robber, the fight and the sick ward: every line clean, every
+## answer to the robber says what it does.
+func check_robbery() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	for key: String in ["robber", "fight", "hospital"]:
+		if get_robbery(key).is_empty():
+			problems.append("missing " + key)
+	_check_lines_in(_robbery, "robbery", problems)
+	for choice: Variant in get_robbery("robber").get("answers", {}).get("choices", []):
+		if not str(choice.get("robber", "")) in ["pay", "fight", "run"]:
+			problems.append("robber choice without pay, fight or run")
+	return problems
+
+
+## One part of robbery.json ("robber", "fight", "hospital").
+func get_robbery(key: String) -> Dictionary:
+	var value: Variant = _robbery.get(key, {})
+	return value if value is Dictionary else {}
+
+
+## A string from robbery.json: one at random if it is a list.
+func robbery_text(key: String, entry: String) -> String:
+	var value: Variant = get_robbery(key).get(entry, "")
+	if value is Array:
+		return str(value.pick_random()) if not value.is_empty() else ""
+	return str(value)
+
+
+## Lines to play from robbery.json, one set picked at random if it is a list of lists.
+func robbery_lines(key: String, entry: String) -> Array:
+	var lines: Variant = get_robbery(key).get(entry, [])
+	if lines is Array and not lines.is_empty() and lines[0] is Array:
+		return (lines.pick_random() as Array).duplicate()
+	return (lines as Array).duplicate() if lines is Array else []
+
+
+## Adds justice.json's people, places and walls to the backbone (never over
+## one already there), and its stories to the side stories.
+func _merge_justice() -> void:
+	var extra: Variant = _justice.get("backbone_extra", {})
+	if extra is Dictionary:
+		for section: Variant in extra.keys():
+			var into: Variant = _backbone.get(section, {})
+			if into is Dictionary and extra[section] is Dictionary:
+				for key: Variant in extra[section].keys():
+					if not into.has(key):
+						into[key] = extra[section][key]
+				_backbone[section] = into
+	var stories: Variant = _justice.get("stories", {})
+	var all: Variant = _stories.get("stories", {})
+	if stories is Dictionary and all is Dictionary:
+		for story_id: Variant in stories.keys():
+			if not all.has(story_id):
+				all[story_id] = stories[story_id]
+		_stories["stories"] = all
+
+
+## Every quarrel ends in a choice that starts a brawl; every fighter is known.
+func check_justice() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	if _justice.is_empty():
+		problems.append("missing or broken")
+	_check_lines_in(_justice.get("quarrels", {}), "quarrels", problems)
+	_check_lines_in(_justice.get("backbone_extra", {}), "backbone_extra", problems)
+	for npc_id: Variant in get_justice("quarrels").keys():
+		if not "\"brawl\"" in JSON.stringify(get_justice("quarrels")[npc_id]):
+			problems.append("quarrel %s: no choice starts a brawl" % npc_id)
+		if not get_justice("fighters").has(npc_id):
+			problems.append("quarrel %s: not in fighters" % npc_id)
+	if not get_justice("trial").get("rounds") is Array:
+		problems.append("trial: no rounds")
+	return problems
+
+
+## One part of justice.json ("quarrels", "fighters", "brawl", "trial", "repeat").
+func get_justice(key: String) -> Dictionary:
+	var value: Variant = _justice.get(key, {})
+	return value if value is Dictionary else {}
 
 
 ## One part of fun.json ("pots", "tali", "clap", "thief", "journal", "offers").
@@ -194,7 +392,7 @@ func count_places() -> int:
 func count_people() -> int:
 	var people: int = 0
 	for speaker: Variant in _section("speakers").keys():
-		if not str(speaker) in ["player", "narrator", "stranger"]:
+		if not str(speaker) in NOT_PEOPLE:
 			people += 1
 	return people
 
@@ -355,6 +553,8 @@ func get_home_title(quest: String) -> String:
 func get_locked_lines(map_id: String) -> Array:
 	var locked: Variant = _homes.get("locked", {})
 	var lines: Variant = locked.get(map_id, []) if locked is Dictionary else []
+	if not lines is Array or lines.is_empty():
+		lines = get_politics_section("locked").get(map_id, [])
 	return lines if lines is Array and not lines.is_empty() else [_narrator("Locked.")]
 
 
@@ -399,6 +599,14 @@ func get_speaker_name(speaker: String) -> String:
 func get_bark() -> String:
 	if GameState.flags.has(GameState.SMELLY_FLAG) and randf() < 0.7:
 		return pick_fun("pots", "smelly_barks")
+	var flag_bark: String = _flag_bark()
+	if not flag_bark.is_empty():
+		return flag_bark
+	var fame: String = QuestLog.politics.fame_bark()
+	if not fame.is_empty() and randf() < FAME_BARK_CHANCE:
+		return fame
+	if GameState.flags.has(BUN_FAME_FLAG) and randf() < BUN_BARK_CHANCE:
+		return pick_fun("bake", "street_barks")
 	var street: Array = _backbone.get("street_barks", [])
 	if not street.is_empty() and randf() < 0.5:
 		return str(street.pick_random())
@@ -407,6 +615,32 @@ func get_bark() -> String:
 	if bark is Array:
 		return str(bark.pick_random()) if not bark.is_empty() else ""
 	return str(bark)
+
+
+## backbone "flag_barks": {"flag": [...]}. While a flag is set, passers-by
+## say one of its lines half the time (soldiers' kit, for one).
+func _flag_bark() -> String:
+	var by_flag: Dictionary = _section("flag_barks")
+	for flag: Variant in by_flag.keys():
+		var lines: Variant = by_flag[flag]
+		if GameState.flags.has(str(flag)) and lines is Array and not lines.is_empty() and randf() < 0.5:
+			return str(lines.pick_random())
+	return ""
+
+
+## People stories place on maps for a while (scenes/npc/story_visitors.gd).
+func get_visitors() -> Dictionary:
+	return _section("visitors")
+
+
+## Voice for a speaker not in the text box's own tables: "pitch", "color".
+func get_voice(speaker: String) -> Dictionary:
+	var voice: Variant = _section("voices").get(speaker, {})
+	return voice if voice is Dictionary else {}
+
+
+func has_voice(speaker: String) -> bool:
+	return _section("voices").has(speaker)
 
 
 ## A chat is a list of lines, or {"lines": [...]} with optional gates:

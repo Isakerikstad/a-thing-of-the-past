@@ -96,9 +96,9 @@ parallax = 1.5
 visible = false
 layout_mode = 0
 offset_left = 20.0
-offset_top = 40.0
+offset_top = 16.0
 offset_right = 290.0
-offset_bottom = 250.0
+offset_bottom = 254.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_choice")
 
 [node name="Heading" type="Label" parent="ChoicePanel"]
@@ -114,24 +114,24 @@ layout_mode = 0
 offset_left = 12.0
 offset_top = 32.0
 offset_right = 258.0
-offset_bottom = 120.0
+offset_bottom = 156.0
 theme_override_constants/separation = 0
 
 [node name="Description" type="Label" parent="ChoicePanel"]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 124.0
+offset_top = 160.0
 offset_right = 258.0
-offset_bottom = 184.0
+offset_bottom = 214.0
 label_settings = SubResource("LabelSettings_desc")
 autowrap_mode = 3
 
 [node name="Hint" type="Label" parent="ChoicePanel"]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 184.0
+offset_top = 214.0
 offset_right = 258.0
-offset_bottom = 206.0
+offset_bottom = 236.0
 label_settings = SubResource("LabelSettings_hint")
 
 [node name="TextBox" parent="." instance=ExtResource("8_box")]

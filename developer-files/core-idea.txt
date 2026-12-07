@@ -35,7 +35,10 @@ Forum gate. The Forum is big and walkable all round: temples, Senate
 House, basilicas, Rostra, statues, four talkers (Gallus, Felix, Myrtale,
 Tertulla) and things to read. East of the Forum: the amphitheatre square, the Baths
 of Titus and the gladiator school; down the lane: the Tiber quay. Side
-stories run there (bible part 3). All maps are painted by
+stories run there (bible part 3). Upriver from the quay: the army camp on
+the Field of Mars, for the pistol's army story. After the rent quest, the politics
+path: impress Rome with the future, gain followers, debate politicians,
+enter the Senate House (bible part 3 POLITICS). All maps are painted by
 tools/onion_street/build.py.
 
 The problem, every time: Crispus bought 200 gladiator lamps with two left
@@ -46,6 +49,9 @@ feet. Rent is due: 60 sestertii. He has 4, and a fish.
   Pocket Knife  Uncork a jar nobody can open                  Asellina
   Bible         Read "ancestors" to a rent man who has none   Hermeros
   Ibuprofen     Cure the rent man's hangover                  Hermeros
+  Pistol        Shoot a pigeon, get hired as a bodyguard      Hermeros
+  Sourdough     Bake salty bread so the drunks buy more wine  Asellina
+                (then the bakery path: bible part 3, BAKERY)
 
 All dialogue is already written: data/items/ and data/dialogue/.
 
@@ -60,7 +66,7 @@ arena; language difficulty; more of Rome.
   M1 Walk      settings, Main, Roman street, player walks and collides
   M2 Talk      four NPCs, interaction, text box
   M3 Data      load and check the JSON; NPCs say their real lines
-  M4 Quest     all 4 versions playable in text boxes; keys 1-4 pick item
+  M4 Quest     all 4 versions playable in text boxes; keys 1-6 pick item
   M5 Cutaways  pixel transition, cut_03, cut_04, cut_05
   M6 Loop      title, station, item choice, time travel, save
   M7 Art       real art and sound
