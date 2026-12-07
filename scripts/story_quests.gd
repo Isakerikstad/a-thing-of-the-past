@@ -10,12 +10,21 @@ extends RefCounted
 ##
 ## A step may end in a beating: "beaten": {"map", "spot", "cost", "lines"}.
 ## The screen shakes, everything goes black, and you wake up at that spot.
+##
+## Romances are stories too. A step may need trust ("min_trust": 3 means the
+## person you talk to must trust you 3 or more). "stop_unless": flag ends
+## the story after that step unless a choice set the flag (you stayed
+## friends). "night": {"map", "spot", "lines"} fades to black with no shakes
+## and you wake up there: the love scene happens off screen.
 
 signal changed
 
 const BEATING_SHAKES: Array[float] = [6.0, 9.0, 12.0]
 const BEATING_GAP: float = 0.18
 const MAX_SHOWN: int = 2
+## Black before the morning after, in seconds.
+const NIGHT_PAUSE: float = 0.6
+const LOVE_COLOR: Color = Color("#E89AB0")
 
 ## Story id -> index of its current step.
 var progress: Dictionary = {}
@@ -77,7 +86,7 @@ func _is_open(story_id: String, step: Dictionary) -> bool:
 	for gate: Variant in [DataStore.get_story(story_id).get("needs", ""), step.get("needs", "")]:
 		if not str(gate).is_empty() and not GameState.flags.has(str(gate)):
 			return false
-	return true
+	return GameState.get_trust(str(step.get("talk", ""))) >= int(step.get("min_trust", 0))
 
 
 ## The text box closed. If it showed a current step, that step is done.
@@ -91,11 +100,16 @@ func on_dialogue_finished() -> void:
 	if not story_id in _started:
 		_started.append(story_id)
 	_reward(done)
+	var friends_only: String = str(done.get("stop_unless", ""))
+	if not friends_only.is_empty() and not GameState.flags.has(friends_only):
+		progress[story_id] = _steps(story_id).size()
 	if is_done(story_id):
 		GameState.flags["story_%s_done" % story_id] = true
 	changed.emit()
 	if done.get("beaten") is Dictionary:
 		_beat_up(done["beaten"])
+	elif done.get("night") is Dictionary:
+		_spend_night(done["night"])
 
 
 func _reward(done: Dictionary) -> void:
@@ -125,6 +139,20 @@ func _beat_up(beaten: Dictionary) -> void:
 	while GameState.mode != GameState.Mode.EXPLORE:
 		await _owner.get_tree().process_frame
 	Events.map_exit_entered.emit(str(beaten.get("map", "")), str(beaten.get("spot", "")))
+
+
+## Fade to black, a pause, and the morning after somewhere else.
+func _spend_night(night: Dictionary) -> void:
+	GameState.add_stat("nights")
+	var lines: Variant = night.get("lines", [])
+	_wake_lines = lines.duplicate() if lines is Array else []
+	var toast: String = str(night.get("toast", ""))
+	while GameState.mode != GameState.Mode.EXPLORE:
+		await _owner.get_tree().process_frame
+	await _owner.get_tree().create_timer(NIGHT_PAUSE).timeout
+	Events.map_exit_entered.emit(str(night.get("map", "")), str(night.get("spot", "")))
+	if not toast.is_empty():
+		Events.toast_requested.emit(toast, LOVE_COLOR)
 
 
 ## A narrator line that counts your beatings, from stories.json "bruises".

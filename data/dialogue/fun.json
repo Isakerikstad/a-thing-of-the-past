@@ -302,6 +302,7 @@
     "tali": "Knucklebones: won %d, lost %d",
     "clap": "Best clapping: %d asses",
     "thieves": "Thieves caught: %d of %d",
+    "nights": "Nights not spent at home: %d",
     "rank": "Rome thinks you are: %s",
     "ranks": [
       "A lost barbarian",

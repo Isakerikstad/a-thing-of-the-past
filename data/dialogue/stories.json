@@ -994,6 +994,674 @@
 					]
 				}
 			]
+		},
+		"love_lucilla": {
+			"title": "A Poem for Lucilla",
+			"needs": "story_lucilla_done",
+			"steps": [
+				{
+					"talk": "lucilla",
+					"min_trust": 3,
+					"objective": "Ask Vettius how to write a love poem.",
+					"lines": [
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "You've healed. Shame. The bruises gave you a jaw."
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "Vettius sent me another poem. Forty lines. Every one of them says 'Lucilla'."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Is he getting better?"
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "Louder. I told him I'd only have a man who writes better than he does."
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "Since then three men have tried. One wrote in Greek. One sent a shopping list."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "And the third?"
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "amused",
+							"text": "Fell in the hot pool. You write me one. No 'Lucilla' in it."
+						}
+					]
+				},
+				{
+					"talk": "vettius",
+					"objective": "Give Lucilla her poem. Or say something yourself.",
+					"lines": [
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "How do you write a love poem?"
+						},
+						{
+							"speaker": "vettius",
+							"mood": "neutral",
+							"text": "For whom?"
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "A widow. At the baths."
+						},
+						{
+							"speaker": "vettius",
+							"mood": "amused",
+							"text": "I know the very one. Lucilla! Rhymes with Lucilla."
+						},
+						{
+							"speaker": "vettius",
+							"mood": "neutral",
+							"text": "Here. My finest. I wrote it in the year Antoninus died. Put your name on it."
+						},
+						{
+							"speaker": "vettius",
+							"mood": "neutral",
+							"text": "If she cries, it was mine. If she laughs, it was yours."
+						}
+					]
+				},
+				{
+					"talk": "lucilla",
+					"objective": "Meet Lucilla at the baths after closing.",
+					"stop_unless": "love_lucilla",
+					"lines": [
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "Well, poet?"
+						},
+						{
+							"choices": [
+								{
+									"text": "Read out Vettius's poem.",
+									"lines": [
+										{
+											"speaker": "player",
+											"mood": "neutral",
+											"text": "'Lucilla, light of the Esquiline, Lucilla...'"
+										},
+										{
+											"speaker": "lucilla",
+											"mood": "neutral",
+											"text": "Stop. That's Vettius. He spilled honey on the third line in 161."
+										},
+										{
+											"speaker": "lucilla",
+											"mood": "amused",
+											"text": "You stole an old man's poem to get into my bed."
+										},
+										{
+											"speaker": "player",
+											"mood": "neutral",
+											"text": "Is it working?"
+										},
+										{
+											"speaker": "lucilla",
+											"mood": "neutral",
+											"text": "Annoyingly, yes. Come back after closing. Bring nothing. Wear less."
+										}
+									],
+									"sets": "love_lucilla",
+									"trust": 1
+								},
+								{
+									"text": "Say it plainly.",
+									"lines": [
+										{
+											"speaker": "player",
+											"mood": "neutral",
+											"text": "I can't write. You're the best thing in Rome. Including the plumbing."
+										},
+										{
+											"speaker": "lucilla",
+											"mood": "neutral",
+											"text": "Including the plumbing. Nobody's said that to me before."
+										},
+										{
+											"speaker": "lucilla",
+											"mood": "neutral",
+											"text": "Come back after closing. The attendant goes home and the water stays warm."
+										}
+									],
+									"sets": "love_lucilla",
+									"trust": 1
+								},
+								{
+									"text": "I'd rather we stayed friends.",
+									"lines": [
+										{
+											"speaker": "player",
+											"mood": "neutral",
+											"text": "I'd rather be your friend. You're the only one who visits me unconscious."
+										},
+										{
+											"speaker": "lucilla",
+											"mood": "neutral",
+											"text": "Fine. A friend who gets beaten up for me. Rarer than a good husband."
+										}
+									],
+									"trust": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"talk": "lucilla",
+					"objective": "",
+					"trust": {
+						"lucilla": 1
+					},
+					"lines": [
+						{
+							"speaker": "lucilla",
+							"mood": "neutral",
+							"text": "The attendant's gone. The water's warm. Vettius is asleep in the corner."
+						},
+						{
+							"speaker": "narrator",
+							"mood": "neutral",
+							"text": "Vettius snores in perfect metre."
+						},
+						{
+							"speaker": "lucilla",
+							"mood": "amused",
+							"text": "Leave your trousers in the cubby. Nobody steals clothes here. Except everyone."
+						},
+						{
+							"speaker": "narrator",
+							"mood": "neutral",
+							"text": "The lamps go out. The baths of Rome have seen everything. Tonight they see a bit more."
+						}
+					],
+					"night": {
+						"map": "baths",
+						"spot": "WakeUp",
+						"toast": "Lucilla is sweet on you",
+						"lines": [
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "Morning. You're as wrinkled as a date, and your trousers are gone."
+							},
+							{
+								"speaker": "lucilla",
+								"mood": "neutral",
+								"text": "Ferox again. Don't go after him. I like your face the shape it is."
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "How do I get home?"
+							},
+							{
+								"speaker": "lucilla",
+								"mood": "amused",
+								"text": "In my saffron shawl. It suits you better than it suited him."
+							}
+						]
+					}
+				}
+			]
+		},
+		"love_vibia": {
+			"title": "Moonlight on the Tiber",
+			"needs": "story_vibia_done",
+			"steps": [
+				{
+					"talk": "vibia",
+					"min_trust": 3,
+					"objective": "Find Nauta and get him to row Vibia's barge tonight.",
+					"lines": [
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "You. My punching bag. Are you busy tonight?"
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Is somebody going to hit me?"
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "Probably not. I want to go up the river and look at the moon."
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "Twelve years on this quay and I've never looked at it. It didn't pay."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Why now?"
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "My husband ran off with a flute player. I want to see what the fuss is about."
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "I need a rower who can play the flute. Nauta claims he can. Nauta claims a lot."
+						}
+					]
+				},
+				{
+					"talk": "nauta",
+					"objective": "Tell Vibia the barge is ready.",
+					"lines": [
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Vibia wants you to row her barge tonight. And play the flute."
+						},
+						{
+							"speaker": "nauta",
+							"mood": "neutral",
+							"text": "I'm fired."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "You're unfired. For one night."
+						},
+						{
+							"speaker": "nauta",
+							"mood": "amused",
+							"text": "I can play. I taught that flute player everything she knows."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "The one who ran off with Vibia's husband?"
+						},
+						{
+							"speaker": "nauta",
+							"mood": "neutral",
+							"text": "Small world. Wet world. Don't tell Vibia."
+						}
+					]
+				},
+				{
+					"talk": "vibia",
+					"objective": "Meet Vibia at her barge on the quay.",
+					"stop_unless": "love_vibia",
+					"lines": [
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "Nauta? On the flute? He'll cry into the river."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "He says he'll cry in tune."
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "Fine. Tonight. Why are you doing all this for me?"
+						},
+						{
+							"choices": [
+								{
+									"text": "Because I like you.",
+									"lines": [
+										{
+											"speaker": "vibia",
+											"mood": "neutral",
+											"text": "Nobody's liked me since I bought the second warehouse."
+										},
+										{
+											"speaker": "vibia",
+											"mood": "amused",
+											"text": "Bring wine. Not Nauta's wine. Nauta's wine is river."
+										}
+									],
+									"sets": "love_vibia",
+									"trust": 1
+								},
+								{
+									"text": "To see you by moonlight. All of you.",
+									"lines": [
+										{
+											"speaker": "vibia",
+											"mood": "amused",
+											"text": "Ambitious. I like that in a business partner."
+										},
+										{
+											"speaker": "vibia",
+											"mood": "neutral",
+											"text": "Wash first. You still smell of my quay."
+										}
+									],
+									"sets": "love_vibia",
+									"trust": 1
+								},
+								{
+									"text": "Because friends help.",
+									"lines": [
+										{
+											"speaker": "vibia",
+											"mood": "neutral",
+											"text": "Friends. Good. Friends don't want half the barges."
+										},
+										{
+											"speaker": "vibia",
+											"mood": "neutral",
+											"text": "Take the evening off. Paid. Look at the moon on my money."
+										}
+									],
+									"trust": 1,
+									"asses": 6
+								}
+							]
+						}
+					]
+				},
+				{
+					"talk": "vibia",
+					"objective": "",
+					"trust": {
+						"vibia": 1
+					},
+					"lines": [
+						{
+							"speaker": "narrator",
+							"mood": "neutral",
+							"text": "The barge slides up the Tiber. Nauta plays the flute. Badly, then beautifully, then he cries."
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "My husband said I was all business."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Were you?"
+						},
+						{
+							"speaker": "vibia",
+							"mood": "amused",
+							"text": "I still am. Tonight's business is you. Nauta, eyes on the river."
+						},
+						{
+							"speaker": "nauta",
+							"mood": "neutral",
+							"text": "There's nothing to see on the river."
+						},
+						{
+							"speaker": "vibia",
+							"mood": "neutral",
+							"text": "Then shut them."
+						}
+					],
+					"night": {
+						"map": "riverbank",
+						"spot": "WakeUp",
+						"toast": "Vibia has gone soft. On you.",
+						"lines": [
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "You wake up on the quay, rolled up in a sail. The barge is gone."
+							},
+							{
+								"speaker": "nauta",
+								"mood": "neutral",
+								"text": "She's gone to Ostia for a meeting. She says thank you."
+							},
+							{
+								"speaker": "nauta",
+								"mood": "neutral",
+								"text": "And she says you owe her for the sail."
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "How much is a sail?"
+							},
+							{
+								"speaker": "nauta",
+								"mood": "amused",
+								"text": "She said it's free. Then she laughed for a long time."
+							}
+						]
+					}
+				}
+			]
+		},
+		"love_gallus": {
+			"title": "A Round of Applause",
+			"needs": "story_dexter_done",
+			"steps": [
+				{
+					"talk": "gallus",
+					"objective": "Ask Tertulla what Gallus is missing.",
+					"lines": [
+						{
+							"speaker": "gallus",
+							"mood": "neutral",
+							"text": "Twenty years I've clapped for other men. Nobody has ever clapped for me."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "What would you want clapped?"
+						},
+						{
+							"speaker": "gallus",
+							"mood": "neutral",
+							"text": "Anything. My hair. My timing. I have lovely timing."
+						},
+						{
+							"speaker": "gallus",
+							"mood": "neutral",
+							"text": "Tertulla says I should find someone. I asked her what it pays."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Love doesn't pay."
+						},
+						{
+							"speaker": "gallus",
+							"mood": "neutral",
+							"text": "Then it's a hobby. Go and ask her what she meant. I'm busy not caring."
+						}
+					]
+				},
+				{
+					"talk": "tertulla",
+					"objective": "Go back to Gallus.",
+					"lines": [
+						{
+							"speaker": "tertulla",
+							"mood": "neutral",
+							"text": "He needs somebody to clap for him. Or with him. Or at him."
+						},
+						{
+							"speaker": "tertulla",
+							"mood": "neutral",
+							"text": "I've got two walnuts on it being you. He looks at you like a good verdict."
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "Me?"
+						},
+						{
+							"speaker": "tertulla",
+							"mood": "amused",
+							"text": "Everyone's seen it. The lawyers are running a book. The defendants too."
+						}
+					]
+				},
+				{
+					"talk": "gallus",
+					"objective": "Meet Gallus at Asellina's tavern tonight.",
+					"stop_unless": "love_gallus",
+					"lines": [
+						{
+							"speaker": "gallus",
+							"mood": "neutral",
+							"text": "Well? Did she say what I'm missing?"
+						},
+						{
+							"choices": [
+								{
+									"text": "Clap for him.",
+									"lines": [
+										{
+											"speaker": "narrator",
+											"mood": "neutral",
+											"text": "You clap. Slowly at first. Then properly."
+										},
+										{
+											"speaker": "gallus",
+											"mood": "alarmed",
+											"text": "Nobody's ever done that for free."
+										},
+										{
+											"speaker": "gallus",
+											"mood": "amused",
+											"text": "Asellina's. Tonight. I'll get a table. I know the man who claps there."
+										}
+									],
+									"sets": "love_gallus",
+									"trust": 1
+								},
+								{
+									"text": "Kiss him.",
+									"lines": [
+										{
+											"speaker": "narrator",
+											"mood": "neutral",
+											"text": "You kiss Gallus on the Basilica steps. Two lawyers stop mid-sentence."
+										},
+										{
+											"speaker": "gallus",
+											"mood": "neutral",
+											"text": "Well. That got a bigger hand than Cicero."
+										},
+										{
+											"speaker": "gallus",
+											"mood": "amused",
+											"text": "Asellina's. Tonight. Don't be late. I'll have warmed up."
+										}
+									],
+									"sets": "love_gallus",
+									"trust": 1
+								},
+								{
+									"text": "Shake his hand, as a friend.",
+									"lines": [
+										{
+											"speaker": "gallus",
+											"mood": "neutral",
+											"text": "A handshake. Firm. Honest. I'd give it two claps."
+										},
+										{
+											"speaker": "gallus",
+											"mood": "neutral",
+											"text": "Come and clap with me sometime. Friends split the fee."
+										}
+									],
+									"trust": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"enter": "tavern",
+					"objective": "",
+					"trust": {
+						"gallus": 1
+					},
+					"lines": [
+						{
+							"speaker": "asellina",
+							"mood": "neutral",
+							"text": "He's in the back, love. He's paid three men to cheer when you walk in."
+						},
+						{
+							"speaker": "narrator",
+							"mood": "neutral",
+							"text": "Three men cheer. One of them is asleep."
+						},
+						{
+							"speaker": "gallus",
+							"mood": "neutral",
+							"text": "Too much?"
+						},
+						{
+							"speaker": "player",
+							"mood": "neutral",
+							"text": "A bit."
+						},
+						{
+							"speaker": "gallus",
+							"mood": "neutral",
+							"text": "Lads, you can stop. Lads."
+						},
+						{
+							"speaker": "asellina",
+							"mood": "neutral",
+							"text": "Back room's free. Don't break the bed. It was my mother's. She's not in it."
+						}
+					],
+					"night": {
+						"map": "tavern",
+						"spot": "",
+						"toast": "Gallus is clapping for you now",
+						"lines": [
+							{
+								"speaker": "narrator",
+								"mood": "neutral",
+								"text": "Morning. Somewhere close by, someone is clapping."
+							},
+							{
+								"speaker": "gallus",
+								"mood": "neutral",
+								"text": "Sorry. Habit. You were wonderful. Five denarii wonderful."
+							},
+							{
+								"speaker": "player",
+								"mood": "neutral",
+								"text": "Is that good?"
+							},
+							{
+								"speaker": "gallus",
+								"mood": "amused",
+								"text": "It's what I charge for weeping."
+							}
+						]
+					}
+				}
+			]
 		}
 	},
 	"bruises": [

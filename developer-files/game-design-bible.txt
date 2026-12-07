@@ -186,6 +186,11 @@ SIDE STORIES (data/dialogue/stories.json, scripts/story_quests.gd)
   wake at that spot, lose up to cost asses, and a narrator line counts
   your beatings ("bruises"). The damsel stories (Lucilla, Vibia,
   Amazonia) each end with you hurt and the lady fine.
+  ROMANCE: love_lucilla, love_vibia, love_gallus (after their first story).
+  "min_trust" gates a step. The big step offers love or friendship;
+  "stop_unless": love_<id> ends it as friends. "night": {map, spot, lines,
+  toast} fades to black and you wake there (the adult-scenes-off version).
+  The journal counts nights.
   Places: Forum east edge -> amphitheatre square (Baths of Titus door,
   gladiator school to the east); Forum lane east -> the Tiber quay.
 
