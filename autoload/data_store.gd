@@ -93,6 +93,8 @@ func check_stories() -> PackedStringArray:
 				problems.append("%s: a step needs talk or enter, and lines" % story_id)
 			elif step.get("beaten") is Dictionary and not _section("places").has(str(step["beaten"].get("map", ""))):
 				problems.append("%s: beaten in an unknown map" % story_id)
+			elif step.get("night") is Dictionary and not _section("places").has(str(step["night"].get("map", ""))):
+				problems.append("%s: night in an unknown map" % story_id)
 	return problems
 
 
