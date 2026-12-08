@@ -1,0 +1,2097 @@
+{
+ "_comment": "Talk them round (sway game), the lamp sale, the night cart run and the wall verses. 'fun' joins fun.json at load, 'backbone' joins backbone.json (DataStore EXTRA_PATHS). A talk: npc, title, gates (after_quest, needs, item, min_trust 1), rounds, win_meter, offer (a choice with game sway and sway id), jabs (text, hint, weak, strong: future/filth/flattery/bribe), retorts per kind, yes/no/meh reactions, won/lost (trust, asses, sets, lines). Rules in the bible part 3 TALK THEM ROUND.",
+ "fun": {
+  "sway": {
+   "ui": {
+    "title": "Talk %s round",
+    "kinds": {
+     "future": "FUTURE",
+     "filth": "FILTH",
+     "flattery": "FLATTERY",
+     "bribe": "BRIBE %d"
+    },
+    "help": "Up/down: choose    E: say it    Don't dither",
+    "you": "You:",
+    "good": [
+     "That got them.",
+     "They didn't see that coming.",
+     "Hooked."
+    ],
+    "meh": [
+     "Nothing. Not a flicker.",
+     "They blink at you.",
+     "Wasted breath."
+    ],
+    "bad": [
+     "Ouch. Wrong thing.",
+     "They've gone a colour.",
+     "You're losing them."
+    ],
+    "combo": [
+     "Two in a row! They're wobbling!",
+     "On a roll! They can't keep up!"
+    ],
+    "bored": [
+     "Too slow. They yawn.",
+     "They start talking to a pigeon."
+    ],
+    "silence": "Er...",
+    "on_a_roll": "ON A ROLL",
+    "won": "%s gives in.",
+    "lost": "%s won't budge.",
+    "press": "E: go on",
+    "retorts": {
+     "future": [
+      "In my time nobody remembers this argument.",
+      "In two thousand years they'll dig you up and laugh.",
+      "I've seen how this ends. You lose. Badly.",
+      "In the future people like you have a name. It's rude."
+     ],
+     "filth": [
+      "Your breath could strip a statue.",
+      "You smell like a wine jar somebody was sick in.",
+      "Your mother had a better beard than you.",
+      "I've seen more sense in a chamber pot."
+     ],
+     "flattery": [
+      "You're the smartest person on this street. Easily.",
+      "Rome runs on people like you. Nobody says it.",
+      "You look younger every day. Today especially.",
+      "I came all this way just to talk to you."
+     ],
+     "bribe": [
+      "Here. Something for your trouble.",
+      "A small gift. Very small. Very sincere.",
+      "Take this and forget the last bit.",
+      "For the cause. Your cause."
+     ]
+    }
+   },
+   "talks": {
+    "crispus_lamps": {
+     "npc": "crispus",
+     "title": "Get half the lamp money",
+     "after_quest": true,
+     "skin": "#D9A173",
+     "hair": "#5A3A28",
+     "cloth": "#CF9A3B",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "crispus",
+       "mood": "neutral",
+       "text": "Two hundred lamps. If I don't shift them I'll be sleeping inside one."
+      },
+      {
+       "choices": [
+        {
+         "text": "I'll sell them. For half.",
+         "game": "sway",
+         "sway": "crispus_lamps",
+         "lines": [
+          {
+           "speaker": "crispus",
+           "mood": "neutral",
+           "text": "Half? Convince me. Quick, before I come to my senses."
+          }
+         ]
+        },
+        {
+         "text": "Good luck with that.",
+         "lines": [
+          {
+           "speaker": "crispus",
+           "mood": "neutral",
+           "text": "Luck. I had some once. I swapped it for a fish."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "Sell my lamps? You? You couldn't sell water to a fish.",
+       "hint": "He keeps looking at the lamp pile like it might bite.",
+       "weak": "flattery",
+       "strong": "filth"
+      },
+      {
+       "text": "Two hundred lamps. Two left feet each. That's four hundred left feet. Nobody needs that many.",
+       "hint": "He laughs at his own sums. He wants a reason to hope.",
+       "weak": "future",
+       "strong": "filth"
+      },
+      {
+       "text": "Half? HALF? I've got a fish to feed. The fish is my savings.",
+       "hint": "He's clutching his purse. Money talks to Crispus.",
+       "weak": "bribe",
+       "strong": "flattery"
+      },
+      {
+       "text": "The last boy who sold for me ran off with a lamp and my sandals.",
+       "hint": "He's still furious about the sandals. Agree, loudly.",
+       "weak": "filth",
+       "strong": "future"
+      },
+      {
+       "text": "Who wants a gladiator that falls over?",
+       "hint": "His eyes go misty. He loves those lamps.",
+       "weak": "flattery",
+       "strong": "bribe"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "In my time people pay fortunes for broken old lamps. In glass boxes.",
+       "Clumsy heroes sell. In the future they're all clumsy."
+      ],
+      "filth": [
+       "That boy was a thief and his sandals smelled like his mother.",
+       "Your fish has more business sense than your last salesman."
+      ],
+      "flattery": [
+       "These are the finest left feet in Rome, Crispus.",
+       "You're an artist. Artists need someone to lie for them."
+      ],
+      "bribe": [
+       "Here. A deposit on my honesty.",
+       "Take this. Call it rent for the patter."
+      ]
+     },
+     "yes": [
+      "Hm. Go on.",
+      "That's not stupid. Annoying, but not stupid."
+     ],
+     "no": [
+      "Get off the fish.",
+      "Now I want three quarters."
+     ],
+     "meh": [
+      "And?",
+      "I've heard better from the fish."
+     ],
+     "won": {
+      "trust": 1,
+      "sets": "lamps_job",
+      "lines": [
+       {
+        "speaker": "crispus",
+        "mood": "amused",
+        "text": "Fine. Half. Sell them before anyone looks at the feet."
+       },
+       {
+        "choices": [
+         {
+          "text": "Start selling now.",
+          "game": "lamps",
+          "lines": [
+           {
+            "speaker": "crispus",
+            "mood": "neutral",
+            "text": "Smile. Hide the feet with your thumb."
+           }
+          ]
+         },
+         {
+          "text": "Later.",
+          "lines": [
+           {
+            "speaker": "crispus",
+            "mood": "neutral",
+            "text": "Later. Everything's later with you. Rent isn't."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "crispus",
+        "mood": "alarmed",
+        "text": "No. I'll sell them myself. With my face."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Your face is why they're not selling."
+       },
+       {
+        "speaker": "crispus",
+        "mood": "neutral",
+        "text": "Get off the fish."
+       }
+      ]
+     }
+    },
+    "asellina_night": {
+     "npc": "asellina",
+     "title": "Get the night job",
+     "skin": "#C98B62",
+     "hair": "#7A2E22",
+     "cloth": "#A3A557",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "asellina",
+       "mood": "neutral",
+       "text": "My runner got flattened by a cart again. Second this month."
+      },
+      {
+       "choices": [
+        {
+         "text": "I'll be your runner.",
+         "game": "sway",
+         "sway": "asellina_night",
+         "lines": [
+          {
+           "speaker": "asellina",
+           "mood": "neutral",
+           "text": "You? Go on then. Tell me why, love."
+          }
+         ]
+        },
+        {
+         "text": "I like my bones flat-free.",
+         "lines": [
+          {
+           "speaker": "asellina",
+           "mood": "neutral",
+           "text": "Everybody says that. Then they're thirsty."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "A job? You can't even sit on a stool right.",
+       "hint": "She's wiping the same cup. She's bored to death.",
+       "weak": "filth",
+       "strong": "flattery"
+      },
+      {
+       "text": "Night run's deadly, love. Carts all night. Caesar's law.",
+       "hint": "She's testing you. Show her you know what's coming.",
+       "weak": "future",
+       "strong": "bribe"
+      },
+      {
+       "text": "Last runner went under a cart full of manure. Smelled better after.",
+       "hint": "She's laughing. Keep the joke going.",
+       "weak": "filth",
+       "strong": "flattery"
+      },
+      {
+       "text": "What's in it for me?",
+       "hint": "She taps the counter twice. Coins, love.",
+       "weak": "bribe",
+       "strong": "future"
+      },
+      {
+       "text": "My regulars don't like strangers in trousers.",
+       "hint": "Her regulars are face down on the tables.",
+       "weak": "flattery",
+       "strong": "filth"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "In my time wine comes in boxes. Nobody runs.",
+       "One day carts have lights on the front. Till then I'm quick."
+      ],
+      "filth": [
+       "Your regulars smell like the manure cart.",
+       "Gaius on his stool has been dead since Tuesday."
+      ],
+      "flattery": [
+       "Best tavern on the street. The only one I'd die for.",
+       "You run this place like a general. A drunk general."
+      ],
+      "bribe": [
+       "For the cup. And the bucket.",
+       "A little something for your trouble."
+      ]
+     },
+     "yes": [
+      "Ha. Alright, love.",
+      "Cheeky. Go on."
+     ],
+     "no": [
+      "Mind your mouth in my house.",
+      "Sit by the bucket and think about it."
+     ],
+     "meh": [
+      "Mm.",
+      "Heard it. Twice tonight."
+     ],
+     "won": {
+      "trust": 1,
+      "sets": "carts_job",
+      "lines": [
+       {
+        "speaker": "asellina",
+        "mood": "amused",
+        "text": "Alright. Wine cart's across the road. Don't drop the jars. Don't drop yourself."
+       },
+       {
+        "choices": [
+         {
+          "text": "Run now.",
+          "game": "carts",
+          "lines": [
+           {
+            "speaker": "asellina",
+            "mood": "neutral",
+            "text": "Five asses a jar. Smashed jars are free. For me."
+           }
+          ]
+         },
+         {
+          "text": "After a drink.",
+          "lines": [
+           {
+            "speaker": "asellina",
+            "mood": "neutral",
+            "text": "One drink. Runners who have two end up under a cart."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "asellina",
+        "mood": "neutral",
+        "text": "No. You'd be flat by the second cart. Like a fig."
+       },
+       {
+        "speaker": "asellina",
+        "mood": "neutral",
+        "text": "Sit by the bucket."
+       }
+      ]
+     }
+    },
+    "fannius_verse": {
+     "npc": "fannius",
+     "title": "Scratch his verse on a wall",
+     "skin": "#E0B48A",
+     "hair": "#3D2A2E",
+     "cloth": "#6B7338",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "fannius",
+       "mood": "neutral",
+       "text": "I've got a verse about Hermeros. A filthy one. My hands shake too much to scratch it."
+      },
+      {
+       "choices": [
+        {
+         "text": "I'll scratch it for you.",
+         "game": "sway",
+         "sway": "fannius_verse",
+         "lines": [
+          {
+           "speaker": "fannius",
+           "mood": "neutral",
+           "text": "You? Why would I trust a barbarian with my art?"
+          }
+         ]
+        },
+        {
+         "text": "I can't spell in Latin.",
+         "lines": [
+          {
+           "speaker": "fannius",
+           "mood": "neutral",
+           "text": "Neither can Hermeros. That's the joke."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "A poet works alone. With wine.",
+       "hint": "His cup is empty. He's eyeing your purse.",
+       "weak": "bribe",
+       "strong": "future"
+      },
+      {
+       "text": "My verses are too good for walls. Walls don't deserve me.",
+       "hint": "He wrote on three walls this week. He's fishing.",
+       "weak": "flattery",
+       "strong": "filth"
+      },
+      {
+       "text": "Hermeros will know it was me. He knows my handwriting. It's beautiful.",
+       "hint": "He's scared of Hermeros. Make Hermeros small.",
+       "weak": "filth",
+       "strong": "flattery"
+      },
+      {
+       "text": "Who reads walls anyway?",
+       "hint": "Every Roman reads walls. Tell him who else will.",
+       "weak": "future",
+       "strong": "bribe"
+      },
+      {
+       "text": "You'll spell it wrong. You've got a speller's face.",
+       "hint": "Drunk poets love being called great.",
+       "weak": "flattery",
+       "strong": "filth"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "People will dig up your walls and read them in two thousand years.",
+       "Scholars will study your rhymes. Sober ones."
+      ],
+      "filth": [
+       "Hermeros counts his money in the latrine. Twice.",
+       "Hermeros's ring is the only thing that's ever loved him back."
+      ],
+      "flattery": [
+       "You're the Homer of Onion Street.",
+       "Your rhymes made a statue blush."
+      ],
+      "bribe": [
+       "A cup on me. A big one.",
+       "For ink. Or wine. You'll pick wine."
+      ]
+     },
+     "yes": [
+      "Ha! Yes!",
+      "You're not as stupid as your trousers."
+     ],
+     "no": [
+      "Philistine.",
+      "That's not even a rhyme."
+     ],
+     "meh": [
+      "Hm.",
+      "Needs more wine."
+     ],
+     "won": {
+      "trust": 1,
+      "sets": "graffiti_job",
+      "lines": [
+       {
+        "speaker": "fannius",
+        "mood": "amused",
+        "text": "Fine. Scratch it on his wall while the watch isn't looking. Fifteen asses a verse."
+       },
+       {
+        "choices": [
+         {
+          "text": "Do it now.",
+          "game": "graffiti",
+          "lines": [
+           {
+            "speaker": "fannius",
+            "mood": "neutral",
+            "text": "When the watchman coughs, freeze. Look like a wall."
+           }
+          ]
+         },
+         {
+          "text": "Tonight.",
+          "lines": [
+           {
+            "speaker": "fannius",
+            "mood": "neutral",
+            "text": "Tonight. Poets say that too. Then wine happens."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "fannius",
+        "mood": "neutral",
+        "text": "No. You'd spell his name right. Where's the insult in that?"
+       }
+      ]
+     }
+    },
+    "hermeros_rent": {
+     "npc": "hermeros",
+     "title": "Get a reward out of the rent man",
+     "after_quest": true,
+     "skin": "#B57D55",
+     "hair": "#1E1419",
+     "cloth": "#A32E2B",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "hermeros",
+       "mood": "neutral",
+       "text": "You again. Admiring the building? It's mine. The bits that are standing."
+      },
+      {
+       "choices": [
+        {
+         "text": "You owe me a reward.",
+         "game": "sway",
+         "sway": "hermeros_rent",
+         "lines": [
+          {
+           "speaker": "hermeros",
+           "mood": "neutral",
+           "text": "I owe? I don't owe. I'm owed. Go on, amuse me."
+          }
+         ]
+        },
+        {
+         "text": "Lovely building.",
+         "lines": [
+          {
+           "speaker": "hermeros",
+           "mood": "neutral",
+           "text": "It is. Don't lean on it. It's sensitive."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "A gift? From me? I don't give. I collect.",
+       "hint": "He's polishing his ring on his tunic. He wants it noticed.",
+       "weak": "flattery",
+       "strong": "filth"
+      },
+      {
+       "text": "I was a slave once. Nobody gave me anything. I took it slowly.",
+       "hint": "He's proud of it. Tell him how he'll be remembered.",
+       "weak": "future",
+       "strong": "bribe"
+      },
+      {
+       "text": "Every as I own I count twice. The second time for pleasure.",
+       "hint": "He's smiling at his own joke. Laugh at someone else, not him.",
+       "weak": "filth",
+       "strong": "future"
+      },
+      {
+       "text": "Your friend Crispus still owes me for the fish smell.",
+       "hint": "He can't stand Crispus. Join in.",
+       "weak": "filth",
+       "strong": "flattery"
+      },
+      {
+       "text": "Why would I pay you? You're on my step. That's rent.",
+       "hint": "He's counting your coins with his eyes.",
+       "weak": "bribe",
+       "strong": "future"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "Freedmen like you end up with tombs bigger than senators'.",
+       "One day a famous book has a rich freedman just like you in it."
+      ],
+      "filth": [
+       "Crispus's fish has better manners than Crispus.",
+       "Your top floor pisses out of the window. On Scaurus. On purpose."
+      ],
+      "flattery": [
+       "That ring could light a room.",
+       "You walk down this street like you own it. You nearly do."
+      ],
+      "bribe": [
+       "A little interest on my respect.",
+       "For the step. I've worn it down."
+      ]
+     },
+     "yes": [
+      "Mm. True.",
+      "Go on. I'm listening. It's free."
+     ],
+     "no": [
+      "That'll cost you.",
+      "Careful. I own the air you're using."
+     ],
+     "meh": [
+      "Is that all?",
+      "I've been bored by better."
+     ],
+     "won": {
+      "trust": 1,
+      "asses": 24,
+      "lines": [
+       {
+        "speaker": "hermeros",
+        "mood": "amused",
+        "text": "Fine. Twenty-four asses. Tell nobody. I'm famous for having money, not giving it."
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "hermeros",
+        "mood": "neutral",
+        "text": "No. And that talk cost you. I'm adding it to the step."
+       }
+      ]
+     }
+    },
+    "scaurus_queue": {
+     "npc": "scaurus",
+     "title": "Jump the complaints queue",
+     "skin": "#DCB48C",
+     "hair": "#868892",
+     "cloth": "#F4E9D0",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "scaurus",
+       "mood": "neutral",
+       "text": "Complaints queue. Take a tablet. You're number forty."
+      },
+      {
+       "choices": [
+        {
+         "text": "Let me skip the queue.",
+         "game": "sway",
+         "sway": "scaurus_queue",
+         "lines": [
+          {
+           "speaker": "scaurus",
+           "mood": "neutral",
+           "text": "Skip? There's a form for that. It has a queue."
+          }
+         ]
+        },
+        {
+         "text": "I'll wait.",
+         "lines": [
+          {
+           "speaker": "scaurus",
+           "mood": "neutral",
+           "text": "Good. The man ahead of you has waited since the Ides."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "Queue jumping is a crime. I wrote the crime.",
+       "hint": "He loves rules. Not people. Rules.",
+       "weak": "flattery",
+       "strong": "bribe"
+      },
+      {
+       "text": "Have you filled in the form for asking about forms?",
+       "hint": "He's dying for someone to mock the clerk upstairs.",
+       "weak": "filth",
+       "strong": "future"
+      },
+      {
+       "text": "This is about trousers again, isn't it?",
+       "hint": "He's curious where the trousers come from.",
+       "weak": "future",
+       "strong": "filth"
+      },
+      {
+       "text": "Coins? Are you bribing an official? In front of the official?",
+       "hint": "Clearly not the moment for money.",
+       "weak": "flattery",
+       "strong": "bribe"
+      },
+      {
+       "text": "The man ahead of you has waited since the Ides.",
+       "hint": "The man ahead is a skeleton. Somebody should say so.",
+       "weak": "filth",
+       "strong": "flattery"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "In my time there are queues for queues. You'd love it.",
+       "In two thousand years every town has a man like you. Thousands of you."
+      ],
+      "filth": [
+       "The man ahead of me has been dead since the Ides.",
+       "Your boss upstairs stamps things with his backside."
+      ],
+      "flattery": [
+       "Rules are what holds Rome up. You and the arches.",
+       "Your handwriting is the most official thing I've ever seen."
+      ],
+      "bribe": [
+       "For the stamp fund.",
+       "Call it a fee. A writing fee."
+      ]
+     },
+     "yes": [
+      "That's... correct.",
+      "Noted. Favourably."
+     ],
+     "no": [
+      "I'll need that in writing. Then I'll fine it.",
+      "Back of the queue for that."
+     ],
+     "meh": [
+      "Irrelevant.",
+      "Please speak in forms."
+     ],
+     "won": {
+      "trust": 1,
+      "asses": 10,
+      "lines": [
+       {
+        "speaker": "scaurus",
+        "mood": "neutral",
+        "text": "Fine. You're number one. Don't tell the skeleton."
+       },
+       {
+        "speaker": "scaurus",
+        "mood": "neutral",
+        "text": "Also you paid a fine yesterday you didn't owe. Ten asses. Sign here. And here."
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "scaurus",
+        "mood": "neutral",
+        "text": "Back of the queue. Behind the skeleton's dog."
+       }
+      ]
+     }
+    },
+    "ursus_sweat": {
+     "npc": "ursus",
+     "title": "Get paid to wear the sweat",
+     "skin": "#A86F48",
+     "hair": "#3D2A2E",
+     "cloth": "#B9573A",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "ursus",
+       "mood": "neutral",
+       "text": "Sweat, oil, a bit of Ferox. Two asses a dab."
+      },
+      {
+       "choices": [
+        {
+         "text": "Pay me to wear it instead.",
+         "game": "sway",
+         "sway": "ursus_sweat",
+         "lines": [
+          {
+           "speaker": "ursus",
+           "mood": "neutral",
+           "text": "Pay YOU? Ha! Go on. Make me."
+          }
+         ]
+        },
+        {
+         "text": "I'll smell like me.",
+         "lines": [
+          {
+           "speaker": "ursus",
+           "mood": "neutral",
+           "text": "Brave. Wrong, but brave."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "Free? Gladiator sweat isn't free. It's sweat.",
+       "hint": "He flexes. He's waiting to be admired.",
+       "weak": "flattery",
+       "strong": "filth"
+      },
+      {
+       "text": "Senators' wives buy this by the pot.",
+       "hint": "Ursus wants to hear his sweat has a future.",
+       "weak": "future",
+       "strong": "bribe"
+      },
+      {
+       "text": "You've got the face of a man who doesn't wash.",
+       "hint": "He respects people who give it back.",
+       "weak": "filth",
+       "strong": "flattery"
+      },
+      {
+       "text": "Why would I pay you?",
+       "hint": "He counts on his fingers. Slowly. Show him a coin.",
+       "weak": "bribe",
+       "strong": "future"
+      },
+      {
+       "text": "I lift an ox every morning.",
+       "hint": "He doesn't. Somebody should call it.",
+       "weak": "filth",
+       "strong": "flattery"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "In my time famous men sell their smell in little bottles.",
+       "One day your face is on every perfume jar in Rome."
+      ],
+      "filth": [
+       "You lift an ox? You smell like one.",
+       "Your arms are big because your brain gave them its share."
+      ],
+      "flattery": [
+       "Those arms could hold up the Senate House.",
+       "If Hercules met you he'd ask for tips."
+      ],
+      "bribe": [
+       "A small investment in sweat.",
+       "Here. For the pot."
+      ]
+     },
+     "yes": [
+      "HA. Good.",
+      "You've got spine. Skinny spine."
+     ],
+     "no": [
+      "Watch it.",
+      "Four asses now. For the cheek."
+     ],
+     "meh": [
+      "Eh.",
+      "Say it louder. With arms."
+     ],
+     "won": {
+      "trust": 1,
+      "asses": 16,
+      "lines": [
+       {
+        "speaker": "ursus",
+        "mood": "amused",
+        "text": "Fine. Walk about smelling of champions. Sixteen asses. Say Ursus when they sniff."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "You smell of oil, feet and somebody called Ferox."
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "ursus",
+        "mood": "neutral",
+        "text": "No. And now you pay to leave. Joking. Leave. Quickly."
+       }
+      ]
+     }
+    },
+    "gallus_raise": {
+     "npc": "gallus",
+     "title": "Ask for a raise",
+     "skin": "#D9A173",
+     "hair": "#5A3A28",
+     "cloth": "#CF9A3B",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "gallus",
+       "mood": "neutral",
+       "text": "My clappers want more money. My clappers are you."
+      },
+      {
+       "choices": [
+        {
+         "text": "I want a raise.",
+         "game": "sway",
+         "sway": "gallus_raise",
+         "lines": [
+          {
+           "speaker": "gallus",
+           "mood": "neutral",
+           "text": "A raise. Fine. Convince me like a lawyer. A good one, for once."
+          }
+         ]
+        },
+        {
+         "text": "Fair enough.",
+         "lines": [
+          {
+           "speaker": "gallus",
+           "mood": "neutral",
+           "text": "It's not fair. It's enough."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "A raise? You clapped on the goat line.",
+       "hint": "He's still holding that against you. Make him laugh.",
+       "weak": "filth",
+       "strong": "future"
+      },
+      {
+       "text": "Clapping is a trade. Like shoes. With less leather.",
+       "hint": "He wants his trade respected.",
+       "weak": "flattery",
+       "strong": "filth"
+      },
+      {
+       "text": "Will people still hire clappers in your time?",
+       "hint": "He's asking straight. Answer straight.",
+       "weak": "future",
+       "strong": "bribe"
+      },
+      {
+       "text": "I pay what lawyers pay me minus what I keep.",
+       "hint": "Money is the only language here.",
+       "weak": "bribe",
+       "strong": "flattery"
+      },
+      {
+       "text": "Both lawyers hired me today. I clapped for both. Very fair.",
+       "hint": "He's proud of it. Ridiculous, but proud.",
+       "weak": "flattery",
+       "strong": "filth"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "In my time machines laugh for shows. You invented it.",
+       "Clappers rule the future. We call them fans."
+      ],
+      "filth": [
+       "That lawyer's speech put a pigeon to sleep mid-flight.",
+       "The goat line was the best line. The lawyer smelled of goat."
+      ],
+      "flattery": [
+       "Nobody claps like you, Gallus. Your hands are art.",
+       "You could make a funeral cheer."
+      ],
+      "bribe": [
+       "An advance on my raise.",
+       "A tip. For the master."
+      ]
+     },
+     "yes": [
+      "Ha. Yes.",
+      "That'd get a clap."
+     ],
+     "no": [
+      "That'd get a stone.",
+      "Silence in court."
+     ],
+     "meh": [
+      "Polite. Like a cough.",
+      "Meh."
+     ],
+     "won": {
+      "trust": 1,
+      "asses": 12,
+      "lines": [
+       {
+        "speaker": "gallus",
+        "mood": "amused",
+        "text": "Twelve asses now. Don't tell the others. There are no others."
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "gallus",
+        "mood": "neutral",
+        "text": "No raise. And you're on the sad lines from now on."
+       }
+      ]
+     }
+    },
+    "felix_rate": {
+     "npc": "felix",
+     "title": "Get a fair rate",
+     "skin": "#C98B62",
+     "hair": "#1E1419",
+     "cloth": "#8FBCC4",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "felix",
+       "mood": "neutral",
+       "text": "Change? I'll change your money. Into less money."
+      },
+      {
+       "choices": [
+        {
+         "text": "Give me a fair rate.",
+         "game": "sway",
+         "sway": "felix_rate",
+         "lines": [
+          {
+           "speaker": "felix",
+           "mood": "neutral",
+           "text": "Fair. What a funny little word. Go on."
+          }
+         ]
+        },
+        {
+         "text": "No thanks.",
+         "lines": [
+          {
+           "speaker": "felix",
+           "mood": "neutral",
+           "text": "Smart. I'd have bitten you."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "Fair rate? There is no fair rate. There's my rate.",
+       "hint": "He's biting a coin. He likes people who know money.",
+       "weak": "future",
+       "strong": "flattery"
+      },
+      {
+       "text": "Your coins are probably lead.",
+       "hint": "He insults everyone's coins. Insult his back.",
+       "weak": "filth",
+       "strong": "bribe"
+      },
+      {
+       "text": "Senators fake their coins. Did you know that?",
+       "hint": "He's showing off. Let him.",
+       "weak": "flattery",
+       "strong": "filth"
+      },
+      {
+       "text": "Why pay a stranger to change his own money?",
+       "hint": "A coin on the table speaks his language.",
+       "weak": "bribe",
+       "strong": "future"
+      },
+      {
+       "text": "Zero isn't a number. I checked.",
+       "hint": "He's wrong and he half knows it.",
+       "weak": "future",
+       "strong": "flattery"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "In my time money is invisible. You'd hate it.",
+       "One day somebody adds a nothing to the numbers. Bankers go mad for it."
+      ],
+      "filth": [
+       "Your teeth have bitten so much lead they've gone grey.",
+       "You bite more coins than a teething baby."
+      ],
+      "flattery": [
+       "You could spot a fake from across the Forum.",
+       "Best teeth in banking, Felix."
+      ],
+      "bribe": [
+       "A little coin to taste.",
+       "Test this one. Keep it."
+      ]
+     },
+     "yes": [
+      "Hm. Real.",
+      "That one rings true."
+     ],
+     "no": [
+      "Lead.",
+      "Fake. Like your trousers."
+     ],
+     "meh": [
+      "Silver-coated.",
+      "Not sure. Bite it again."
+     ],
+     "won": {
+      "trust": 1,
+      "asses": 10,
+      "lines": [
+       {
+        "speaker": "felix",
+        "mood": "amused",
+        "text": "Fine. Ten asses back. Don't spread it around. Spread it in my pocket."
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "felix",
+        "mood": "neutral",
+        "text": "My rate just went up. Because of your face."
+       }
+      ]
+     }
+    },
+    "tertulla_luck": {
+     "npc": "tertulla",
+     "title": "Learn how she wins",
+     "skin": "#B57D55",
+     "hair": "#868892",
+     "cloth": "#A32E2B",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "tertulla",
+       "mood": "neutral",
+       "text": "You still owe me walnuts."
+      },
+      {
+       "choices": [
+        {
+         "text": "Teach me how you win.",
+         "game": "sway",
+         "sway": "tertulla_luck",
+         "lines": [
+          {
+           "speaker": "tertulla",
+           "mood": "neutral",
+           "text": "Teach you? Ha. Earn it."
+          }
+         ]
+        },
+        {
+         "text": "I owe you nothing.",
+         "lines": [
+          {
+           "speaker": "tertulla",
+           "mood": "neutral",
+           "text": "Everyone owes me something. I keep a list in my head."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "Lend you walnuts? You'd eat them.",
+       "hint": "She's hungry too. Make her laugh.",
+       "weak": "filth",
+       "strong": "flattery"
+      },
+      {
+       "text": "My husband's in prison for gambling. Want to join him?",
+       "hint": "She misses him less than she says.",
+       "weak": "filth",
+       "strong": "future"
+      },
+      {
+       "text": "The bones know when you're lying.",
+       "hint": "She believes in luck. Tell her yours is coming.",
+       "weak": "future",
+       "strong": "bribe"
+      },
+      {
+       "text": "The court lets out soon. No time for talkers.",
+       "hint": "She's watching the steps. Be quick and pay up.",
+       "weak": "bribe",
+       "strong": "flattery"
+      },
+      {
+       "text": "I've never lost a throw. Except to the Dogs.",
+       "hint": "She's proud of her hand. Praise it.",
+       "weak": "flattery",
+       "strong": "filth"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "In my time there are palaces just for dice. With free drinks.",
+       "I know the next throw. Venus. Trust me."
+      ],
+      "filth": [
+       "Your husband's safer in prison than at this table.",
+       "These walnuts are older than the Senate. And harder."
+      ],
+      "flattery": [
+       "You've got the luckiest hands in the Forum.",
+       "Even the bones are scared of you."
+      ],
+      "bribe": [
+       "A stake. On me.",
+       "For your husband's bail. Or wine."
+      ]
+     },
+     "yes": [
+      "Ha! Sit down.",
+      "Alright, you."
+     ],
+     "no": [
+      "Cheat's face. Cheat's mouth.",
+      "The Dogs on you."
+     ],
+     "meh": [
+      "Throw again.",
+      "Nothing."
+     ],
+     "won": {
+      "trust": 1,
+      "asses": 10,
+      "lines": [
+       {
+        "speaker": "tertulla",
+        "mood": "amused",
+        "text": "Fine. The trick is a heavy bone. Don't look at my sleeve."
+       },
+       {
+        "speaker": "tertulla",
+        "mood": "neutral",
+        "text": "Here. Ten asses. Lose them slowly."
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "tertulla",
+        "mood": "neutral",
+        "text": "Get off my steps. You're bad luck in trousers."
+       }
+      ]
+     }
+    },
+    "myrtale_statue": {
+     "npc": "myrtale",
+     "title": "Get your face on a statue",
+     "skin": "#E0B48A",
+     "hair": "#A32E2B",
+     "cloth": "#DCC7A0",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "myrtale",
+       "mood": "neutral",
+       "text": "Stop staring. You want a statue? Win a war."
+      },
+      {
+       "choices": [
+        {
+         "text": "Paint my face on one.",
+         "game": "sway",
+         "sway": "myrtale_statue",
+         "lines": [
+          {
+           "speaker": "myrtale",
+           "mood": "neutral",
+           "text": "Your face. On marble. Tell me why. Quickly."
+          }
+         ]
+        },
+        {
+         "text": "I'll win a war.",
+         "lines": [
+          {
+           "speaker": "myrtale",
+           "mood": "neutral",
+           "text": "Bring the war back clean. I've just done the steps."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "Paint you? Statues are for great men. And their wives.",
+       "hint": "She's looking at your nose. Professionally.",
+       "weak": "flattery",
+       "strong": "filth"
+      },
+      {
+       "text": "This consul's cheeks need doing. Help or hold still.",
+       "hint": "She'd like a word about her work.",
+       "weak": "flattery",
+       "strong": "bribe"
+      },
+      {
+       "text": "All statues are painted. Who'd want a plain white one?",
+       "hint": "She can't imagine bare marble. Tell her what's coming.",
+       "weak": "future",
+       "strong": "filth"
+      },
+      {
+       "text": "Your breath's got a colour. It's brown.",
+       "hint": "She insults first. Give it back.",
+       "weak": "filth",
+       "strong": "flattery"
+      },
+      {
+       "text": "Pigment's dear. Red costs more than you do.",
+       "hint": "Pay for your own paint.",
+       "weak": "bribe",
+       "strong": "future"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "In my time the paint's all washed off. People think Rome was white.",
+       "One day they'll scrape you off and call it pure."
+      ],
+      "filth": [
+       "This consul looks like he died of embarrassment.",
+       "Your consul has the cheeks of a boiled ham."
+      ],
+      "flattery": [
+       "Your consul looks more alive than the real one.",
+       "Nobody does a cheek like you."
+      ],
+      "bribe": [
+       "For the red. All the red.",
+       "A pot of paint on me."
+      ]
+     },
+     "yes": [
+      "Hm. Good light on that.",
+      "Fine. Turn left."
+     ],
+     "no": [
+      "Your nose just got bigger. In paint.",
+      "Wrong colour."
+     ],
+     "meh": [
+      "Beige.",
+      "Primer. Nothing yet."
+     ],
+     "won": {
+      "trust": 1,
+      "sets": "myrtale_painted",
+      "lines": [
+       {
+        "speaker": "myrtale",
+        "mood": "amused",
+        "text": "Fine. Your face goes on the man at the back. Nobody looks at him."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "In the Forum, one marble man at the back now has your nose."
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "myrtale",
+        "mood": "neutral",
+        "text": "No. Your face would put people off the gods."
+       }
+      ]
+     }
+    },
+    "lucilla_gossip": {
+     "npc": "lucilla",
+     "title": "Trade gossip",
+     "skin": "#F0C8A0",
+     "hair": "#EBC873",
+     "cloth": "#8FBCC4",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "lucilla",
+       "mood": "neutral",
+       "text": "You're still not gossip."
+      },
+      {
+       "choices": [
+        {
+         "text": "Trade gossip with me.",
+         "game": "sway",
+         "sway": "lucilla_gossip",
+         "lines": [
+          {
+           "speaker": "lucilla",
+           "mood": "neutral",
+           "text": "Trade? You go first. Don't bore me."
+          }
+         ]
+        },
+        {
+         "text": "Give me time.",
+         "lines": [
+          {
+           "speaker": "lucilla",
+           "mood": "neutral",
+           "text": "Time. I'm a widow. I've got nothing else."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "You first. Something stupid. Go.",
+       "hint": "She wants something filthy.",
+       "weak": "filth",
+       "strong": "flattery"
+      },
+      {
+       "text": "Vettius wrote me another poem. It rhymes Lucilla with gorilla.",
+       "hint": "She wants someone to say she's no gorilla.",
+       "weak": "flattery",
+       "strong": "filth"
+      },
+      {
+       "text": "Everyone in this pool owes someone. Who do you owe?",
+       "hint": "She'd kill for a secret about what's coming.",
+       "weak": "future",
+       "strong": "bribe"
+      },
+      {
+       "text": "Buying gossip? How common.",
+       "hint": "Money insults her. Charm doesn't.",
+       "weak": "flattery",
+       "strong": "bribe"
+      },
+      {
+       "text": "I've buried two husbands. Both from boredom.",
+       "hint": "Don't be boring.",
+       "weak": "filth",
+       "strong": "flattery"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "In my time gossip is written down and sold every morning.",
+       "The Emperor's son is going to fight in the arena. Himself."
+      ],
+      "filth": [
+       "Vettius's toga floats. Something under it doesn't.",
+       "The fuller washes senators' togas in a jar of piss."
+      ],
+      "flattery": [
+       "You're the only person here worth being seen with.",
+       "Nobody buries a husband with more style."
+      ],
+      "bribe": [
+       "For your silence. Or your noise.",
+       "Here. Gossip money."
+      ]
+     },
+     "yes": [
+      "Oh! Delicious.",
+      "Go on. Go ON."
+     ],
+     "no": [
+      "Dull.",
+      "I knew that in the womb."
+     ],
+     "meh": [
+      "Mm. Old news.",
+      "Is that all?"
+     ],
+     "won": {
+      "trust": 1,
+      "lines": [
+       {
+        "speaker": "lucilla",
+        "mood": "amused",
+        "text": "Fine. One for you. Strabo in the Senate sleeps with his eyes open. And his mouth."
+       },
+       {
+        "speaker": "lucilla",
+        "mood": "neutral",
+        "text": "Also Vettius bathes in his toga because his legs are thinner than his poems."
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "lucilla",
+        "mood": "neutral",
+        "text": "Dull. Go and be dull in the cold pool."
+       }
+      ]
+     }
+    },
+    "vibia_barge": {
+     "npc": "vibia",
+     "title": "Get in on a deal",
+     "skin": "#C98B62",
+     "hair": "#3D2A2E",
+     "cloth": "#3C7391",
+     "rounds": 4,
+     "win_meter": 3,
+     "offer": [
+      {
+       "speaker": "vibia",
+       "mood": "neutral",
+       "text": "Stop loitering on my quay. Loitering is free. My quay isn't."
+      },
+      {
+       "choices": [
+        {
+         "text": "Let me in on a deal.",
+         "game": "sway",
+         "sway": "vibia_barge",
+         "lines": [
+          {
+           "speaker": "vibia",
+           "mood": "neutral",
+           "text": "You've got until that barge docks."
+          }
+         ]
+        },
+        {
+         "text": "Just looking.",
+         "lines": [
+          {
+           "speaker": "vibia",
+           "mood": "neutral",
+           "text": "Look faster."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "jabs": [
+      {
+       "text": "You want work? Can you count? Can you swim? Pick one.",
+       "hint": "She has no patience. Be quick and sharp.",
+       "weak": "filth",
+       "strong": "flattery"
+      },
+      {
+       "text": "Grain from Egypt is late again. Tell me something useful.",
+       "hint": "Useful means what's coming.",
+       "weak": "future",
+       "strong": "filth"
+      },
+      {
+       "text": "Flattery wastes my time. Time is oil. Oil is money.",
+       "hint": "She hates being buttered up.",
+       "weak": "bribe",
+       "strong": "flattery"
+      },
+      {
+       "text": "My husband ran off to Gaul with a flute player.",
+       "hint": "She's still furious. Join in.",
+       "weak": "filth",
+       "strong": "future"
+      },
+      {
+       "text": "Why pay you? You arrived yesterday from nowhere.",
+       "hint": "Show her you know where things are going.",
+       "weak": "future",
+       "strong": "bribe"
+      }
+     ],
+     "retorts": {
+      "future": [
+       "Grain goes up next month. Buy now.",
+       "One day ships are made of iron. And still late."
+      ],
+      "filth": [
+       "Your husband's flute player is the better man.",
+       "Gaul deserves him. Gaul is damp."
+      ],
+      "flattery": [
+       "Four barges? You should have forty.",
+       "The river's scared of you."
+      ],
+      "bribe": [
+       "An investment. In me.",
+       "A deposit. I'm good for it."
+      ]
+     },
+     "yes": [
+      "Useful.",
+      "Good. Next."
+     ],
+     "no": [
+      "You're fired. You weren't hired. Still fired.",
+      "Off my quay."
+     ],
+     "meh": [
+      "And?",
+      "Faster."
+     ],
+     "won": {
+      "trust": 1,
+      "asses": 20,
+      "lines": [
+       {
+        "speaker": "vibia",
+        "mood": "amused",
+        "text": "Fine. Twenty asses for the grain tip. If it's wrong I'll drown you myself."
+       }
+      ]
+     },
+     "lost": {
+      "trust": -1,
+      "lines": [
+       {
+        "speaker": "vibia",
+        "mood": "neutral",
+        "text": "No. Off my quay before I sell you to Ostia."
+       }
+      ]
+     }
+    }
+   }
+  },
+  "lamps": {
+   "title": "Crispus's lamps: two left feet each",
+   "help": "E: name your price. Green sells. Red walks off.",
+   "paid": "Lamps sold: %d. Your half: %d asses.",
+   "sold_count": "%d lamps sold",
+   "press": "E: hand over the money",
+   "sold": [
+    "Sold for %d!",
+    "%d! Done!"
+   ],
+   "perfect": [
+    "Perfect! %d, to the last as!",
+    "Squeezed! %d!"
+   ],
+   "too_much": [
+    "Too much! They walk.",
+    "Greedy. Gone."
+   ],
+   "buy": [
+    "Done. Wrap it in something.",
+    "Fine. Feet first.",
+    "Deal. Don't tell my wife."
+   ],
+   "walk": [
+    "Not for that, thief!",
+    "I've got feet of my own, thanks.",
+    "Crispus! Your boy's robbing me!",
+    "For that I'd want the gladiator too."
+   ],
+   "customers": [
+    {
+     "who": "A soldier",
+     "says": "Gladiator lamp? Does he fight with his feet? Mine do.",
+     "max": 12
+    },
+    {
+     "who": "A widow",
+     "says": "My husband had two left feet. I'll take one. For the memories.",
+     "max": 15,
+     "buy": "He'd have hated it. Perfect."
+    },
+    {
+     "who": "A drunk",
+     "says": "Lamp! I love lamps! What's a lamp?",
+     "max": 18,
+     "walk": "Thash robbery. Where am I?"
+    },
+    {
+     "who": "A priest of Isis",
+     "says": "Is it blessed? It looks cursed. I like cursed.",
+     "max": 10
+    },
+    {
+     "who": "A senator's slave",
+     "says": "My master wants something ugly for his nephew.",
+     "max": 16
+    },
+    {
+     "who": "A child with money",
+     "says": "Mum said one as. I've got four. Don't tell Mum.",
+     "max": 4,
+     "walk": "MUUUUM!"
+    },
+    {
+     "who": "A Greek tutor",
+     "says": "The feet are a metaphor. For Rome.",
+     "max": 11,
+     "buy": "I'll charge my pupils to look at it."
+    },
+    {
+     "who": "A gladiator",
+     "says": "That's me! Those are my feet! I want a cut.",
+     "max": 8,
+     "walk": "I'll see you in the arena. Falling over."
+    },
+    {
+     "who": "A fishwife",
+     "says": "Will it smell of fish? Everything smells of fish.",
+     "max": 9
+    },
+    {
+     "who": "A merchant from Gaul",
+     "says": "In Gaul our lamps have a right foot too. Is fine.",
+     "max": 14
+    },
+    {
+     "who": "Lollia from upstairs",
+     "says": "For the window. So I can see who I'm emptying on.",
+     "max": 13,
+     "buy": "Mind your head on the way out. I mean that."
+    },
+    {
+     "who": "A very old man",
+     "says": "In my day lamps had no feet at all. We were happy.",
+     "max": 7
+    }
+   ],
+   "result_lines": {
+    "great": [
+     {
+      "speaker": "crispus",
+      "mood": "amused",
+      "text": "You sold them? With the feet showing? I could kiss you."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Please don't."
+     },
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "I won't. I can't afford it."
+     }
+    ],
+    "fine": [
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "Not bad. Only a hundred and ninety-something left."
+     }
+    ],
+    "awful": [
+     {
+      "speaker": "crispus",
+      "mood": "alarmed",
+      "text": "You sold that few? I could have done that. Asleep. I did, once."
+     }
+    ]
+   }
+  },
+  "carts": {
+   "title": "Night run: the wine cart",
+   "help": "Arrows: hop. Grab a jar up top, bring it to the door below.",
+   "time": "Time %d",
+   "score": "Jars %d    Smashed %d",
+   "over": "%d jars in the tavern!",
+   "press": "E: back to Asellina",
+   "paid": "Jars: %d. Smashed: %d. Pay: %d asses.",
+   "smash": [
+    "SMASH! Wine everywhere. A dog is very happy.",
+    "The jar's gone. The carter swears at your mother.",
+    "Crunch. That was the good wine."
+   ],
+   "hit": [
+    "A cart clips you. The driver doesn't even look.",
+    "An ox sits on you. Briefly.",
+    "Flattened. Like the last runner."
+   ],
+   "grab": [
+    "Got a jar! Now back!",
+    "Heavy. Very heavy. Go!"
+   ],
+   "deliver": [
+    "In the door! Five asses.",
+    "Asellina takes it without looking up. Good."
+   ],
+   "result_lines": {
+    "great": [
+     {
+      "speaker": "asellina",
+      "mood": "amused",
+      "text": "Look at you, love. Not a scratch. Some scratches. Fine."
+     }
+    ],
+    "fine": [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Enough to get the regulars to midnight. Good enough."
+     }
+    ],
+    "awful": [
+     {
+      "speaker": "asellina",
+      "mood": "alarmed",
+      "text": "One jar? The street's drunker than my customers."
+     }
+    ]
+   }
+  },
+  "graffiti": {
+   "title": "Hermeros's wall, at night",
+   "help": "Arrows: scratch the letters.  He coughs: FREEZE.",
+   "strikes": "Seen %d / %d",
+   "next": "Scratch:",
+   "won": "Done! A masterpiece. A rude one.",
+   "caught_title": "The watch chases you off!",
+   "press": "E: go on",
+   "paid": "Fannius pays: %d asses.",
+   "cough": [
+    "Ahem!",
+    "Hrrrm.",
+    "He clears his throat."
+   ],
+   "seen": [
+    "OI! YOU!",
+    "He sees you. You pretend to lean on the wall.",
+    "He shines his lamp right at you."
+   ],
+   "verses": [
+    [
+     "HERMEROS COUNTS HIS MONEY TWICE.",
+     "THE SECOND TIME HE SNIFFS IT."
+    ],
+    [
+     "WALL, I'M AMAZED YOU HAVEN'T FALLEN DOWN",
+     "UNDER ALL THIS RUBBISH. LIKE HIS FLATS."
+    ],
+    [
+     "HERMEROS HAS A GOLD RING",
+     "AND A BRONZE BOTTOM. ASK HIS DOCTOR."
+    ],
+    [
+     "FANNIUS WAS HERE.",
+     "HERMEROS WAS ON THE LATRINE. STILL IS."
+    ],
+    [
+     "HERMEROS'S TENANTS PAY RENT",
+     "TO LIVE IN A BUCKET WITH STAIRS."
+    ]
+   ],
+   "result_lines": {
+    "won": [
+     {
+      "speaker": "fannius",
+      "mood": "amused",
+      "text": "Look at it. Look at it! Tomorrow the whole street reads me."
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "And Hermeros?"
+     },
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "Hermeros reads it first. That's the art."
+     }
+    ],
+    "caught": [
+     {
+      "speaker": "fannius",
+      "mood": "alarmed",
+      "text": "Caught? I've never met you. I've never met you, officer."
+     }
+    ]
+   }
+  },
+  "offers": {
+   "crispus": {
+    "needs": "lamps_job",
+    "lines": [
+     {
+      "speaker": "crispus",
+      "mood": "neutral",
+      "text": "Lamps still need selling. The feet are still left."
+     },
+     {
+      "choices": [
+       {
+        "text": "Sell some lamps.",
+        "game": "lamps",
+        "lines": [
+         {
+          "speaker": "crispus",
+          "mood": "neutral",
+          "text": "Thumb over the feet. Always the thumb."
+         }
+        ]
+       },
+       {
+        "text": "Not today.",
+        "lines": [
+         {
+          "speaker": "crispus",
+          "mood": "neutral",
+          "text": "Not today. Rent's every day."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "asellina": {
+    "needs": "carts_job",
+    "lines": [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "Carts are out. I'm nearly dry. You running tonight?"
+     },
+     {
+      "choices": [
+       {
+        "text": "Run for wine.",
+        "game": "carts",
+        "lines": [
+         {
+          "speaker": "asellina",
+          "mood": "neutral",
+          "text": "Five asses a jar. Mind the oxen. They don't mind you."
+         }
+        ]
+       },
+       {
+        "text": "Not tonight.",
+        "lines": [
+         {
+          "speaker": "asellina",
+          "mood": "neutral",
+          "text": "Then sit. And pay."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "fannius": {
+    "needs": "graffiti_job",
+    "lines": [
+     {
+      "speaker": "fannius",
+      "mood": "neutral",
+      "text": "I've written another. It's worse. Better. Worse."
+     },
+     {
+      "choices": [
+       {
+        "text": "Scratch the new verse.",
+        "game": "graffiti",
+        "lines": [
+         {
+          "speaker": "fannius",
+          "mood": "neutral",
+          "text": "Freeze when he coughs. Be a wall."
+         }
+        ]
+       },
+       {
+        "text": "Not now.",
+        "lines": [
+         {
+          "speaker": "fannius",
+          "mood": "neutral",
+          "text": "Art waits. Art drinks while it waits."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "journal": {
+   "talks": "Talked round %d of %d. Lamps %d. Best run %d jars. Verses %d."
+  }
+ },
+ "backbone": {
+  "npc_chat": {
+   "hermeros": [
+    {
+     "needs": "graffiti_done",
+     "lines": [
+      {
+       "speaker": "hermeros",
+       "mood": "alarmed",
+       "text": "Somebody wrote on my wall. In verse. Good verse. I hate that it's good."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "Terrible. Who'd do that?"
+      },
+      {
+       "speaker": "hermeros",
+       "mood": "neutral",
+       "text": "A poet. Poets are like damp. You can't evict them."
+      }
+     ]
+    }
+   ],
+   "myrtale": [
+    {
+     "needs": "myrtale_painted",
+     "lines": [
+      {
+       "speaker": "myrtale",
+       "mood": "neutral",
+       "text": "Your statue's getting looks. Pigeons, mostly."
+      },
+      {
+       "speaker": "player",
+       "mood": "neutral",
+       "text": "They're admirers."
+      },
+      {
+       "speaker": "myrtale",
+       "mood": "amused",
+       "text": "They're toilets with wings. Same thing, for a statue."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

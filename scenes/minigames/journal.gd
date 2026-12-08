@@ -6,6 +6,8 @@ extends MinigamePanel
 
 const PEOPLE_PER_COLUMN: int = 6
 const LINE_PX: float = 14.0
+## The last feat row's baseline stays above this.
+const FEATS_BOTTOM: float = 330.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -72,7 +74,13 @@ func _draw_feats(at: Vector2, text: Dictionary) -> void:
 		lines.append(str(text.get("bullets", "%d / %d")) % [Gun.bullets_left(), Gun.MAGAZINE])
 	if QuestLog.politics.is_started():
 		lines.append(QuestLog.politics.journal_line())
+	var talked_round: int = GameState.get_stat("sway_won") + GameState.get_stat("sway_lost")
+	if talked_round + GameState.get_stat("lamps_sold") + GameState.get_stat("carts_best") + GameState.get_stat("graffiti_done") > 0:
+		lines.append(str(text.get("talks", "%d %d %d %d %d")) % [GameState.get_stat("sway_won"), talked_round,
+			GameState.get_stat("lamps_sold"), GameState.get_stat("carts_best"), GameState.get_stat("graffiti_done")])
 	if GameState.get_stat("buns_sold") > 0:
 		lines.append(str(text.get("buns", "%d")) % GameState.get_stat("buns_sold"))
+	# Many feats: squeeze the rows so they stay inside the book.
+	var row_px: float = minf(LINE_PX, (FEATS_BOTTOM - at.y - 16.0) / maxf(lines.size() - 1, 1.0))
 	for i: int in lines.size():
-		write(at + Vector2(0.0, 16.0 + i * LINE_PX), lines[i], 11, CREAM)
+		write(at + Vector2(0.0, 16.0 + i * row_px), lines[i], 10 if row_px < LINE_PX else 11, CREAM)

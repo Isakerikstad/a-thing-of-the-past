@@ -31,6 +31,8 @@ var _home: HomeQuest = HomeQuest.new()
 var stories: StoryQuests = StoryQuests.new(self)
 ## The later game: prophet, followers, debates, Senate (scripts/politics.gd).
 var politics: Politics = Politics.new()
+## "Talk them round" with main characters (scripts/sway_talks.gd).
+var talks: SwayTalks = SwayTalks.new()
 var _pending_favour: String = ""
 var _pending_asses: int = 0
 var _pending_game: String = ""
@@ -42,6 +44,8 @@ func _ready() -> void:
 	_home.changed.connect(func() -> void: changed.emit(state))
 	stories.changed.connect(func() -> void: changed.emit(state))
 	politics.changed.connect(func() -> void: changed.emit(state))
+	talks.changed.connect(func() -> void: changed.emit(state))
+	Events.choice_made.connect(talks.on_choice_made)
 	Events.choice_made.connect(_on_choice_made)
 	Events.choice_made.connect(politics.on_choice_made)
 
@@ -53,6 +57,7 @@ func reset() -> void:
 	_home.reset()
 	stories.reset()
 	politics.reset()
+	talks.reset()
 	_pending_favour = ""
 	_pending_asses = 0
 	_pending_game = ""
@@ -106,7 +111,13 @@ func lines_for(npc_id: String) -> Array:
 	var talked_before: bool = DataStore.has_talked(npc_id)
 	var talk: Array = DataStore.get_npc_talk(npc_id)
 	_pending_asses = DataStore.take_chat_asses()
-	return talk + _game_offer(npc_id) if talked_before else talk
+	return talk + _end_of_chat_offer(npc_id) if talked_before else talk
+
+
+## A "Talk them round" offer if one is open, else a game offer.
+func _end_of_chat_offer(npc_id: String) -> Array:
+	var sway: Array = talks.offer_for(npc_id)
+	return sway if not sway.is_empty() else _game_offer(npc_id)
 
 
 ## From the second talk on, Tertulla and Gallus offer their games. An offer
