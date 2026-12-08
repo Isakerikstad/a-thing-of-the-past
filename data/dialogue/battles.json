@@ -1,0 +1,1592 @@
+{
+ "_about": "Squad battles (scenes/minigames/battle, scripts/battles.gd). fighters: numbers for each person (\"like\" copies another; \"look\" is the sprite; \"name\" if not a speaker). battles: place (street, forum, camp, road, arena), allies (ids, \"followers\", or {id, needs}), waves of bands, rally shouts, won/lost lines, reward {asses, followers, sets, trust}, beaten (where you wake if you lose), story (that story steps back if you lose). ambushes: jump you once when you walk into one of the maps. stories and backbone join the others at load.",
+ "ui": {
+  "you": "You",
+  "go": "FIGHT!",
+  "more": [
+   "More of them!",
+   "They brought friends.",
+   "Here comes the rest."
+  ],
+  "wave": "Wave %d/%d   Left: %d",
+  "help": "WASD move   E hit (3 in a row knocks down)   Shift roll   Q rally   F your thing",
+  "rally_key": "Q  Rally",
+  "rally": [
+   "With me!",
+   "Get up! It's only blood!",
+   "For Rome! And my deposit!",
+   "Nobody dies! It's a weekday!"
+  ],
+  "dodged": "Dodged! Hit him!",
+  "blocked": "Blocked",
+  "guard_break": "Shield broken!",
+  "counter": "x2!",
+  "won": [
+   "You won!",
+   "Still standing!",
+   "Victory! Sort of."
+  ],
+  "lost": [
+   "You're on the floor.",
+   "Knocked flat.",
+   "Lights out."
+  ],
+  "press": "Press E"
+ },
+ "items": {
+  "gun": {
+   "name": "Pistol",
+   "use": [
+    "BANG!"
+   ],
+   "empty": "Click. No bullets. Throw it?"
+  },
+  "smartphone": {
+   "name": "Phone flash",
+   "use": [
+    "Say cheese!",
+    "Smile!",
+    "One for the group chat!"
+   ],
+   "empty": "Battery's dead."
+  },
+  "pocket_knife": {
+   "name": "Knife",
+   "use": [
+    "Stab!",
+    "The little blade!",
+    "Corkscrew! No. Blade!"
+   ],
+   "empty": "It's stuck in someone."
+  },
+  "bible": {
+   "name": "Bible",
+   "use": [
+    "Love thy neighbour!",
+    "Blessed are the meek!",
+    "Turn the other cheek!"
+   ],
+   "empty": "You've lost your page.",
+   "converted": [
+    "I feel strange. Kind.",
+    "I'm with him now!",
+    "Brothers! Wait for me!"
+   ]
+  },
+  "ibuprofen": {
+   "name": "Ibuprofen",
+   "use": [
+    "Pills for everyone!",
+    "Take two!",
+    "With food, ideally!"
+   ],
+   "empty": "Bottle's empty."
+  },
+  "sourdough_starter": {
+   "name": "Bun",
+   "use": [
+    "Catch!",
+    "Fresh bun!",
+    "Try this!"
+   ],
+   "empty": "Out of buns.",
+   "eaten": [
+    "Mmm. Chewy.",
+    "Is this... sour?",
+    "Oh, that's good."
+   ]
+  },
+  "default": {
+   "name": "Shout",
+   "use": [
+    "OI!"
+   ],
+   "empty": "Your voice is gone."
+  }
+ },
+ "fighters": {
+  "default": {
+   "hp": 3,
+   "speed": 70,
+   "damage": 1,
+   "reach": 26,
+   "windup": 0.6,
+   "recover": 0.45,
+   "weapon": "fist"
+  },
+  "dog": {
+   "hp": 2,
+   "speed": 150,
+   "reach": 18,
+   "windup": 0.35,
+   "recover": 0.5,
+   "weapon": "bite",
+   "name": "The dog",
+   "barks": {
+    "start": [
+     "Woof!"
+    ],
+    "ko": [
+     "Woof woof!"
+    ],
+    "down": [
+     "Yelp!"
+    ],
+    "rally": [
+     "WOOF!"
+    ]
+   }
+  },
+  "follower": {
+   "hp": 3,
+   "speed": 80,
+   "windup": 0.7,
+   "recover": 0.6,
+   "name": "Follower",
+   "barks": {
+    "start": [
+     "For the prophet!",
+     "I believe! Mostly!"
+    ],
+    "ko": [
+     "Told you he was right!",
+     "Take that, sinner!"
+    ],
+    "down": [
+     "I've been martyred!",
+     "Tell my mum!"
+    ],
+    "rally": [
+     "I'm healed! Praise him!"
+    ]
+   }
+  },
+  "crispus": {
+   "hp": 3,
+   "speed": 60,
+   "weapon": "broom",
+   "windup": 0.7,
+   "barks": {
+    "start": [
+     "Not on my pavement!"
+    ],
+    "ko": [
+     "Rent's due, too!"
+    ],
+    "down": [
+     "My back! My lovely back!"
+    ],
+    "rally": [
+     "I'm up, I'm up."
+    ]
+   }
+  },
+  "ursus": {
+   "hp": 9,
+   "damage": 2,
+   "armor": true,
+   "speed": 62,
+   "windup": 0.7,
+   "size": 1.15,
+   "barks": {
+    "start": [
+     "Who wants a cuddle?"
+    ],
+    "ko": [
+     "Ha! Nap time!",
+     "That one's sweat is mine."
+    ],
+    "down": [
+     "Ow. Rude."
+    ],
+    "rally": [
+     "I'm up. Who did that?"
+    ]
+   }
+  },
+  "gallus": {
+   "hp": 3,
+   "speed": 80,
+   "windup": 0.55,
+   "barks": {
+    "start": [
+     "I don't fight. I applaud."
+    ],
+    "ko": [
+     "Bravo! Bravissimo!"
+    ],
+    "down": [
+     "I'll want paying for this!"
+    ],
+    "rally": [
+     "Encore!"
+    ]
+   }
+  },
+  "ferox": {
+   "hp": 8,
+   "damage": 2,
+   "weapon": "sword",
+   "shield": true,
+   "speed": 90,
+   "windup": 0.45,
+   "barks": {
+    "start": [
+     "Don't tell Amazonia I'm scared."
+    ],
+    "ko": [
+     "Did she see that?"
+    ],
+    "down": [
+     "Not the face!"
+    ],
+    "rally": [
+     "Laps! I'll do laps!"
+    ]
+   }
+  },
+  "amazonia": {
+   "hp": 7,
+   "damage": 2,
+   "weapon": "spear",
+   "reach": 40,
+   "speed": 95,
+   "windup": 0.45,
+   "barks": {
+    "start": [
+     "Keep your shield up, Ferox."
+    ],
+    "ko": [
+     "Next.",
+     "Too slow."
+    ],
+    "down": [
+     "Tch."
+    ],
+    "rally": [
+     "Fine. Again."
+    ]
+   }
+  },
+  "crassipes": {
+   "hp": 8,
+   "damage": 2,
+   "weapon": "stick",
+   "speed": 75,
+   "windup": 0.5,
+   "barks": {
+    "start": [
+     "FORM UP! NO, NOT LIKE THAT!"
+    ],
+    "ko": [
+     "THAT'S HOW IT'S DONE!"
+    ],
+    "down": [
+     "I'M FINE! I'M A CENTURION!"
+    ],
+    "rally": [
+     "WHO KNOCKED ME DOWN? WAS IT YOU?"
+    ]
+   }
+  },
+  "mus": {
+   "hp": 6,
+   "weapon": "sword",
+   "shield": true,
+   "speed": 80,
+   "windup": 0.5,
+   "damage": 2,
+   "barks": {
+    "start": [
+     "Mouse is here."
+    ],
+    "ko": [
+     "Squeak."
+    ],
+    "down": [
+     "Not the ears."
+    ],
+    "rally": [
+     "Mouse is back."
+    ]
+   }
+  },
+  "friend_soldier": {
+   "hp": 5,
+   "weapon": "sword",
+   "shield": true,
+   "speed": 78,
+   "windup": 0.55,
+   "name": "Legionary",
+   "barks": {
+    "start": [
+     "Thunder Legion!"
+    ],
+    "ko": [
+     "Got him!"
+    ],
+    "down": [
+     "Medic! Glyco!"
+    ],
+    "rally": [
+     "Back in line!"
+    ]
+   }
+  },
+  "durus": {
+   "hp": 6,
+   "weapon": "knife",
+   "speed": 70,
+   "windup": 0.5,
+   "damage": 2,
+   "barks": {
+    "start": [
+     "I brought my secateurs."
+    ],
+    "ko": [
+     "Pruned!"
+    ],
+    "down": [
+     "Tell my wife nothing."
+    ],
+    "rally": [
+     "I've had worse. At dinner."
+    ]
+   }
+  },
+  "porter_a": {
+   "hp": 3,
+   "weapon": "fist",
+   "name": "Porter",
+   "barks": {
+    "start": [
+     "Protection money!",
+     "Nice street. Shame if it fell down."
+    ],
+    "ko": [],
+    "down": [
+     "Me back's gone!"
+    ],
+    "rally": []
+   }
+  },
+  "porter_b": {
+   "hp": 4,
+   "weapon": "club",
+   "windup": 0.7,
+   "name": "Porter",
+   "barks": {
+    "start": [
+     "We carry things. Like grudges."
+    ],
+    "ko": [],
+    "down": [
+     "Oof. Heavy."
+    ],
+    "rally": []
+   }
+  },
+  "porter_boss": {
+   "hp": 11,
+   "damage": 2,
+   "weapon": "club",
+   "armor": true,
+   "boss": true,
+   "size": 1.2,
+   "windup": 0.8,
+   "speed": 58,
+   "name": "Maximus",
+   "barks": {
+    "start": [
+     "I carried a whole ox once. And I'll carry you."
+    ],
+    "ko": [],
+    "down": [
+     "Put me... down... gently..."
+    ],
+    "rally": []
+   }
+  },
+  "blue_a": {
+   "hp": 3,
+   "speed": 80,
+   "name": "Blue",
+   "barks": {
+    "start": [
+     "Greens are scum!",
+     "Blue! Blue! Blue!"
+    ],
+    "ko": [],
+    "down": [
+     "Rigged! It's rigged!"
+    ],
+    "rally": []
+   }
+  },
+  "blue_b": {
+   "hp": 4,
+   "weapon": "club",
+   "speed": 75,
+   "name": "Blue",
+   "barks": {
+    "start": [
+     "You said the Greens win!"
+    ],
+    "ko": [],
+    "down": [
+     "Next race... I'll get you..."
+    ],
+    "rally": []
+   }
+  },
+  "blue_boss": {
+   "hp": 10,
+   "weapon": "club",
+   "damage": 2,
+   "armor": true,
+   "boss": true,
+   "size": 1.15,
+   "windup": 0.75,
+   "name": "Big Cotta",
+   "barks": {
+    "start": [
+     "Nobody says Green in my Forum."
+    ],
+    "ko": [],
+    "down": [
+     "Blue... forever..."
+    ],
+    "rally": []
+   }
+  },
+  "brute": {
+   "hp": 7,
+   "damage": 2,
+   "armor": true,
+   "size": 1.2,
+   "windup": 0.85,
+   "speed": 50,
+   "name": "A very big man",
+   "barks": {
+    "start": [
+     "Hello."
+    ],
+    "ko": [],
+    "down": [
+     "Goodnight."
+    ],
+    "rally": []
+   }
+  },
+  "bandit_a": {
+   "hp": 3,
+   "weapon": "knife",
+   "windup": 0.45,
+   "speed": 88,
+   "name": "Bandit",
+   "barks": {
+    "start": [
+     "Your purse or your sandals!",
+     "Tolls! It's a toll road now!"
+    ],
+    "ko": [],
+    "down": [
+     "I'll go straight! I swear!"
+    ],
+    "rally": []
+   }
+  },
+  "bandit_b": {
+   "hp": 4,
+   "weapon": "club",
+   "name": "Bandit",
+   "barks": {
+    "start": [
+     "We were gladiators once!"
+    ],
+    "ko": [],
+    "down": [
+     "Should've stayed in the arena..."
+    ],
+    "rally": []
+   }
+  },
+  "slinger": {
+   "hp": 2,
+   "ranged": true,
+   "windup": 0.8,
+   "recover": 1.4,
+   "speed": 72,
+   "weapon": "sling",
+   "name": "Slinger",
+   "barks": {
+    "start": [
+     "Stone for you!"
+    ],
+    "ko": [],
+    "down": [
+     "Missed me own foot..."
+    ],
+    "rally": []
+   }
+  },
+  "rebel": {
+   "hp": 5,
+   "weapon": "sword",
+   "shield": true,
+   "speed": 72,
+   "windup": 0.6,
+   "name": "Rebel",
+   "barks": {
+    "start": [
+     "Cassius is Emperor!",
+     "The old man's dead, didn't you hear?"
+    ],
+    "ko": [],
+    "down": [
+     "He's not dead? Oh."
+    ],
+    "rally": []
+   }
+  },
+  "rebel_boss": {
+   "hp": 14,
+   "weapon": "sword",
+   "shield": true,
+   "damage": 2,
+   "armor": true,
+   "boss": true,
+   "size": 1.12,
+   "windup": 0.55,
+   "speed": 70,
+   "name": "Centurion Varro",
+   "barks": {
+    "start": [
+     "The war chest goes to Syria. With me."
+    ],
+    "ko": [],
+    "down": [
+     "Tell Cassius... I tried... a bit..."
+    ],
+    "rally": []
+   }
+  },
+  "murmillo": {
+   "hp": 6,
+   "weapon": "sword",
+   "shield": true,
+   "speed": 70,
+   "windup": 0.6,
+   "name": "Murmillo",
+   "barks": {
+    "start": [
+     "Capua!",
+     "Rome is soft!"
+    ],
+    "ko": [],
+    "down": [
+     "My fish hat!"
+    ],
+    "rally": []
+   }
+  },
+  "retiarius": {
+   "hp": 5,
+   "weapon": "spear",
+   "reach": 40,
+   "speed": 92,
+   "windup": 0.5,
+   "name": "Retiarius",
+   "barks": {
+    "start": [
+     "I've got a net! And a fork!"
+    ],
+    "ko": [],
+    "down": [
+     "Tangled... in my own..."
+    ],
+    "rally": []
+   }
+  },
+  "capua_boss": {
+   "like": "murmillo",
+   "look": "murmillo",
+   "hp": 15,
+   "damage": 2,
+   "armor": true,
+   "boss": true,
+   "size": 1.2,
+   "windup": 0.55,
+   "name": "Tigris of Capua",
+   "barks": {
+    "start": [
+     "I've killed forty men. Thirty-nine were men."
+    ],
+    "ko": [],
+    "down": [
+     "Forty... one..."
+    ],
+    "rally": []
+   }
+  }
+ },
+ "battles": {
+  "porters": {
+   "title": "The Honest Porters",
+   "place": "street",
+   "story": "porters",
+   "allies": [
+    "ursus",
+    "crispus",
+    "followers"
+   ],
+   "rally": [
+    "Onion Street! Get up!",
+    "Crispus, drop the broom and punch!"
+   ],
+   "waves": [
+    {
+     "band": [
+      {
+       "id": "porter_a",
+       "count": 2
+      },
+      {
+       "id": "porter_b",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "porter_a",
+       "count": 2
+      },
+      {
+       "id": "porter_b",
+       "count": 2
+      }
+     ],
+     "shout": [
+      "The porters carried more porters in!"
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "porter_boss",
+       "count": 1
+      },
+      {
+       "id": "porter_b",
+       "count": 1
+      }
+     ],
+     "shout": [
+      "Maximus is here. He carries ships."
+     ]
+    }
+   ],
+   "won": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "The porters lie on the paving in a heap, neatly stacked. Habit. Lollia empties a pot on the heap."
+    },
+    {
+     "speaker": "ursus",
+     "mood": "amused",
+     "text": "Good fight. I've scraped enough sweat off them for a month."
+    },
+    {
+     "speaker": "crispus",
+     "mood": "neutral",
+     "text": "My broom's broken. I'll put it on your rent."
+    }
+   ],
+   "lost": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "You wake up face down in the gutter. Somebody has taken your sandals and left a receipt."
+    },
+    {
+     "speaker": "ursus",
+     "mood": "neutral",
+     "text": "They'll be back. Talk to me when you can stand."
+    }
+   ]
+  },
+  "blues": {
+   "title": "The Blues Want a Word",
+   "place": "forum",
+   "allies": [
+    "followers",
+    {
+     "id": "gallus",
+     "needs": "politics_started"
+    }
+   ],
+   "rally": [
+    "Followers! Believe harder!",
+    "Prophet says get up!"
+   ],
+   "waves": [
+    {
+     "band": [
+      {
+       "id": "blue_a",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "blue_a",
+       "count": 2
+      },
+      {
+       "id": "blue_b",
+       "count": 2
+      }
+     ],
+     "shout": [
+      "More Blues! They came from the races!"
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "blue_boss",
+       "count": 1
+      },
+      {
+       "id": "brute",
+       "count": 1
+      }
+     ],
+     "shout": [
+      "Big Cotta. He owns three taverns and a grudge."
+     ]
+    }
+   ],
+   "reward": {
+    "followers": 6,
+    "sets": "blues_beaten"
+   },
+   "won": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "The Blues limp off towards the Circus, singing a song about you. It rhymes your name with a body part."
+    },
+    {
+     "speaker": "gallus",
+     "mood": "amused",
+     "text": "That was free applause. Never again. But word will spread."
+    }
+   ],
+   "lost": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "The Blues paint you blue, from the hair down, then go to the races."
+    },
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "Some of your followers think it's a sign. Most think it's paint."
+    }
+   ],
+   "beaten": {
+    "map": "forum",
+    "spot": "",
+    "cost": 6,
+    "lines": [
+     {
+      "speaker": "narrator",
+      "mood": "neutral",
+      "text": "You come round by the fountain. You are very, very blue."
+     }
+    ]
+   }
+  },
+  "bandits": {
+   "title": "Bandits on the Riverbank",
+   "place": "road",
+   "story": "army_patrol",
+   "allies": [
+    "mus",
+    "friend_soldier",
+    "friend_soldier"
+   ],
+   "rally": [
+    "Thunder Legion! Up!",
+    "Mus! Squeak at them!"
+   ],
+   "waves": [
+    {
+     "band": [
+      {
+       "id": "bandit_a",
+       "count": 2
+      },
+      {
+       "id": "bandit_b",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "bandit_a",
+       "count": 2
+      },
+      {
+       "id": "slinger",
+       "count": 2
+      }
+     ],
+     "shout": [
+      "Slingers in the reeds! Roll when the stones come!"
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "bandit_b",
+       "count": 2
+      },
+      {
+       "id": "brute",
+       "count": 1
+      },
+      {
+       "id": "slinger",
+       "count": 1
+      }
+     ],
+     "shout": [
+      "Their leader. He used to be a gladiator. It shows."
+     ]
+    }
+   ],
+   "won": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "The bandits run off into the reeds. One stops to say sorry. Then he takes Mus's sandals anyway."
+    },
+    {
+     "speaker": "mus",
+     "mood": "neutral",
+     "text": "Mouse liked those sandals."
+    }
+   ],
+   "lost": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "You wake up in the reeds. A heron is looking at you like you're a fish."
+    },
+    {
+     "speaker": "mus",
+     "mood": "neutral",
+     "text": "We lost. Mouse is embarrassed. Ask the centurion. We go again."
+    }
+   ]
+  },
+  "cassius": {
+   "title": "The War Chest",
+   "place": "camp",
+   "story": "army_patrol",
+   "allies": [
+    "crassipes",
+    "mus",
+    "friend_soldier",
+    "durus"
+   ],
+   "rally": [
+    "For the Emperor! The real one!",
+    "Durus, your secateurs!"
+   ],
+   "waves": [
+    {
+     "band": [
+      {
+       "id": "rebel",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "rebel",
+       "count": 2
+      },
+      {
+       "id": "slinger",
+       "count": 2
+      }
+     ],
+     "shout": [
+      "They've got slingers on the stores roof!"
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "rebel_boss",
+       "count": 1
+      },
+      {
+       "id": "rebel",
+       "count": 2
+      }
+     ],
+     "shout": [
+      "Centurion Varro. Shields up. Hit him from behind, or three times hard."
+     ]
+    }
+   ],
+   "won": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "Varro sits in the mud with his helmet on backwards. The war chest stays in Rome. So does Varro, in chains."
+    },
+    {
+     "speaker": "durus",
+     "mood": "amused",
+     "text": "Excellent. I've pruned three men and a vine. Best day this year."
+    }
+   ],
+   "lost": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "The rebels run past with the war chest. It's very heavy. They get as far as the gate and stop for a rest."
+    },
+    {
+     "speaker": "crassipes",
+     "mood": "alarmed",
+     "text": "UP. They're sitting at the gate eating our beans. Talk to the General. WE GO AGAIN."
+    }
+   ]
+  },
+  "capua": {
+   "title": "Rome against Capua",
+   "place": "arena",
+   "story": "arena_team",
+   "allies": [
+    "ferox",
+    "amazonia"
+   ],
+   "rally": [
+    "Ludus! On your feet!",
+    "Ferox! She's watching!"
+   ],
+   "waves": [
+    {
+     "band": [
+      {
+       "id": "murmillo",
+       "count": 1
+      },
+      {
+       "id": "retiarius",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "murmillo",
+       "count": 2
+      },
+      {
+       "id": "retiarius",
+       "count": 2
+      }
+     ],
+     "shout": [
+      "The crowd wants more. Capua sends more."
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "capua_boss",
+       "count": 1
+      },
+      {
+       "id": "retiarius",
+       "count": 1
+      }
+     ],
+     "shout": [
+      "Tigris of Capua. Forty wins. Watch his shield."
+     ]
+    }
+   ],
+   "reward": {
+    "asses": 50,
+    "sets": "arena_champion",
+    "trust": {
+     "ferox": 1,
+     "amazonia": 1
+    }
+   },
+   "won": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "The crowd throws flowers, cushions, and one baby, which Amazonia catches and hands back without looking."
+    },
+    {
+     "speaker": "amazonia",
+     "mood": "neutral",
+     "text": "Not bad. Your feet are still wrong."
+    }
+   ],
+   "lost": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "The crowd boos. A senator gives the thumbs-whatever. You're dragged out by the ankles, alive, embarrassed."
+    },
+    {
+     "speaker": "ferox",
+     "mood": "neutral",
+     "text": "We go again. Ask Pugnax. Don't tell Amazonia I cried."
+    }
+   ]
+  }
+ },
+ "ambushes": [
+  {
+   "battle": "blues",
+   "maps": [
+    "forum",
+    "argiletum",
+    "onion_street"
+   ],
+   "needs": "politics_started",
+   "followers_min": 7,
+   "doors_first": 2,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "A gang in blue rags blocks the street. Blue headbands, blue tunics, and one man with blue teeth."
+    },
+    {
+     "speaker": "blue_boss",
+     "mood": "neutral",
+     "text": "You. Prophet. You stood on a crate and said the Greens always win."
+    },
+    {
+     "speaker": "player",
+     "mood": "neutral",
+     "text": "I said everyone SAYS the Greens always win."
+    },
+    {
+     "speaker": "blue_boss",
+     "mood": "alarmed",
+     "text": "Saying it out loud is how it starts. Lads."
+    },
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "Your followers roll up their sleeves. The dog rolls up nothing, but looks keen."
+    }
+   ]
+  }
+ ],
+ "backbone": {
+  "speakers": {
+   "maximus": "Maximus",
+   "blue_boss": "Big Cotta",
+   "varro": "Centurion Varro",
+   "tigris": "Tigris of Capua"
+  },
+  "voices": {
+   "maximus": {
+    "pitch": 0.55,
+    "color": "#B9573A"
+   },
+   "blue_boss": {
+    "pitch": 0.65,
+    "color": "#3C7391"
+   },
+   "varro": {
+    "pitch": 0.7,
+    "color": "#A32E2B"
+   },
+   "tigris": {
+    "pitch": 0.6,
+    "color": "#868892"
+   }
+  }
+ },
+ "stories": {
+  "stories": {
+   "porters": {
+    "title": "The Honest Porters",
+    "after_quest": true,
+    "steps": [
+     {
+      "talk": "ursus",
+      "objective": "Ask Lollia, at her window on Onion Street, to help.",
+      "lines": [
+       {
+        "speaker": "ursus",
+        "mood": "neutral",
+        "text": "You. Trousers. The Collegium of Honest Porters came round. They want protection money from the whole street."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Protection from what?"
+       },
+       {
+        "speaker": "ursus",
+        "mood": "neutral",
+        "text": "From the Collegium of Honest Porters. They carry things. Mostly other people's things, away."
+       },
+       {
+        "speaker": "ursus",
+        "mood": "neutral",
+        "text": "Crispus is hiding under his counter with a broom. They come back at dusk. I'll fight. I need one more mad person."
+       },
+       {
+        "choices": [
+         {
+          "text": "I'm in.",
+          "trust": 1,
+          "lines": [
+           {
+            "speaker": "ursus",
+            "mood": "amused",
+            "text": "Good. Ask Lollia too. She's got the high ground and a full pot."
+           }
+          ]
+         },
+         {
+          "text": "Just pay them.",
+          "lines": [
+           {
+            "speaker": "ursus",
+            "mood": "neutral",
+            "text": "Crispus will put it on your rent. Ask Lollia. She hates porters more than rent."
+           }
+          ]
+         },
+         {
+          "text": "Why me?",
+          "lines": [
+           {
+            "speaker": "ursus",
+            "mood": "neutral",
+            "text": "You're new. You don't know how scared to be yet. Go and ask Lollia."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "lollia",
+      "objective": "Tell Ursus you're ready. The porters come at dusk.",
+      "lines": [
+       {
+        "speaker": "lollia",
+        "mood": "neutral",
+        "text": "Porters? The ones who carried my bed off with me in it? Twice?"
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Will you help?"
+       },
+       {
+        "speaker": "lollia",
+        "mood": "amused",
+        "text": "I'll be at my window. I've been saving up since Tuesday."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Lollia lifts a pot to the window. Pigeons leave the street in a hurry."
+       }
+      ]
+     },
+     {
+      "talk": "ursus",
+      "objective": "Collect your thanks from Ursus.",
+      "game": "battle:porters",
+      "lines": [
+       {
+        "speaker": "ursus",
+        "mood": "neutral",
+        "text": "Here they come. Look at them. Honest, my backside."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Six porters come up the street with an empty cart. It's for your things."
+       },
+       {
+        "speaker": "maximus",
+        "mood": "amused",
+        "text": "Evening. We're here for the street's safety. It's not looking very safe."
+       },
+       {
+        "speaker": "crispus",
+        "mood": "alarmed",
+        "text": "I'm coming too! I've got a broom! Don't tell them about my back!"
+       }
+      ],
+      "retry_lines": [
+       {
+        "speaker": "ursus",
+        "mood": "neutral",
+        "text": "They're back. They took your sandals last time. This time it's your tunic."
+       },
+       {
+        "speaker": "maximus",
+        "mood": "amused",
+        "text": "Round two. I brought the big cart."
+       },
+       {
+        "speaker": "crispus",
+        "mood": "neutral",
+        "text": "My broom's been sharpened. Somehow."
+       }
+      ]
+     },
+     {
+      "talk": "ursus",
+      "needs": "battle_porters_won",
+      "asses": 30,
+      "sets": "porters_done",
+      "trust": {
+       "crispus": 2,
+       "ursus": 1,
+       "lollia": 1
+      },
+      "lines": [
+       {
+        "speaker": "ursus",
+        "mood": "neutral",
+        "text": "They're gone. The whole street saw. Crispus cried. Happy crying. Mostly."
+       },
+       {
+        "speaker": "ursus",
+        "mood": "neutral",
+        "text": "He sent thirty asses for you. He said don't spend it on rent. Then he said spend it on rent."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Somewhere upstairs, Lollia empties a pot on the last porter. A tribute."
+       }
+      ]
+     }
+    ]
+   },
+   "army_patrol": {
+    "title": "Thunder on the River",
+    "item": "gun",
+    "needs": "story_army_done",
+    "steps": [
+     {
+      "talk": "crassipes",
+      "objective": "Find the bandits on the riverbank, with Mus and two lads.",
+      "lines": [
+       {
+        "speaker": "crassipes",
+        "mood": "alarmed",
+        "text": "YOU. Durus's FRIEND. That means you're bored. Good. I've got bandits."
+       },
+       {
+        "speaker": "crassipes",
+        "mood": "neutral",
+        "text": "On the riverbank. Ex-gladiators. The Emperor took the good ones to the Danube and left these."
+       },
+       {
+        "speaker": "crassipes",
+        "mood": "neutral",
+        "text": "Take Mus and two lads. Stones come out of the reeds. When one comes, ROLL. Shift. Like a dropped melon."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "And the pistol?"
+       },
+       {
+        "speaker": "crassipes",
+        "mood": "neutral",
+        "text": "If it's got bangs left, bang. If not, throw it. It's heavy enough."
+       }
+      ]
+     },
+     {
+      "enter": "riverbank",
+      "objective": "Report to Crassipes at the camp.",
+      "game": "battle:bandits",
+      "lines": [
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "The riverbank. Mud, reeds, a dead sheep, and eight men pretending to be fishermen."
+       },
+       {
+        "speaker": "mus",
+        "mood": "neutral",
+        "text": "Those aren't fishermen. Fishermen have fish."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "The fishermen drop their nets and pick up clubs. One of them has a fish. He drops that too."
+       }
+      ],
+      "retry_lines": [
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "The bandits are back by the reeds, counting your money from last time."
+       },
+       {
+        "speaker": "mus",
+        "mood": "neutral",
+        "text": "Mouse wants revenge. Small revenge. But revenge."
+       }
+      ]
+     },
+     {
+      "talk": "crassipes",
+      "needs": "battle_bandits_won",
+      "objective": "General Durus wants you. He's in his vines.",
+      "trust": {
+       "crassipes": 1
+      },
+      "lines": [
+       {
+        "speaker": "crassipes",
+        "mood": "neutral",
+        "text": "Bandits beaten? Nobody died? Nobody's EVER not died on that road."
+       },
+       {
+        "speaker": "crassipes",
+        "mood": "neutral",
+        "text": "The General's asking for you. He's nervous. He's pruning like a man possessed."
+       }
+      ]
+     },
+     {
+      "talk": "durus",
+      "objective": "Tell the General it's over.",
+      "game": "battle:cassius",
+      "lines": [
+       {
+        "speaker": "durus",
+        "mood": "neutral",
+        "text": "Ah. Good. A problem. Some of my own men have gone over to Cassius."
+       },
+       {
+        "speaker": "durus",
+        "mood": "neutral",
+        "text": "They're taking the war chest to Syria tonight. In a cart. Past my vines. The cheek."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "How many?"
+       },
+       {
+        "speaker": "durus",
+        "mood": "neutral",
+        "text": "Enough. Led by Varro, who still owes me for a horse."
+       },
+       {
+        "speaker": "varro",
+        "mood": "amused",
+        "text": "Evening, General. We'll be off with the money now. Cassius sends his love."
+       },
+       {
+        "speaker": "durus",
+        "mood": "alarmed",
+        "text": "Varro! Get away from my chest! The money one!"
+       }
+      ],
+      "retry_lines": [
+       {
+        "speaker": "durus",
+        "mood": "alarmed",
+        "text": "They stopped at the gate for lunch. Our lunch. Again! At them!"
+       },
+       {
+        "speaker": "varro",
+        "mood": "amused",
+        "text": "Back for more? I've got all night. And your beans."
+       }
+      ]
+     },
+     {
+      "talk": "durus",
+      "needs": "battle_cassius_won",
+      "asses": 64,
+      "sets": "army_hero",
+      "trust": {
+       "durus": 1,
+       "mus": 1
+      },
+      "lines": [
+       {
+        "speaker": "durus",
+        "mood": "neutral",
+        "text": "The chest is safe. Varro's in chains. I'm writing to the Emperor tonight."
+       },
+       {
+        "speaker": "durus",
+        "mood": "neutral",
+        "text": "I'll tell him a barbarian in trousers saved Rome. He'll think I've been at the wine. I have."
+       },
+       {
+        "speaker": "durus",
+        "mood": "amused",
+        "text": "Sixty-four asses from the chest. It's fine. It's a reward. Avarus will never know."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Avarus, behind the tent, writes it down."
+       }
+      ]
+     }
+    ]
+   },
+   "arena_team": {
+    "title": "Rome against Capua",
+    "needs": "gladiator_sponsored",
+    "steps": [
+     {
+      "talk": "pugnax",
+      "objective": "Find Ferox. Tell him he's in.",
+      "lines": [
+       {
+        "speaker": "pugnax",
+        "mood": "neutral",
+        "text": "The Capua school has challenged us. Three of theirs, three of ours. Team fight."
+       },
+       {
+        "speaker": "pugnax",
+        "mood": "neutral",
+        "text": "Amazonia, Ferox, and you. Sabinus is paying, so don't die. Dying's expensive."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Three against three?"
+       },
+       {
+        "speaker": "pugnax",
+        "mood": "neutral",
+        "text": "Three to start. Capua cheats. Keep moving, keep together, and hit what Amazonia hits."
+       }
+      ]
+     },
+     {
+      "talk": "ferox",
+      "objective": "Tell Pugnax you're ready. Into the arena.",
+      "lines": [
+       {
+        "speaker": "ferox",
+        "mood": "neutral",
+        "text": "A team fight? With Amazonia watching from right next to me?"
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "She'll be fighting, not watching."
+       },
+       {
+        "speaker": "ferox",
+        "mood": "neutral",
+        "text": "That's worse. I fight better when she's far away and can't see."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Ferox oils his shield. Then his hair. Then the shield again."
+       }
+      ]
+     },
+     {
+      "talk": "pugnax",
+      "objective": "Collect your purse from Pugnax.",
+      "game": "battle:capua",
+      "lines": [
+       {
+        "speaker": "pugnax",
+        "mood": "neutral",
+        "text": "Out you go. Fifty thousand people. Most of them drunk. All of them experts."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "The gate opens. The crowd roars. Somebody throws a sausage onto the sand."
+       },
+       {
+        "speaker": "tigris",
+        "mood": "amused",
+        "text": "Rome! I've come to show you how Capua dies. No. Kills. How Capua kills."
+       }
+      ],
+      "retry_lines": [
+       {
+        "speaker": "pugnax",
+        "mood": "neutral",
+        "text": "Capua wants a rematch. Of course they do. They won."
+       },
+       {
+        "speaker": "tigris",
+        "mood": "amused",
+        "text": "You again? I've had my name sewn on my pants."
+       }
+      ]
+     },
+     {
+      "talk": "pugnax",
+      "needs": "battle_capua_won",
+      "lines": [
+       {
+        "speaker": "pugnax",
+        "mood": "neutral",
+        "text": "Capua's gone home. They'll say the sand was wrong."
+       },
+       {
+        "speaker": "pugnax",
+        "mood": "neutral",
+        "text": "Sabinus paid already. Amazonia said you were not bad. Write that down. She's never said it."
+       },
+       {
+        "speaker": "ferox",
+        "mood": "neutral",
+        "text": "She said it to me once. In a dream."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

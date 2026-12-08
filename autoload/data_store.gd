@@ -18,8 +18,11 @@ const ROBBERY_PATH: String = "res://data/dialogue/robbery.json"
 ## Extra files with their own story lines (the army's, the bakery's). Each one's
 ## "backbone", "fun" and "stories" parts are added the same way as banter.
 const EXTRA_PATHS: Array[String] = [
-	"res://data/dialogue/military.json", "res://data/dialogue/bakery.json",
+	"res://data/dialogue/military.json", "res://data/dialogue/bakery.json", BATTLES_PATH,
 ]
+## Squad battles: fighters, battles, ambushes, the words in a fight. Its
+## "backbone" and "stories" parts are added like the other extra files.
+const BATTLES_PATH: String = "res://data/dialogue/battles.json"
 const POLITICS_PATH: String = "res://data/dialogue/politics.json"
 ## Sections of politics.json that add to the ones in backbone.json.
 const POLITICS_MERGED: Array[String] = ["speakers", "npc_default", "overheard", "readables", "places"]
@@ -46,6 +49,7 @@ var _robbery: Dictionary = {}
 var _stories: Dictionary = {}
 var _politics: Dictionary = {}
 var _justice: Dictionary = {}
+var _battles: Dictionary = {}
 var _patches: Dictionary = {}
 var _talk_counts: Dictionary = {}
 var _heard: Dictionary = {}
@@ -57,6 +61,7 @@ func _ready() -> void:
 	var extras: Array[Dictionary] = []
 	for path: String in EXTRA_PATHS:
 		extras.append(read_json(path))
+	_battles = extras[EXTRA_PATHS.find(BATTLES_PATH)]
 	_backbone = read_json(BACKBONE_PATH)
 	add_banter(_backbone, banter.get("backbone", {}))
 	_robbery = read_json(ROBBERY_PATH)
@@ -90,6 +95,8 @@ func _ready() -> void:
 		push_error("politics.json: " + problem)
 	for problem: String in check_justice():
 		push_error("justice.json: " + problem)
+	for problem: String in check_battles():
+		push_error("battles.json: " + problem)
 
 
 ## Adds one part ("backbone", "fun" or "stories") of each extra file.
@@ -358,6 +365,51 @@ func check_justice() -> PackedStringArray:
 func get_justice(key: String) -> Dictionary:
 	var value: Variant = _justice.get(key, {})
 	return value if value is Dictionary else {}
+
+
+## One battle from battles.json "battles" ({} if there is none).
+func get_battle(battle_id: String) -> Dictionary:
+	var battle: Variant = get_battle_section("battles").get(battle_id, {})
+	return battle if battle is Dictionary else {}
+
+
+## One part of battles.json ("battles", "fighters", "items", "ui").
+func get_battle_section(key: String) -> Dictionary:
+	var value: Variant = _battles.get(key, {})
+	return value if value is Dictionary else {}
+
+
+func get_battle_ui() -> Dictionary:
+	return get_battle_section("ui")
+
+
+## A list in battles.json, e.g. "ambushes".
+func get_battle_list(key: String) -> Array:
+	var value: Variant = _battles.get(key, [])
+	return value if value is Array else []
+
+
+## Every battle has waves of known fighters; every ally is a known fighter.
+func check_battles() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	var fighters: Dictionary = get_battle_section("fighters")
+	if _battles.is_empty() or not fighters.has("default"):
+		problems.append("missing, broken, or no default fighter")
+	for battle_id: Variant in get_battle_section("battles").keys():
+		var battle: Dictionary = get_battle(str(battle_id))
+		_check_lines_in({"won": battle.get("won", []), "lost": battle.get("lost", [])}, str(battle_id), problems)
+		if not battle.get("waves") is Array or (battle["waves"] as Array).is_empty():
+			problems.append("%s: no waves" % battle_id)
+			continue
+		for wave: Variant in battle["waves"]:
+			for group: Variant in (wave.get("band", []) if wave is Dictionary else []):
+				if not fighters.has(str(group.get("id", ""))):
+					problems.append("%s: unknown fighter %s" % [battle_id, group.get("id", "")])
+		for ally: Variant in battle.get("allies", []):
+			var ally_id: String = str(ally.get("id", "")) if ally is Dictionary else str(ally)
+			if ally_id != "followers" and not fighters.has(ally_id):
+				problems.append("%s: unknown ally %s" % [battle_id, ally_id])
+	return problems
 
 
 ## One part of fun.json ("pots", "tali", "clap", "thief", "journal", "offers").

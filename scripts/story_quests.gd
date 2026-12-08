@@ -17,7 +17,9 @@ extends RefCounted
 ## friends). "night": {"map", "spot", "lines"} fades to black with no shakes
 ## and you wake up there: the love scene happens off screen.
 ## "moved": {"map", "spot", "lines"} is the same walk without the beating
-## (someone takes you there). "game": "trial" opens that mini-game after.
+## (someone takes you there). "game": "trial" opens that mini-game after
+## ("battle:<id>" a squad battle; lose it and the step plays again, with its
+## "retry_lines" if it has them).
 
 signal changed
 
@@ -58,6 +60,15 @@ func beat_after_talk(beaten: Dictionary) -> void:
 	_choice_beating = beaten
 
 
+## A lost battle (scripts/battles.gd): the step that started it plays again.
+func rewind(story_id: String) -> void:
+	if step_index(story_id) <= 0:
+		return
+	progress[story_id] = step_index(story_id) - 1
+	GameState.flags.erase("story_%s_done" % story_id)
+	changed.emit()
+
+
 func is_done(story_id: String) -> bool:
 	return step_index(story_id) >= _steps(story_id).size()
 
@@ -87,6 +98,8 @@ func _lines_if(kind: String, id: String) -> Array:
 			continue
 		_pending = str(story_id)
 		var lines: Variant = now.get("lines", [])
+		if GameState.flags.has("retry_" + str(story_id)) and now.get("retry_lines") is Array:
+			lines = now["retry_lines"]
 		return lines if lines is Array else []
 	return []
 
