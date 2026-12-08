@@ -21,6 +21,7 @@ Pixel-art world that turns into painted cutaways.
 | Roman facts | `game-design-bible.txt` part 4 |
 | Funny skits for dialogue | `skits.txt` |
 | Testing menu, world map, jump keys | `testing.txt` |
+| 3D cinematics (cutscenes) | `cinematics.txt` |
 
 Never build from `game-ideas.txt` unasked. Keep these docs short: replace text, don't pile it on.
 

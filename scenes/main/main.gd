@@ -16,6 +16,8 @@ extends Node
 ## M opens the map of Rome. F1 (or the key under Esc) opens the testing
 ## menu: go to any map, spot or person, or start any path or story step.
 ## The "Testing" fields in the Inspector start the game straight there (F5).
+## 3D cinematics (scenes/cinematics) play on arrival in Rome and the first
+## time you walk into the Forum. F3 plays them one after another, for testing.
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
 const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
@@ -58,6 +60,11 @@ const MINIGAMES: Dictionary = {
 	"trial": preload("res://scenes/minigames/trial_game.tscn"),
 	"bake": preload("res://scenes/minigames/bake_game.tscn"),
 }
+const CINEMATIC_SCENE: PackedScene = preload("res://scenes/cinematics/cinematic_player.tscn")
+## Cinematics that play the first time you walk into a map (map id: cinematic id).
+const FIRST_VISIT_CINEMATICS: Dictionary = {"forum": "enter_forum"}
+## Every cinematic, in the order F3 plays them.
+const CINEMATIC_IDS: Array[String] = ["arrive_rome", "enter_forum"]
 const JOURNAL_SCENE: PackedScene = preload("res://scenes/minigames/journal.tscn")
 const WORLD_MAP_SCENE: PackedScene = preload("res://scenes/ui/world_map.tscn")
 const DEBUG_MENU_SCENE: PackedScene = preload("res://scenes/ui/debug_menu.tscn")
@@ -110,6 +117,7 @@ var _justice: Justice = Justice.new()
 var _in_rome: bool = false
 var _player: CharacterBody2D = null
 var _jump: DebugJump = DebugJump.new(MAP_PATHS)
+var _next_test_cinematic: int = 0
 
 
 func _ready() -> void:
@@ -117,6 +125,7 @@ func _ready() -> void:
 	_hud.start_guide(MAP_PATHS)
 	Events.map_exit_entered.connect(_on_map_exit_entered)
 	Events.minigame_requested.connect(_on_minigame_requested)
+	Events.map_entered.connect(_on_map_entered)
 	add_child(_pots)
 	add_child(_thieves)
 	add_child(_robbers)
@@ -147,6 +156,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key.keycode in [KEY_F1, KEY_QUOTELEFT] and OS.is_debug_build():
 		get_viewport().set_input_as_handled()
 		_open_debug_menu()
+		return
+	if key.keycode == KEY_F3 and OS.is_debug_build():
+		get_viewport().set_input_as_handled()
+		_play_test_cinematic()
 		return
 	if _in_rome and key.keycode == KEY_M:
 		get_viewport().set_input_as_handled()
@@ -329,8 +342,10 @@ func _play_opening() -> void:
 	GameState.item_id = await cut_01.finished
 	var cut_02: Control = await _open_cutaway("cut_02", cut_01)
 	await cut_02.finished
+	var arrival: CinematicPlayer = await _open_cinematic("arrive_rome", cut_02)
+	await arrival.finished
 	var to_rome: Callable = func() -> void:
-		cut_02.queue_free()
+		arrival.queue_free()
 		_load_map(STREET_MAP)
 		_set_world_active(true)
 	await _transition(to_rome, GameState.Mode.EXPLORE)
@@ -349,6 +364,43 @@ func _open_cutaway(cutaway_id: String, previous: Node) -> Control:
 	await _transition(swap, GameState.Mode.CUTAWAY)
 	cutaway.start()
 	return cutaway
+
+
+## Transitions into a 3D cinematic (closing the previous cutaway), plays it.
+func _open_cinematic(cinematic_id: String, previous: Node) -> CinematicPlayer:
+	var cinematic: CinematicPlayer = CINEMATIC_SCENE.instantiate()
+	cinematic.cinematic_id = cinematic_id
+	var swap: Callable = func() -> void:
+		if previous:
+			previous.queue_free()
+		_set_world_active(false)
+		_cutaway_layer.add_child(cinematic)
+	await _transition(swap, GameState.Mode.CUTAWAY)
+	cinematic.play()
+	return cinematic
+
+
+## Plays a cinematic over the map you are on, then brings you back.
+func _play_cinematic_here(cinematic_id: String) -> void:
+	if GameState.mode != GameState.Mode.EXPLORE:
+		return
+	var cinematic: CinematicPlayer = await _open_cinematic(cinematic_id, null)
+	await cinematic.finished
+	var back: Callable = func() -> void:
+		cinematic.queue_free()
+		_set_world_active(true)
+	await _transition(back, GameState.Mode.EXPLORE)
+
+
+## The first time you walk into some maps, a cinematic shows the place.
+func _on_map_entered(map_id: String) -> void:
+	if not FIRST_VISIT_CINEMATICS.has(map_id):
+		return
+	var flag: String = "cine_" + str(FIRST_VISIT_CINEMATICS[map_id])
+	if GameState.flags.has(flag):
+		return
+	GameState.flags[flag] = true
+	await _play_cinematic_here(str(FIRST_VISIT_CINEMATICS[map_id]))
 
 
 func _set_world_active(active: bool) -> void:
@@ -418,7 +470,10 @@ func _start_testing() -> void:
 
 
 ## Goes to {"map", "spot", "npc"} (Onion Street if no map), then does "then".
+## First-visit cinematics stay off here (F3 plays them).
 func _debug_go(target: Dictionary) -> void:
+	for cinematic_id: Variant in FIRST_VISIT_CINEMATICS.values():
+		GameState.flags["cine_" + str(cinematic_id)] = true
 	if GameState.item_id.is_empty():
 		GameState.item_id = DataStore.FALLBACK_ITEM_ID
 	var map_id: String = str(target.get("map", ""))
@@ -434,6 +489,15 @@ func _debug_go(target: Dictionary) -> void:
 			_justice.test_fight()
 	if target.get("arrival", false):
 		_start_quest()
+
+
+## F3: plays the next cinematic over wherever you are (or the title).
+func _play_test_cinematic() -> void:
+	var cinematic_id: String = CINEMATIC_IDS[_next_test_cinematic % CINEMATIC_IDS.size()]
+	_next_test_cinematic += 1
+	_title_layer.hide()
+	await _play_cinematic_here(cinematic_id)
+	_title_layer.show()
 
 
 ## Puts the player just below this person, if they are on the map.
