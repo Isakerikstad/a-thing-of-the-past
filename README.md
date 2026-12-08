@@ -2,7 +2,7 @@
 
 Last ned spillet da bro!
 
-Hæ, Amadeus! Du reiser tilbake i tid med noe rart i lomma, og så går'e fælt gæli.
+Hæ, Aby! Du reiser tilbake i tid med noe rart i lomma, og så går'e fælt gæli.
 
 ## 1. Få tak i'n
 
