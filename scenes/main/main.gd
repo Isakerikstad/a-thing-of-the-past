@@ -18,6 +18,7 @@ extends Node
 ## The "Testing" fields in the Inspector start the game straight there (F5).
 ## 3D cinematics (scenes/cinematics) play on arrival in Rome and the first
 ## time you walk into the Forum. F3 plays them one after another, for testing.
+## F2 opens the testing menu at "Play a mini-game" (any game or talk, now).
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
 const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
@@ -59,6 +60,10 @@ const MINIGAMES: Dictionary = {
 	"arena": preload("res://scenes/minigames/arena_game.tscn"),
 	"trial": preload("res://scenes/minigames/trial_game.tscn"),
 	"bake": preload("res://scenes/minigames/bake_game.tscn"),
+	"sway": preload("res://scenes/minigames/sway_game.tscn"),
+	"lamps": preload("res://scenes/minigames/lamps_game.tscn"),
+	"carts": preload("res://scenes/minigames/carts_game.tscn"),
+	"graffiti": preload("res://scenes/minigames/graffiti_game.tscn"),
 }
 const CINEMATIC_SCENE: PackedScene = preload("res://scenes/cinematics/cinematic_player.tscn")
 ## Cinematics that play the first time you walk into a map (map id: cinematic id).
@@ -160,6 +165,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key.keycode == KEY_F3 and OS.is_debug_build():
 		get_viewport().set_input_as_handled()
 		_play_test_cinematic()
+		return
+	if key.keycode == KEY_F2 and OS.is_debug_build():
+		get_viewport().set_input_as_handled()
+		_open_debug_menu(DebugMenu.Section.GAME)
 		return
 	if _in_rome and key.keycode == KEY_M:
 		get_viewport().set_input_as_handled()
@@ -432,10 +441,11 @@ func _set_pixelate(amount: float) -> void:
 # ------------------------------------------------------------ testing
 
 ## The testing menu (F1). Waits for a pick, then goes there.
-func _open_debug_menu() -> void:
+func _open_debug_menu(section: int = 0) -> void:
 	GameState.mode = GameState.Mode.CUTAWAY
 	var menu: DebugMenu = DEBUG_MENU_SCENE.instantiate()
 	menu.jump = _jump
+	menu.start_section = section
 	_minigame_layer.add_child(menu)
 	await menu.finished
 	var picked: Dictionary = menu.picked
@@ -448,6 +458,17 @@ func _open_debug_menu() -> void:
 			_debug_go(_jump.apply_preset(picked["preset"]))
 		"story":
 			_debug_go(_jump.apply_story(str(picked["story"]), int(picked["step"])))
+		"game":
+			_debug_play(picked["game"])
+
+
+## Testing: plays a mini-game or a "Talk them round" now (in Rome).
+func _debug_play(game: Dictionary) -> void:
+	if not _in_rome:
+		await _debug_go({})
+	QuestLog.add_asses(int(game.get("asses", 0)))
+	QuestLog.talks.current = str(game.get("sway", ""))
+	_on_minigame_requested(str(game.get("game", "")))
 
 
 ## The Inspector's Testing fields: skip the title and start there.

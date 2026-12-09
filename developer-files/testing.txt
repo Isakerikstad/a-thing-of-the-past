@@ -7,6 +7,8 @@ Only works when you run the game from Godot (F5). Never in a release.
              Dim places: you haven't been there yet. "Go here": your goal.
   G          Gold arrow points at the next goal (it follows a new goal
              by itself). Names show under things you walk past.
+  F2         Testing menu at "Play a mini-game": any mini-game or any
+             "Talk them round" talk, right now.
   F1 or `    Testing menu (the ` key is under Esc). Arrows move,
              E / Enter / Right picks, Left goes back, F1 / Esc closes.
   F3         Play the next 3D cinematic (works on the title too).
@@ -22,6 +24,8 @@ Only works when you run the game from Godot (F5). Never in a release.
                   next to the person (or walk into the place) for it.
   Item            Swap the thing you brought. Keeps your game.
   Tweaks          +100 asses, trust everyone 5 or 0, bullets back.
+  Play a mini-game  Plays it now (in Rome). The list: data/debug.json
+                  "games", then every talk in talks.json by itself.
 
   Old keys still work: 1-6 item, 7 robber, 8 politics, 9/0 homes,
   minus brawl, J journal.

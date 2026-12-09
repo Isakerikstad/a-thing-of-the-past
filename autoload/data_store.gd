@@ -19,7 +19,10 @@ const ROBBERY_PATH: String = "res://data/dialogue/robbery.json"
 ## "backbone", "fun" and "stories" parts are added the same way as banter.
 const EXTRA_PATHS: Array[String] = [
 	"res://data/dialogue/military.json", "res://data/dialogue/bakery.json",
+	"res://data/dialogue/talks.json",
 ]
+## Kinds of answer in "Talk them round" (talks.json "sway").
+const SWAY_KINDS: Array[String] = ["future", "filth", "flattery", "bribe"]
 const POLITICS_PATH: String = "res://data/dialogue/politics.json"
 ## Sections of politics.json that add to the ones in backbone.json.
 const POLITICS_MERGED: Array[String] = ["speakers", "npc_default", "overheard", "readables", "places"]
@@ -78,6 +81,8 @@ func _ready() -> void:
 	_add_extras(extras, "fun", _fun)
 	for problem: String in check_fun():
 		push_error("fun.json: " + problem)
+	for problem: String in check_sway():
+		push_error("talks.json: " + problem)
 	_stories = read_json(STORIES_PATH)
 	_add_extras(extras, "stories", _stories)
 	_justice = read_json(JUSTICE_PATH)
@@ -364,6 +369,56 @@ func get_justice(key: String) -> Dictionary:
 func get_fun(key: String) -> Dictionary:
 	var value: Variant = _fun.get(key, {})
 	return value if value is Dictionary else {}
+
+
+## Every "Talk them round" talk: a known person, jabs with real kinds, an
+## offer whose choice opens it.
+func check_sway() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	var talks: Dictionary = get_sway_talks()
+	for talk_id: Variant in talks.keys():
+		var talk: Dictionary = get_sway(str(talk_id))
+		if not _section("speakers").has(str(talk.get("npc", ""))):
+			problems.append("sway %s: unknown npc" % talk_id)
+		if not _opens_sway(talk.get("offer", []), str(talk_id)):
+			problems.append("sway %s: no offer choice opens it" % talk_id)
+		var jabs: Variant = talk.get("jabs", [])
+		if not jabs is Array or (jabs as Array).size() < int(talk.get("rounds", 4)):
+			problems.append("sway %s: fewer jabs than rounds" % talk_id)
+			continue
+		for jab: Variant in jabs:
+			if not jab is Dictionary or not str(jab.get("weak", "")) in SWAY_KINDS or not str(jab.get("strong", "")) in SWAY_KINDS:
+				problems.append("sway %s: a jab without weak and strong kinds" % talk_id)
+	return problems
+
+
+## True if a choice somewhere in these lines has "sway": talk_id.
+func _opens_sway(value: Variant, talk_id: String) -> bool:
+	if value is Dictionary:
+		if str(value.get("sway", "")) == talk_id:
+			return true
+		return _opens_sway(value.values(), talk_id)
+	if value is Array:
+		for part: Variant in value:
+			if _opens_sway(part, talk_id):
+				return true
+	return false
+
+
+func get_sway_talks() -> Dictionary:
+	var talks: Variant = get_fun("sway").get("talks", {})
+	return talks if talks is Dictionary else {}
+
+
+## One talk ("crispus_lamps") or {}.
+func get_sway(talk_id: String) -> Dictionary:
+	var talk: Variant = get_sway_talks().get(talk_id, {})
+	return talk if talk is Dictionary else {}
+
+
+func get_sway_ui() -> Dictionary:
+	var ui: Variant = get_fun("sway").get("ui", {})
+	return ui if ui is Dictionary else {}
 
 
 ## A random string from a list in fun.json, e.g. ("pots", "warnings").

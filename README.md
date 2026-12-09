@@ -32,6 +32,7 @@ Disse funker når du kjører fra Godot med F5, og bare mens du **går rundt**. I
 | Tast | Hva skjer'a |
 |---|---|
 | F1 eller ` (under Esc) | Testmenyen. Hopp til hvilket sted, historie eller steg du vil. Den beste, ass. |
+| F2 | Rett te minispilla. Spill hvilket som helst minispill eller prat-kamp ("Talk them round") med en gang. |
 | 1 2 3 4 5 6 | Start i Roma med: 1 mobil, 2 lommekniv, 3 bibel, 4 ibux, 5 pistol, 6 surdeig |
 | 7 | Knivrøveren kommer. Lykke til. |
 | Shift + 7 | Våkn opp på sykestua |

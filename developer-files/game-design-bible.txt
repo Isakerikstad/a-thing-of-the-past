@@ -299,6 +299,28 @@ BAKERY (sourdough starter only; data/dialogue/bakery.json, an add-on
   Romans had leaven: dough kept from yesterday (Pliny). Galen wrote on
   bread and looked after Commodus in Rome while Marcus was at war.
 
+TALK THEM ROUND (data/dialogue/talks.json "sway"; scenes/minigames/sway_game.gd)
+  The debate game face to face. 12 main characters (Crispus, Asellina,
+  Fannius, Hermeros, Scaurus, Ursus, Gallus, Felix, Tertulla, Myrtale,
+  Lucilla, Vibia) each have one talk, offered at the end of a plain chat
+  from the 2nd talk (trust 1+; Crispus and Hermeros after the rent quest).
+  4 rounds. They jab, a hint shows what gets to them, you answer FUTURE,
+  FILTH, FLATTERY or BRIBE (4 asses). Weak kind +2, strong kind -2, else 0
+  (a bribe +1). Two right in a row +1 more. 8 s to answer, else -1.
+  Start = trust - 2 (between -1 and +2). Win at +3: trust +1 and the prize,
+  once. Lose: trust -1, try again later. Meter -6 to +6 ends it early.
+  Wins unlock jobs: Crispus -> lamps, Asellina -> carts, Fannius -> verses.
+  Lamps     6 buyers. The price needle swings 0-20, faster each buyer. E
+            names the price: up to their limit sells (within 1: +2),
+            over it they walk. You keep half.
+  Carts     Night (Caesar's law: carts only after dark). Hop across 5
+            lanes to the wine cart and back. 45 s, 5 asses a jar. Hit:
+            back to the door, the jar smashes.
+  Verses    Arrows scratch Fannius's verse on Hermeros's wall (7 a line,
+            2 lines). The watchman coughs, then looks for 1-1.8 s: any
+            key then and he sees you (line rubbed out). 3 times: chased
+            off. Done: 15 asses (+6 unseen), Hermeros moans about it.
+
 CUTAWAYS START WHEN
   cut_01 talk to Stranger. cut_02 after cut_01. cut_03 2 s after reaching
   Rome. cut_04 talk to target, press "<Show/Give/Use> <item>". cut_05
