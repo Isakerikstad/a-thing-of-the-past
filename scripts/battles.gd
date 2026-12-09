@@ -12,9 +12,12 @@ extends Node
 ## After a battle: flag battle_<id>_won (or _lost), its "reward" if you won.
 ## If you lost a story battle, that story steps back one, so talking to the
 ## same person again gives you a rematch (its "retry_lines" play then).
+## People who trust you 4 or more join some fights ("friends").
+## Beat the knife robber and his family ambushes you later.
 ## Testing: B in Rome starts the test battle, Shift+B the next one in the list.
 
 const TEST_BATTLE: String = "porters"
+const ROBBER_BEATEN: String = "robber_beaten"
 const SPRITE_DIRS: Array[String] = ["res://assets/sprites/battle/%s.png", "res://assets/sprites/npc/%s.png", "res://assets/sprites/props/%s.png"]
 const FALLBACK_TEXTURE: String = "res://assets/sprites/npc/extra_a.png"
 const FOLLOWER_TEXTURES: Array[String] = ["extra_a", "extra_b", "extra_c", "extra_d"]
@@ -23,6 +26,9 @@ const FOLLOWER_TINTS: Array[Color] = [Color.WHITE, Color(0.92, 0.88, 1.0), Color
 const MAX_FOLLOWERS: int = 4
 const FOLLOWERS_PER_FIGHTER: int = 5
 const AMBUSH_DELAY: float = 1.2
+## People who trust you this much fight for you ("friends" in allies).
+const FRIEND_TRUST: int = 4
+const MAX_FRIENDS: int = 2
 const EXTRA_PER_FRIENDS: int = 2
 
 var _pending: String = ""
@@ -34,6 +40,7 @@ var _doors: Dictionary = {}
 
 func _ready() -> void:
 	Events.map_entered.connect(_on_map_entered)
+	Events.knife_fight_ended.connect(_on_knife_fight_ended)
 	Events.dialogue_finished.connect(_on_dialogue_finished)
 
 
@@ -51,8 +58,24 @@ static func roster(battle: Dictionary) -> Array[Dictionary]:
 			continue
 		if ally_id == "followers":
 			out.append_array(followers())
+		elif ally_id == "friends":
+			out.append_array(friends(allies))
 		else:
 			out.append(entry(ally_id))
+	return out
+
+
+## Up to MAX_FRIENDS people from "friend_pool" who trust you FRIEND_TRUST
+## or more (and aren't on the battle's list already), most trusting first.
+static func friends(listed: Variant) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var pool: Array = DataStore.get_battle_list("friend_pool").duplicate()
+	pool.sort_custom(func(a: Variant, b: Variant) -> bool: return GameState.get_trust(str(a)) > GameState.get_trust(str(b)))
+	for npc_id: Variant in pool:
+		if out.size() >= MAX_FRIENDS:
+			break
+		if GameState.get_trust(str(npc_id)) >= FRIEND_TRUST and not (listed is Array and npc_id in listed):
+			out.append(entry(str(npc_id)))
 	return out
 
 
@@ -106,7 +129,8 @@ static func entry(fighter_id: String) -> Dictionary:
 	var shown: String = str(stats.get("name", ""))
 	if shown.is_empty():
 		shown = DataStore.get_speaker_name(fighter_id)
-	return {"id": fighter_id, "stats": stats, "texture": _texture(look), "tint": Color.WHITE, "name": shown}
+	var tint: Color = Color.from_string(str(stats.get("tint", "")), Color.WHITE)
+	return {"id": fighter_id, "stats": stats, "texture": _texture(look), "tint": tint, "name": shown}
 
 
 static func _texture(look: String) -> Texture2D:
@@ -205,6 +229,12 @@ func _on_dialogue_finished() -> void:
 	var battle_id: String = _pending
 	_pending = ""
 	Events.minigame_requested.emit.call_deferred("battle:" + battle_id)
+
+
+## Beat the man with the knife and his family comes looking for you.
+func _on_knife_fight_ended(won: bool) -> void:
+	if won:
+		GameState.flags[ROBBER_BEATEN] = true
 
 
 # ---------------------------------------------------------------- testing

@@ -37,6 +37,12 @@ const DEPTH_HIT: float = 13.0
 const KNOCK_LIGHT: float = 90.0
 const KNOCK_HEAVY: float = 260.0
 const KNOCK_OUT: float = 340.0
+const KNOCK_THROW: float = 420.0
+const LAUNCH_HEAVY: float = 140.0
+const LAUNCH_OUT: float = 220.0
+const LAUNCH_THROW: float = 160.0
+const THROW_SECONDS: float = 0.45
+const BOWL_PX: float = 16.0
 const HITSTOP: float = 0.05
 const HITSTOP_HEAVY: float = 0.1
 const SLOWMO_SCALE: float = 0.3
@@ -80,6 +86,7 @@ var _kos: int = 0
 var _stage: String = "street"
 var _ui: Dictionary = {}
 var _white: float = 0.0
+var fx: BattleFx = BattleFx.new()
 
 
 func _ready() -> void:
@@ -202,6 +209,7 @@ func _process(delta: float) -> void:
 	_banner_left -= delta
 	_white -= delta
 	_tick_pops(delta)
+	fx.tick(delta)
 	if _freeze > 0.0:
 		_freeze -= delta
 		return
@@ -232,6 +240,12 @@ func _run_phase() -> void:
 
 func _update_fighter(f: BattleFighter, d: float) -> void:
 	var ended: bool = f.tick(d)
+	if f.landed:
+		f.landed = false
+		fx.dust(f.pos)
+		Sfx.play_ui(self, Sfx.SPLAT, -14.0, 1.6)
+	if f.thrown > 0.0:
+		_bowl(f)
 	if f.state == BattleFighter.State.ENTER:
 		_walk_in(f, d)
 		return
@@ -328,6 +342,7 @@ func _roll() -> void:
 	if absf(move) > 0.1:
 		player.facing = signf(move)
 	player.set_state(BattleFighter.State.ROLL, ROLL_SECONDS)
+	fx.dust(player.pos, 5)
 	_roll_cool = ROLL_SECONDS + ROLL_COOLDOWN
 	Sfx.play_ui(self, Sfx.FLAP, -8.0, 1.3)
 
@@ -356,7 +371,7 @@ func _rally() -> void:
 ## A swing lands (or a stone flies). Your swings hit everyone in reach.
 func _strike(f: BattleFighter) -> void:
 	if f.ranged:
-		throw_shot(f, "stone")
+		throw_shot(f, f.shot)
 		return
 	Sfx.play_ui(self, Sfx.FLAP, -14.0, randf_range(1.4, 1.8))
 	var landed: bool = false
@@ -401,7 +416,8 @@ func hit(by: BattleFighter, victim: BattleFighter, amount: int, heavy: bool, ign
 		return
 	if guarded and heavy:
 		_pop(victim.pos + Vector2(0, -60), text("guard_break"), GOLD)
-	if victim.state == BattleFighter.State.OPEN:
+	var was_open: bool = victim.state == BattleFighter.State.OPEN
+	if was_open:
 		amount *= 2
 		_pop(victim.pos + Vector2(0, -72), text("counter"), GREEN)
 	victim.hp = maxi(victim.hp - amount, 0)
@@ -409,11 +425,19 @@ func hit(by: BattleFighter, victim: BattleFighter, amount: int, heavy: bool, ign
 	victim.has_token = false
 	var push: float = signf(victim.pos.x - by.pos.x) if victim.pos.x != by.pos.x else by.facing
 	_hit_feel(victim, amount, heavy)
+	if by.is_player:
+		fx.you_hit()
+	elif victim.is_player:
+		fx.you_got_hit()
 	if victim.hp <= 0:
 		_knock_out(victim, push)
+	elif heavy and was_open and by.is_player and not victim.is_boss:
+		_throw_body(victim, push)
 	elif heavy or not (victim.armor or _committed(victim)):
 		victim.vel = Vector2(push * (KNOCK_HEAVY if heavy else KNOCK_LIGHT), 0.0)
 		victim.set_state(BattleFighter.State.DOWN if heavy else BattleFighter.State.HURT, BattleFighter.DOWN_SECONDS if heavy else BattleFighter.HURT_SECONDS)
+		if heavy:
+			victim.launch(LAUNCH_HEAVY)
 	if victim.is_player:
 		_grace = HURT_GRACE
 
@@ -430,7 +454,28 @@ func _blocked(by: BattleFighter, victim: BattleFighter) -> void:
 	_freeze = HITSTOP * 0.5
 
 
+## A stunned one, hit hard: he flies along the ground and bowls over his mates.
+func _throw_body(victim: BattleFighter, push: float) -> void:
+	victim.set_state(BattleFighter.State.DOWN, BattleFighter.DOWN_SECONDS + THROW_SECONDS)
+	victim.vel = Vector2(push * KNOCK_THROW, 0.0)
+	victim.launch(LAUNCH_THROW)
+	victim.thrown = THROW_SECONDS
+	_pop(victim.pos + Vector2(0, -80), text("thrown"), GOLD)
+	GameState.add_stat("battle_throws")
+
+
+## A thrown body knocks down anyone of its own side in its path.
+func _bowl(body: BattleFighter) -> void:
+	for other: BattleFighter in fighters:
+		if other == body or other.team != body.team or not other.is_hittable():
+			continue
+		if absf(other.pos.x - body.pos.x) < BOWL_PX and absf(other.pos.y - body.pos.y) < DEPTH_HIT:
+			hit(player, other, 1, true, true)
+			other.vel = Vector2(signf(body.vel.x) * KNOCK_HEAVY, 0.0)
+
+
 func _hit_feel(victim: BattleFighter, amount: int, heavy: bool) -> void:
+	fx.sparks(victim.pos + Vector2(0.0, -26.0 - victim.z), heavy)
 	_freeze = HITSTOP_HEAVY if heavy or victim.hp <= 0 else HITSTOP
 	_shake = 3.0 + amount * 2.0 + (4.0 if victim.is_player else 0.0)
 	Sfx.play_ui(self, Sfx.PUNCH, -3.0 if heavy else -6.0, randf_range(0.8, 1.2) * (0.8 if heavy else 1.0))
@@ -441,6 +486,7 @@ func _knock_out(victim: BattleFighter, push: float) -> void:
 	victim.set_state(BattleFighter.State.OUT)
 	victim.out_time = 0.0
 	victim.vel = Vector2(push * KNOCK_OUT, 0.0)
+	victim.launch(LAUNCH_OUT)
 	victim.say(victim.bark("down"))
 	Sfx.play_ui(self, Sfx.SPLAT, -4.0, randf_range(0.8, 1.0))
 	if victim.team == BattleFighter.Team.THEM:
@@ -513,6 +559,8 @@ func _band_left() -> int:
 
 
 func _end(won: bool) -> void:
+	if fx.best_chain > GameState.get_stat("battle_best_chain"):
+		GameState.stats["battle_best_chain"] = fx.best_chain
 	_phase = Phase.OVER
 	_phase_left = OVER_WAIT
 	_won = won
@@ -590,15 +638,20 @@ func _draw() -> void:
 	for f: BattleFighter in order:
 		f.draw(self, _font, jolt)
 	_draw_shots(jolt)
+	fx.draw(self, jolt)
 	for p: Dictionary in _pops:
 		write_centred((p["pos"] as Vector2).x, (p["pos"] as Vector2).y, str(p["text"]), 14, p["color"])
 	BattleHud.draw(self)
+	fx.draw_chain(self)
 
 
 func _draw_shots(jolt: Vector2) -> void:
 	for shot: Dictionary in shots:
 		var at: Vector2 = (shot["pos"] as Vector2) + jolt + Vector2(0.0, -22.0)
 		match str(shot["kind"]):
+			"pot":
+				draw_rect(Rect2(at - Vector2(3, 3), Vector2(6, 6)), Color("#9A6A24"))
+				draw_rect(Rect2(at - Vector2(2, 4), Vector2(4, 1)), Color("#5A3A2E"))
 			"bun":
 				draw_circle(at, 4.0, Color("#EBC873"))
 				draw_circle(at + Vector2(-1, -1), 2.0, Color("#F4E9D0"))

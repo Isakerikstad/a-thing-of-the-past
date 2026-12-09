@@ -320,10 +320,15 @@ SQUAD BATTLES (data/dialogue/battles.json, scripts/battles.gd,
             kind per 2 friends more than the battle lists (followers).
   Friends   Go for whoever is about to hit you. Every 3rd swing is hard.
             Followers: the dog, then 1 per 5 followers, max 4.
+            "friends": up to 2 people who trust you 4+ (Lollia throws
+            pots). Combo a stunned one hard and he flies, bowling over
+            his mates. Hits in a row 1.3 s apart count up ("5 HITS!").
   Battles   porters (Onion Street story: Ursus, Lollia; Crispus fights), blues
             (ambush after politics_started, 7+ followers, 3rd door;
             win +6 followers), bandits and cassius (gun, after the army
             story), capua (after gladiator_sponsored; +50, arena_champion).
+            robbers (ambush after you beat the knife robber, 4th door:
+            cousins and Granny Lupa; +25, or the sick ward).
             Lose a story battle: the step plays again (retry_lines).
 BAKERY (sourdough starter only; data/dialogue/bakery.json, an add-on
   file DataStore merges into backbone, fun and stories)

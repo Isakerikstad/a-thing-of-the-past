@@ -413,7 +413,7 @@ func check_battles() -> PackedStringArray:
 					problems.append("%s: unknown fighter %s" % [battle_id, group.get("id", "")])
 		for ally: Variant in battle.get("allies", []):
 			var ally_id: String = str(ally.get("id", "")) if ally is Dictionary else str(ally)
-			if ally_id != "followers" and not fighters.has(ally_id):
+			if not ally_id in ["followers", "friends"] and not fighters.has(ally_id):
 				problems.append("%s: unknown ally %s" % [battle_id, ally_id])
 	return problems
 
