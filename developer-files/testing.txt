@@ -9,6 +9,8 @@ Only works when you run the game from Godot (F5). Never in a release.
              by itself). Names show under things you walk past.
   F1 or `    Testing menu (the ` key is under Esc). Arrows move,
              E / Enter / Right picks, Left goes back, F1 / Esc closes.
+  F3         Play the next 3D cinematic (works on the title too).
+             Jumps from the menu skip the "first visit" cinematics.
 
   Testing menu sections:
   Go to a place   Any map, then a spot (door) or "Next to <person>".

@@ -1,0 +1,66 @@
+3D CINEMATICS - short movies at the big moments
+
+WHAT THEY ARE
+Little 3D scenes made of boxes, columns and cones, filmed by a moving
+camera. They are drawn at 320x180, blown up 2x, and every dot is snapped
+to the 32 bible colours with a light dither. So they look like the pixel
+game, but with depth and big camera moves. Black bars top and bottom,
+lines at the bottom (1.5 s + 0.05 s per letter). Hold Esc 1 s to skip.
+
+NOW IN THE GAME
+  arrive_rome    after the time-travel train, before Onion Street
+  enter_forum    the first time you walk into the Forum
+F3 plays them one after another (testing only).
+
+FILES
+  data/cinematics/<id>.json           the whole movie: light, set, actors, shots
+  scripts/cine_kit.gd                 the building blocks (add new ones here)
+  scenes/cinematics/cinematic_player  builds the set and plays the shots
+  shaders/cinematic_palette.gdshader  the pixel and palette look
+  scenes/main/main.gd                 when they play (FIRST_VISIT_CINEMATICS,
+                                      CINEMATIC_IDS for F3, _play_opening)
+
+MAKE A NEW ONE
+1. Copy data/cinematics/enter_forum.json to data/cinematics/<new_id>.json.
+2. Change "set" (the place), "actors" (people who move) and "shots".
+3. Add the id to CINEMATIC_IDS in main.gd. Press F3 to watch it.
+4. To play it on a first visit: add "map_id": "new_id" to
+   FIRST_VISIT_CINEMATICS. From code: await _play_cinematic_here("new_id").
+
+SPACE: metres. x = left/right, y = up, z = towards the camera's start.
+A person is 1.8 m tall, an insula 10-15 m, a temple 15 m.
+"at": [x, y, z] is the middle of a piece's base. "turn": degrees.
+Colours: names from CineKit.COLORS ("plaster", "terracotta", "ochre",
+"olive", "blue", "marble", "hoodie", "jeans" ...) or "#hex".
+
+SET PIECES ("kind")
+  ground   size [w, d]                     insula   size [w, h, d], roof
+  temple   width depth height columns      column   height
+  arch     width height                    arena    radius height
+  hill     size [w, h, d]                  cypress / pine   height
+  person   body legs skin hair scale       statue   (gold rider-ish man)
+  awning   size                            box      size [w, h, d]
+  row      piece, count, step [x,y,z], vary (height wobble), colors
+  crowd    size [w, d], count, seed, colors
+
+SHOTS (played in order)
+  "seconds": 4            how long (longer if its lines need more time)
+  "from": {"pos": [x,y,z], "look": [x,y,z]}   camera start, and what it looks at
+  "to":   {...}           camera end (leave out: camera holds still)
+  "ease": "in_out"        or "in", "out", "linear"
+  "fov": 50               lower = zoomed in
+  "title": "ROMA"         big gold words for 2 s
+  "lines": [{"speaker": "narrator", "text": "..."}]
+  "moves": [{"actor": "you", "to": [x,y,z], "seconds": 3, "delay": 0, "turn": 90}]
+  "shake": 0.05           camera shake for this shot
+
+LIGHT: "sky", "haze" (far fog colour), "haze_from"/"haze_to" metres,
+"sun" [tilt, direction] in degrees, "sun_color", "sun_strength",
+"shade" (shadow colour), "shade_strength".
+
+RULES
+- Show the player from behind or far away (hoodie and jeans).
+- Big moments only: arriving, the trial, the Senate, battles.
+- Text follows the banned-writing list in ai-guide.txt.
+- Later, Blender models (.glb) can replace boxes: add a "model" kind
+  to cine_kit.gd. Keep them low-poly; the shader does the rest.
