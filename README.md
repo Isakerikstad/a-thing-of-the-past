@@ -23,6 +23,7 @@ Hæ, Aby! Du reiser tilbake i tid med noe rart i lomma, og så går'e fælt gæl
 | J / Tab | Dagboka |
 | M | Kart over Roma |
 | G | Bytt mål for den gule pila |
+| Q / F (i slagsmål) | Rop på gjengen din / bruk tingen fra framtida |
 | Esc | Pause |
 
 ## 3. Juksetaster for å teste
@@ -38,6 +39,7 @@ Disse funker når du kjører fra Godot med F5, og bare mens du **går rundt**. I
 | Shift + 7 | Våkn opp på sykestua |
 | 8 / Shift + 8 / Ctrl + 8 | Politikk, steg 1, 2 og 3 (Senatet) |
 | - (minus) | Slåsskamp |
+| B / Shift + B | Gjengslagsmål med vennene dine. Shift tar neste. |
 | 9 | Husoppdraget |
 | 0 | Villaoppdraget |
 

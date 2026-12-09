@@ -277,6 +277,34 @@ FIGHTS, COURT, ARENA (data/dialogue/justice.json, scripts/justice.gd)
             sponsored), Pugnax gives a practice bout with Ferox (6 pips),
             then +64 and flag gladiator_sponsored.
   The minus key in Rome starts a brawl with Scaurus (testing).
+SQUAD BATTLES (data/dialogue/battles.json, scripts/battles.gd,
+  scenes/minigames/battle/). Real time, side-on: you and friends against
+  a band, in waves. A step or choice starts one: "game": "battle:<id>".
+  You       8 pips, walk 120 across / 80 deep. E hits (1, 1, then a 2
+            that knocks down and breaks a shield), all in reach (30).
+            Shift rolls (0.32 s, can't be hit, 0.55 s rest). Roll
+            through a swing: time slows, they're open 0.9 s, hits x2.
+            After a hit you can't be hit for 0.6 s.
+  Q rally   Every 12 s: friends who are down get up with 2, everyone
+            goes 35% faster and swings sooner for 5 s.
+  F item    Pistol 3 (bullets left): the nearest in line takes 4 and
+            falls, the rest cower. Phone 3: flash, all in front stunned
+            1.6 s. Knife 4: a stab for 3 through shields. Bible 2: the
+            nearest (not a boss) changes sides. Ibuprofen 3: you +3,
+            friends near +2 and up. Bun 5: thrown, they stop to eat 2.6 s.
+  The band  Wind up ("!") 0.45-0.9 s; light hits don't stop a swing
+            already started. Only 2 at a time may go for you; the rest
+            circle or pick on friends. Shields block light hits from the
+            front. Big men aren't staggered by light hits. Slingers keep
+            120-210 away and throw stones (roll). One extra of the first
+            kind per 2 friends more than the battle lists (followers).
+  Friends   Go for whoever is about to hit you. Every 3rd swing is hard.
+            Followers: the dog, then 1 per 5 followers, max 4.
+  Battles   porters (Onion Street story: Ursus, Lollia; Crispus fights), blues
+            (ambush after politics_started, 7+ followers, 3rd door;
+            win +6 followers), bandits and cassius (gun, after the army
+            story), capua (after gladiator_sponsored; +50, arena_champion).
+            Lose a story battle: the step plays again (retry_lines).
 BAKERY (sourdough starter only; data/dialogue/bakery.json, an add-on
   file DataStore merges into backbone, fun and stories)
   Modestus's bakery: the door beside the oven counter on Onion Street.

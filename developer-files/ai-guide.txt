@@ -22,7 +22,8 @@ Godot must be closed while project.godot is edited. Ask first.
   scenes/          main/ maps/ player/ npc/ ui/ cutaways/ cinematics/
   scripts/         code not attached to a node
   data/            items/*.json, dialogue/*.json (banter.json adds
-                   extra jokes to the others; politics.json), schema
+                   extra jokes to the others; politics.json;
+                   battles.json), schema
   shaders/
   assets/          sprites tilesets icons cutaways portraits
 				   fonts music sfx

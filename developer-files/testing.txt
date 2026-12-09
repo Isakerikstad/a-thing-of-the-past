@@ -29,6 +29,8 @@ Only works when you run the game from Godot (F5). Never in a release.
 
   Old keys still work: 1-6 item, 7 robber, 8 politics, 9/0 homes,
   minus brawl, J journal.
+  B          Squad battle (the porters). Shift+B: the next battle.
+             "Start a path" has "Battle now" lines for each battle.
 
 2. IN THE GODOT EDITOR (start straight there with F5)
   Open scenes/main/main.tscn. Click the Main node. In the Inspector,
@@ -46,6 +48,7 @@ Only works when you run the game from Godot (F5). Never in a release.
 3. ADD YOUR OWN PATH
   data/debug.json "presets": copy a line, change the label. Keys:
   item, rent ("start"/"done"), home, politics (1-3), story + step
-  (0 = first step), map + spot, then ("robber"/"hospital"/"brawl").
+  (0 = first step), map + spot, then ("robber"/"hospital"/"brawl", or
+  "battle:porters" for any battle in data/dialogue/battles.json).
   World map layout: data/world_map.json (places "at" x,y in 640x360).
   A new map needs a line there, or it won't show on the map.

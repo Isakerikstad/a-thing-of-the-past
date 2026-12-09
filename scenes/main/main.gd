@@ -13,6 +13,7 @@ extends Node
 ## walk behind you outdoors. Key 8 skips to the politics path (Shift+8:
 ## ready for Bibulus, Ctrl+8: the Senate is open). Brawls end in the cell
 ## and the court (scripts/justice.gd). The minus key in Rome starts a brawl.
+## Squad battles (scripts/battles.gd): B in Rome starts one, Shift+B the next.
 ## M opens the map of Rome. F1 (or the key under Esc) opens the testing
 ## menu: go to any map, spot or person, or start any path or story step.
 ## The "Testing" fields in the Inspector start the game straight there (F5).
@@ -64,6 +65,7 @@ const MINIGAMES: Dictionary = {
 	"lamps": preload("res://scenes/minigames/lamps_game.tscn"),
 	"carts": preload("res://scenes/minigames/carts_game.tscn"),
 	"graffiti": preload("res://scenes/minigames/graffiti_game.tscn"),
+	"battle": preload("res://scenes/minigames/battle/battle_game.tscn"),
 }
 const CINEMATIC_SCENE: PackedScene = preload("res://scenes/cinematics/cinematic_player.tscn")
 ## Cinematics that play the first time you walk into a map (map id: cinematic id).
@@ -119,6 +121,7 @@ var _visitors: StoryVisitors = StoryVisitors.new()
 var _gun: Gun = Gun.new()
 var _followers: FollowerTrain = FollowerTrain.new()
 var _justice: Justice = Justice.new()
+var _battles: Battles = Battles.new()
 var _in_rome: bool = false
 var _player: CharacterBody2D = null
 var _jump: DebugJump = DebugJump.new(MAP_PATHS)
@@ -138,6 +141,7 @@ func _ready() -> void:
 	add_child(_gun)
 	add_child(_followers)
 	add_child(_justice)
+	add_child(_battles)
 	_title = TITLE_SCENE.instantiate()
 	_title_layer.add_child(_title)
 	_title.start_pressed.connect(_on_start_pressed)
@@ -188,6 +192,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key.keycode == KEY_8:
 		get_viewport().set_input_as_handled()
 		_jump_to_politics(3 if key.ctrl_pressed else (2 if key.shift_pressed else 1))
+		return
+	if _in_rome and key.keycode == KEY_B:
+		get_viewport().set_input_as_handled()
+		_battles.test_battle(key.shift_pressed)
 		return
 	if _in_rome and key.keycode == KEY_MINUS:
 		get_viewport().set_input_as_handled()
@@ -313,7 +321,11 @@ func _fade_to_map(map_id: String, spot_name: String, npc_id: String = "") -> voi
 
 
 ## A choice asked for a mini-game. It opens over the street.
+## "battle:<id>" is a squad battle (scripts/battles.gd).
 func _on_minigame_requested(game_id: String) -> void:
+	if game_id.begins_with("battle:"):
+		BattleGame.next_battle = game_id.trim_prefix("battle:")
+		game_id = "battle"
 	if MINIGAMES.has(game_id):
 		_open_panel(MINIGAMES[game_id])
 
@@ -508,6 +520,9 @@ func _debug_go(target: Dictionary) -> void:
 			_robbers.wake_in_hospital()
 		"brawl":
 			_justice.test_fight()
+		_:
+			if str(target.get("then", "")).begins_with("battle:"):
+				Events.minigame_requested.emit(str(target["then"]))
 	if target.get("arrival", false):
 		_start_quest()
 
