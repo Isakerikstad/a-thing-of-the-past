@@ -7,8 +7,13 @@ Only works when you run the game from Godot (F5). Never in a release.
              Dim places: you haven't been there yet. "Go here": your goal.
   G          Gold arrow points at the next goal (it follows a new goal
              by itself). Names show under things you walk past.
+  F2         Testing menu at "Play a mini-game": any mini-game or any
+             "Talk them round" talk, right now.
+  J          Journal. Up/Down + E picks which story to follow.
   F1 or `    Testing menu (the ` key is under Esc). Arrows move,
              E / Enter / Right picks, Left goes back, F1 / Esc closes.
+  F3         Play the next 3D cinematic (works on the title too).
+             Jumps from the menu skip the "first visit" cinematics.
 
   Testing menu sections:
   Go to a place   Any map, then a spot (door) or "Next to <person>".
@@ -20,9 +25,13 @@ Only works when you run the game from Godot (F5). Never in a release.
                   next to the person (or walk into the place) for it.
   Item            Swap the thing you brought. Keeps your game.
   Tweaks          +100 asses, trust everyone 5 or 0, bullets back.
+  Play a mini-game  Plays it now (in Rome). The list: data/debug.json
+                  "games", then every talk in talks.json by itself.
 
   Old keys still work: 1-6 item, 7 robber, 8 politics, 9/0 homes,
   minus brawl, J journal.
+  B          Squad battle (the porters). Shift+B: the next battle.
+             "Start a path" has "Battle now" lines for each battle.
 
 2. IN THE GODOT EDITOR (start straight there with F5)
   Open scenes/main/main.tscn. Click the Main node. In the Inspector,
@@ -40,6 +49,7 @@ Only works when you run the game from Godot (F5). Never in a release.
 3. ADD YOUR OWN PATH
   data/debug.json "presets": copy a line, change the label. Keys:
   item, rent ("start"/"done"), home, politics (1-3), story + step
-  (0 = first step), map + spot, then ("robber"/"hospital"/"brawl").
+  (0 = first step), map + spot, then ("robber"/"hospital"/"brawl", or
+  "battle:porters" for any battle in data/dialogue/battles.json).
   World map layout: data/world_map.json (places "at" x,y in 640x360).
   A new map needs a line there, or it won't show on the map.

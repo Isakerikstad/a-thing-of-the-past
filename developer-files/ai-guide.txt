@@ -3,6 +3,8 @@ AI GUIDE - how to write code and data
 1. PROJECT SETTINGS
 Use only features that exist in Godot 4.3+. Compatibility renderer.
 No C#, addons, 3D, Light2D, GPUParticles2D or SubViewports.
+Only exception: 3D cinematics (developer-files/cinematics.txt) use one
+SubViewport with 3D inside scenes/cinematics/cinematic_player.gd.
 Target: 60 FPS on a laptop.
 
   viewport 640x360, window override 1280x720
@@ -17,10 +19,11 @@ Godot must be closed while project.godot is edited. Ask first.
 
 2. FOLDERS
   autoload/        events, game_state, data_store, quest_log
-  scenes/          main/ maps/ player/ npc/ ui/ cutaways/
+  scenes/          main/ maps/ player/ npc/ ui/ cutaways/ cinematics/
   scripts/         code not attached to a node
   data/            items/*.json, dialogue/*.json (banter.json adds
-                   extra jokes to the others; politics.json), schema
+                   extra jokes to the others; politics.json;
+                   battles.json), schema
   shaders/
   assets/          sprites tilesets icons cutaways portraits
 				   fonts music sfx

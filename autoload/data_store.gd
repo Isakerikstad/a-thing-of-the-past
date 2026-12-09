@@ -8,7 +8,7 @@ const BACKBONE_PATH: String = "res://data/dialogue/backbone.json"
 const HOMES_PATH: String = "res://data/dialogue/homes.json"
 const STORIES_PATH: String = "res://data/dialogue/stories.json"
 const RELATIONSHIPS_PATH: String = "res://data/dialogue/relationships.json"
-const MAX_CHOICES: int = 3
+const MAX_CHOICES: int = 4
 const MAX_CHOICE_LETTERS: int = 40
 const FUN_PATH: String = "res://data/dialogue/fun.json"
 const BANTER_PATH: String = "res://data/dialogue/banter.json"
@@ -19,7 +19,14 @@ const ROBBERY_PATH: String = "res://data/dialogue/robbery.json"
 ## "backbone", "fun" and "stories" parts are added the same way as banter.
 const EXTRA_PATHS: Array[String] = [
 	"res://data/dialogue/military.json", "res://data/dialogue/bakery.json",
+	"res://data/dialogue/talks.json", BATTLES_PATH,
+	"res://data/dialogue/missions.json",
 ]
+## Kinds of answer in "Talk them round" (talks.json "sway").
+const SWAY_KINDS: Array[String] = ["future", "filth", "flattery", "bribe"]
+## Squad battles: fighters, battles, ambushes, the words in a fight. Its
+## "backbone" and "stories" parts are added like the other extra files.
+const BATTLES_PATH: String = "res://data/dialogue/battles.json"
 const POLITICS_PATH: String = "res://data/dialogue/politics.json"
 ## Sections of politics.json that add to the ones in backbone.json.
 const POLITICS_MERGED: Array[String] = ["speakers", "npc_default", "overheard", "readables", "places"]
@@ -46,6 +53,7 @@ var _robbery: Dictionary = {}
 var _stories: Dictionary = {}
 var _politics: Dictionary = {}
 var _justice: Dictionary = {}
+var _battles: Dictionary = {}
 var _patches: Dictionary = {}
 var _talk_counts: Dictionary = {}
 var _heard: Dictionary = {}
@@ -57,6 +65,7 @@ func _ready() -> void:
 	var extras: Array[Dictionary] = []
 	for path: String in EXTRA_PATHS:
 		extras.append(read_json(path))
+	_battles = extras[EXTRA_PATHS.find(BATTLES_PATH)]
 	_backbone = read_json(BACKBONE_PATH)
 	add_banter(_backbone, banter.get("backbone", {}))
 	_robbery = read_json(ROBBERY_PATH)
@@ -78,6 +87,8 @@ func _ready() -> void:
 	_add_extras(extras, "fun", _fun)
 	for problem: String in check_fun():
 		push_error("fun.json: " + problem)
+	for problem: String in check_sway():
+		push_error("talks.json: " + problem)
 	_stories = read_json(STORIES_PATH)
 	_add_extras(extras, "stories", _stories)
 	_justice = read_json(JUSTICE_PATH)
@@ -90,6 +101,8 @@ func _ready() -> void:
 		push_error("politics.json: " + problem)
 	for problem: String in check_justice():
 		push_error("justice.json: " + problem)
+	for problem: String in check_battles():
+		push_error("battles.json: " + problem)
 
 
 ## Adds one part ("backbone", "fun" or "stories") of each extra file.
@@ -360,10 +373,105 @@ func get_justice(key: String) -> Dictionary:
 	return value if value is Dictionary else {}
 
 
+## One battle from battles.json "battles" ({} if there is none).
+func get_battle(battle_id: String) -> Dictionary:
+	var battle: Variant = get_battle_section("battles").get(battle_id, {})
+	return battle if battle is Dictionary else {}
+
+
+## One part of battles.json ("battles", "fighters", "items", "ui").
+func get_battle_section(key: String) -> Dictionary:
+	var value: Variant = _battles.get(key, {})
+	return value if value is Dictionary else {}
+
+
+func get_battle_ui() -> Dictionary:
+	return get_battle_section("ui")
+
+
+## A list in battles.json, e.g. "ambushes".
+func get_battle_list(key: String) -> Array:
+	var value: Variant = _battles.get(key, [])
+	return value if value is Array else []
+
+
+## Every battle has waves of known fighters; every ally is a known fighter.
+func check_battles() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	var fighters: Dictionary = get_battle_section("fighters")
+	if _battles.is_empty() or not fighters.has("default"):
+		problems.append("missing, broken, or no default fighter")
+	for battle_id: Variant in get_battle_section("battles").keys():
+		var battle: Dictionary = get_battle(str(battle_id))
+		_check_lines_in({"won": battle.get("won", []), "lost": battle.get("lost", [])}, str(battle_id), problems)
+		if not battle.get("waves") is Array or (battle["waves"] as Array).is_empty():
+			problems.append("%s: no waves" % battle_id)
+			continue
+		for wave: Variant in battle["waves"]:
+			for group: Variant in (wave.get("band", []) if wave is Dictionary else []):
+				if not fighters.has(str(group.get("id", ""))):
+					problems.append("%s: unknown fighter %s" % [battle_id, group.get("id", "")])
+		for ally: Variant in battle.get("allies", []):
+			var ally_id: String = str(ally.get("id", "")) if ally is Dictionary else str(ally)
+			if ally_id != "followers" and not fighters.has(ally_id):
+				problems.append("%s: unknown ally %s" % [battle_id, ally_id])
+	return problems
+
+
 ## One part of fun.json ("pots", "tali", "clap", "thief", "journal", "offers").
 func get_fun(key: String) -> Dictionary:
 	var value: Variant = _fun.get(key, {})
 	return value if value is Dictionary else {}
+
+
+## Every "Talk them round" talk: a known person, jabs with real kinds, an
+## offer whose choice opens it.
+func check_sway() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	var talks: Dictionary = get_sway_talks()
+	for talk_id: Variant in talks.keys():
+		var talk: Dictionary = get_sway(str(talk_id))
+		if not _section("speakers").has(str(talk.get("npc", ""))):
+			problems.append("sway %s: unknown npc" % talk_id)
+		if not _opens_sway(talk.get("offer", []), str(talk_id)):
+			problems.append("sway %s: no offer choice opens it" % talk_id)
+		var jabs: Variant = talk.get("jabs", [])
+		if not jabs is Array or (jabs as Array).size() < int(talk.get("rounds", 4)):
+			problems.append("sway %s: fewer jabs than rounds" % talk_id)
+			continue
+		for jab: Variant in jabs:
+			if not jab is Dictionary or not str(jab.get("weak", "")) in SWAY_KINDS or not str(jab.get("strong", "")) in SWAY_KINDS:
+				problems.append("sway %s: a jab without weak and strong kinds" % talk_id)
+	return problems
+
+
+## True if a choice somewhere in these lines has "sway": talk_id.
+func _opens_sway(value: Variant, talk_id: String) -> bool:
+	if value is Dictionary:
+		if str(value.get("sway", "")) == talk_id:
+			return true
+		return _opens_sway(value.values(), talk_id)
+	if value is Array:
+		for part: Variant in value:
+			if _opens_sway(part, talk_id):
+				return true
+	return false
+
+
+func get_sway_talks() -> Dictionary:
+	var talks: Variant = get_fun("sway").get("talks", {})
+	return talks if talks is Dictionary else {}
+
+
+## One talk ("crispus_lamps") or {}.
+func get_sway(talk_id: String) -> Dictionary:
+	var talk: Variant = get_sway_talks().get(talk_id, {})
+	return talk if talk is Dictionary else {}
+
+
+func get_sway_ui() -> Dictionary:
+	var ui: Variant = get_fun("sway").get("ui", {})
+	return ui if ui is Dictionary else {}
 
 
 ## A random string from a list in fun.json, e.g. ("pots", "warnings").
@@ -417,7 +525,7 @@ func _check_lines_in(value: Variant, where: String, problems: PackedStringArray)
 			_check_lines_in(value[key], "%s.%s" % [where, str(key)], problems)
 
 
-## 1 to 3 answers, each short, clean and followed by lines.
+## 1 to 4 answers, each short, clean and followed by lines.
 func _check_choices(choices: Variant, where: String, problems: PackedStringArray) -> void:
 	if not choices is Array or choices.is_empty() or choices.size() > MAX_CHOICES:
 		problems.append("%s: choices must be a list of 1-%d" % [where, MAX_CHOICES])
@@ -626,6 +734,17 @@ func _flag_bark() -> String:
 		if GameState.flags.has(str(flag)) and lines is Array and not lines.is_empty() and randf() < 0.5:
 			return str(lines.pick_random())
 	return ""
+
+
+## Lines people say once because of what you did (scripts/mission_rules.gd).
+func get_echoes() -> Array:
+	var echoes: Variant = _backbone.get("echoes", [])
+	return echoes if echoes is Array else []
+
+
+## Toasts and journal words for missions (missions.json "mission_ui").
+func get_mission_ui() -> Dictionary:
+	return _section("mission_ui")
 
 
 ## People stories place on maps for a while (scenes/npc/story_visitors.gd).

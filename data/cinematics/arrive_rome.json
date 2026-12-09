@@ -1,0 +1,72 @@
+{
+  "about": "Plays after the time-travel train, before you land on Onion Street. Guide: developer-files/cinematics.txt",
+  "light": {
+    "sky": "sky", "haze": "plaster", "haze_from": 70, "haze_to": 300,
+    "sun": [-55, -30], "sun_color": "marble", "sun_strength": 1.25,
+    "shade": "plaster", "shade_strength": 0.8
+  },
+  "set": [
+    {"kind": "ground", "size": [600, 600], "color": "ochre_dark"},
+    {"kind": "box", "at": [0, 0, 0], "size": [140, 0.05, 9], "color": "basalt"},
+    {"kind": "row", "at": [-50, 0, -9], "count": 12, "step": [9, 0, 0], "vary": 3, "seed": 3,
+     "piece": {"kind": "insula", "size": [8.6, 13, 8]},
+     "colors": ["plaster", "ochre", "terracotta_light", "plaster_dark", "gold"]},
+    {"kind": "row", "at": [-50, 0, 9], "turn": 0, "count": 12, "step": [9, 0, 0], "vary": 3, "seed": 5,
+     "piece": {"kind": "insula", "size": [8.6, 12, 8], "turn": 180},
+     "colors": ["terracotta_light", "plaster", "plaster_dark", "ochre"]},
+    {"kind": "row", "at": [-60, 0, -32], "count": 10, "step": [13, 0, 0], "vary": 4, "seed": 8,
+     "piece": {"kind": "insula", "size": [12, 15, 14]},
+     "colors": ["plaster", "terracotta_light", "ochre", "plaster_dark"]},
+    {"kind": "row", "at": [-70, 0, 34], "count": 11, "step": [13, 0, 0], "vary": 4, "seed": 9,
+     "piece": {"kind": "insula", "size": [12, 14, 14], "turn": 180},
+     "colors": ["ochre", "plaster", "terracotta_light"]},
+    {"kind": "row", "at": [-90, 0, -60], "count": 9, "step": [20, 0, 0], "vary": 5, "seed": 11,
+     "piece": {"kind": "insula", "size": [16, 12, 16]},
+     "colors": ["plaster_dark", "plaster", "terracotta_light"]},
+    {"kind": "arena", "at": [-70, 0, -140], "radius": 26, "height": 22},
+    {"kind": "temple", "at": [10, 24, -150], "width": 16, "depth": 26, "height": 11, "columns": 6},
+    {"kind": "hill", "at": [10, 0, -150], "size": [70, 24, 50], "color": "olive"},
+    {"kind": "hill", "at": [-170, 0, -200], "size": [140, 30, 90], "color": "olive_light"},
+    {"kind": "hill", "at": [120, 0, -220], "size": [160, 26, 90], "color": "olive"},
+    {"kind": "pine", "at": [-14, 13, -134], "height": 7},
+    {"kind": "pine", "at": [32, 12, -140], "height": 8},
+    {"kind": "cypress", "at": [-30, 0, -100], "height": 9},
+    {"kind": "cypress", "at": [-24, 0, -98], "height": 7},
+    {"kind": "awning", "at": [-3, 3.1, -4.2], "size": [4, 0.1, 2], "color": "red"},
+    {"kind": "awning", "at": [12, 3.1, 4.2], "turn": 180, "size": [4, 0.1, 2], "color": "blue"},
+    {"kind": "awning", "at": [-21, 3.1, -4.2], "size": [4, 0.1, 2], "color": "olive_light"},
+    {"kind": "crowd", "at": [-24, 0, 0], "size": [16, 6], "count": 14, "seed": 4},
+    {"kind": "crowd", "at": [24, 0, 0], "size": [18, 6], "count": 12, "seed": 6}
+  ],
+  "actors": {
+    "you": {"kind": "person", "at": [0, 0, 0.5], "turn": 90, "body": "hoodie", "legs": "jeans", "skin": "skin_light", "hair": "brown"},
+    "goat_man": {"kind": "person", "at": [-14, 0, 2.5], "turn": 90, "body": "terracotta", "hair": "none"},
+    "woman": {"kind": "person", "at": [10, 0, -2.2], "turn": -90, "body": "blue", "skin": "skin"},
+    "pot": {"kind": "box", "at": [1.2, 10.5, -4.8], "size": [0.6, 0.6, 0.6], "color": "terracotta_dark"}
+  },
+  "shots": [
+    {"seconds": 6, "title": "ROMA",
+     "from": {"pos": [120, 80, 90], "look": [-30, 0, -60]},
+     "to": {"pos": [70, 50, 50], "look": [-30, 0, -50]},
+     "lines": [{"speaker": "narrator", "text": "Rome. A million people and no street names."}]},
+    {"seconds": 4.5, "ease": "in_out",
+     "from": {"pos": [60, 45, 30], "look": [0, 0, 0]},
+     "to": {"pos": [16, 3.5, 1.5], "look": [-10, 2, 0]}},
+    {"seconds": 4, "fov": 45,
+     "from": {"pos": [5, 1.9, 1.6], "look": [-8, 1.6, 0.2]},
+     "to": {"pos": [3.6, 1.8, 1.2], "look": [-8, 1.6, 0.2]},
+     "moves": [
+       {"actor": "goat_man", "to": [2, 0, 2.6], "seconds": 5},
+       {"actor": "woman", "to": [-6, 0, -2.2], "seconds": 5}
+     ],
+     "lines": [{"speaker": "narrator", "text": "It smells like a farm that has started a war."}]},
+    {"seconds": 3.5, "fov": 50,
+     "from": {"pos": [-9, 1.4, 3], "look": [0.6, 2.5, -1]},
+     "to": {"pos": [-8, 1.6, 2.6], "look": [0.6, 3.2, -1]},
+     "moves": [{"actor": "pot", "to": [1.0, 0.3, -0.6], "seconds": 0.45, "delay": 1.6}],
+     "lines": [{"speaker": "window", "text": "Below!"}]},
+    {"seconds": 1.6, "shake": 0.06,
+     "from": {"pos": [-8, 1.6, 2.6], "look": [0.6, 1.4, -0.6]},
+     "lines": [{"speaker": "narrator", "text": "Rome says hello."}]}
+  ]
+}

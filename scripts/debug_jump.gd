@@ -51,6 +51,17 @@ func tweaks() -> Array:
 	return _list("tweaks")
 
 
+## Mini-games, then one row per "Talk them round" talk (debug.json "games").
+func games() -> Array:
+	var all: Array = _list("games").duplicate()
+	var label: String = str(ui().get("talk_round", "%s"))
+	for talk_id: Variant in DataStore.get_sway_talks().keys():
+		var talk: Dictionary = DataStore.get_sway(str(talk_id))
+		var who: String = DataStore.get_speaker_name(str(talk.get("npc", "")))
+		all.append({"label": label % [who, str(talk.get("title", ""))], "game": "sway", "sway": str(talk_id), "asses": 12})
+	return all
+
+
 func ui() -> Dictionary:
 	var words: Variant = _load().get("ui", {})
 	return words if words is Dictionary else {}

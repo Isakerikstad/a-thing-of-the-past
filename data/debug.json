@@ -1,14 +1,15 @@
 {
-  "_comment": "The testing menu (F1 or the key under Esc). Only in games run from Godot, never in a real release. A preset starts a new game: rent 'start' plays Crispus's arrival, 'done' skips the rent quest; home, politics and story skip ahead; map/spot say where you stand (else the story's person or place, else Onion Street); then 'robber', 'hospital' or 'brawl' happens on arrival.",
+  "_comment": "The testing menu (F1 or the key under Esc). Only in games run from Godot, never in a real release. A preset starts a new game: rent 'start' plays Crispus's arrival, 'done' skips the rent quest; home, politics and story skip ahead; map/spot say where you stand (else the story's person or place, else Onion Street); then 'robber', 'hospital', 'brawl' or 'battle:<id>' (data/dialogue/battles.json) happens on arrival. 'games' (F2, or the last section of F1) play a mini-game now; every 'Talk them round' talk is listed after them by itself.",
   "ui": {
     "title": "Testing menu",
     "help": "Arrows: move.  E / Enter / Right: pick.  Left: back.  F1 or Esc: close.",
-    "sections": ["Go to a place (keep game)", "Start a path (new game)", "Story step (new game)", "Item", "Tweaks"],
+    "sections": ["Go to a place (keep game)", "Start a path (new game)", "Story step (new game)", "Item", "Tweaks", "Play a mini-game (now)"],
     "item_now": "Item now: %s",
     "at_spot": "Spot: %s",
     "next_to": "Next to %s",
     "start_here": "Where you came in (SpawnPoint)",
-    "done": "Done: %s"
+    "done": "Done: %s",
+    "talk_round": "Talk round: %s, %s"
   },
   "presets": [
     {"label": "Arrival: Crispus gives the rent quest", "rent": "start", "map": "onion_street"},
@@ -29,12 +30,28 @@
     {"label": "Brawl with Scaurus", "rent": "done", "map": "onion_street", "then": "brawl"},
     {"label": "Romance: Lucilla", "rent": "done", "story": "love_lucilla", "step": 0},
     {"label": "Romance: Vibia", "rent": "done", "story": "love_vibia", "step": 0},
-    {"label": "Romance: Gallus", "rent": "done", "story": "love_gallus", "step": 0}
+    {"label": "Romance: Gallus", "rent": "done", "story": "love_gallus", "step": 0},
+    {"label": "Battle now: the Honest Porters (Onion Street)", "rent": "done", "map": "onion_street", "then": "battle:porters"},
+    {"label": "Battle now: the Blues, with your followers", "rent": "done", "politics": 2, "map": "forum", "then": "battle:blues"},
+    {"label": "Battle now: bandits on the riverbank (pistol)", "item": "gun", "rent": "done", "map": "riverbank", "then": "battle:bandits"},
+    {"label": "Battle now: Cassius's rebels at the camp (pistol)", "item": "gun", "rent": "done", "map": "castra", "then": "battle:cassius"},
+    {"label": "Battle now: Capua's gladiators (arena)", "rent": "done", "map": "amphitheatre", "then": "battle:capua"},
+    {"label": "Story: the Honest Porters (Ursus asks)", "rent": "done", "story": "porters", "step": 0},
+    {"label": "Story: Thunder on the River (army, after Durus)", "item": "gun", "rent": "done", "story": "army_patrol", "step": 0},
+    {"label": "Story: Rome against Capua (Pugnax)", "rent": "done", "story": "arena_team", "step": 0}
   ],
   "tweaks": [
     {"label": "+100 asses", "asses": 100},
     {"label": "Everyone trusts you (5)", "trust": 5},
     {"label": "Nobody trusts you (0)", "trust": 0},
     {"label": "Bullets back (pistol)", "bullets": true}
+  ],
+  "games": [
+    {"label": "Sell Crispus's lamps", "game": "lamps"},
+    {"label": "Night cart dash (Asellina)", "game": "carts"},
+    {"label": "Graffiti on Hermeros's wall (Fannius)", "game": "graffiti"},
+    {"label": "Knucklebones (Tertulla)", "game": "tali", "asses": 20},
+    {"label": "Paid clapping (Gallus)", "game": "clap"},
+    {"label": "Bake buns (Modestus)", "game": "bake"}
   ]
 }

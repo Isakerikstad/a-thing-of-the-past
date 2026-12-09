@@ -197,6 +197,26 @@ SIDE STORIES (data/dialogue/stories.json, scripts/story_quests.gd)
   The journal counts nights.
   Places: Forum east edge -> amphitheatre square (Baths of Titus door,
   gladiator school to the east); Forum lane east -> the Tiber quay.
+MISSIONS (data/dialogue/missions.json, scripts/mission_rules.gd)
+  Long stories that cross the city: each delivery opens a new task in a
+  new district, with obstacles on the way (tolls, ushers, beatings, a
+  game). Never straight back and forth. After the rent quest.
+    The Senator's Runaway  baths, gladiator school, quay, (camp), baths
+    The Seal on the Bill   tavern, Forum, Basilica, army camp, tavern
+    Bad Fish               quay, island hospital, Forum, Senate, quay
+  Up to 4 answers, tagged Pretend / Ask / Truth / Rude. Pretending is
+  "act" +1. Asking is "learn" +1, often act -1. A "check" at the end of
+  a talk: act too low, they won't give you the job (too_honest); learn
+  too low, you got the job but not the facts, and the story takes a
+  worse branch (too_fake). Steps branch with "if" / "unless" flags.
+  Your name: answers add rep liar/brute/honest/charmer. At 3 Rome knows
+  (flag known_<kind>, toast, journal line, street barks). Echoes: people
+  mention what you did, once, on your next talk.
+  Crowds: missions.json "visitors" puts voters, listeners at the fish
+  crate, dockers, petitioners, senators, recruits and soldiers on maps.
+  Follow one: in the journal (J), up/down picks a story under way, E
+  follows it (E again stops). G does the same while cycling goals. The
+  followed story shows first on the HUD with "*" and keeps the arrow.
 
 ROBBER (data/dialogue/robbery.json, scenes/npc/robber_spawner.gd)
   Once per hour of play, at a random minute (not the first or last 3),
@@ -277,6 +297,34 @@ FIGHTS, COURT, ARENA (data/dialogue/justice.json, scripts/justice.gd)
             sponsored), Pugnax gives a practice bout with Ferox (6 pips),
             then +64 and flag gladiator_sponsored.
   The minus key in Rome starts a brawl with Scaurus (testing).
+SQUAD BATTLES (data/dialogue/battles.json, scripts/battles.gd,
+  scenes/minigames/battle/). Real time, side-on: you and friends against
+  a band, in waves. A step or choice starts one: "game": "battle:<id>".
+  You       8 pips, walk 120 across / 80 deep. E hits (1, 1, then a 2
+            that knocks down and breaks a shield), all in reach (30).
+            Shift rolls (0.32 s, can't be hit, 0.55 s rest). Roll
+            through a swing: time slows, they're open 0.9 s, hits x2.
+            After a hit you can't be hit for 0.6 s.
+  Q rally   Every 12 s: friends who are down get up with 2, everyone
+            goes 35% faster and swings sooner for 5 s.
+  F item    Pistol 3 (bullets left): the nearest in line takes 4 and
+            falls, the rest cower. Phone 3: flash, all in front stunned
+            1.6 s. Knife 4: a stab for 3 through shields. Bible 2: the
+            nearest (not a boss) changes sides. Ibuprofen 3: you +3,
+            friends near +2 and up. Bun 5: thrown, they stop to eat 2.6 s.
+  The band  Wind up ("!") 0.45-0.9 s; light hits don't stop a swing
+            already started. Only 2 at a time may go for you; the rest
+            circle or pick on friends. Shields block light hits from the
+            front. Big men aren't staggered by light hits. Slingers keep
+            120-210 away and throw stones (roll). One extra of the first
+            kind per 2 friends more than the battle lists (followers).
+  Friends   Go for whoever is about to hit you. Every 3rd swing is hard.
+            Followers: the dog, then 1 per 5 followers, max 4.
+  Battles   porters (Onion Street story: Ursus, Lollia; Crispus fights), blues
+            (ambush after politics_started, 7+ followers, 3rd door;
+            win +6 followers), bandits and cassius (gun, after the army
+            story), capua (after gladiator_sponsored; +50, arena_champion).
+            Lose a story battle: the step plays again (retry_lines).
 BAKERY (sourdough starter only; data/dialogue/bakery.json, an add-on
   file DataStore merges into backbone, fun and stories)
   Modestus's bakery: the door beside the oven counter on Onion Street.
@@ -298,6 +346,28 @@ BAKERY (sourdough starter only; data/dialogue/bakery.json, an add-on
   A person on a map may need a story flag (hidden until it is set).
   Romans had leaven: dough kept from yesterday (Pliny). Galen wrote on
   bread and looked after Commodus in Rome while Marcus was at war.
+
+TALK THEM ROUND (data/dialogue/talks.json "sway"; scenes/minigames/sway_game.gd)
+  The debate game face to face. 12 main characters (Crispus, Asellina,
+  Fannius, Hermeros, Scaurus, Ursus, Gallus, Felix, Tertulla, Myrtale,
+  Lucilla, Vibia) each have one talk, offered at the end of a plain chat
+  from the 2nd talk (trust 1+; Crispus and Hermeros after the rent quest).
+  4 rounds. They jab, a hint shows what gets to them, you answer FUTURE,
+  FILTH, FLATTERY or BRIBE (4 asses). Weak kind +2, strong kind -2, else 0
+  (a bribe +1). Two right in a row +1 more. 8 s to answer, else -1.
+  Start = trust - 2 (between -1 and +2). Win at +3: trust +1 and the prize,
+  once. Lose: trust -1, try again later. Meter -6 to +6 ends it early.
+  Wins unlock jobs: Crispus -> lamps, Asellina -> carts, Fannius -> verses.
+  Lamps     6 buyers. The price needle swings 0-20, faster each buyer. E
+            names the price: up to their limit sells (within 1: +2),
+            over it they walk. You keep half.
+  Carts     Night (Caesar's law: carts only after dark). Hop across 5
+            lanes to the wine cart and back. 45 s, 5 asses a jar. Hit:
+            back to the door, the jar smashes.
+  Verses    Arrows scratch Fannius's verse on Hermeros's wall (7 a line,
+            2 lines). The watchman coughs, then looks for 1-1.8 s: any
+            key then and he sees you (line rubbed out). 3 times: chased
+            off. Done: 15 asses (+6 unseen), Hermeros moans about it.
 
 CUTAWAYS START WHEN
   cut_01 talk to Stranger. cut_02 after cut_01. cut_03 2 s after reaching

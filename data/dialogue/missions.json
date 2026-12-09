@@ -1,0 +1,3284 @@
+{
+ "about": "Long missions with pretend-or-ask talks, branches and lasting names. Rules: scripts/mission_rules.gd.",
+ "backbone": {
+  "speakers": {
+   "leo": "Leo",
+   "bucco": "Bucco",
+   "docker": "A Docker",
+   "dock_hand_1": "A Docker",
+   "dock_hand_2": "A Docker",
+   "petitioner_1": "A Petitioner",
+   "petitioner_2": "A Petitioner",
+   "petitioner_3": "A Petitioner",
+   "voter_1": "A Voter",
+   "voter_2": "A Voter",
+   "voter_3": "A Voter",
+   "voter_4": "A Voter",
+   "voter_5": "A Voter",
+   "voter_6": "A Voter",
+   "listener_5": "A Listener",
+   "listener_6": "A Listener",
+   "gambler_1": "A Soldier",
+   "gambler_2": "A Soldier",
+   "recruit_1": "A Recruit",
+   "recruit_2": "A Recruit",
+   "listener_1": "A Listener",
+   "listener_2": "A Listener",
+   "listener_3": "A Listener",
+   "listener_4": "A Listener",
+   "senator_1": "A Senator",
+   "senator_2": "A Senator",
+   "senator_3": "A Senator"
+  },
+  "voices": {
+   "leo": {
+    "pitch": 1.25,
+    "color": "#E0C27A"
+   },
+   "bucco": {
+    "pitch": 0.85,
+    "color": "#B7A2D6"
+   },
+   "docker": {
+    "pitch": 0.7,
+    "color": "#9FB08A"
+   },
+   "dock_hand_1": {
+    "pitch": 0.88,
+    "color": "#C9BFA8"
+   },
+   "dock_hand_2": {
+    "pitch": 0.88,
+    "color": "#C9BFA8"
+   },
+   "petitioner_1": {
+    "pitch": 0.9600000000000001,
+    "color": "#C9BFA8"
+   },
+   "petitioner_2": {
+    "pitch": 0.9600000000000001,
+    "color": "#C9BFA8"
+   },
+   "petitioner_3": {
+    "pitch": 0.9600000000000001,
+    "color": "#C9BFA8"
+   },
+   "voter_1": {
+    "pitch": 0.9600000000000001,
+    "color": "#C9BFA8"
+   },
+   "voter_2": {
+    "pitch": 0.9600000000000001,
+    "color": "#C9BFA8"
+   },
+   "voter_3": {
+    "pitch": 0.9600000000000001,
+    "color": "#C9BFA8"
+   },
+   "voter_4": {
+    "pitch": 0.9600000000000001,
+    "color": "#C9BFA8"
+   },
+   "voter_5": {
+    "pitch": 0.9600000000000001,
+    "color": "#C9BFA8"
+   },
+   "voter_6": {
+    "pitch": 0.9600000000000001,
+    "color": "#C9BFA8"
+   },
+   "listener_5": {
+    "pitch": 0.8,
+    "color": "#C9BFA8"
+   },
+   "listener_6": {
+    "pitch": 0.8,
+    "color": "#C9BFA8"
+   },
+   "gambler_1": {
+    "pitch": 1.12,
+    "color": "#C9BFA8"
+   },
+   "gambler_2": {
+    "pitch": 1.12,
+    "color": "#C9BFA8"
+   },
+   "recruit_1": {
+    "pitch": 1.12,
+    "color": "#C9BFA8"
+   },
+   "recruit_2": {
+    "pitch": 1.12,
+    "color": "#C9BFA8"
+   },
+   "listener_1": {
+    "pitch": 0.8,
+    "color": "#C9BFA8"
+   },
+   "listener_2": {
+    "pitch": 0.8,
+    "color": "#C9BFA8"
+   },
+   "listener_3": {
+    "pitch": 0.8,
+    "color": "#C9BFA8"
+   },
+   "listener_4": {
+    "pitch": 0.8,
+    "color": "#C9BFA8"
+   },
+   "senator_1": {
+    "pitch": 1.12,
+    "color": "#C9BFA8"
+   },
+   "senator_2": {
+    "pitch": 1.12,
+    "color": "#C9BFA8"
+   },
+   "senator_3": {
+    "pitch": 1.12,
+    "color": "#C9BFA8"
+   }
+  },
+  "npc_default": {
+   "leo": {
+    "speaker": "leo",
+    "mood": "neutral",
+    "text": "Leo. The Lion of the Quay. Don't laugh, I've got a sword. Somewhere."
+   },
+   "bucco": {
+    "speaker": "bucco",
+    "mood": "neutral",
+    "text": "Court's shut. Court's open. Depends what you've got in your hand."
+   },
+   "dock_hand_1": {
+    "speaker": "dock_hand_1",
+    "mood": "neutral",
+    "text": "The plank's not for you. The plank's for barges. Mostly."
+   },
+   "dock_hand_2": {
+    "speaker": "dock_hand_2",
+    "mood": "neutral",
+    "text": "Four asses or swim. The river's free. The river's also full of dead dogs."
+   },
+   "petitioner_1": {
+    "speaker": "petitioner_1",
+    "mood": "neutral",
+    "text": "Third week waiting. My case is a goat. The goat's died. I'm still waiting."
+   },
+   "petitioner_2": {
+    "speaker": "petitioner_2",
+    "mood": "neutral",
+    "text": "I'm suing my brother. He's suing me. We came on the same donkey."
+   },
+   "petitioner_3": {
+    "speaker": "petitioner_3",
+    "mood": "neutral",
+    "text": "I'm a witness. I didn't see anything. That's my evidence."
+   },
+   "voter_1": {
+    "speaker": "voter_1",
+    "mood": "neutral",
+    "text": "Bibulus gave us a sesterce each. I'll cheer for a sesterce. I'll vote for two."
+   },
+   "voter_2": {
+    "speaker": "voter_2",
+    "mood": "neutral",
+    "text": "Ninth year he's standing. He's like a wart. You get fond of it."
+   },
+   "voter_3": {
+    "speaker": "voter_3",
+    "mood": "neutral",
+    "text": "I'm only here for the free oysters. Where are the oysters?"
+   },
+   "voter_4": {
+    "speaker": "voter_4",
+    "mood": "neutral",
+    "text": "Don't block my view. I paid nothing for this view."
+   },
+   "voter_5": {
+    "speaker": "voter_5",
+    "mood": "neutral",
+    "text": "I vote for whoever's dinner I've eaten. I've eaten everyone's."
+   },
+   "voter_6": {
+    "speaker": "voter_6",
+    "mood": "neutral",
+    "text": "Bibulus! Bibulus! What are we shouting? Bibulus!"
+   },
+   "listener_5": {
+    "speaker": "listener_5",
+    "mood": "neutral",
+    "text": "I'm a senator. I'm not here. Write that down. No, don't."
+   },
+   "listener_6": {
+    "speaker": "listener_6",
+    "mood": "neutral",
+    "text": "He said I'd lose my shoes. I've tied them on. Just in case."
+   },
+   "gambler_1": {
+    "speaker": "gambler_1",
+    "mood": "neutral",
+    "text": "Dice. Mus cheats. Mus says I cheat. We're both right."
+   },
+   "gambler_2": {
+    "speaker": "gambler_2",
+    "mood": "neutral",
+    "text": "I bet my boots. Lost my boots. Bet my feet next."
+   },
+   "recruit_1": {
+    "speaker": "recruit_1",
+    "mood": "neutral",
+    "text": "I signed up for the food. Nobody said the food fights back."
+   },
+   "recruit_2": {
+    "speaker": "recruit_2",
+    "mood": "neutral",
+    "text": "My mother thinks I'm a baker. I am. I bake in the sand, with blood."
+   },
+   "listener_1": {
+    "speaker": "listener_1",
+    "mood": "neutral",
+    "text": "Go on, crate man. Say the one about the future again."
+   },
+   "listener_2": {
+    "speaker": "listener_2",
+    "mood": "neutral",
+    "text": "I came for the fight. If there's no fight I'll start one."
+   },
+   "listener_3": {
+    "speaker": "listener_3",
+    "mood": "neutral",
+    "text": "Is he mad, or a prophet? My uncle was both. Lovely man."
+   },
+   "listener_4": {
+    "speaker": "listener_4",
+    "mood": "neutral",
+    "text": "He told my neighbour his roof would fall in. It did. On me."
+   },
+   "senator_1": {
+    "speaker": "senator_1",
+    "mood": "neutral",
+    "text": "Shh. I'm voting. With my eyes shut. That's how it's done."
+   },
+   "senator_2": {
+    "speaker": "senator_2",
+    "mood": "neutral",
+    "text": "I object. To what? I'll decide after lunch."
+   },
+   "senator_3": {
+    "speaker": "senator_3",
+    "mood": "neutral",
+    "text": "My grandfather sat on this bench. He also died on it. Mind the stain."
+   }
+  },
+  "visitors": {
+   "leo": {
+    "map": "riverbank",
+    "spot": "WakeUp",
+    "offset": [
+     424,
+     10
+    ],
+    "texture": "extra_b",
+    "needs": "m_nephew_found",
+    "until": "story_m_nephew_done"
+   },
+   "dock_hand_1": {
+    "map": "riverbank",
+    "spot": "FromForum",
+    "offset": [
+     72,
+     20
+    ],
+    "texture": "extra_a",
+    "needs": "m_nephew_lead",
+    "until": "story_m_nephew_done"
+   },
+   "dock_hand_2": {
+    "map": "riverbank",
+    "spot": "FromForum",
+    "offset": [
+     72,
+     44
+    ],
+    "texture": "extra_c",
+    "needs": "m_nephew_lead",
+    "until": "story_m_nephew_done"
+   },
+   "recruit_1": {
+    "map": "ludus",
+    "spot": "WakeUp",
+    "offset": [
+     -92,
+     -84
+    ],
+    "texture": "extra_b"
+   },
+   "recruit_2": {
+    "map": "ludus",
+    "spot": "WakeUp",
+    "offset": [
+     -4,
+     -84
+    ],
+    "texture": "extra_c"
+   },
+   "bucco": {
+    "map": "basilica",
+    "spot": "FromForum",
+    "offset": [
+     40,
+     -32
+    ],
+    "texture": "extra_c",
+    "needs": "m_ring_court",
+    "until": "story_m_ring_done"
+   },
+   "petitioner_1": {
+    "map": "basilica",
+    "spot": "FromForum",
+    "offset": [
+     -96,
+     -72
+    ],
+    "texture": "extra_b"
+   },
+   "petitioner_2": {
+    "map": "basilica",
+    "spot": "FromForum",
+    "offset": [
+     96,
+     -66
+    ],
+    "texture": "extra_d"
+   },
+   "petitioner_3": {
+    "map": "basilica",
+    "spot": "FromForum",
+    "offset": [
+     -120,
+     -12
+    ],
+    "texture": "senator_b"
+   },
+   "gambler_1": {
+    "map": "castra",
+    "spot": "WakeUp",
+    "offset": [
+     640,
+     176
+    ],
+    "texture": "legionary"
+   },
+   "gambler_2": {
+    "map": "castra",
+    "spot": "WakeUp",
+    "offset": [
+     632,
+     204
+    ],
+    "texture": "legionary"
+   },
+   "voter_1": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     -258,
+     160
+    ],
+    "texture": "extra_a",
+    "needs": "m_rumour_truth",
+    "until": "m_rumour_rally"
+   },
+   "voter_2": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     -202,
+     168
+    ],
+    "texture": "extra_b",
+    "needs": "m_rumour_truth",
+    "until": "m_rumour_rally"
+   },
+   "voter_3": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     -176,
+     144
+    ],
+    "texture": "extra_d",
+    "needs": "m_rumour_truth",
+    "until": "m_rumour_rally"
+   },
+   "voter_4": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     -266,
+     128
+    ],
+    "texture": "extra_c",
+    "needs": "m_rumour_truth",
+    "until": "m_rumour_rally"
+   },
+   "voter_5": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     -288,
+     148
+    ],
+    "texture": "senator_c",
+    "needs": "m_rumour_truth",
+    "until": "m_rumour_rally"
+   },
+   "voter_6": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     -230,
+     180
+    ],
+    "texture": "extra_a",
+    "needs": "m_rumour_truth",
+    "until": "m_rumour_rally"
+   },
+   "listener_5": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     70,
+     176
+    ],
+    "texture": "senator_a",
+    "needs": "politics_started"
+   },
+   "listener_6": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     220,
+     176
+    ],
+    "texture": "extra_b",
+    "needs": "politics_started"
+   },
+   "listener_1": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     114,
+     172
+    ],
+    "texture": "extra_a",
+    "needs": "politics_started"
+   },
+   "listener_2": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     174,
+     172
+    ],
+    "texture": "extra_d",
+    "needs": "politics_started"
+   },
+   "listener_3": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     198,
+     152
+    ],
+    "texture": "extra_b",
+    "needs": "politics_started"
+   },
+   "listener_4": {
+    "map": "forum",
+    "spot": "FromCuria",
+    "offset": [
+     90,
+     152
+    ],
+    "texture": "extra_c",
+    "needs": "politics_started"
+   },
+   "senator_1": {
+    "map": "curia",
+    "spot": "FromForum",
+    "offset": [
+     -114,
+     -86
+    ],
+    "texture": "senator_a"
+   },
+   "senator_2": {
+    "map": "curia",
+    "spot": "FromForum",
+    "offset": [
+     -74,
+     -58
+    ],
+    "texture": "senator_c"
+   },
+   "senator_3": {
+    "map": "curia",
+    "spot": "FromForum",
+    "offset": [
+     116,
+     -88
+    ],
+    "texture": "senator_b"
+   }
+  },
+  "echoes": [
+   {
+    "flag": [
+     "m_nephew_free",
+     "story_m_nephew_done"
+    ],
+    "npc": "pugnax",
+    "lines": [
+     {
+      "speaker": "pugnax",
+      "mood": "amused",
+      "text": "My new lion says you sent him back to me. He's terrible."
+     },
+     {
+      "speaker": "pugnax",
+      "mood": "neutral",
+      "text": "The crowd loves him. They throw fruit. He eats it. Good business."
+     }
+    ]
+   },
+   {
+    "flag": [
+     "m_nephew_free",
+     "story_m_nephew_done"
+    ],
+    "npc": "lucilla",
+    "lines": [
+     {
+      "speaker": "lucilla",
+      "mood": "amused",
+      "text": "Vettius's nephew is a gladiator, and Vettius is telling everyone it's your fault."
+     },
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "Best gossip all month. Do something else stupid. I'll be here."
+     }
+    ]
+   },
+   {
+    "flag": "m_nephew_lied",
+    "npc": "lucilla",
+    "lines": [
+     {
+      "speaker": "lucilla",
+      "mood": "amused",
+      "text": "You told a boy his uncle was dead? The uncle's furious and the boy writes elegies."
+     },
+     {
+      "speaker": "lucilla",
+      "mood": "neutral",
+      "text": "For a living uncle. Very bad ones. He reads them at dinner."
+     }
+    ]
+   },
+   {
+    "flag": "ally_vettius",
+    "npc": "strabo",
+    "lines": [
+     {
+      "speaker": "strabo",
+      "mood": "neutral",
+      "text": "Vettius says you're useful. I object. Mildly. Today."
+     }
+    ]
+   },
+   {
+    "flag": "m_ring_forger",
+    "npc": "hermeros",
+    "lines": [
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "Nice ring. Brass. Pay me rent with a seal and I'll seal you in the cellar."
+     }
+    ]
+   },
+   {
+    "flag": "m_ring_justice",
+    "npc": "felix",
+    "lines": [
+     {
+      "speaker": "felix",
+      "mood": "amused",
+      "text": "Avarus is cleaning latrines, I hear. With a toothpick. Lovely work."
+     }
+    ]
+   },
+   {
+    "flag": "m_ring_blackmail",
+    "npc": "asellina",
+    "lines": [
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "A soldier came in, paid in coins, and wouldn't look at you. What did you do to him?"
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "Asked nicely."
+     },
+     {
+      "speaker": "asellina",
+      "mood": "neutral",
+      "text": "That's what my husband said. He's buried in Ostia."
+     }
+    ]
+   },
+   {
+    "flag": [
+     "m_rumour_spread",
+     "story_m_rumour_done"
+    ],
+    "npc": "galla",
+    "lines": [
+     {
+      "speaker": "galla",
+      "mood": "alarmed",
+      "text": "Someone in the hospital told Diocles my fish made them sick. Last week."
+     },
+     {
+      "speaker": "galla",
+      "mood": "neutral",
+      "text": "Diocles said they had trousers. Do you know anyone with trousers?"
+     },
+     {
+      "speaker": "player",
+      "mood": "neutral",
+      "text": "No."
+     },
+     {
+      "speaker": "galla",
+      "mood": "neutral",
+      "text": "Smelling's two asses for you now. For ever."
+     }
+    ]
+   },
+   {
+    "flag": "m_rumour_scared",
+    "npc": "myrtale",
+    "lines": [
+     {
+      "speaker": "myrtale",
+      "mood": "neutral",
+      "text": "Bibulus ran past screaming that the consul's after him. Was that you?"
+     },
+     {
+      "speaker": "myrtale",
+      "mood": "neutral",
+      "text": "First time he's moved fast for anything. Thank you."
+     }
+    ]
+   },
+   {
+    "flag": "known_liar",
+    "npc": "scaurus",
+    "lines": [
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "I hear you lie. Often. Creatively."
+     },
+     {
+      "speaker": "scaurus",
+      "mood": "neutral",
+      "text": "I've opened a file. It's the thickest file I own. I'm almost proud."
+     }
+    ]
+   },
+   {
+    "flag": "known_brute",
+    "npc": "ursus",
+    "lines": [
+     {
+      "speaker": "ursus",
+      "mood": "amused",
+      "text": "They say you hit people. Hit me. Go on. Two asses to try."
+     }
+    ]
+   },
+   {
+    "flag": "known_honest",
+    "npc": "hermeros",
+    "lines": [
+     {
+      "speaker": "hermeros",
+      "mood": "neutral",
+      "text": "People say you're honest. In Rome. I've upped your rent. Honest men pay."
+     }
+    ]
+   },
+   {
+    "flag": "known_charmer",
+    "npc": "lollia",
+    "lines": [
+     {
+      "speaker": "lollia",
+      "mood": "amused",
+      "text": "They say you can talk anyone round. Talk me down from this window. Slowly."
+     }
+    ]
+   }
+  ],
+  "flag_barks": {
+   "known_liar": [
+    "That's the liar. Count your fingers after a handshake.",
+    "Don't believe him. Don't believe me either, but especially him."
+   ],
+   "known_brute": [
+    "Mind that one. Hits people.",
+    "That's the one who punched a plank. And lost."
+   ],
+   "known_honest": [
+    "That's the honest one. Poor thing. Won't last.",
+    "Tell that one nothing. Honest people repeat things."
+   ],
+   "known_charmer": [
+    "That's the smooth one. Hold on to your wife.",
+    "That one talked a docker out of a toll. A docker!"
+   ],
+   "enemy_vettius": [
+    "Vettius wants that one's head. Senators are very patient about heads."
+   ]
+  },
+  "mission_ui": {
+   "followed": "* %s",
+   "following_mark": "* ",
+   "journal_help": "Up/Down pick a story. E follows it. E again stops.",
+   "act_up": "They believe you.",
+   "act_down": "Too many questions. They're wary.",
+   "learn_up": "You learned something.",
+   "tone_act": "Pretend:",
+   "tone_ask": "Ask:",
+   "tone_truth": "Truth:",
+   "tone_rude": "Rude:",
+   "known_liar": "Rome now calls you a liar.",
+   "known_brute": "Rome now calls you a brute.",
+   "known_honest": "Rome now calls you honest. Sorry.",
+   "known_charmer": "Rome now calls you a charmer.",
+   "name_liar": "Known as: a liar",
+   "name_brute": "Known as: a brute",
+   "name_honest": "Known as: honest, poor thing",
+   "name_charmer": "Known as: a charmer"
+  }
+ },
+ "stories": {
+  "stories": {
+   "m_nephew": {
+    "title": "The Senator's Runaway",
+    "after_quest": true,
+    "steps": [
+     {
+      "talk": "vettius",
+      "lines": [
+       {
+        "speaker": "vettius",
+        "mood": "neutral",
+        "text": "You. Barbarian. You look like a man who goes places senators can't."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "I mostly go places nobody wants me."
+       },
+       {
+        "speaker": "vettius",
+        "mood": "alarmed",
+        "text": "Perfect. My nephew Marcus has run off to a gladiator school. To be a gladiator."
+       },
+       {
+        "speaker": "vettius",
+        "mood": "neutral",
+        "text": "He writes poetry. He's never lifted anything heavier than a rhyme."
+       },
+       {
+        "speaker": "vettius",
+        "mood": "neutral",
+        "text": "Give him this letter. Bring him home. Don't tell anyone whose nephew he is."
+       },
+       {
+        "choices": [
+         {
+          "text": "Why not go yourself?",
+          "tone": "ask",
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "vettius",
+            "mood": "neutral",
+            "text": "A senator in a gladiator school? People would think I'm buying."
+           },
+           {
+            "speaker": "vettius",
+            "mood": "neutral",
+            "text": "Or worse, selling. Half the Senate thinks I'm broke already."
+           }
+          ]
+         },
+         {
+          "text": "What does he look like?",
+          "tone": "ask",
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "vettius",
+            "mood": "neutral",
+            "text": "Soft hands. Thinks he's a lion."
+           },
+           {
+            "speaker": "vettius",
+            "mood": "neutral",
+            "text": "He'll have changed his name. Something brave and stupid."
+           }
+          ]
+         },
+         {
+          "text": "I did this for the Emperor once.",
+          "tone": "act",
+          "rep": "liar",
+          "trust": 1,
+          "lines": [
+           {
+            "speaker": "vettius",
+            "mood": "amused",
+            "text": "Did you. Which Emperor?"
+           },
+           {
+            "speaker": "player",
+            "mood": "neutral",
+            "text": "The one with the beard."
+           },
+           {
+            "speaker": "vettius",
+            "mood": "neutral",
+            "text": "They've all got beards. Fine. You're hired."
+           }
+          ]
+         },
+         {
+          "text": "Money first.",
+          "tone": "rude",
+          "asses": 10,
+          "trust": -1,
+          "lines": [
+           {
+            "speaker": "vettius",
+            "mood": "neutral",
+            "text": "Ten asses now. The rest when he's home and crying."
+           },
+           {
+            "speaker": "vettius",
+            "mood": "neutral",
+            "text": "I'm told that's how my family does business."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "vettius",
+        "mood": "neutral",
+        "text": "The gladiator school is past the amphitheatre. Pugnax runs it. He sells men by the pound."
+       }
+      ]
+     },
+     {
+      "talk": "pugnax",
+      "goal": "Get past Pugnax at the gladiator school. Find the senator's nephew.",
+      "lines": [
+       {
+        "speaker": "pugnax",
+        "mood": "neutral",
+        "text": "Buying or dying? We do both before lunch."
+       },
+       {
+        "choices": [
+         {
+          "text": "Buying. For a funeral show.",
+          "tone": "act",
+          "act": 1,
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "pugnax",
+            "mood": "neutral",
+            "text": "A funeral. Lovely. Whose?"
+           },
+           {
+            "speaker": "player",
+            "mood": "neutral",
+            "text": "A rich man. Very dead. The family wants blood."
+           }
+          ]
+         },
+         {
+          "text": "Looking for a young man. Soft hands.",
+          "tone": "ask",
+          "act": -1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "pugnax",
+            "mood": "amused",
+            "text": "This is a gladiator school, not a bath house."
+           },
+           {
+            "speaker": "pugnax",
+            "mood": "neutral",
+            "text": "Who's asking? Your face is asking a lot of questions."
+           }
+          ]
+         },
+         {
+          "text": "I've got a letter for a recruit.",
+          "tone": "truth",
+          "act": -1,
+          "learn": 1,
+          "rep": "honest",
+          "lines": [
+           {
+            "speaker": "pugnax",
+            "mood": "neutral",
+            "text": "Letters are a ten-as fee. Mothers write. Then they cry. Then they come."
+           },
+           {
+            "speaker": "pugnax",
+            "mood": "neutral",
+            "text": "I hate mothers."
+           }
+          ]
+         },
+         {
+          "text": "Selling. Me. Cheap.",
+          "tone": "rude",
+          "lines": [
+           {
+            "speaker": "pugnax",
+            "mood": "amused",
+            "text": "I've seen your legs. You're not cheap, you're a loss."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "pugnax",
+        "mood": "neutral",
+        "text": "So what kind of man does your lot want?"
+       },
+       {
+        "choices": [
+         {
+          "text": "One who dies nicely. In front of aunts.",
+          "tone": "act",
+          "act": 1,
+          "lines": [
+           {
+            "speaker": "pugnax",
+            "mood": "neutral",
+            "text": "They all die nicely. It's the screaming people complain about."
+           }
+          ]
+         },
+         {
+          "text": "The newest. My master hates them used.",
+          "tone": "act",
+          "act": 1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "pugnax",
+            "mood": "neutral",
+            "text": "The newest? Hah. That's a posh lad. Signed yesterday."
+           },
+           {
+            "speaker": "pugnax",
+            "mood": "neutral",
+            "text": "Calls himself Leo. Ran off this morning. Said the river needed a lion."
+           }
+          ]
+         },
+         {
+          "text": "Any new ones? Posh ones?",
+          "tone": "ask",
+          "act": -1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "pugnax",
+            "mood": "alarmed",
+            "text": "Why do you want a posh one? What are you, his mother?"
+           }
+          ]
+         },
+         {
+          "text": "Honestly? I'm after a runaway.",
+          "tone": "truth",
+          "act": -1,
+          "learn": 1,
+          "rep": "honest",
+          "lines": [
+           {
+            "speaker": "pugnax",
+            "mood": "neutral",
+            "text": "Everyone here's a runaway. From debts. From wives. From Gaul."
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "check": {
+       "act": 1,
+       "learn": 1,
+       "too_honest": {
+        "sets": "m_nephew_lost",
+        "lines": [
+         {
+          "speaker": "pugnax",
+          "mood": "alarmed",
+          "text": "You're not buying. You're snooping. Out, before I sell you by the pound."
+         },
+         {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "He throws you out. Not far. Just far enough to hurt."
+         }
+        ]
+       },
+       "too_fake": {
+        "sets": "m_nephew_lost",
+        "lines": [
+         {
+          "speaker": "pugnax",
+          "mood": "neutral",
+          "text": "Right. I'll send Ferox to your funeral. Half up front, half when he's bored."
+         },
+         {
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "And the new lads?"
+         },
+         {
+          "speaker": "pugnax",
+          "mood": "neutral",
+          "text": "Gone to piss. Next customer!"
+         }
+        ]
+       },
+       "pass": {
+        "sets": "m_nephew_lead",
+        "lines": [
+         {
+          "speaker": "pugnax",
+          "mood": "neutral",
+          "text": "If you find him, tell him he owes me a sword. He took it to sleep with."
+         }
+        ]
+       }
+      }
+     },
+     {
+      "talk": "amazonia",
+      "unless": "m_nephew_lead",
+      "goal": "Pugnax told you nothing. Ask Amazonia, the trainer.",
+      "sets": "m_nephew_lead",
+      "lines": [
+       {
+        "speaker": "amazonia",
+        "mood": "neutral",
+        "text": "You again. Pugnax says you smell of questions."
+       },
+       {
+        "choices": [
+         {
+          "text": "I'm scouting talent. For the Emperor.",
+          "tone": "act",
+          "rep": "liar",
+          "beaten": {
+           "map": "ludus",
+           "spot": "WakeUp",
+           "cost": 0,
+           "lines": [
+            {
+             "speaker": "player",
+             "mood": "neutral",
+             "text": "Leo. River. Ow."
+            }
+           ]
+          },
+          "lines": [
+           {
+            "speaker": "amazonia",
+            "mood": "alarmed",
+            "text": "Are you. Scout this."
+           },
+           {
+            "speaker": "narrator",
+            "mood": "neutral",
+            "text": "She scouts your stomach. With her knee."
+           },
+           {
+            "speaker": "amazonia",
+            "mood": "neutral",
+            "text": "The posh one went to the river. Called himself Leo. Go and scout him."
+           }
+          ]
+         },
+         {
+          "text": "Ten asses for the new lad's name.",
+          "tone": "ask",
+          "cost": 10,
+          "lines": [
+           {
+            "speaker": "amazonia",
+            "mood": "neutral",
+            "text": "Leo. He cried at breakfast and went to the river. Pleasure doing business."
+           }
+          ]
+         },
+         {
+          "text": "His uncle's a senator. Wants him home.",
+          "tone": "truth",
+          "rep": "honest",
+          "trust": 1,
+          "lines": [
+           {
+            "speaker": "amazonia",
+            "mood": "neutral",
+            "text": "Good. He hits like a cushion. A sad cushion."
+           },
+           {
+            "speaker": "amazonia",
+            "mood": "neutral",
+            "text": "Calls himself Leo. He's on the quay. Take him before he gets hurt."
+           }
+          ]
+         },
+         {
+          "text": "Nice arms. Do you oil them?",
+          "tone": "rude",
+          "rep": "charmer",
+          "lines": [
+           {
+            "speaker": "amazonia",
+            "mood": "amused",
+            "text": "I oil them on faces."
+           },
+           {
+            "speaker": "amazonia",
+            "mood": "neutral",
+            "text": "The new one went to the river, before you ask. Now go before I oil you."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "enter": "riverbank",
+      "goal": "Leo went to the river. Get to the Tiber quay.",
+      "lines": [
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Two dockers block the quay steps. One holds a plank like it's a tax."
+       },
+       {
+        "speaker": "docker",
+        "mood": "neutral",
+        "text": "Quay toll. Four asses. Or the plank."
+       },
+       {
+        "choices": [
+         {
+          "text": "I'm Vibia's new clerk. Move.",
+          "tone": "act",
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "docker",
+            "mood": "alarmed",
+            "text": "Vibia's clerk? Then you owe us for last month."
+           },
+           {
+            "speaker": "narrator",
+            "mood": "neutral",
+            "text": "They let you by, arguing about what last month cost."
+           }
+          ]
+         },
+         {
+          "text": "Here's four asses.",
+          "tone": "truth",
+          "cost": 4,
+          "lines": [
+           {
+            "speaker": "docker",
+            "mood": "neutral",
+            "text": "Pleasure. The plank says thank you."
+           }
+          ]
+         },
+         {
+          "text": "Move, or I'll move you.",
+          "tone": "rude",
+          "rep": "brute",
+          "beaten": {
+           "map": "riverbank",
+           "spot": "WakeUp",
+           "cost": 6,
+           "lines": [
+            {
+             "speaker": "narrator",
+             "mood": "neutral",
+             "text": "You wake up on the quay. The plank is next to you. It looks pleased."
+            }
+           ]
+          },
+          "lines": [
+           {
+            "speaker": "docker",
+            "mood": "amused",
+            "text": "Will you."
+           },
+           {
+            "speaker": "narrator",
+            "mood": "neutral",
+            "text": "You won't."
+           }
+          ]
+         },
+         {
+          "text": "What's the plank for?",
+          "tone": "ask",
+          "rep": "charmer",
+          "lines": [
+           {
+            "speaker": "docker",
+            "mood": "amused",
+            "text": "Nobody's ever asked."
+           },
+           {
+            "speaker": "docker",
+            "mood": "neutral",
+            "text": "It's for walking onto barges. The toll's for us. Go on, you've got a nice face."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "nauta",
+      "goal": "Ask Nauta the bargeman about a new hand called Leo.",
+      "lines": [
+       {
+        "speaker": "nauta",
+        "mood": "neutral",
+        "text": "Mind the rope. Who are you? What do you want with my rope?"
+       },
+       {
+        "choices": [
+         {
+          "text": "Harbour inspector. Rope's fine.",
+          "tone": "act",
+          "act": 1,
+          "lines": [
+           {
+            "speaker": "nauta",
+            "mood": "alarmed",
+            "text": "It IS fine. I've always said so. To the last inspector."
+           }
+          ]
+         },
+         {
+          "text": "Seen a young man? Writes poems?",
+          "tone": "ask",
+          "act": -1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "nauta",
+            "mood": "neutral",
+            "text": "Why? Who wants him? Is it about the rope?"
+           }
+          ]
+         },
+         {
+          "text": "His uncle's a senator. Wants him home.",
+          "tone": "truth",
+          "act": -1,
+          "learn": 1,
+          "rep": "honest",
+          "lines": [
+           {
+            "speaker": "nauta",
+            "mood": "neutral",
+            "text": "A senator's nephew. On my quay. I'll charge him double."
+           }
+          ]
+         },
+         {
+          "text": "Nice rope.",
+          "tone": "rude",
+          "lines": [
+           {
+            "speaker": "nauta",
+            "mood": "alarmed",
+            "text": "Don't."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "nauta",
+        "mood": "neutral",
+        "text": "If I tell you things, what's in it for the rope?"
+       },
+       {
+        "choices": [
+         {
+          "text": "The office passes it. For a year.",
+          "tone": "act",
+          "act": 1,
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "nauta",
+            "mood": "neutral",
+            "text": "A year. In writing?"
+           },
+           {
+            "speaker": "player",
+            "mood": "neutral",
+            "text": "In very small writing."
+           }
+          ]
+         },
+         {
+          "text": "Where is he? Which barge?",
+          "tone": "ask",
+          "act": -1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "nauta",
+            "mood": "neutral",
+            "text": "You ask a lot for an inspector."
+           }
+          ]
+         },
+         {
+          "text": "Nothing. I've got two asses.",
+          "tone": "truth",
+          "cost": 2,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "nauta",
+            "mood": "neutral",
+            "text": "Two asses is nothing. I'll take nothing."
+           }
+          ]
+         },
+         {
+          "text": "I'll cut it.",
+          "tone": "rude",
+          "act": -1,
+          "rep": "brute",
+          "lines": [
+           {
+            "speaker": "nauta",
+            "mood": "alarmed",
+            "text": "Touch the rope and you'll be IN the rope."
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "check": {
+       "act": 1,
+       "learn": 1,
+       "too_honest": {
+        "retry": true,
+        "lines": [
+         {
+          "speaker": "nauta",
+          "mood": "neutral",
+          "text": "Nobody's here. I'm not here. The rope's not here. Go away."
+         },
+         {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Come back with a better story. Or a smaller mouth."
+         }
+        ]
+       },
+       "too_fake": {
+        "sets": "m_nephew_wrong",
+        "lines": [
+         {
+          "speaker": "nauta",
+          "mood": "neutral",
+          "text": "Inspector, if you're after deserters, try the army camp. East along the quay."
+         },
+         {
+          "speaker": "nauta",
+          "mood": "neutral",
+          "text": "They take anyone. They took my cousin and he's a goat."
+         }
+        ]
+       },
+       "pass": {
+        "sets": "m_nephew_found",
+        "lines": [
+         {
+          "speaker": "nauta",
+          "mood": "neutral",
+          "text": "The poet's by the Hercules statue, east end. He's written on it."
+         },
+         {
+          "speaker": "nauta",
+          "mood": "neutral",
+          "text": "Hercules has had worse. Hercules had twelve labours and a wife."
+         }
+        ]
+       }
+      }
+     },
+     {
+      "talk": "mus",
+      "if": "m_nephew_wrong",
+      "goal": "Nauta sent you to the army camp. Look for Leo there.",
+      "sets": "m_nephew_found",
+      "lines": [
+       {
+        "speaker": "mus",
+        "mood": "neutral",
+        "text": "A poet? Here? He came in, read a poem to the latrine queue and left."
+       },
+       {
+        "speaker": "mus",
+        "mood": "neutral",
+        "text": "He's back on the quay. Hiding behind Hercules. The queue wanted his blood."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Was it bad?"
+       },
+       {
+        "speaker": "mus",
+        "mood": "neutral",
+        "text": "It rhymed 'legion' with 'legion'."
+       }
+      ]
+     },
+     {
+      "talk": "leo",
+      "goal": "Find Leo by the Hercules statue on the quay. Give him the letter.",
+      "lines": [
+       {
+        "speaker": "leo",
+        "mood": "neutral",
+        "text": "Stay back. I'm a gladiator. I've got a sword. I sleep with it."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Your uncle sent a letter."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "He reads it. His lips move. At one point they stop moving and just hang there."
+       },
+       {
+        "speaker": "leo",
+        "mood": "alarmed",
+        "text": "'Come home or no more allowance.' He's underlined allowance. Twice."
+       },
+       {
+        "choices": [
+         {
+          "text": "Your uncle's dying. Go home.",
+          "tone": "act",
+          "sets": "m_nephew_home_lie",
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "leo",
+            "mood": "alarmed",
+            "text": "Dying? Of what?"
+           },
+           {
+            "speaker": "player",
+            "mood": "neutral",
+            "text": "Of you."
+           },
+           {
+            "speaker": "leo",
+            "mood": "neutral",
+            "text": "I'll go! I'll go at once. I'll bring him a poem."
+           }
+          ]
+         },
+         {
+          "text": "He's angry. He also misses you.",
+          "tone": "truth",
+          "sets": "m_nephew_home",
+          "rep": "honest",
+          "lines": [
+           {
+            "speaker": "leo",
+            "mood": "neutral",
+            "text": "He doesn't miss me. He misses shouting at me."
+           },
+           {
+            "speaker": "player",
+            "mood": "neutral",
+            "text": "Same thing, with senators."
+           },
+           {
+            "speaker": "leo",
+            "mood": "neutral",
+            "text": "Fine. But I'm keeping the sword."
+           }
+          ]
+         },
+         {
+          "text": "Stay. Be the lion.",
+          "tone": "truth",
+          "sets": "m_nephew_free",
+          "rep": "charmer",
+          "lines": [
+           {
+            "speaker": "leo",
+            "mood": "neutral",
+            "text": "You think I can?"
+           },
+           {
+            "speaker": "player",
+            "mood": "neutral",
+            "text": "I think the crowd will love watching you try."
+           },
+           {
+            "speaker": "leo",
+            "mood": "amused",
+            "text": "Then give him this. It's a poem. It rhymes 'uncle' with 'carbuncle'."
+           }
+          ]
+         },
+         {
+          "text": "Come quietly or I carry you.",
+          "tone": "rude",
+          "sets": "m_nephew_free",
+          "rep": "brute",
+          "beaten": {
+           "map": "riverbank",
+           "spot": "WakeUp",
+           "cost": 0,
+           "lines": [
+            {
+             "speaker": "narrator",
+             "mood": "neutral",
+             "text": "You wake up holding a poem. It rhymes 'uncle' with 'carbuncle'."
+            },
+            {
+             "speaker": "player",
+             "mood": "neutral",
+             "text": "He's staying, then."
+            }
+           ]
+          },
+          "lines": [
+           {
+            "speaker": "leo",
+            "mood": "alarmed",
+            "text": "Pugnax taught me one thing."
+           },
+           {
+            "speaker": "narrator",
+            "mood": "neutral",
+            "text": "It turns out to be a very good thing."
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "objective": "Go back to Vettius at the baths."
+     },
+     {
+      "talk": "vettius",
+      "if": "m_nephew_home",
+      "goal": "Tell Vettius at the baths that Marcus is coming home.",
+      "asses": 60,
+      "trust": {
+       "vettius": 2
+      },
+      "sets": "ally_vettius",
+      "lines": [
+       {
+        "speaker": "vettius",
+        "mood": "neutral",
+        "text": "He came in an hour ago. Hugged me. Asked for his allowance."
+       },
+       {
+        "speaker": "vettius",
+        "mood": "amused",
+        "text": "Sixty asses. And you've got a friend in the Senate. Don't make me regret it."
+       }
+      ]
+     },
+     {
+      "talk": "vettius",
+      "if": "m_nephew_home_lie",
+      "goal": "Tell Vettius at the baths that Marcus is coming home.",
+      "asses": 40,
+      "sets": "m_nephew_lied",
+      "lines": [
+       {
+        "speaker": "vettius",
+        "mood": "alarmed",
+        "text": "He ran in screaming and asked where my body was."
+       },
+       {
+        "speaker": "vettius",
+        "mood": "neutral",
+        "text": "I was in the bath. He tried to wash me for the funeral."
+       },
+       {
+        "speaker": "vettius",
+        "mood": "neutral",
+        "text": "He's home. He thinks you're a liar. So do I. Forty asses. Liars cost less."
+       }
+      ]
+     },
+     {
+      "talk": "vettius",
+      "if": "m_nephew_free",
+      "goal": "Bring Leo's answer to Vettius at the baths.",
+      "trust": {
+       "vettius": -2
+      },
+      "sets": "enemy_vettius",
+      "lines": [
+       {
+        "speaker": "vettius",
+        "mood": "neutral",
+        "text": "Where is he?"
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "He sent a poem."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "Vettius reads it. The bath water gets hotter."
+       },
+       {
+        "speaker": "vettius",
+        "mood": "alarmed",
+        "text": "'Carbuncle.' He rhymed it with me."
+       },
+       {
+        "speaker": "vettius",
+        "mood": "neutral",
+        "text": "Get out. I have friends in the Senate. They will all hear your name."
+       }
+      ]
+     }
+    ]
+   },
+   "m_ring": {
+    "title": "The Seal on the Bill",
+    "after_quest": true,
+    "steps": [
+     {
+      "talk": "asellina",
+      "lines": [
+       {
+        "speaker": "asellina",
+        "mood": "neutral",
+        "text": "Love. Come here. Look at this and don't drink anything."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "A heavy ring. The seal shows a little man holding scales and an R."
+       },
+       {
+        "speaker": "asellina",
+        "mood": "neutral",
+        "text": "A soldier paid a week's wine with this. Said it was a court seal. Worth more than the wine."
+       },
+       {
+        "speaker": "asellina",
+        "mood": "neutral",
+        "text": "Then two men came in, said it was stolen, and drank for free while they looked for him."
+       },
+       {
+        "choices": [
+         {
+          "text": "What did the soldier look like?",
+          "tone": "ask",
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "asellina",
+            "mood": "neutral",
+            "text": "Army boots. Walked like his feet owed him money."
+           }
+          ]
+         },
+         {
+          "text": "Whose seal is it?",
+          "tone": "ask",
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "asellina",
+            "mood": "neutral",
+            "text": "R. A clerk. Court clerks all have little scales. They think it's clever."
+           }
+          ]
+         },
+         {
+          "text": "Not my problem.",
+          "tone": "truth",
+          "lines": [
+           {
+            "speaker": "asellina",
+            "mood": "neutral",
+            "text": "It's on your tab now, so it is."
+           }
+          ]
+         },
+         {
+          "text": "Do you water the wine?",
+          "tone": "rude",
+          "trust": -1,
+          "lines": [
+           {
+            "speaker": "asellina",
+            "mood": "amused",
+            "text": "Everyone waters the wine. I water it less. That's why I'm rich."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "asellina",
+        "mood": "neutral",
+        "text": "Take it to Felix in the Forum. He bites coins for a living. Don't say it came from here."
+       }
+      ]
+     },
+     {
+      "talk": "felix",
+      "goal": "Show the ring to Felix the coin tester in the Forum. Don't say where it came from.",
+      "lines": [
+       {
+        "speaker": "felix",
+        "mood": "neutral",
+        "text": "A ring. Who did you rob, and did they have more?"
+       },
+       {
+        "choices": [
+         {
+          "text": "My late uncle's. I'm selling.",
+          "tone": "act",
+          "act": 1,
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "felix",
+            "mood": "neutral",
+            "text": "Your uncle. Sorry for your loss. How much was he worth?"
+           }
+          ]
+         },
+         {
+          "text": "Whose seal is this?",
+          "tone": "ask",
+          "act": -1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "felix",
+            "mood": "neutral",
+            "text": "Why would you want to know that, if it's yours?"
+           }
+          ]
+         },
+         {
+          "text": "A man paid a tavern bill with it.",
+          "tone": "truth",
+          "act": -1,
+          "learn": 1,
+          "rep": "honest",
+          "lines": [
+           {
+            "speaker": "felix",
+            "mood": "neutral",
+            "text": "So it's stolen. Lovely. Stolen things bite easier."
+           }
+          ]
+         },
+         {
+          "text": "Bite it and find out.",
+          "tone": "rude",
+          "lines": [
+           {
+            "speaker": "narrator",
+            "mood": "neutral",
+            "text": "He bites it. He doesn't like it."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "felix",
+        "mood": "neutral",
+        "text": "If I test this properly, I'll want to know what it's worth to you."
+       },
+       {
+        "choices": [
+         {
+          "text": "Ten asses, and you never saw me.",
+          "tone": "act",
+          "act": 1,
+          "lines": [
+           {
+            "speaker": "felix",
+            "mood": "neutral",
+            "text": "I never see anyone. It's the job."
+           }
+          ]
+         },
+         {
+          "text": "My uncle said a crook made it.",
+          "tone": "act",
+          "act": 1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "felix",
+            "mood": "neutral",
+            "text": "He was right. It's brass. Good brass. Made by a man with a real seal to copy."
+           }
+          ]
+         },
+         {
+          "text": "Is it a real court seal?",
+          "tone": "ask",
+          "act": -1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "felix",
+            "mood": "alarmed",
+            "text": "You sound like the court. Are you the court?"
+           }
+          ]
+         },
+         {
+          "text": "Just bite it again.",
+          "tone": "rude",
+          "lines": [
+           {
+            "speaker": "felix",
+            "mood": "neutral",
+            "text": "Once is a test. Twice is a meal."
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "check": {
+       "act": 1,
+       "learn": 2,
+       "too_honest": {
+        "sets": "m_ring_court",
+        "lines": [
+         {
+          "speaker": "felix",
+          "mood": "amused",
+          "text": "Stolen goods. I'll keep it. For the court. Eventually."
+         },
+         {
+          "speaker": "felix",
+          "mood": "neutral",
+          "text": "The R is for Rufio, a clerk at the Basilica Julia. Tell him I'm keeping it safe."
+         }
+        ]
+       },
+       "too_fake": {
+        "sets": "m_ring_sold",
+        "asses": 12,
+        "lines": [
+         {
+          "speaker": "felix",
+          "mood": "neutral",
+          "text": "Brass with ideas. Twelve asses. Grieve somewhere else."
+         },
+         {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "You've sold the clue. You've got twelve asses and no idea whose ring it was."
+         }
+        ]
+       },
+       "pass": {
+        "sets": "m_ring_court",
+        "lines": [
+         {
+          "speaker": "felix",
+          "mood": "neutral",
+          "text": "Fake. Lovely fake. The R is Rufio, clerk at the Basilica Julia."
+         },
+         {
+          "speaker": "felix",
+          "mood": "neutral",
+          "text": "He lost his real ring last month. He's been crying into the law ever since."
+         }
+        ]
+       }
+      }
+     },
+     {
+      "talk": "bucco",
+      "if": "m_ring_court",
+      "unless": "known_brute",
+      "goal": "Get past the usher at the Basilica Julia. Rufio the clerk works inside.",
+      "lines": [
+       {
+        "speaker": "bucco",
+        "mood": "neutral",
+        "text": "Name and bribe. Mostly the bribe."
+       },
+       {
+        "choices": [
+         {
+          "text": "I'm a witness for the prosecution.",
+          "tone": "act",
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "bucco",
+            "mood": "neutral",
+            "text": "Of what?"
+           },
+           {
+            "speaker": "player",
+            "mood": "neutral",
+            "text": "Everything. I saw everything."
+           },
+           {
+            "speaker": "bucco",
+            "mood": "neutral",
+            "text": "Then you've seen my hand out. Go on, in you go."
+           }
+          ]
+         },
+         {
+          "text": "Here's five asses.",
+          "tone": "truth",
+          "cost": 5,
+          "lines": [
+           {
+            "speaker": "bucco",
+            "mood": "neutral",
+            "text": "That's not a bribe. That's a tip. Go on."
+           }
+          ]
+         },
+         {
+          "text": "I need Rufio. About his ring.",
+          "tone": "truth",
+          "rep": "honest",
+          "lines": [
+           {
+            "speaker": "bucco",
+            "mood": "neutral",
+            "text": "Everyone needs Rufio. Rufio needs a drink."
+           },
+           {
+            "speaker": "bucco",
+            "mood": "neutral",
+            "text": "Fine. You've got an honest face. It'll get you killed in there."
+           }
+          ]
+         },
+         {
+          "text": "Out of my way.",
+          "tone": "rude",
+          "rep": "brute",
+          "beaten": {
+           "map": "forum",
+           "spot": "FromBasilica",
+           "cost": 5,
+           "lines": [
+            {
+             "speaker": "narrator",
+             "mood": "neutral",
+             "text": "The court's guards explain the law to you. On the steps."
+            },
+            {
+             "speaker": "player",
+             "mood": "neutral",
+             "text": "I'll go back in. Slowly."
+            }
+           ]
+          },
+          "lines": [
+           {
+            "speaker": "bucco",
+            "mood": "alarmed",
+            "text": "Guards!"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "bucco",
+      "if": "known_brute",
+      "goal": "Get past the usher at the Basilica Julia. Rufio the clerk works inside.",
+      "lines": [
+       {
+        "speaker": "bucco",
+        "mood": "alarmed",
+        "text": "Oh no. It's you. The one who hits people."
+       },
+       {
+        "speaker": "bucco",
+        "mood": "neutral",
+        "text": "In you go. I never stopped you. Tell your fists I said hello."
+       }
+      ]
+     },
+     {
+      "talk": "rufio",
+      "if": "m_ring_court",
+      "goal": "Ask Rufio the clerk about his seal.",
+      "lines": [
+       {
+        "speaker": "rufio",
+        "mood": "neutral",
+        "text": "Shh. Court's in session. It's always in session. What?"
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Someone's paying bills with your seal. In brass."
+       },
+       {
+        "speaker": "rufio",
+        "mood": "alarmed",
+        "text": "Brass? They've copied me in BRASS?"
+       },
+       {
+        "speaker": "rufio",
+        "mood": "neutral",
+        "text": "I lost my ring at dice. A soldier won it. Now there's copies all over the city."
+       },
+       {
+        "choices": [
+         {
+          "text": "I'll find him. For a fee.",
+          "tone": "truth",
+          "lines": [
+           {
+            "speaker": "rufio",
+            "mood": "neutral",
+            "text": "Twenty asses when you bring me his name. Not his head. Heads are paperwork."
+           }
+          ]
+         },
+         {
+          "text": "Pay Asellina's bill too.",
+          "tone": "truth",
+          "sets": "m_ring_paid",
+          "trust": 1,
+          "lines": [
+           {
+            "speaker": "rufio",
+            "mood": "neutral",
+            "text": "Fine. Tell her the court pays. Eventually. Late. With interest she won't get."
+           }
+          ]
+         },
+         {
+          "text": "I'm a court spy. I've been on it.",
+          "tone": "act",
+          "rep": "liar",
+          "trust": 1,
+          "lines": [
+           {
+            "speaker": "rufio",
+            "mood": "alarmed",
+            "text": "A spy? We have spies? Nobody tells me anything."
+           }
+          ]
+         },
+         {
+          "text": "Maybe you made them yourself.",
+          "tone": "rude",
+          "trust": -1,
+          "lines": [
+           {
+            "speaker": "rufio",
+            "mood": "alarmed",
+            "text": "With what money? I'm a clerk. I'm paid in ink."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "rufio",
+        "mood": "neutral",
+        "text": "The soldier was from the camp across the river. Boots. Smelled of beans."
+       }
+      ]
+     },
+     {
+      "talk": "tertulla",
+      "if": "m_ring_sold",
+      "goal": "You sold the clue. Ask Tertulla, who knows every cheat in the Forum.",
+      "lines": [
+       {
+        "speaker": "tertulla",
+        "mood": "neutral",
+        "text": "You sold a brass ring to Felix? Everybody's laughing at him. Thank you."
+       },
+       {
+        "speaker": "tertulla",
+        "mood": "neutral",
+        "text": "Rings like that come from the army camp. A soldier called Mus pays with them."
+       },
+       {
+        "choices": [
+         {
+          "text": "Play a round with me first?",
+          "tone": "truth",
+          "game": "tali",
+          "lines": [
+           {
+            "speaker": "tertulla",
+            "mood": "neutral",
+            "text": "Walnuts only. Bring your own walnuts and your own shame."
+           }
+          ]
+         },
+         {
+          "text": "How do you know?",
+          "tone": "ask",
+          "lines": [
+           {
+            "speaker": "tertulla",
+            "mood": "neutral",
+            "text": "He lost one to me. I lost it to my landlord. My landlord's now very confused."
+           }
+          ]
+         },
+         {
+          "text": "I'm Felix's partner. He's furious.",
+          "tone": "act",
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "tertulla",
+            "mood": "amused",
+            "text": "Then he's finally interesting."
+           }
+          ]
+         },
+         {
+          "text": "You took his ring too?",
+          "tone": "rude",
+          "lines": [
+           {
+            "speaker": "tertulla",
+            "mood": "neutral",
+            "text": "I take everything. It's a talent."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "mus",
+      "goal": "Find the soldier with the rings in the army camp across the river. Don't say 'forger'.",
+      "lines": [
+       {
+        "speaker": "mus",
+        "mood": "neutral",
+        "text": "Mus. It means mouse. You've got one laugh. Use it wisely."
+       },
+       {
+        "choices": [
+         {
+          "text": "I need a seal. For a letter.",
+          "tone": "act",
+          "act": 1,
+          "lines": [
+           {
+            "speaker": "mus",
+            "mood": "neutral",
+            "text": "What sort of letter?"
+           },
+           {
+            "speaker": "player",
+            "mood": "neutral",
+            "text": "The sort my landlord shouldn't read."
+           }
+          ]
+         },
+         {
+          "text": "Who makes the brass rings?",
+          "tone": "ask",
+          "act": -1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "mus",
+            "mood": "alarmed",
+            "text": "What rings? I've got no rings. Look at my hands. No rings."
+           }
+          ]
+         },
+         {
+          "text": "Rufio sent me. His seal's copied.",
+          "tone": "truth",
+          "act": -1,
+          "learn": 1,
+          "rep": "honest",
+          "lines": [
+           {
+            "speaker": "mus",
+            "mood": "neutral",
+            "text": "Rufio's a bad loser. Very bad. He cried on the dice."
+           }
+          ]
+         },
+         {
+          "text": "Squeak.",
+          "tone": "rude",
+          "act": -1,
+          "lines": [
+           {
+            "speaker": "mus",
+            "mood": "alarmed",
+            "text": "Everybody does that. Everybody."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "mus",
+        "mood": "neutral",
+        "text": "Seals cost. Who's it for?"
+       },
+       {
+        "choices": [
+         {
+          "text": "A senator. Don't tell him I said.",
+          "tone": "act",
+          "act": 1,
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "mus",
+            "mood": "neutral",
+            "text": "Senators pay late. Still. A senator."
+           }
+          ]
+         },
+         {
+          "text": "Whoever made Rufio's. Best, they say.",
+          "tone": "act",
+          "act": 1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "mus",
+            "mood": "neutral",
+            "text": "They say right. He signs for everything here. Even things that aren't his."
+           }
+          ]
+         },
+         {
+          "text": "Who made the one at the tavern?",
+          "tone": "ask",
+          "act": -1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "mus",
+            "mood": "alarmed",
+            "text": "Tavern? Why would I know about a tavern? I've never been drunk."
+           }
+          ]
+         },
+         {
+          "text": "Forget it. Tell me a story.",
+          "tone": "truth",
+          "learn": 1,
+          "rep": "charmer",
+          "lines": [
+           {
+            "speaker": "mus",
+            "mood": "amused",
+            "text": "A story? Nobody asks me for stories."
+           },
+           {
+            "speaker": "mus",
+            "mood": "neutral",
+            "text": "Once there was a quartermaster who signed for a whole elephant."
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "check": {
+       "act": 1,
+       "learn": 1,
+       "too_honest": {
+        "retry": true,
+        "lines": [
+         {
+          "speaker": "mus",
+          "mood": "neutral",
+          "text": "Nobody here makes anything. Except latrine jokes. Go away."
+         },
+         {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Come back with a story he wants to hear."
+         }
+        ]
+       },
+       "too_fake": {
+        "sets": "m_ring_customer",
+        "lines": [
+         {
+          "speaker": "mus",
+          "mood": "neutral",
+          "text": "Right. Come back tomorrow, I'll have one. Bring money."
+         },
+         {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "You've become a customer. Customers don't get names."
+         }
+        ],
+        "rep": "liar"
+       },
+       "pass": {
+        "sets": "m_ring_avarus",
+        "lines": [
+         {
+          "speaker": "mus",
+          "mood": "neutral",
+          "text": "Avarus. The quartermaster. Don't tell him I said. He signs for mice."
+         }
+        ]
+       }
+      }
+     },
+     {
+      "talk": "avarus",
+      "goal": "Face Avarus, the quartermaster, at the north end of the camp.",
+      "lines": [
+       {
+        "speaker": "avarus",
+        "mood": "neutral",
+        "text": "Whatever you want, it's signed for. Not by you."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Rufio's seal. In brass. Paying for wine on Onion Street."
+       },
+       {
+        "speaker": "avarus",
+        "mood": "alarmed",
+        "text": "That's a serious thing to say to a man with this many forms."
+       },
+       {
+        "choices": [
+         {
+          "text": "I'm telling Crassipes.",
+          "tone": "truth",
+          "sets": "m_ring_report",
+          "rep": "honest",
+          "lines": [
+           {
+            "speaker": "avarus",
+            "mood": "neutral",
+            "text": "Crassipes can't read. I do his reading. Go on, try."
+           }
+          ]
+         },
+         {
+          "text": "Twenty asses and I forget.",
+          "tone": "rude",
+          "sets": "m_ring_blackmail",
+          "asses": 20,
+          "rep": "brute",
+          "lines": [
+           {
+            "speaker": "avarus",
+            "mood": "amused",
+            "text": "Blackmail. In a military camp. That's... actually that's normal."
+           }
+          ]
+         },
+         {
+          "text": "Make me one. I've got rent.",
+          "tone": "act",
+          "sets": "m_ring_forger",
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "avarus",
+            "mood": "neutral",
+            "text": "A customer! Why didn't you say? What letter do you want? H? H is popular."
+           }
+          ]
+         },
+         {
+          "text": "Pay the tavern bill and stop.",
+          "tone": "truth",
+          "sets": "m_ring_deal",
+          "rep": "charmer",
+          "lines": [
+           {
+            "speaker": "avarus",
+            "mood": "neutral",
+            "text": "Stop? It's the only thing in this camp that works."
+           },
+           {
+            "speaker": "player",
+            "mood": "neutral",
+            "text": "Then do it somewhere I'm not."
+           },
+           {
+            "speaker": "avarus",
+            "mood": "neutral",
+            "text": "Fair. I'll pay. Tell the tavern woman I'm sorry. Don't tell her my name."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "crassipes",
+      "if": "m_ring_report",
+      "goal": "Tell Centurion Crassipes what Avarus does.",
+      "asses": 20,
+      "trust": {
+       "crassipes": 1
+      },
+      "sets": "m_ring_justice",
+      "lines": [
+       {
+        "speaker": "crassipes",
+        "mood": "alarmed",
+        "text": "AVARUS? Forging? The man signs for my BOOTS."
+       },
+       {
+        "speaker": "crassipes",
+        "mood": "neutral",
+        "text": "Right. He'll be cleaning latrines with his own seal. Here. Twenty, for the shame."
+       }
+      ]
+     },
+     {
+      "talk": "asellina",
+      "goal": "Go back to Asellina's tavern on Onion Street.",
+      "asses": 24,
+      "trust": {
+       "asellina": 1
+      },
+      "lines": [
+       {
+        "speaker": "asellina",
+        "mood": "neutral",
+        "text": "Somebody paid the bill. With real money. I bit it twice."
+       },
+       {
+        "speaker": "asellina",
+        "mood": "neutral",
+        "text": "Twenty-four asses for you, love. And the brass men drink somewhere else now."
+       },
+       {
+        "speaker": "asellina",
+        "mood": "neutral",
+        "text": "Don't tell me how. I sleep better knowing less."
+       }
+      ]
+     }
+    ]
+   },
+   "m_rumour": {
+    "title": "Bad Fish",
+    "after_quest": true,
+    "steps": [
+     {
+      "talk": "galla",
+      "lines": [
+       {
+        "speaker": "galla",
+        "mood": "alarmed",
+        "text": "Buy something or go. Nobody's buying. Nobody's buying because of a lie."
+       },
+       {
+        "speaker": "galla",
+        "mood": "neutral",
+        "text": "Somebody says my fish gave the consul the shits. Now people cross the quay to avoid me."
+       },
+       {
+        "choices": [
+         {
+          "text": "Who says it?",
+          "tone": "ask",
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "galla",
+            "mood": "neutral",
+            "text": "Everyone. It started at the island hospital. That's where rumours go to get worse."
+           }
+          ]
+         },
+         {
+          "text": "Did the consul eat your fish?",
+          "tone": "ask",
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "galla",
+            "mood": "neutral",
+            "text": "He's never bought fish in his life. His taster buys everything."
+           }
+          ]
+         },
+         {
+          "text": "Maybe it was your fish.",
+          "tone": "truth",
+          "trust": -1,
+          "lines": [
+           {
+            "speaker": "galla",
+            "mood": "alarmed",
+            "text": "Smell it. Go on. Smell it and say that."
+           }
+          ]
+         },
+         {
+          "text": "Smelling's an as, you said.",
+          "tone": "rude",
+          "cost": 1,
+          "rep": "charmer",
+          "lines": [
+           {
+            "speaker": "galla",
+            "mood": "amused",
+            "text": "It is. Pay up."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "galla",
+        "mood": "neutral",
+        "text": "Find out who started it. The hospital is over the bridge. They only let the sick in."
+       }
+      ]
+     },
+     {
+      "talk": "diocles",
+      "goal": "Get into the island hospital. They only let the sick in. Act sick.",
+      "lines": [
+       {
+        "speaker": "diocles",
+        "mood": "neutral",
+        "text": "Sick? Show me. Quickly. I've got a man dying in the queue and he's pushing."
+       },
+       {
+        "choices": [
+         {
+          "text": "It's my bowels. They've gone political.",
+          "tone": "act",
+          "act": 1,
+          "lines": [
+           {
+            "speaker": "diocles",
+            "mood": "neutral",
+            "text": "Hm. Left side or right?"
+           },
+           {
+            "speaker": "player",
+            "mood": "neutral",
+            "text": "Both. They're debating."
+           }
+          ]
+         },
+         {
+          "text": "Galla's fish. From the quay.",
+          "tone": "act",
+          "act": 1,
+          "sets": "m_rumour_spread",
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "diocles",
+            "mood": "alarmed",
+            "text": "Another one! That fish is a plague."
+           },
+           {
+            "speaker": "narrator",
+            "mood": "neutral",
+            "text": "You've just made the rumour one person longer."
+           }
+          ]
+         },
+         {
+          "text": "I'm not sick. I've got questions.",
+          "tone": "truth",
+          "act": -1,
+          "learn": 1,
+          "rep": "honest",
+          "lines": [
+           {
+            "speaker": "diocles",
+            "mood": "neutral",
+            "text": "Questions aren't a disease. Not yet. I'm working on it."
+           }
+          ]
+         },
+         {
+          "text": "Are you a real doctor?",
+          "tone": "rude",
+          "act": -1,
+          "lines": [
+           {
+            "speaker": "diocles",
+            "mood": "alarmed",
+            "text": "I've got a snake. That makes me real."
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "check": {
+       "act": 1,
+       "too_honest": {
+        "retry": true,
+        "lines": [
+         {
+          "speaker": "diocles",
+          "mood": "neutral",
+          "text": "You're healthy. Out. You're making the others jealous."
+         },
+         {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "Come back sicker. Or a better liar."
+         }
+        ]
+       },
+       "pass": {
+        "lines": [
+         {
+          "speaker": "diocles",
+          "mood": "neutral",
+          "text": "Mat by Pansa. He's the consul's food taster. Don't touch his bucket."
+         }
+        ]
+       }
+      }
+     },
+     {
+      "talk": "pansa",
+      "goal": "Pansa, the consul's taster, is in the bed by the wall. Get him talking.",
+      "lines": [
+       {
+        "speaker": "pansa",
+        "mood": "alarmed",
+        "text": "Don't stand there! That's my run-up to the bucket!"
+       },
+       {
+        "choices": [
+         {
+          "text": "I'm a taster too. For a senator.",
+          "tone": "act",
+          "act": 1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "pansa",
+            "mood": "neutral",
+            "text": "A colleague! What got you? Mine was oysters."
+           }
+          ]
+         },
+         {
+          "text": "Was it Galla's fish?",
+          "tone": "ask",
+          "act": -1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "pansa",
+            "mood": "alarmed",
+            "text": "Who's asking? Is this the consul's men? I never said fish."
+           }
+          ]
+         },
+         {
+          "text": "Bad luck. Want water?",
+          "tone": "truth",
+          "rep": "charmer",
+          "lines": [
+           {
+            "speaker": "pansa",
+            "mood": "neutral",
+            "text": "Water. Yes. No. Yes. Hold the bucket."
+           }
+          ]
+         },
+         {
+          "text": "You stink.",
+          "tone": "rude",
+          "act": -1,
+          "lines": [
+           {
+            "speaker": "pansa",
+            "mood": "alarmed",
+            "text": "Of course I stink. I'm a professional."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "speaker": "pansa",
+        "mood": "neutral",
+        "text": "Do you know what they pay a taster? Nothing, then a funeral."
+       },
+       {
+        "choices": [
+         {
+          "text": "Who gave the consul the oysters?",
+          "tone": "ask",
+          "act": -1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "pansa",
+            "mood": "neutral",
+            "text": "Ask questions like that and I'll need the bucket again."
+           }
+          ]
+         },
+         {
+          "text": "Mine fed me bad eggs. You?",
+          "tone": "act",
+          "act": 1,
+          "learn": 1,
+          "lines": [
+           {
+            "speaker": "pansa",
+            "mood": "neutral",
+            "text": "Free oysters. Free! At Bibulus's election dinner. Nothing's free."
+           }
+          ]
+         },
+         {
+          "text": "Same as gladiators, then.",
+          "tone": "truth",
+          "lines": [
+           {
+            "speaker": "pansa",
+            "mood": "neutral",
+            "text": "Gladiators get a crowd. I get a bucket."
+           }
+          ]
+         },
+         {
+          "text": "I'll tell the consul you moan.",
+          "tone": "rude",
+          "rep": "brute",
+          "lines": [
+           {
+            "speaker": "pansa",
+            "mood": "neutral",
+            "text": "He knows. He's moaning too. In the next bed over. At home."
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "check": {
+       "act": 1,
+       "learn": 2,
+       "too_honest": {
+        "retry": true,
+        "lines": [
+         {
+          "speaker": "pansa",
+          "mood": "neutral",
+          "text": "I'm not talking. I'm being sick. Different thing."
+         }
+        ]
+       },
+       "too_fake": {
+        "sets": "m_rumour_blind",
+        "lines": [
+         {
+          "speaker": "pansa",
+          "mood": "neutral",
+          "text": "Anyway, enough about oysters. Let me tell you about my bowels."
+         },
+         {
+          "speaker": "narrator",
+          "mood": "neutral",
+          "text": "He does. For a long time. You learn nothing about the rumour."
+         }
+        ]
+       },
+       "pass": {
+        "sets": "m_rumour_truth",
+        "lines": [
+         {
+          "speaker": "pansa",
+          "mood": "neutral",
+          "text": "Bibulus. He served bad oysters, then told everyone it was the fish woman."
+         },
+         {
+          "speaker": "pansa",
+          "mood": "neutral",
+          "text": "Ninth year he's standing for aedile. He can't afford a poisoning."
+         }
+        ]
+       }
+      }
+     },
+     {
+      "talk": "opimia",
+      "if": "m_rumour_blind",
+      "goal": "Pansa only talked about his bowels. Opimia hears everything.",
+      "sets": "m_rumour_truth",
+      "lines": [
+       {
+        "speaker": "opimia",
+        "mood": "neutral",
+        "text": "Two asses says you want to know about the oysters."
+       },
+       {
+        "choices": [
+         {
+          "text": "Here's two.",
+          "tone": "truth",
+          "cost": 2,
+          "lines": [
+           {
+            "speaker": "opimia",
+            "mood": "neutral",
+            "text": "Bibulus's dinner. Bad oysters. He blamed the fish woman. Pleasure."
+           }
+          ]
+         },
+         {
+          "text": "I'll bet you four you don't know.",
+          "tone": "act",
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "opimia",
+            "mood": "amused",
+            "text": "Bibulus. Oysters. His dinner. Pay up."
+           },
+           {
+            "speaker": "player",
+            "mood": "neutral",
+            "text": "I don't have four."
+           },
+           {
+            "speaker": "opimia",
+            "mood": "neutral",
+            "text": "Nobody here does. That's why we're here."
+           }
+          ]
+         },
+         {
+          "text": "Tell me or I tip your bucket.",
+          "tone": "rude",
+          "rep": "brute",
+          "lines": [
+           {
+            "speaker": "opimia",
+            "mood": "alarmed",
+            "text": "Bibulus! Bibulus did it! Not the bucket!"
+           }
+          ]
+         },
+         {
+          "text": "You must be bored in here.",
+          "tone": "ask",
+          "rep": "charmer",
+          "lines": [
+           {
+            "speaker": "opimia",
+            "mood": "neutral",
+            "text": "Bored to death. Which is the only thing you don't die of in here."
+           },
+           {
+            "speaker": "opimia",
+            "mood": "neutral",
+            "text": "Bibulus's oysters. He blamed the fish woman. Now sit, I've got more."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "bibulus",
+      "goal": "Bibulus started it. Find him in the Forum, by his crowd.",
+      "sets": "m_rumour_rally",
+      "lines": [
+       {
+        "speaker": "bibulus",
+        "mood": "neutral",
+        "text": "Citizens! Vote Bibulus! Ninth time lucky!"
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "His crowd cheers. Somebody's paid them. Not enough."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "Your oysters poisoned the consul. You blamed a fishwife."
+       },
+       {
+        "speaker": "bibulus",
+        "mood": "alarmed",
+        "text": "Not so loud. My crowd can hear. They're very expensive."
+       },
+       {
+        "choices": [
+         {
+          "text": "Tell everyone it was your oysters.",
+          "tone": "truth",
+          "sets": "m_rumour_consul",
+          "rep": "honest",
+          "lines": [
+           {
+            "speaker": "bibulus",
+            "mood": "neutral",
+            "text": "In an election year? Are you mad? Go and tell the consul. He'll never let you in."
+           }
+          ]
+         },
+         {
+          "text": "Pay Galla thirty or I shout.",
+          "tone": "rude",
+          "sets": "m_rumour_paid",
+          "asses": 30,
+          "rep": "brute",
+          "lines": [
+           {
+            "speaker": "bibulus",
+            "mood": "neutral",
+            "text": "Thirty! Done. Take it. Shout something nice about me."
+           }
+          ]
+         },
+         {
+          "text": "The consul knows. I'm his man.",
+          "tone": "act",
+          "sets": "m_rumour_scared",
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "bibulus",
+            "mood": "alarmed",
+            "text": "He KNOWS?"
+           },
+           {
+            "speaker": "narrator",
+            "mood": "neutral",
+            "text": "Bibulus runs. His crowd waits a moment, then follows the money."
+           }
+          ]
+         },
+         {
+          "text": "Clear her name and I'll vote for you.",
+          "tone": "truth",
+          "sets": "m_rumour_deal",
+          "rep": "charmer",
+          "lines": [
+           {
+            "speaker": "bibulus",
+            "mood": "amused",
+            "text": "A vote! My first one this year!"
+           },
+           {
+            "speaker": "bibulus",
+            "mood": "neutral",
+            "text": "Citizens! The fish woman's fish is excellent! Eat it! Not oysters!"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "strabo",
+      "if": "m_rumour_consul",
+      "unless": "enemy_vettius",
+      "goal": "Get the truth to the consul in the Senate House. Strabo guards the benches.",
+      "lines": [
+       {
+        "speaker": "strabo",
+        "mood": "neutral",
+        "text": "Who let you in? Is it Tuesday? I object."
+       },
+       {
+        "choices": [
+         {
+          "text": "I've got news for the consul.",
+          "tone": "truth",
+          "lines": [
+           {
+            "speaker": "strabo",
+            "mood": "neutral",
+            "text": "News. Disgusting. Go on, then. He's over there pretending to listen."
+           }
+          ]
+         },
+         {
+          "text": "I'm Senator Vettius's man.",
+          "tone": "act",
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "strabo",
+            "mood": "neutral",
+            "text": "Vettius? Lovely man. Bad nephew. In you go."
+           }
+          ]
+         },
+         {
+          "text": "Is it true you object to Tuesday?",
+          "tone": "ask",
+          "rep": "charmer",
+          "lines": [
+           {
+            "speaker": "strabo",
+            "mood": "alarmed",
+            "text": "Every week. It keeps coming back."
+           },
+           {
+            "speaker": "strabo",
+            "mood": "neutral",
+            "text": "Fine. You may pass. You've got an interesting face. I object to it."
+           }
+          ]
+         },
+         {
+          "text": "Move, old man.",
+          "tone": "rude",
+          "rep": "brute",
+          "lines": [
+           {
+            "speaker": "strabo",
+            "mood": "alarmed",
+            "text": "I've moved for nobody since Hadrian."
+           },
+           {
+            "speaker": "narrator",
+            "mood": "neutral",
+            "text": "He moves for you. He tells everybody, for a week."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "strabo",
+      "if": [
+       "m_rumour_consul",
+       "enemy_vettius"
+      ],
+      "goal": "Get the truth to the consul in the Senate House. Strabo guards the benches.",
+      "lines": [
+       {
+        "speaker": "strabo",
+        "mood": "alarmed",
+        "text": "You! Vettius told us about you. The nephew. The carbuncle."
+       },
+       {
+        "speaker": "strabo",
+        "mood": "neutral",
+        "text": "Nobody in this building will help you. Except the consul. He helps nobody, it's fair."
+       },
+       {
+        "speaker": "narrator",
+        "mood": "neutral",
+        "text": "You get in. Every senator watches you, the way you'd watch a dog in a kitchen."
+       }
+      ]
+     },
+     {
+      "talk": "consul",
+      "if": "m_rumour_consul",
+      "goal": "Tell the consul who really poisoned him.",
+      "lines": [
+       {
+        "speaker": "consul",
+        "mood": "neutral",
+        "text": "I'm the consul. It's an honour. It's also very bad for the stomach."
+       },
+       {
+        "speaker": "player",
+        "mood": "neutral",
+        "text": "It wasn't the fish. It was Bibulus's oysters."
+       },
+       {
+        "speaker": "consul",
+        "mood": "alarmed",
+        "text": "Bibulus! He's been running for aedile since I had hair."
+       },
+       {
+        "choices": [
+         {
+          "text": "Clear Galla's name. Publicly.",
+          "tone": "truth",
+          "sets": "m_rumour_cleared",
+          "rep": "honest",
+          "lines": [
+           {
+            "speaker": "consul",
+            "mood": "neutral",
+            "text": "Done. A herald will shout it. Heralds love shouting about fish."
+           }
+          ]
+         },
+         {
+          "text": "And I'd like a reward.",
+          "tone": "rude",
+          "asses": 20,
+          "lines": [
+           {
+            "speaker": "consul",
+            "mood": "neutral",
+            "text": "Twenty asses. Rome thanks you. Rome would like you to leave."
+           }
+          ]
+         },
+         {
+          "text": "I saw it in a dream.",
+          "tone": "act",
+          "rep": "liar",
+          "lines": [
+           {
+            "speaker": "consul",
+            "mood": "amused",
+            "text": "A dream. Like Caesar's wife. That ended well."
+           }
+          ]
+         },
+         {
+          "text": "How's the stomach?",
+          "tone": "ask",
+          "trust": 1,
+          "rep": "charmer",
+          "lines": [
+           {
+            "speaker": "consul",
+            "mood": "amused",
+            "text": "Like a Senate debate. It goes on for hours and nothing comes out."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "talk": "galla",
+      "goal": "Go back to Galla on the quay.",
+      "asses": 25,
+      "trust": {
+       "galla": 2
+      },
+      "lines": [
+       {
+        "speaker": "galla",
+        "mood": "neutral",
+        "text": "They're buying again. A herald shouted 'EAT FISH'. Or Bibulus did. Someone did."
+       },
+       {
+        "speaker": "galla",
+        "mood": "amused",
+        "text": "Twenty-five asses. And a free smell, any time. Don't waste it."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

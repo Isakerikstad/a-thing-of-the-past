@@ -6,7 +6,7 @@ extends MinigamePanel
 ## Items and tweaks apply at once. Everything else closes the menu and
 ## leaves the choice in "picked" for Main. Words: data/debug.json "ui".
 
-enum Section { PLACE, PATH, STORY, ITEM, TWEAK }
+enum Section { PLACE, PATH, STORY, ITEM, TWEAK, GAME }
 
 const COLUMN_X: Array[float] = [22.0, 186.0, 392.0]
 const COLUMN_W: Array[float] = [158.0, 200.0, 228.0]
@@ -18,6 +18,8 @@ const FONT_PX: int = 10
 ## What Main should do: {"kind": "warp"/"preset"/"story", ...}. Empty: nothing.
 var picked: Dictionary = {}
 var jump: DebugJump = null
+## The section the cursor starts on (F2 opens at GAME).
+var start_section: int = 0
 
 var _ui: Dictionary = {}
 var _column: int = 0
@@ -28,6 +30,9 @@ var _note: String = ""
 
 func _ready() -> void:
 	_ui = jump.ui()
+	_cursor[0] = start_section
+	if start_section != 0:
+		_column = 1
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -85,6 +90,8 @@ func _pick() -> void:
 			_note = str(_ui.get("done", "%s")) % GameState.item_id
 		Section.TWEAK:
 			_tweak(jump_tweaks()[a])
+		Section.GAME:
+			picked = {"kind": "game", "game": jump.games()[a]}
 	if not picked.is_empty():
 		finished.emit([])
 
@@ -159,6 +166,9 @@ func _second_rows(section: Section) -> Array[String]:
 		Section.TWEAK:
 			for tweak: Variant in jump_tweaks():
 				rows.append(str((tweak as Dictionary).get("label", "")))
+		Section.GAME:
+			for game: Variant in jump.games():
+				rows.append(str((game as Dictionary).get("label", "")))
 	return rows
 
 
