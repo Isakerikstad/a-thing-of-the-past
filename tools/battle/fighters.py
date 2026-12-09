@@ -51,6 +51,8 @@ FIGHTERS = {
 	# gladiators from the other school
 	"murmillo": lambda: fp.person(OUT, S1, P1, P2, belt=O1, specks=helmet(B2, crest=T1)),
 	"retiarius": lambda: fp.person(D2, S2, P0, P1, belt=O0),
+	# the knife robber's granny: small, grey, armed with a ladle
+	"granny": lambda: fp.person(B2, S1, OUT, D1, bun=True, long_tunic=True, shawl=B1),
 	# gang heavies on Onion Street (the Collegium of Honest Porters)
 	"porter_a": lambda: fp.person(S0, S1, T0, T1, beard=OUT, belt=OUT, specks=headband(T0)),
 	"porter_b": lambda: fp.person(OUT, S0, B1, B2, belt=OUT),

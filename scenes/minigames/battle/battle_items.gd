@@ -159,6 +159,12 @@ static func shot_landed(game: BattleGame, shot: Dictionary, victim: BattleFighte
 		victim.say(BattleGame.pick(_text().get("eaten", []), ""))
 		Sfx.play_ui(game, Sfx.POP, -6.0, 0.8)
 		return
+	if str(shot["kind"]) == "pot":
+		game.fx.crumbs(victim.pos + Vector2(0, -40), Color("#9A6A24"))
+		Sfx.play_ui(game, Sfx.SPLAT, -4.0, 1.3)
+		game.hit(owner, victim, int(shot["damage"]), false, true)
+		_stun(victim, 1.0)
+		return
 	game.hit(owner, victim, int(shot["damage"]), false)
 
 

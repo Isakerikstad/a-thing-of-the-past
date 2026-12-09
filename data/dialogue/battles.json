@@ -1,5 +1,18 @@
 {
- "_about": "Squad battles (scenes/minigames/battle, scripts/battles.gd). fighters: numbers for each person (\"like\" copies another; \"look\" is the sprite; \"name\" if not a speaker). battles: place (street, forum, camp, road, arena), allies (ids, \"followers\", or {id, needs}), waves of bands, rally shouts, won/lost lines, reward {asses, followers, sets, trust}, beaten (where you wake if you lose), story (that story steps back if you lose). ambushes: jump you once when you walk into one of the maps. stories and backbone join the others at load.",
+ "friend_pool": [
+  "ursus",
+  "lollia",
+  "asellina",
+  "fannius",
+  "gallus",
+  "modestus",
+  "ferox",
+  "amazonia",
+  "mus",
+  "crassipes",
+  "durus"
+ ],
+ "_about": "Squad battles (scenes/minigames/battle, scripts/battles.gd). fighters: numbers for each person (\"like\" copies another; \"look\" is the sprite; \"name\" if not a speaker). battles: place (street, forum, camp, road, arena), allies (ids, \"followers\", \"friends\" = up to 2 from friend_pool who trust you 4+, or {id, needs}), waves of bands, rally shouts, won/lost lines, reward {asses, followers, sets, trust}, beaten (where you wake if you lose), story (that story steps back if you lose). ambushes: jump you once when you walk into one of the maps. stories and backbone join the others at load.",
  "ui": {
   "you": "You",
   "go": "FIGHT!",
@@ -31,7 +44,10 @@
    "Knocked flat.",
    "Lights out."
   ],
-  "press": "Press E"
+  "press": "Press E",
+  "chain": "%d HITS!",
+  "thrown": "Bowled over!",
+  "friends_join": "Friends who trust you (4+) fight with you."
  },
  "items": {
   "gun": {
@@ -352,6 +368,148 @@
     "rally": [
      "I've had worse. At dinner."
     ]
+   }
+  },
+  "lollia": {
+   "hp": 3,
+   "ranged": true,
+   "shot": "pot",
+   "windup": 0.9,
+   "recover": 1.6,
+   "speed": 60,
+   "weapon": "pot",
+   "barks": {
+    "start": [
+     "Mind your heads, boys!",
+     "Saved it since Tuesday!"
+    ],
+    "ko": [
+     "Bullseye!"
+    ],
+    "down": [
+     "Who threw a pot at ME?"
+    ],
+    "rally": [
+     "I've got more pots."
+    ]
+   }
+  },
+  "asellina": {
+   "hp": 4,
+   "weapon": "club",
+   "speed": 72,
+   "windup": 0.55,
+   "barks": {
+    "start": [
+     "Nobody fights in my street but me."
+    ],
+    "ko": [
+     "Last orders!"
+    ],
+    "down": [
+     "You're barred!"
+    ],
+    "rally": [
+     "I'm up. Who's buying?"
+    ]
+   }
+  },
+  "fannius": {
+   "hp": 2,
+   "speed": 70,
+   "windup": 0.8,
+   "barks": {
+    "start": [
+     "A poem! O fists!"
+    ],
+    "ko": [
+     "That rhymes with pain!"
+    ],
+    "down": [
+     "Tell them I died in iambs!"
+    ],
+    "rally": [
+     "The muse lives!"
+    ]
+   }
+  },
+  "modestus": {
+   "hp": 6,
+   "weapon": "stick",
+   "damage": 2,
+   "speed": 66,
+   "windup": 0.6,
+   "barks": {
+    "start": [
+     "Out of my way. I've got buns in."
+    ],
+    "ko": [
+     "Well baked."
+    ],
+    "down": [
+     "My good apron!"
+    ],
+    "rally": [
+     "Proving. Like dough."
+    ]
+   }
+  },
+  "cousin": {
+   "hp": 3,
+   "weapon": "knife",
+   "windup": 0.5,
+   "speed": 84,
+   "look": "robber",
+   "tint": "#E8D8FF",
+   "name": "Cousin",
+   "barks": {
+    "start": [
+     "That's him! The one who hit our Lucius!",
+     "Purse. Now. Please."
+    ],
+    "ko": [],
+    "down": [
+     "I'm telling Granny!"
+    ],
+    "rally": []
+   }
+  },
+  "cousin_big": {
+   "like": "cousin",
+   "hp": 5,
+   "weapon": "club",
+   "windup": 0.7,
+   "tint": "#FFE0C8",
+   "barks": {
+    "start": [
+     "I'm the big cousin."
+    ],
+    "ko": [],
+    "down": [
+     "Granny..."
+    ],
+    "rally": []
+   }
+  },
+  "granny": {
+   "hp": 12,
+   "weapon": "club",
+   "damage": 2,
+   "armor": true,
+   "boss": true,
+   "windup": 0.6,
+   "speed": 64,
+   "name": "Granny Lupa",
+   "barks": {
+    "start": [
+     "Who hit my Lucius? Was it you? It was you.",
+     "I've buried three husbands. Two were dead."
+    ],
+    "ko": [],
+    "down": [
+     "I'll get you... next Saturnalia..."
+    ],
+    "rally": []
    }
   },
   "porter_a": {
@@ -813,6 +971,93 @@
     ]
    }
   },
+  "robbers": {
+   "title": "The Robber's Family",
+   "place": "street",
+   "allies": [
+    "friends",
+    "followers"
+   ],
+   "rally": [
+    "Friends! Up! Granny's coming!",
+    "Get up, she's only small!"
+   ],
+   "waves": [
+    {
+     "band": [
+      {
+       "id": "cousin",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "cousin",
+       "count": 2
+      },
+      {
+       "id": "cousin_big",
+       "count": 1
+      }
+     ],
+     "shout": [
+      "More cousins. It's a big family."
+     ]
+    },
+    {
+     "band": [
+      {
+       "id": "granny",
+       "count": 1
+      },
+      {
+       "id": "cousin",
+       "count": 1
+      }
+     ],
+     "shout": [
+      "Granny Lupa. She taught them all. Watch the ladle."
+     ]
+    }
+   ],
+   "reward": {
+    "asses": 25,
+    "sets": "robber_family_beaten"
+   },
+   "won": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "Granny Lupa sits on the kerb and lights nothing, because nobody has invented it yet. She looks like she wants to."
+    },
+    {
+     "speaker": "robber",
+     "mood": "alarmed",
+     "text": "Granny says we stop robbing you. Only you. Everybody else is still fine."
+    }
+   ],
+   "lost": [
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "The cousins take your purse, your belt, and your dignity. Granny takes your sandals. She has a collection."
+    }
+   ],
+   "beaten": {
+    "map": "hospital",
+    "spot": "",
+    "cost": 8,
+    "lines": [
+     {
+      "speaker": "narrator",
+      "mood": "neutral",
+      "text": "You wake in the sick ward. The doctor says a granny did this. He's impressed."
+     }
+    ]
+   }
+  },
   "bandits": {
    "title": "Bandits on the Riverbank",
    "place": "road",
@@ -1070,6 +1315,46 @@
  },
  "ambushes": [
   {
+   "battle": "robbers",
+   "maps": [
+    "onion_street",
+    "argiletum",
+    "forum",
+    "via_nomentana",
+    "amphitheatre",
+    "riverbank"
+   ],
+   "needs": "robber_beaten",
+   "doors_first": 3,
+   "lines": [
+    {
+     "speaker": "robber",
+     "mood": "alarmed",
+     "text": "That's him, Granny! The one with the trousers!"
+    },
+    {
+     "speaker": "narrator",
+     "mood": "neutral",
+     "text": "The man with the knife is back. He has brought his cousins. All of them. And a very small old woman."
+    },
+    {
+     "speaker": "granny",
+     "mood": "neutral",
+     "text": "You hit my Lucius. Nobody hits my Lucius but me."
+    },
+    {
+     "speaker": "player",
+     "mood": "neutral",
+     "text": "He had a knife!"
+    },
+    {
+     "speaker": "granny",
+     "mood": "alarmed",
+     "text": "Everybody's got a knife. It's Rome. Boys."
+    }
+   ]
+  },
+  {
    "battle": "blues",
    "maps": [
     "forum",
@@ -1110,12 +1395,17 @@
  ],
  "backbone": {
   "speakers": {
+   "granny": "Granny Lupa",
    "maximus": "Maximus",
    "blue_boss": "Big Cotta",
    "varro": "Centurion Varro",
    "tigris": "Tigris of Capua"
   },
   "voices": {
+   "granny": {
+    "pitch": 1.35,
+    "color": "#DCC7A0"
+   },
    "maximus": {
     "pitch": 0.55,
     "color": "#B9573A"

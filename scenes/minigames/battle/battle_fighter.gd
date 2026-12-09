@@ -53,6 +53,8 @@ var shield: bool = false
 var armor: bool = false
 var ranged: bool = false
 var weapon: String = "fist"
+## What a ranged fighter throws: "stone" (slingers) or "pot" (Lollia).
+var shot: String = "stone"
 var barks: Dictionary = {}
 
 var state: State = State.IDLE
@@ -70,6 +72,13 @@ var say_left: float = 0.0
 var out_time: float = 0.0
 var eating: bool = false
 var enter_to: Vector2 = Vector2.ZERO
+## Height off the ground (flying after a big hit) and how fast it changes.
+var z: float = 0.0
+var vz: float = 0.0
+## Seconds left flying as a thrown body that knocks over whoever it hits.
+var thrown: float = 0.0
+## Set by tick when it lands from a flight (the game puffs dust).
+var landed: bool = false
 
 
 ## Fills the numbers from a "fighters" entry of battles.json.
@@ -86,6 +95,7 @@ func setup(stats: Dictionary) -> void:
 	ranged = bool(stats.get("ranged", false))
 	is_boss = bool(stats.get("boss", false))
 	weapon = str(stats.get("weapon", "fist"))
+	shot = str(stats.get("shot", "stone"))
 	size = float(stats.get("size", 1.0))
 	barks = stats.get("barks", {}) if stats.get("barks", {}) is Dictionary else {}
 
@@ -117,11 +127,35 @@ func tick(delta: float) -> bool:
 	if state == State.OUT:
 		out_time += delta
 	pos += vel * delta
-	vel = vel.lerp(Vector2.ZERO, clampf(KNOCK_FRICTION * delta, 0.0, 1.0))
+	var friction: float = KNOCK_FRICTION * (0.15 if z > 0.0 else 1.0)
+	vel = vel.lerp(Vector2.ZERO, clampf(friction * delta, 0.0, 1.0))
+	thrown -= delta
+	_fly(delta)
 	if timer <= 0.0:
 		return false
 	timer -= delta
 	return timer <= 0.0
+
+
+const GRAVITY: float = 900.0
+
+
+## Up and down after a big hit; lands with a bump.
+func _fly(delta: float) -> void:
+	if z <= 0.0 and vz <= 0.0:
+		return
+	vz -= GRAVITY * delta
+	z += vz * delta
+	if z <= 0.0:
+		z = 0.0
+		vz = -vz * 0.35 if vz < -120.0 else 0.0
+		landed = true
+
+
+## Throws it up in the air (a knock-out, a heavy hit).
+func launch(up: float) -> void:
+	vz = up
+	z = maxf(z, 0.1)
 
 
 ## Speed after a rally (friends go faster for a while).
@@ -150,8 +184,8 @@ func bark(kind: String) -> String:
 
 
 func draw(canvas: CanvasItem, font: Font, shake: Vector2) -> void:
-	var feet: Vector2 = pos + shake
-	_draw_shadow(canvas, feet)
+	_draw_shadow(canvas, pos + shake)
+	var feet: Vector2 = pos + shake + Vector2(0.0, -z)
 	if texture == null:
 		return
 	var scale: Vector2 = Vector2(SCALE * size * facing, SCALE * size)
@@ -229,6 +263,8 @@ func _draw_weapon(canvas: CanvasItem) -> void:
 			canvas.draw_rect(Rect2(hand.x - 1.0, hand.y - 0.5, 10.0, 1.0), WOOD)
 		"sling":
 			canvas.draw_rect(Rect2(hand.x, hand.y, 1.0, 5.0), ROPE)
+		"pot":
+			canvas.draw_rect(Rect2(hand.x - 2.0, hand.y - 4.0, 4.0, 4.0), Color("#9A6A24"))
 		"net":
 			canvas.draw_arc(hand + Vector2(4.0, 0.0), 4.0, 0.0, TAU, 8, ROPE, 1.0)
 		"broom":

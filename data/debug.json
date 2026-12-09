@@ -36,6 +36,7 @@
     {"label": "Battle now: bandits on the riverbank (pistol)", "item": "gun", "rent": "done", "map": "riverbank", "then": "battle:bandits"},
     {"label": "Battle now: Cassius's rebels at the camp (pistol)", "item": "gun", "rent": "done", "map": "castra", "then": "battle:cassius"},
     {"label": "Battle now: Capua's gladiators (arena)", "rent": "done", "map": "amphitheatre", "then": "battle:capua"},
+    {"label": "Battle now: the robber's family (friends who trust you join)", "rent": "done", "map": "onion_street", "then": "battle:robbers"},
     {"label": "Story: the Honest Porters (Ursus asks)", "rent": "done", "story": "porters", "step": 0},
     {"label": "Story: Thunder on the River (army, after Durus)", "item": "gun", "rent": "done", "story": "army_patrol", "step": 0},
     {"label": "Story: Rome against Capua (Pugnax)", "rent": "done", "story": "arena_team", "step": 0}
