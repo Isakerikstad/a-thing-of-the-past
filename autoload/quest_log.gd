@@ -99,6 +99,10 @@ func lines_for(npc_id: String) -> Array:
 	var rent: Array = _rent_quest_lines(npc_id)
 	if not rent.is_empty():
 		return rent
+	# Someone remembers what you did on a mission, once.
+	var echo: Array = MissionRules.echo_lines(npc_id)
+	if not echo.is_empty():
+		return echo
 	# Touchy people pick a quarrel; the wrong answer starts a brawl.
 	var quarrel: Array = Justice.quarrel_lines(npc_id)
 	if not quarrel.is_empty():
@@ -252,6 +256,8 @@ func _on_choice_made(choice: Dictionary) -> void:
 	_pending_game = str(choice.get("game", ""))
 	if choice.get("beaten") is Dictionary:
 		stories.beat_after_talk(choice["beaten"])
+	stories.on_choice(choice)
+	MissionRules.on_choice(choice)
 	changed.emit(state)
 
 

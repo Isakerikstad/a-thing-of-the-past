@@ -9,6 +9,7 @@ Only works when you run the game from Godot (F5). Never in a release.
              by itself). Names show under things you walk past.
   F2         Testing menu at "Play a mini-game": any mini-game or any
              "Talk them round" talk, right now.
+  J          Journal. Up/Down + E picks which story to follow.
   F1 or `    Testing menu (the ` key is under Esc). Arrows move,
              E / Enter / Right picks, Left goes back, F1 / Esc closes.
   F3         Play the next 3D cinematic (works on the title too).
