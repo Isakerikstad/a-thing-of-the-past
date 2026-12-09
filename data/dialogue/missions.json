@@ -760,6 +760,9 @@
    ]
   },
   "mission_ui": {
+   "followed": "* %s",
+   "following_mark": "* ",
+   "journal_help": "Up/Down pick a story. E follows it. E again stops.",
    "act_up": "They believe you.",
    "act_down": "Too many questions. They're wary.",
    "learn_up": "You learned something.",

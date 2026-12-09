@@ -67,6 +67,10 @@ func _refresh_goals() -> void:
 		if not before.has(_goals[index]) and not before.is_empty():
 			_follow = index
 			break
+	# A story the player chose to follow keeps the arrow.
+	var chosen: int = _goals.find(QuestLog.stories.followed_target())
+	if chosen >= 0:
+		_follow = chosen
 	goal_map = _goal_map(_goal())
 
 
@@ -103,6 +107,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	_follow = (_follow + 1) % _goals.size()
 	goal_map = _goal_map(_goal())
+	QuestLog.stories.followed = QuestLog.stories.story_of(_goal())
+	QuestLog.changed.emit(QuestLog.state)
 	Events.toast_requested.emit(_ui("following") % str(_goal().get("text", "")).trim_prefix("- "), GOLD)
 
 

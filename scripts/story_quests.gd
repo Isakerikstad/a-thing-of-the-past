@@ -40,6 +40,9 @@ const LOVE_COLOR: Color = Color("#E89AB0")
 ## Story id -> index of its current step.
 var progress: Dictionary = {}
 var beatings: int = 0
+## The story the player chose to follow (journal or G). It shows first on
+## the HUD and gets the guide arrow. "" lets the newest stories show.
+var followed: String = ""
 ## Story ids in the order you started them.
 var _started: Array[String] = []
 var _pending: String = ""
@@ -63,6 +66,7 @@ func reset() -> void:
 	_wake_lines = []
 	_choice_beating = {}
 	_cover = {}
+	followed = ""
 
 
 ## A choice with "beaten": {map, spot, cost, lines}. You get it once the talk ends.
@@ -254,13 +258,21 @@ func _bruise_line(cost: int) -> Dictionary:
 	return {"speaker": "narrator", "mood": "neutral", "text": text.strip_edges()}
 
 
-## HUD lines: what to do now in the stories under way. Only the newest
-## MAX_SHOWN fit; the rest are counted ("+2 more stories").
+## HUD lines: what to do now in the stories under way. The followed one
+## comes first, marked; then the newest, MAX_SHOWN in all. The rest are
+## counted ("+2 more stories").
 func objectives() -> PackedStringArray:
 	var parts: PackedStringArray = []
-	for story_id: Variant in _started:
-		if not is_done(str(story_id)):
-			parts.append("- " + _goal_text(str(story_id)))
+	for story_id: String in running():
+		if story_id != followed:
+			parts.append("- " + _goal_text(story_id))
+	if running().has(followed):
+		parts.append(DataStore.get_mission_ui().get("followed", "> %s") % _goal_text(followed))
+		parts = parts.slice(parts.size() - 1) + parts.slice(0, parts.size() - 1)
+		if parts.size() > MAX_SHOWN:
+			parts = PackedStringArray([parts[0]]) + parts.slice(parts.size() - MAX_SHOWN + 1)
+			parts.append(DataStore.get_story_text("more")[0] % (running().size() - MAX_SHOWN))
+		return parts
 	var hidden: int = parts.size() - MAX_SHOWN
 	if hidden > 0:
 		parts = parts.slice(parts.size() - MAX_SHOWN)
@@ -271,10 +283,42 @@ func objectives() -> PackedStringArray:
 ## Where the stories under way send you, newest last (same order as the HUD).
 func targets() -> Array:
 	var found: Array = []
-	for story_id: Variant in _started:
-		if not is_done(str(story_id)):
-			found.append(Guide.step_target(_current(str(story_id)), _goal_text(str(story_id))))
+	for story_id: String in running():
+		found.append(target_of(story_id))
 	return found
+
+
+## Where one story sends you now: {"talk"/"enter", "text"}.
+func target_of(story_id: String) -> Dictionary:
+	return Guide.step_target(_current(story_id), _goal_text(story_id))
+
+
+## Started and not finished, oldest first.
+func running() -> Array[String]:
+	var found: Array[String] = []
+	for story_id: String in _started:
+		if not is_done(story_id):
+			found.append(story_id)
+	return found
+
+
+## Follow this story ("" for none). The HUD and the arrow change at once.
+func follow(story_id: String) -> void:
+	followed = story_id
+	changed.emit()
+
+
+## The goal of the followed story, if it is still running. {} if none.
+func followed_target() -> Dictionary:
+	return target_of(followed) if running().has(followed) else {}
+
+
+## The running story whose goal this is, or "".
+func story_of(goal: Dictionary) -> String:
+	for story_id: String in running():
+		if target_of(story_id) == goal:
+			return story_id
+	return ""
 
 
 ## What to do now: the current step's "goal", else the step before's "objective".

@@ -214,6 +214,9 @@ MISSIONS (data/dialogue/missions.json, scripts/mission_rules.gd)
   mention what you did, once, on your next talk.
   Crowds: missions.json "visitors" puts voters, listeners at the fish
   crate, dockers, petitioners, senators, recruits and soldiers on maps.
+  Follow one: in the journal (J), up/down picks a story under way, E
+  follows it (E again stops). G does the same while cycling goals. The
+  followed story shows first on the HUD with "*" and keeps the arrow.
 
 ROBBER (data/dialogue/robbery.json, scenes/npc/robber_spawner.gd)
   Once per hour of play, at a random minute (not the first or last 3),
