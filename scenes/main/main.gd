@@ -20,6 +20,9 @@ extends Node
 ## 3D cinematics (scenes/cinematics) play on arrival in Rome and the first
 ## time you walk into the Forum. F3 plays them one after another, for testing.
 ## F2 opens the testing menu at "Play a mini-game" (any game or talk, now).
+## Street hustlers (scripts/hustles.gd) play their games from the first talk:
+## chariot race, walnut cups, fishing, the wine counter, hot food (buffs.gd)
+## and Celer's timed parcel runs (courier.gd).
 
 const STATION_MAP: PackedScene = preload("res://scenes/maps/train_station.tscn")
 const STREET_MAP: PackedScene = preload("res://scenes/maps/roman_street.tscn")
@@ -66,6 +69,11 @@ const MINIGAMES: Dictionary = {
 	"carts": preload("res://scenes/minigames/carts_game.tscn"),
 	"graffiti": preload("res://scenes/minigames/graffiti_game.tscn"),
 	"battle": preload("res://scenes/minigames/battle/battle_game.tscn"),
+	"chariot": preload("res://scenes/minigames/chariot_game.tscn"),
+	"shells": preload("res://scenes/minigames/shells_game.tscn"),
+	"fishing": preload("res://scenes/minigames/fishing_game.tscn"),
+	"pour": preload("res://scenes/minigames/pour_game.tscn"),
+	"food": preload("res://scenes/minigames/food_stall.tscn"),
 }
 const CINEMATIC_SCENE: PackedScene = preload("res://scenes/cinematics/cinematic_player.tscn")
 ## Cinematics that play the first time you walk into a map (map id: cinematic id).
@@ -122,6 +130,7 @@ var _gun: Gun = Gun.new()
 var _followers: FollowerTrain = FollowerTrain.new()
 var _justice: Justice = Justice.new()
 var _battles: Battles = Battles.new()
+var _buffs: Buffs = Buffs.new()
 var _in_rome: bool = false
 var _player: CharacterBody2D = null
 var _jump: DebugJump = DebugJump.new(MAP_PATHS)
@@ -142,6 +151,7 @@ func _ready() -> void:
 	add_child(_followers)
 	add_child(_justice)
 	add_child(_battles)
+	add_child(_buffs)
 	_title = TITLE_SCENE.instantiate()
 	_title_layer.add_child(_title)
 	_title.start_pressed.connect(_on_start_pressed)
@@ -284,6 +294,7 @@ func _load_map(map_scene: PackedScene, spot_name: String = "", map_id: String = 
 	_in_rome = map_scene != STATION_MAP
 	GameState.map_id = map_id if _in_rome else ""
 	_hud.set_active(_in_rome)
+	_buffs.in_rome = _in_rome
 	_pots.set_map(map, _in_rome and map_id in POT_MAPS)
 	_thieves.set_map(map, _in_rome and map_id in THIEF_MAPS)
 	_robbers.set_map(map, _in_rome, map_id in ROBBER_MAPS)

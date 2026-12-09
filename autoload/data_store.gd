@@ -20,7 +20,7 @@ const ROBBERY_PATH: String = "res://data/dialogue/robbery.json"
 const EXTRA_PATHS: Array[String] = [
 	"res://data/dialogue/military.json", "res://data/dialogue/bakery.json",
 	"res://data/dialogue/talks.json", BATTLES_PATH,
-	"res://data/dialogue/missions.json",
+	"res://data/dialogue/missions.json", "res://data/dialogue/hustles.json",
 ]
 ## Kinds of answer in "Talk them round" (talks.json "sway").
 const SWAY_KINDS: Array[String] = ["future", "filth", "flattery", "bribe"]

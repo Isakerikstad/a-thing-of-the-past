@@ -8,7 +8,9 @@ Only works when you run the game from Godot (F5). Never in a release.
   G          Gold arrow points at the next goal (it follows a new goal
              by itself). Names show under things you walk past.
   F2         Testing menu at "Play a mini-game": any mini-game or any
-             "Talk them round" talk, right now.
+             "Talk them round" talk, right now. The hustlers' games are
+             at the top (chariot, walnut, fishing, wine counter, food).
+             Parcel runs: F1 > Go to a place > Onion Street > Celer.
   J          Journal. Up/Down + E picks which story to follow.
   F1 or `    Testing menu (the ` key is under Esc). Arrows move,
              E / Enter / Right picks, Left goes back, F1 / Esc closes.

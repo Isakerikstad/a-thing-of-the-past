@@ -126,6 +126,12 @@ func _draw_feats(at: Vector2, text: Dictionary) -> void:
 	if talked_round + GameState.get_stat("lamps_sold") + GameState.get_stat("carts_best") + GameState.get_stat("graffiti_done") > 0:
 		lines.append(str(text.get("talks", "%d %d %d %d %d")) % [GameState.get_stat("sway_won"), talked_round,
 			GameState.get_stat("lamps_sold"), GameState.get_stat("carts_best"), GameState.get_stat("graffiti_done")])
+	var hustled: int = 0
+	for key: String in ["races_won", "fish_caught", "parcels_on_time", "walnuts_won", "drinks_poured"]:
+		hustled += GameState.get_stat(key)
+	if hustled > 0:
+		lines.append(str(text.get("hustles_line", "%d %d %d %d %d")) % [GameState.get_stat("races_won"), GameState.get_stat("fish_caught"),
+			GameState.get_stat("parcels_on_time"), GameState.get_stat("walnuts_won"), GameState.get_stat("drinks_poured")])
 	if GameState.get_stat("buns_sold") > 0:
 		lines.append(str(text.get("buns", "%d")) % GameState.get_stat("buns_sold"))
 	# Many feats: squeeze the rows so they stay inside the book.

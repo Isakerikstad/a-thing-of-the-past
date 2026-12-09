@@ -26,7 +26,7 @@ func _physics_process(_delta: float) -> void:
 	if direction != Vector2.ZERO:
 		_facing = direction
 		_interact_ray.target_position = _facing * INTERACT_REACH
-	var speed: float = RUN_SPEED if Input.is_action_pressed("run") else WALK_SPEED
+	var speed: float = RUN_SPEED * Buffs.run_factor() if Input.is_action_pressed("run") else WALK_SPEED
 	velocity = direction * speed
 	move_and_slide()
 	_interact_ray.force_raycast_update()

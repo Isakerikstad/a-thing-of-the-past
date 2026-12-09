@@ -33,6 +33,8 @@ var stories: StoryQuests = StoryQuests.new(self)
 var politics: Politics = Politics.new()
 ## "Talk them round" with main characters (scripts/sway_talks.gd).
 var talks: SwayTalks = SwayTalks.new()
+## Celer's timed parcel runs (scripts/courier.gd).
+var courier: Courier = Courier.new()
 var _pending_favour: String = ""
 var _pending_asses: int = 0
 var _pending_game: String = ""
@@ -45,6 +47,7 @@ func _ready() -> void:
 	stories.changed.connect(func() -> void: changed.emit(state))
 	politics.changed.connect(func() -> void: changed.emit(state))
 	talks.changed.connect(func() -> void: changed.emit(state))
+	courier.changed.connect(func() -> void: changed.emit(state))
 	Events.choice_made.connect(talks.on_choice_made)
 	Events.choice_made.connect(_on_choice_made)
 	Events.choice_made.connect(politics.on_choice_made)
@@ -58,6 +61,8 @@ func reset() -> void:
 	stories.reset()
 	politics.reset()
 	talks.reset()
+	courier.reset()
+	GameState.buffs.clear()
 	_pending_favour = ""
 	_pending_asses = 0
 	_pending_game = ""
@@ -80,6 +85,13 @@ func advance() -> void:
 func lines_for(npc_id: String) -> Array:
 	GameState.talking_to = "" if DataStore.is_readable(npc_id) else npc_id
 	JournalBook.note("read" if DataStore.is_readable(npc_id) else "people", npc_id)
+	# A parcel you carry goes first: it's quick, and the clock is running.
+	var parcel: Array = courier.lines_for(npc_id)
+	if not parcel.is_empty():
+		return parcel
+	var hustle: Array = Hustles.lines_for(npc_id)
+	if not hustle.is_empty():
+		return hustle
 	if state == State.COMPLETE:
 		var home_lines: Array = _home.lines_for(npc_id)
 		if not home_lines.is_empty():
@@ -254,6 +266,8 @@ func _on_choice_made(choice: Dictionary) -> void:
 		GameState.flags[sets] = true
 	purse_asses += int(choice.get("asses", 0)) - int(choice.get("cost", 0))
 	_pending_game = str(choice.get("game", ""))
+	if bool(choice.get("courier", false)):
+		courier.start()
 	if choice.get("beaten") is Dictionary:
 		stories.beat_after_talk(choice["beaten"])
 	stories.on_choice(choice)
@@ -308,6 +322,8 @@ func objective() -> String:
 			var home: String = _home.objective()
 			if not home.is_empty():
 				parts.append(home)
+	if courier.is_running():
+		parts.append(courier.objective())
 	parts.append_array(politics.objectives())
 	parts.append_array(stories.objectives())
 	for giver: Variant in DataStore.get_favour_givers():
@@ -329,6 +345,8 @@ func guide_targets() -> Array:
 			found.append({"talk": "crispus", "text": str(quest.get("objective_return", ""))})
 		State.COMPLETE:
 			found.append(_home.target())
+	if courier.is_running():
+		found.push_front(courier.guide_target())
 	found.append_array(politics.targets())
 	found.append_array(stories.targets())
 	for giver: Variant in DataStore.get_favour_givers():
