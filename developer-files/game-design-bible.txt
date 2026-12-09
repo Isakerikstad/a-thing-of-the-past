@@ -197,6 +197,23 @@ SIDE STORIES (data/dialogue/stories.json, scripts/story_quests.gd)
   The journal counts nights.
   Places: Forum east edge -> amphitheatre square (Baths of Titus door,
   gladiator school to the east); Forum lane east -> the Tiber quay.
+MISSIONS (data/dialogue/missions.json, scripts/mission_rules.gd)
+  Long stories that cross the city: each delivery opens a new task in a
+  new district, with obstacles on the way (tolls, ushers, beatings, a
+  game). Never straight back and forth. After the rent quest.
+    The Senator's Runaway  baths, gladiator school, quay, (camp), baths
+    The Seal on the Bill   tavern, Forum, Basilica, army camp, tavern
+    Bad Fish               quay, island hospital, Forum, Senate, quay
+  Up to 4 answers, tagged Pretend / Ask / Truth / Rude. Pretending is
+  "act" +1. Asking is "learn" +1, often act -1. A "check" at the end of
+  a talk: act too low, they won't give you the job (too_honest); learn
+  too low, you got the job but not the facts, and the story takes a
+  worse branch (too_fake). Steps branch with "if" / "unless" flags.
+  Your name: answers add rep liar/brute/honest/charmer. At 3 Rome knows
+  (flag known_<kind>, toast, journal line, street barks). Echoes: people
+  mention what you did, once, on your next talk.
+  Crowds: missions.json "visitors" puts voters, listeners at the fish
+  crate, dockers, petitioners, senators, recruits and soldiers on maps.
 
 ROBBER (data/dialogue/robbery.json, scenes/npc/robber_spawner.gd)
   Once per hour of play, at a random minute (not the first or last 3),

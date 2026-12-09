@@ -18,6 +18,15 @@ extends RefCounted
 ## and you wake up there: the love scene happens off screen.
 ## "moved": {"map", "spot", "lines"} is the same walk without the beating
 ## (someone takes you there). "game": "trial" opens that mini-game after.
+##
+## Missions (data/dialogue/missions.json) are stories that use more keys:
+## "goal": the HUD text while this step is the one to do (wins over the
+## step before's "objective"). "if": flag (or a list, all needed) and
+## "unless": flag: the step is skipped when it doesn't fit, so choices
+## branch the story.
+## Choices may carry "act" (your pretending lands, or flops if negative) and
+## "learn" (you found something out). A step's "check" judges them when its
+## talk ends: see scripts/mission_rules.gd.
 
 signal changed
 
@@ -37,6 +46,8 @@ var _pending: String = ""
 var _wake_lines: Array = []
 ## A beating earned by a choice (saying the wrong thing). Lands after the talk.
 var _choice_beating: Dictionary = {}
+## Story id -> {"act": n, "learn": n}, counted since the last check.
+var _cover: Dictionary = {}
 var _owner: Node
 
 
@@ -51,11 +62,23 @@ func reset() -> void:
 	_pending = ""
 	_wake_lines = []
 	_choice_beating = {}
+	_cover = {}
 
 
 ## A choice with "beaten": {map, spot, cost, lines}. You get it once the talk ends.
 func beat_after_talk(beaten: Dictionary) -> void:
 	_choice_beating = beaten
+
+
+## An answer during a story's talk: count its acting and learning.
+func on_choice(choice: Dictionary) -> void:
+	if _pending.is_empty() or not (choice.has("act") or choice.has("learn")):
+		return
+	var cover: Dictionary = _cover.get(_pending, {"act": 0, "learn": 0})
+	for key: String in ["act", "learn"]:
+		cover[key] = int(cover[key]) + int(choice.get(key, 0))
+	_cover[_pending] = cover
+	MissionRules.show_cover(choice)
 
 
 func is_done(story_id: String) -> bool:
@@ -117,10 +140,13 @@ func on_dialogue_finished() -> void:
 	if story_id.is_empty() or is_done(story_id):
 		return
 	var done: Dictionary = _current(story_id)
+	if done.get("check") is Dictionary and not _judge(story_id, done["check"]):
+		return
 	progress[story_id] = step_index(story_id) + 1
 	if not story_id in _started:
 		_started.append(story_id)
 	_reward(done)
+	_skip_closed(story_id)
 	var friends_only: String = str(done.get("stop_unless", ""))
 	if not friends_only.is_empty() and not GameState.flags.has(friends_only):
 		progress[story_id] = _steps(story_id).size()
@@ -138,6 +164,36 @@ func on_dialogue_finished() -> void:
 		Events.minigame_requested.emit.call_deferred(game)
 
 
+## The check at the end of a talk. False if the step must be played again.
+func _judge(story_id: String, check: Dictionary) -> bool:
+	var outcome: Dictionary = MissionRules.judge(_cover.get(story_id, {}), check)
+	_cover.erase(story_id)
+	_reward(outcome)
+	var lines: Variant = outcome.get("lines", [])
+	if lines is Array and not lines.is_empty():
+		Events.dialogue_requested.emit.call_deferred(lines)
+	if outcome.get("beaten") is Dictionary:
+		_beat_up(outcome["beaten"])
+	if outcome.get("end", false):
+		progress[story_id] = _steps(story_id).size()
+		GameState.flags["story_%s_failed" % story_id] = true
+		changed.emit()
+		return false
+	return not outcome.get("retry", false)
+
+
+## Steps whose "if" flag is missing, or whose "unless" flag is set, are passed by.
+func _skip_closed(story_id: String) -> void:
+	while not is_done(story_id):
+		var step: Dictionary = _current(story_id)
+		var needed: Variant = step.get("if", [])
+		var all_set: bool = GameState.flags.has_all(needed if needed is Array else [needed])
+		var unless: String = str(step.get("unless", ""))
+		if all_set and (unless.is_empty() or not GameState.flags.has(unless)):
+			return
+		progress[story_id] = step_index(story_id) + 1
+
+
 func _reward(done: Dictionary) -> void:
 	var sets: String = str(done.get("sets", ""))
 	if not sets.is_empty():
@@ -147,6 +203,7 @@ func _reward(done: Dictionary) -> void:
 	if trust is Dictionary:
 		for npc_id: Variant in trust.keys():
 			GameState.change_trust(str(npc_id), int(trust[npc_id]))
+	MissionRules.add_name(str(done.get("rep", "")))
 
 
 ## Three hits, a thud, black, and you wake up somewhere else, poorer.
@@ -203,8 +260,7 @@ func objectives() -> PackedStringArray:
 	var parts: PackedStringArray = []
 	for story_id: Variant in _started:
 		if not is_done(str(story_id)):
-			var just_done: Dictionary = _steps(str(story_id))[step_index(str(story_id)) - 1]
-			parts.append("- " + str(just_done.get("objective", "")))
+			parts.append("- " + _goal_text(str(story_id)))
 	var hidden: int = parts.size() - MAX_SHOWN
 	if hidden > 0:
 		parts = parts.slice(parts.size() - MAX_SHOWN)
@@ -217,9 +273,17 @@ func targets() -> Array:
 	var found: Array = []
 	for story_id: Variant in _started:
 		if not is_done(str(story_id)):
-			var just_done: Dictionary = _steps(str(story_id))[step_index(str(story_id)) - 1]
-			found.append(Guide.step_target(_current(str(story_id)), str(just_done.get("objective", ""))))
+			found.append(Guide.step_target(_current(str(story_id)), _goal_text(str(story_id))))
 	return found
+
+
+## What to do now: the current step's "goal", else the step before's "objective".
+func _goal_text(story_id: String) -> String:
+	var goal: String = str(_current(story_id).get("goal", ""))
+	if not goal.is_empty():
+		return goal
+	var just_done: Variant = _steps(story_id)[maxi(step_index(story_id) - 1, 0)]
+	return str(just_done.get("objective", "")) if just_done is Dictionary else ""
 
 
 ## Testing (F1 menu): this story is ready at step "step" (0 = not begun),

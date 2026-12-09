@@ -3,8 +3,11 @@ extends PanelContainer
 ## World text box. Types each line at 45 letters/s, with a short breath at
 ## commas and full stops and a voice blip per letter (each person has their
 ## own pitch). Interact finishes the line, then moves to the next.
-## A {"choices": [...]} entry shows up to three answers: up and down pick,
-## interact chooses. The chosen answer's lines play next. Beside the name,
+## A {"choices": [...]} entry shows up to four answers: up and down pick,
+## interact chooses. The chosen answer's lines play next. A choice with
+## "tone" (act, ask, truth, rude) gets a small tag in front, so you can see
+## when you are pretending. With four answers the name row hides to fit.
+## Beside the name,
 ## five pips show how much that person trusts you.
 
 const LETTERS_PER_SECOND: float = 45.0
@@ -14,6 +17,8 @@ const BLIP_EVERY: int = 2             # letters per blip
 const ALARM_SHAKE_PX: float = 3.0
 const OPEN_SECONDS: float = 0.15
 const CHOICE_FONT_SIZE: int = 14
+## More answers than this and the name row makes room.
+const CHOICES_WITH_NAME: int = 3
 const PIP_SIZE: Vector2 = Vector2(5.0, 5.0)
 const GOLD: Color = Color("#EBC873")
 const CREAM_DIM: Color = Color("#A89F8C")
@@ -241,8 +246,17 @@ func _draw_choices() -> void:
 		if label == null or i >= _choices.size():
 			continue
 		var chosen: bool = i == _choice_index
-		label.text = ("> " if chosen else "  ") + str(_choices[i].get("text", ""))
+		label.text = ("> " if chosen else "  ") + _tone_tag(_choices[i]) + str(_choices[i].get("text", ""))
 		label.add_theme_color_override("font_color", GOLD if chosen else CREAM_DIM)
+
+
+## "Pretend: " for a choice with "tone": "act" (words in missions.json).
+func _tone_tag(choice: Dictionary) -> String:
+	var tone: String = str(choice.get("tone", ""))
+	if tone.is_empty():
+		return ""
+	var tag: String = str(DataStore.get_mission_ui().get("tone_" + tone, ""))
+	return "" if tag.is_empty() else tag + " "
 
 
 ## Plays the chosen answer's lines next and tells QuestLog what changed.
@@ -265,6 +279,7 @@ func _set_choosing(on: bool) -> void:
 		_choices = []
 	_choice_list.visible = on
 	_text_label.visible = not on
+	$Margin/Rows/NameRow.visible = not on or _choices.size() <= CHOICES_WITH_NAME
 	if on:
 		_name_label.text = DataStore.get_speaker_name("player")
 		_name_label.add_theme_color_override("font_color", NAME_COLOR.get("player", GOLD))

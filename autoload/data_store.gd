@@ -8,7 +8,7 @@ const BACKBONE_PATH: String = "res://data/dialogue/backbone.json"
 const HOMES_PATH: String = "res://data/dialogue/homes.json"
 const STORIES_PATH: String = "res://data/dialogue/stories.json"
 const RELATIONSHIPS_PATH: String = "res://data/dialogue/relationships.json"
-const MAX_CHOICES: int = 3
+const MAX_CHOICES: int = 4
 const MAX_CHOICE_LETTERS: int = 40
 const FUN_PATH: String = "res://data/dialogue/fun.json"
 const BANTER_PATH: String = "res://data/dialogue/banter.json"
@@ -19,6 +19,7 @@ const ROBBERY_PATH: String = "res://data/dialogue/robbery.json"
 ## "backbone", "fun" and "stories" parts are added the same way as banter.
 const EXTRA_PATHS: Array[String] = [
 	"res://data/dialogue/military.json", "res://data/dialogue/bakery.json",
+	"res://data/dialogue/missions.json",
 ]
 const POLITICS_PATH: String = "res://data/dialogue/politics.json"
 ## Sections of politics.json that add to the ones in backbone.json.
@@ -417,7 +418,7 @@ func _check_lines_in(value: Variant, where: String, problems: PackedStringArray)
 			_check_lines_in(value[key], "%s.%s" % [where, str(key)], problems)
 
 
-## 1 to 3 answers, each short, clean and followed by lines.
+## 1 to 4 answers, each short, clean and followed by lines.
 func _check_choices(choices: Variant, where: String, problems: PackedStringArray) -> void:
 	if not choices is Array or choices.is_empty() or choices.size() > MAX_CHOICES:
 		problems.append("%s: choices must be a list of 1-%d" % [where, MAX_CHOICES])
@@ -626,6 +627,17 @@ func _flag_bark() -> String:
 		if GameState.flags.has(str(flag)) and lines is Array and not lines.is_empty() and randf() < 0.5:
 			return str(lines.pick_random())
 	return ""
+
+
+## Lines people say once because of what you did (scripts/mission_rules.gd).
+func get_echoes() -> Array:
+	var echoes: Variant = _backbone.get("echoes", [])
+	return echoes if echoes is Array else []
+
+
+## Toasts and journal words for missions (missions.json "mission_ui").
+func get_mission_ui() -> Dictionary:
+	return _section("mission_ui")
 
 
 ## People stories place on maps for a while (scenes/npc/story_visitors.gd).

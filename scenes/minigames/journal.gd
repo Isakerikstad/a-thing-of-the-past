@@ -22,6 +22,9 @@ func _draw() -> void:
 	var text: Dictionary = DataStore.get_fun("journal")
 	write(Vector2(48.0, 46.0), str(text.get("title", "")), 16, GOLD)
 	write(Vector2(48.0, 64.0), str(text.get("rank", "%s")) % JournalBook.rank_name(), 11, TEAL)
+	var known_as: String = MissionRules.known_as()
+	if not known_as.is_empty():
+		write(Vector2(48.0, 77.0), known_as, 10, CREAM_DIM)
 	var objective: String = QuestLog.objective()
 	write(Vector2(48.0, 90.0), str(text.get("doing", "")), 12, GOLD)
 	write(Vector2(48.0, 106.0), objective if not objective.is_empty() else str(text.get("nothing", "")), 11, CREAM, 260.0)
