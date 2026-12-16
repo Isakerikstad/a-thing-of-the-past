@@ -71,6 +71,10 @@ func _refresh_goals() -> void:
 	var chosen: int = _goals.find(QuestLog.stories.followed_target())
 	if chosen >= 0:
 		_follow = chosen
+	# A parcel on the clock beats everything.
+	var parcel: int = _goals.find(QuestLog.courier.guide_target())
+	if parcel >= 0:
+		_follow = parcel
 	goal_map = _goal_map(_goal())
 
 

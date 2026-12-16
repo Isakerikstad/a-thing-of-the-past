@@ -218,6 +218,25 @@ MISSIONS (data/dialogue/missions.json, scripts/mission_rules.gd)
   follows it (E again stops). G does the same while cycling goals. The
   followed story shows first on the HUD with "*" and keeps the arrow.
 
+HUSTLES (data/dialogue/hustles.json, scripts/hustles.gd)
+  People with a game or job any time, from the first talk. Gold coin over
+  their heads and on the map (M). Stakes 0/5/10/20/40, paid up front.
+    Pompo (amphitheatre)  Chariot race, 3 laps. Up/Down lane, hold E whip
+      (245 px/s vs 165; horses tire in 2.6 s, sulk 1.6 s). Dung keeps 40%
+      speed. 1st: stake x3 + 8. 2nd: stake back + 2. Else nothing.
+    Lucrio (Forum)  Walnut and 3 cups. Win doubles the pot: go again or
+      take it. From round 2 he may palm it (35%, 55%, 70%): a glint at his
+      sleeve. Shift grabs the sleeve: x2 if he cheated, lose if not.
+    Old Silo (quay)  Fishing, 75 s. Cast bar, strike within 0.75 s, keep
+      the fish in the net. Catches 1-9 asses (sandals, wigs, a duck).
+    Vappa (tavern)  Wine counter, 70 s. Mix to the lines; within 0.07
+      tips 4, within 0.15 tips 2. Over 1.08 spills. Patience 17 s.
+    Porcia (Onion Street)  Food: dormouse 4 (run x1.35, 90 s), garum
+      bread 3 (no thieves, 120 s), lucky cake 6 (next win +50%).
+    Celer (Onion Street)  Parcel runs to 12 people, 30-95 s. Clock at the
+      bottom, arrow points there. Tip 6 + 1 per 5 s left + 2 per on-time
+      run in a row (max +10). Late: 1 as.
+
 ROBBER (data/dialogue/robbery.json, scenes/npc/robber_spawner.gd)
   Once per hour of play, at a random minute (not the first or last 3),
   a man with a knife walks up in an outdoor street (Main.ROBBER_MAPS).

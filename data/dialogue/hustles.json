@@ -1,0 +1,272 @@
+{
+	"_comment": "Hustles: people round Rome with a quick game or job, any time, no story needed (scripts/hustles.gd). Talk to one and you can play at once. Games: scenes/minigames/chariot_game, shells_game, fishing_game, pour_game, food_stall. Food buffs: scripts/buffs.gd. Parcel runs: scripts/courier.gd. Numbers: bible part 3 HUSTLES.",
+	"backbone": {
+		"speakers": {
+			"pompo": "Pompo the Bookie",
+			"lucrio": "Lucrio",
+			"silo": "Old Silo",
+			"vappa": "Vappa",
+			"porcia": "Porcia",
+			"celer": "Celer"
+		},
+		"visitors": {
+			"pompo": {"map": "amphitheatre", "spot": "FromForum", "offset": [276, 42]},
+			"lucrio": {"map": "forum", "spot": "FromArgiletum", "offset": [44, 422]},
+			"silo": {"map": "riverbank", "spot": "WakeUp", "offset": [-40, 14]},
+			"vappa": {"map": "tavern", "spot": "FromStreet", "offset": [30, -62]},
+			"porcia": {"map": "onion_street", "spot": "StrangerSpot", "offset": [-120, 4]},
+			"celer": {"map": "onion_street", "spot": "ScaurusSpot", "offset": [-74, -96]}
+		},
+		"overheard": {
+			"pompo": ["Reds at four to one! Four! I'm robbing myself!", "Need a driver! Light, stupid, no family!", "The Greens are cheating. Bet on the Greens."],
+			"lucrio": ["Find the nut, win the money! Easy! Too easy! Suspiciously easy!", "Walnut, walnut, who's got the walnut?", "Watch the hands. Not that hand."],
+			"silo": ["Come on. Come ON. Bite, you coward.", "Forty years. Never caught a fish that liked me.", "Something down there's eating my worms and laughing."],
+			"vappa": ["Who ordered the vinegar? It's all vinegar. Who ordered it?", "I need hands! Any hands! Clean ones optional!", "Asellina! The Gauls want it neat again!"],
+			"porcia": ["Dormouse! Hot dormouse! It was asleep, it felt nothing!", "Garum bread! Smell it from the Forum!", "Lucky cakes! Rude shape, very lucky!"],
+			"celer": ["Parcels! Running! Fast legs wanted!", "Late is free! Free is bad! Run!", "Who wants to be paid to sweat?"]
+		}
+	},
+	"fun": {
+		"hustles": {
+			"pompo": {
+				"game": "chariot",
+				"hello": [
+					"My driver ran off with the baker's wife. In my chariot. Can you drive?",
+					"Reds need a driver. You look light and badly insured.",
+					"Back for more dust? The horses remember you. They're not happy."
+				],
+				"play": "Drive for the Reds.",
+				"go": "Whip lightly. Horses bite back.",
+				"leave": "Not today.",
+				"bye": "Coward. Smart coward. My favourite kind."
+			},
+			"lucrio": {
+				"game": "shells",
+				"hello": [
+					"Three cups. One walnut. Even a senator could win this. They don't, but they could.",
+					"Find the walnut, double your money. Honest game. Ask anyone. Not him.",
+					"You again! Lucky face. I hate lucky faces. Play."
+				],
+				"play": "Find the walnut.",
+				"go": "Eyes on the cups. Not on my sleeves. Why would you look at my sleeves?",
+				"leave": "Walk on.",
+				"bye": "The walnut will miss you."
+			},
+			"silo": {
+				"game": "fishing",
+				"hello": [
+					"Rod's spare. River's free. Fish are rude. Want a go?",
+					"The Tiber's full of fish. And sandals. And a consul's cousin, but we don't talk about him.",
+					"I buy what you catch. Even the boots. Especially the boots."
+				],
+				"play": "Borrow the rod.",
+				"go": "Cast far, wait long, swear quietly.",
+				"leave": "Some other time.",
+				"bye": "The fish won't miss you either."
+			},
+			"vappa": {
+				"game": "pour",
+				"hello": [
+					"Asellina's upstairs and the Gauls want wine. Pour for me? Tips are yours.",
+					"Romans want it watered. Barbarians want it neat. Everyone wants it now.",
+					"You poured last time and nobody died. That's a promotion here."
+				],
+				"play": "Work the counter.",
+				"go": "Wine's red. Water's clear. Don't mix them up, I did once and got stabbed.",
+				"leave": "I'm drinking, not working.",
+				"bye": "Then pay for that cup."
+			},
+			"porcia": {
+				"game": "food",
+				"hello": [
+					"Hungry? You look hungry. You look like you'd eat a pigeon raw.",
+					"Hot food! Legs, luck, or a smell that clears a street.",
+					"My cakes are lucky. Gamblers swear by them. Gamblers swear at everything."
+				],
+				"play": "Look at the food.",
+				"go": "Point at it. Don't touch it. Touching's extra.",
+				"leave": "Not hungry.",
+				"bye": "You'll be back. Everyone's back."
+			},
+			"celer": {
+				"courier": true,
+				"hello": [
+					"Parcels to run! Get there fast and the tip is fat. Get there late and the tip is a slap.",
+					"Rome runs on parcels. And on people like you, running.",
+					"You again! Legs still working? Good. They're about to stop."
+				],
+				"play": "Run a parcel.",
+				"leave": "My legs say no.",
+				"bye": "Legs never say no. Legs are lazy liars."
+			}
+		},
+		"stakes": {
+			"title": "Your stake",
+			"help": "Left/Right: stake.   E: play.",
+			"none": "Nothing. Play for the glory.",
+			"amount": "%d asses",
+			"lucky": "Lucky cake eaten: win pays half again!",
+			"broke": "Your purse: %d asses"
+		},
+		"chariot": {
+			"title": "The Circus: drive for the Reds",
+			"help": "Up/Down: lane.  Hold E: whip (tires the horses).  Dodge the dung.",
+			"lap": "Lap %d of %d",
+			"speed": "Speed",
+			"horses": "Horses",
+			"places": ["1st", "2nd", "3rd", "4th"],
+			"teams": ["Reds", "Greens", "Blues", "Whites"],
+			"place_now": "You: %s",
+			"countdown": ["3", "2", "1", "GO!"],
+			"over": "%s place!",
+			"press": "E: back to Pompo",
+			"tired": ["The horses are sulking!", "Horses on strike!", "They've stopped caring."],
+			"crash": ["Dung! At full speed!", "Wheel bits everywhere!", "The crowd loved that. You didn't."],
+			"bump": ["Rubbed wheels!", "He's leaning on you!", "Get off my lane!"],
+			"pass": ["Overtake!", "Past him!", "The Reds roar!"],
+			"paid": "%s place. Stake %d. You go home with %d asses.",
+			"result_lines": {
+				"1": [{"speaker": "pompo", "mood": "amused", "text": "First! I bet against you, but I'm still happy. Mostly."}],
+				"2": [{"speaker": "pompo", "mood": "neutral", "text": "Second. The first loser. Still, nobody died. Today."}],
+				"3": [{"speaker": "pompo", "mood": "neutral", "text": "Third. The horses are embarrassed. I can tell."}],
+				"4": [{"speaker": "pompo", "mood": "alarmed", "text": "Last. Behind the Whites. NOBODY loses to the Whites."}]
+			}
+		},
+		"shells": {
+			"title": "Lucrio's walnut",
+			"help": "Watch the walnut.",
+			"pick": "Left/Right: cup.   E: lift it.   Shift: grab his sleeve!",
+			"ride": "E: double or nothing.   Down: take the money.",
+			"round": "Round %d",
+			"pot": "On the table: %d",
+			"win": ["Walnut! You win!", "Found it! He looks ill.", "There it is!"],
+			"lose": ["Empty!", "Nothing! Bad luck. Or is it?", "Air. Lovely Roman air."],
+			"palmed": "Empty! And the other two? Also empty. Hm.",
+			"caught": ["Caught him! Walnut up his sleeve!", "Sleeve walnut! Pay up, Lucrio!"],
+			"wrong_grab": ["Empty sleeve. He's insulted. Your stake's gone.", "Just arm in there. Rude."],
+			"press": "E: back to Lucrio",
+			"paid": "You walk away with %d asses (stake %d).",
+			"result_lines": {
+				"won": [{"speaker": "lucrio", "mood": "alarmed", "text": "Go. Go before I learn your face."}],
+				"lost": [{"speaker": "lucrio", "mood": "amused", "text": "So close! Every time, so close. Come back with more."}],
+				"caught": [{"speaker": "lucrio", "mood": "alarmed", "text": "A walnut fell in my sleeve. Happens. Windy day. Take your money and shut up."}]
+			}
+		},
+		"fishing": {
+			"title": "Fishing the Tiber",
+			"time": "Time: %d",
+			"caught_total": "In the basket: %d asses",
+			"cast": "E: cast (stop the bar far out)",
+			"wait": "Wait for it... E when it goes under!",
+			"early": ["Too soon! Scared it.", "Patience. The fish laughed."],
+			"late": ["Too slow. Bait gone.", "It ate and left. Like a cousin."],
+			"reel": "Hold E: lift the net. Keep the fish in it!",
+			"got": "Caught: %s! (%d asses)",
+			"lost": ["It got away!", "Snapped! The fish wins.", "Gone. It'll tell its friends."],
+			"over": "Basket: %d things, %d asses",
+			"press": "E: sell to Silo",
+			"paid": "Silo pays %d asses for the basket.",
+			"catches": [
+				{"name": "a Tiber eel", "price": 6, "fight": 0.7, "weight": 3},
+				{"name": "a fat carp", "price": 5, "fight": 0.4, "weight": 4},
+				{"name": "a pike with teeth", "price": 9, "fight": 0.9, "weight": 2},
+				{"name": "a grey mullet", "price": 4, "fight": 0.3, "weight": 4},
+				{"name": "a left sandal", "price": 1, "fight": 0.1, "weight": 3},
+				{"name": "a senator's wig", "price": 7, "fight": 0.2, "weight": 1},
+				{"name": "a wet love letter", "price": 2, "fight": 0.1, "weight": 1},
+				{"name": "a lamp with two left feet", "price": 1, "fight": 0.15, "weight": 1},
+				{"name": "a very angry duck", "price": 3, "fight": 1.0, "weight": 1}
+			],
+			"result_lines": {
+				"good": [{"speaker": "silo", "mood": "amused", "text": "A real basket! Forty years and you beat me in one go. Get out."}],
+				"bad": [{"speaker": "silo", "mood": "neutral", "text": "A sandal and despair. That's a normal day. Welcome to fishing."}]
+			}
+		},
+		"pour": {
+			"title": "Asellina's counter",
+			"help": "Left/Right: customer. Up/Down: jug. Hold E: pour. Shift: serve.",
+			"time": "Time: %d",
+			"tips": "Tips: %d",
+			"jugs": ["Wine", "Water"],
+			"perfect": ["Perfect! +%d", "Just right! +%d"],
+			"ok": ["Fine. +%d", "Drinkable. +%d"],
+			"wrong": ["Wrong! He spits it at you.", "That's not what he asked for."],
+			"spill": ["Overflow! All over his lap!", "Spilled! He's wearing it now."],
+			"walked": ["He gave up and left.", "Gone. He'll drink across the street."],
+			"over": "Closing time! %d served, %d asses in tips",
+			"press": "E: hand the counter back",
+			"paid": "%d drinks served. Tips: %d asses.",
+			"orders": [
+				{"say": "Wine, neat. I'm a Gaul.", "wine": 1.0, "total": 1.0},
+				{"say": "Half and half, like a civilised man.", "wine": 0.5, "total": 1.0},
+				{"say": "Just water. My wife's watching.", "wine": 0.0, "total": 1.0},
+				{"say": "Mostly water. Show it the wine.", "wine": 0.25, "total": 1.0},
+				{"say": "Two parts wine, one water.", "wine": 0.66, "total": 1.0},
+				{"say": "Half a cup of wine. I'm pacing myself.", "wine": 0.5, "total": 0.5},
+				{"say": "A splash of wine, top up with water.", "wine": 0.2, "total": 1.0}
+			],
+			"who": ["A Gaul", "A soldier", "A poet", "A fuller", "A priest", "A widow", "A sailor"],
+			"result_lines": {
+				"good": [{"speaker": "vappa", "mood": "amused", "text": "Nobody stabbed! That's a record! Come back tomorrow."}],
+				"bad": [{"speaker": "vappa", "mood": "alarmed", "text": "The poet's wet, the Gaul's sober, and the priest cursed my mother. Out."}]
+			}
+		},
+		"food": {
+			"title": "Porcia's hot food",
+			"help": "Up/Down: pick.   E: buy and eat.   Left: leave.",
+			"cost": "%d asses",
+			"broke": "Not enough money!",
+			"active": "(still working)",
+			"menu": [
+				{"id": "quick", "name": "Hot dormouse on a stick", "cost": 4, "seconds": 90, "does": "Run much faster for 90 s.", "eat": "Crunchy. Your legs feel rude."},
+				{"id": "stink", "name": "Garum flatbread", "cost": 3, "seconds": 120, "does": "Thieves won't come near you for 2 min.", "eat": "Fish sauce. On everything. Including you now."},
+				{"id": "lucky", "name": "Lucky honey cake (rude shape)", "cost": 6, "seconds": 0, "does": "Your next win pays half again.", "eat": "The gods of luck approve. They're easy to please."}
+			],
+			"bye": [{"speaker": "porcia", "mood": "neutral", "text": "Eat and walk. Don't die near my stall."}]
+		},
+		"buffs": {
+			"quick": "Dormouse legs",
+			"stink": "Garum stink",
+			"lucky": "Lucky cake",
+			"start": "%s! (%d s)",
+			"start_lucky": "Lucky cake: next win pays half again!",
+			"end": "%s wore off.",
+			"used_lucky": "Lucky cake! +%d asses"
+		},
+		"courier": {
+			"hud": "Parcel for %s: %d s",
+			"hud_late": "Parcel for %s: LATE",
+			"objective": "- Run the parcel to %s",
+			"start": "Run %s to %s! %d seconds!",
+			"late_toast": "Too slow! The parcel's late.",
+			"streak": "On time %d in a row!",
+			"jobs": [
+				{"npc": "asellina", "what": "a crate of fish sauce", "seconds": 30},
+				{"npc": "hermeros", "what": "a sealed rent book", "seconds": 35},
+				{"npc": "fuller", "what": "a jar of very old pee", "seconds": 35},
+				{"npc": "modestus", "what": "a sack of flour", "seconds": 35},
+				{"npc": "gallus", "what": "a new pair of clapping gloves", "seconds": 60},
+				{"npc": "felix", "what": "a heavy little bag that clinks", "seconds": 60},
+				{"npc": "myrtale", "what": "three pots of paint", "seconds": 60},
+				{"npc": "tertulla", "what": "a box of loaded dice", "seconds": 60},
+				{"npc": "dexter", "what": "a wreath for a gladiator", "seconds": 80},
+				{"npc": "vettius", "what": "a strigil, used", "seconds": 90},
+				{"npc": "nauta", "what": "a coil of wet rope", "seconds": 85},
+				{"npc": "pugnax", "what": "a love poem from a senator's wife", "seconds": 95}
+			],
+			"busy": [{"speaker": "celer", "mood": "alarmed", "text": "Why are you here? The parcel! Run!"}],
+			"deliver": [
+				"Finally. What is it?",
+				"For me? I didn't order this. I'll keep it.",
+				"You're sweating on my parcel.",
+				"Put it down. Not there. Fine, there."
+			],
+			"paid_on_time": "Delivered with %d s to spare. Tip: %d asses.",
+			"paid_late": "Late. They pay you one as and a look.",
+			"pay_lines": [{"speaker": "narrator", "mood": "neutral", "text": "Celer has more parcels. He always has more parcels."}]
+		},
+		"journal": {
+			"hustles_line": "Races won %d  Fish %d  Parcels %d  Walnuts %d  Drinks %d"
+		}
+	}
+}

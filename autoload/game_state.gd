@@ -25,12 +25,28 @@ var talking_to: String = ""
 var seen: Dictionary = {"read": {}, "places": {}, "people": {}}
 ## Feats for the journal, e.g. "pots_dodged", "tali_won". Missing means 0.
 var stats: Dictionary = {}
+## Street food working on you now: id -> seconds left (-1: until used).
+## "quick" runs faster, "stink" keeps thieves off, "lucky" pays a win more.
+var buffs: Dictionary = {}
 
 
 ## A new run: forget the journal and the feats.
 func reset_journal() -> void:
 	seen = {"read": {}, "places": {}, "people": {}}
 	stats.clear()
+
+
+func has_buff(id: String) -> bool:
+	return buffs.has(id)
+
+
+## seconds <= 0 lasts until end_buff (the lucky cake: your next win).
+func start_buff(id: String, seconds: float) -> void:
+	buffs[id] = seconds if seconds > 0.0 else -1.0
+
+
+func end_buff(id: String) -> void:
+	buffs.erase(id)
 
 
 func add_stat(key: String, amount: int = 1) -> void:

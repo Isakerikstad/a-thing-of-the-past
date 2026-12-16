@@ -30,6 +30,8 @@ func _process(delta: float) -> void:
 		return
 	if GameState.mode != GameState.Mode.EXPLORE or QuestLog.purse_asses < MIN_PURSE:
 		return
+	if GameState.has_buff("stink"):  # garum bread: no thief comes that close
+		return
 	_wait -= delta
 	if _wait <= 0.0:
 		_steal()

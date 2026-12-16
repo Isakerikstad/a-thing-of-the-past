@@ -5,7 +5,8 @@ extends Node
 ## sergeant in the Forum. backbone "visitors" (or an extra file):
 ##   "npc_id": {"map", "spot", "offset": [x, y], "texture",
 ##              "item" (only for this item), "needs" (a flag), "until" (a flag)}
-## Main calls set_map() each time a map loads.
+## Main calls set_map() each time a map loads. Street hustlers (hustles.json)
+## come this way too, with a gold coin over their heads.
 
 const NPC_SCENE: PackedScene = preload("res://scenes/npc/npc.tscn")
 const TEXTURE_PATH: String = "res://assets/sprites/npc/%s.png"
@@ -48,3 +49,5 @@ func _place(map: Node, npc_id: String, visit: Dictionary) -> void:
 	else:
 		npc.position = spot
 	map.get_entities().add_child(npc)
+	if Hustles.is_hustler(npc_id):
+		npc.add_child(HustleSign.new())

@@ -90,10 +90,27 @@ func _draw_place(map_id: String, place: Dictionary) -> void:
 	var font_size: int = 8 if inside else 10
 	var colour: Color = (GOLD if here else CREAM) if been else Color(CREAM_DIM, 0.7)
 	_write_fitted(box, name.trim_prefix("The "), font_size, colour)
+	if _hustle_maps().has(map_id):
+		_draw_coin(box.position + Vector2(box.size.x - 2.0, 2.0))
 	if map_id == Guide.goal_map and not here:
 		_draw_goal(box)
 	if here and fmod(_time * BLINK_SPEED, 2.0) < 1.4:
 		_draw_you(box)
+
+
+## Maps with a street hustler (a game or job any time): a gold coin.
+func _hustle_maps() -> Dictionary:
+	var maps: Dictionary = {}
+	var visitors: Dictionary = DataStore.get_visitors()
+	for npc_id: Variant in visitors.keys():
+		if Hustles.is_hustler(str(npc_id)) and visitors[npc_id] is Dictionary:
+			maps[str(visitors[npc_id].get("map", ""))] = true
+	return maps
+
+
+func _draw_coin(at: Vector2) -> void:
+	draw_circle(at, 4.0, Color("#9A6A24"))
+	draw_circle(at, 3.0, GOLD)
 
 
 ## Shrinks the font until the name fits in its box.

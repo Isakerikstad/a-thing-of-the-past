@@ -4,6 +4,7 @@ extends Control
 ## The guide (scenes/ui/guide.gd) draws the arrow to your goal and names.
 ## A new objective slides in with a lyre chime; money makes the purse jump.
 ## When someone's trust changes, a line ("Fannius likes you more") floats up.
+## At the bottom: Celer's parcel clock and the street food working on you.
 
 const SLIDE_PX: float = 24.0
 const SLIDE_SECONDS: float = 0.3
@@ -11,6 +12,7 @@ const TOAST_RISE_PX: float = 10.0
 const TOAST_HOLD_SECONDS: float = 1.8
 const TRUST_UP_COLOR: Color = Color("#EBC873")
 const TRUST_DOWN_COLOR: Color = Color("#D98656")
+const CLOCK_COLOR: Color = Color("#8FBCC4")
 
 var _shown_objective: String = ""
 var _shown_purse: int = 0
@@ -21,6 +23,8 @@ var _shown_purse: int = 0
 @onready var _purse_label: Label = $Purse/Label
 @onready var _toast: Label = $TrustToast
 @onready var _guide: Guide = $Guide
+@onready var _clock: PanelContainer = $Clock
+@onready var _clock_label: Label = $Clock/Label
 
 var _toast_tween: Tween = null
 var _toast_rest_y: float = 0.0
@@ -34,6 +38,19 @@ func _ready() -> void:
 	Events.toast_requested.connect(_on_toast_requested)
 	_toast_rest_y = _toast.position.y
 	hide()
+
+
+func _process(_delta: float) -> void:
+	if not visible:
+		return
+	var parts: PackedStringArray = []
+	for part: String in [QuestLog.courier.clock_text(), Buffs.hud_text()]:
+		if not part.is_empty():
+			parts.append(part)
+	_clock.visible = not parts.is_empty() and GameState.mode == GameState.Mode.EXPLORE
+	_clock_label.text = "   ".join(parts)
+	var urgent: bool = QuestLog.courier.is_running() and (QuestLog.courier.late or QuestLog.courier.left < 10.0)
+	_clock_label.add_theme_color_override("font_color", TRUST_DOWN_COLOR if urgent else CLOCK_COLOR)
 
 
 ## Main calls this once: the guide arrow learns the maps in the background.

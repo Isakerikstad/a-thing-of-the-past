@@ -9,6 +9,7 @@ Writes:
   scenes/maps/tavern.tscn, lamp_shop.tscn     (rooms, interiors.py)
   scenes/maps/forum.tscn                      (the Forum, forum.py)
   assets/sprites/npc/<forum people>.png       (forum_people.py)
+  assets/sprites/npc/<street hustlers>.png    (hustle_people.py)
   scenes/maps/garret, via_nomentana, villa    (the home quests, homes.py)
   scenes/maps/amphitheatre, baths, ludus, riverbank (side stories, southeast.py)
   scenes/maps/hospital.tscn                   (the sick ward on the Tiber Island, hospital.py)
@@ -36,6 +37,7 @@ import argiletum
 import interiors
 import forum
 import forum_people
+import hustle_people
 import homes
 import southeast
 import hospital
@@ -89,6 +91,7 @@ def main() -> None:
 	argiletum.build()
 	interiors.build()
 	forum_people.build()
+	hustle_people.build()
 	curia.build_people()
 	forum.build()
 	homes.build()

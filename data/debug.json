@@ -48,6 +48,11 @@
     {"label": "Bullets back (pistol)", "bullets": true}
   ],
   "games": [
+    {"label": "Chariot race (Pompo, amphitheatre)", "game": "chariot", "asses": 40},
+    {"label": "Walnut and cups (Lucrio, Forum)", "game": "shells", "asses": 40},
+    {"label": "Fishing (Old Silo, quay)", "game": "fishing"},
+    {"label": "Wine counter rush (Vappa, tavern)", "game": "pour"},
+    {"label": "Hot food (Porcia, Onion Street)", "game": "food", "asses": 20},
     {"label": "Sell Crispus's lamps", "game": "lamps"},
     {"label": "Night cart dash (Asellina)", "game": "carts"},
     {"label": "Graffiti on Hermeros's wall (Fannius)", "game": "graffiti"},
